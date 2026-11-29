@@ -1,6 +1,7 @@
 """Offline tests for the Python reference builder."""
 
 from pathlib import Path
+import json
 import runpy
 from tempfile import TemporaryDirectory
 import unittest
@@ -45,6 +46,37 @@ class BuilderTests(unittest.TestCase):
             for name, raw in expected.items():
                 if name.parts[0] == "default":
                     self.assertNotIn(b"2014-02-19", raw)
+
+    def test_historical_replay_reproduces_and_partitions_all_cases(self):
+        with TemporaryDirectory() as directory:
+            out = Path(directory) / "historical"
+            build["build_replay"](out)
+            expected = FIXTURE.with_name("historical-replay-v1")
+            contents = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+            self.assertEqual(contents, {p.relative_to(expected): p.read_bytes()
+                                       for p in expected.rglob("*") if p.is_file()})
+            default = b"\n".join(raw for path, raw in contents.items() if path.parts[0] == "default")
+            self.assertEqual(sum(path.parts[0] == "default" for path in contents), 5)
+            for path, raw in contents.items():
+                if path.parts[0] != "reveals":
+                    continue
+                value = json.loads(raw)
+                for field in ("first_final_anda_date", "classification", "development_rank"):
+                    self.assertNotIn(field.encode(), default)
+                if value["first_final_anda_date"]:
+                    self.assertNotIn(value["first_final_anda_date"].encode(), default)
+                for row in value["sources"]:
+                    source = row["source"]
+                    for token in (source["sha256"], source["source_id"], source["canonical_url"],
+                                  row["evidence"]["locator"]):
+                        self.assertNotIn(token.encode(), default)
+
+    def test_unii_zip_tamper_fails_before_parsing(self):
+        with TemporaryDirectory() as directory:
+            archive = Path(directory) / "UNIIs.zip"
+            archive.write_bytes(b"changed bytes")
+            with self.assertRaisesRegex(ValueError, "UNII ZIP SHA-256 mismatch"):
+                build["unii_names"](archive, set(), "2026-11-29")
 
 
 if __name__ == "__main__":

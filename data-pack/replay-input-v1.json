@@ -1,0 +1,335 @@
+{
+  "cases": [
+    {
+      "display_name": "Solifenacin",
+      "drug_id": "U:A8910SQJ1U",
+      "listed_products": [
+        "VESICARE (SOLIFENACIN SUCCINATE)"
+      ],
+      "listed_us_patent": "6017927",
+      "patent_evidence": {
+        "claim_id": "orange-book/U:A8910SQJ1U/patent",
+        "locator": "patent.txt data row 4920, patent.txt data row 4921",
+        "role": "observed",
+        "source_id": "orange-book-2013-08",
+        "verification": "hash_matched"
+      },
+      "products_evidence": {
+        "claim_id": "orange-book/U:A8910SQJ1U/products",
+        "locator": "products.txt data row 28128, products.txt data row 28129",
+        "role": "observed",
+        "source_id": "orange-book-2013-08",
+        "verification": "hash_matched"
+      }
+    },
+    {
+      "display_name": "Gadolinium contrast-agent group",
+      "drug_id": "U:AZV954TZ9N",
+      "listed_products": [
+        "ABLAVAR (GADOFOSVESET TRISODIUM)",
+        "DOTAREM (GADOTERATE MEGLUMINE)",
+        "EOVIST (GADOXETATE DISODIUM)",
+        "GADAVIST (GADOBUTROL)",
+        "MULTIHANCE (GADOBENATE DIMEGLUMINE)",
+        "MULTIHANCE MULTIPACK (GADOBENATE DIMEGLUMINE)",
+        "OPTIMARK (GADOVERSETAMIDE)",
+        "OPTIMARK IN PLASTIC CONTAINER (GADOVERSETAMIDE)"
+      ],
+      "listed_us_patent": "7011815",
+      "patent_evidence": {
+        "claim_id": "orange-book/U:AZV954TZ9N/patent",
+        "locator": "patent.txt data row 5497, patent.txt data row 5503",
+        "role": "observed",
+        "source_id": "orange-book-2013-08",
+        "verification": "hash_matched"
+      },
+      "products_evidence": {
+        "claim_id": "orange-book/U:AZV954TZ9N/products",
+        "locator": "products.txt data row 9574, products.txt data row 9575, products.txt data row 9576, products.txt data row 9577, products.txt data row 9578, products.txt data row 9579, products.txt data row 9580, products.txt data row 9581, products.txt data row 9582, products.txt data row 11261, products.txt data row 11262, products.txt data row 11263, products.txt data row 11264, products.txt data row 11265, products.txt data row 11266, products.txt data row 12967, products.txt data row 12968, products.txt data row 12987, products.txt data row 12988, products.txt data row 12989, products.txt data row 12990, products.txt data row 12991, products.txt data row 12992, products.txt data row 12996, products.txt data row 12997, products.txt data row 12998, products.txt data row 12999, products.txt data row 13000",
+        "role": "observed",
+        "source_id": "orange-book-2013-08",
+        "verification": "hash_matched"
+      }
+    },
+    {
+      "display_name": "Moxifloxacin",
+      "drug_id": "U:U188XYD42P",
+      "listed_products": [
+        "AVELOX (MOXIFLOXACIN HYDROCHLORIDE)",
+        "AVELOX IN SODIUM CHLORIDE 0.8% IN PLASTIC CONTAINER (MOXIFLOXACIN HYDROCHLORIDE)",
+        "MOXEZA (MOXIFLOXACIN HYDROCHLORIDE)",
+        "VIGAMOX (MOXIFLOXACIN HYDROCHLORIDE)"
+      ],
+      "listed_us_patent": "5607942",
+      "patent_evidence": {
+        "claim_id": "orange-book/U:U188XYD42P/patent",
+        "locator": "patent.txt data row 3203, patent.txt data row 3912, patent.txt data row 5173, patent.txt data row 7049, patent.txt data row 10211, patent.txt data row 10446",
+        "role": "observed",
+        "source_id": "orange-book-2013-08",
+        "verification": "hash_matched"
+      },
+      "products_evidence": {
+        "claim_id": "orange-book/U:U188XYD42P/products",
+        "locator": "products.txt data row 11292, products.txt data row 12484, products.txt data row 12645, products.txt data row 17301",
+        "role": "observed",
+        "source_id": "orange-book-2013-08",
+        "verification": "hash_matched"
+      }
+    }
+  ],
+  "metadata": {
+    "cutoff": "2014-01-01",
+    "endpoint": "first_final_us_generic_approval",
+    "freeze": null,
+    "horizons": [
+      {
+        "ends_on": "2016-01-01",
+        "months": 24
+      }
+    ],
+    "jurisdiction": "US",
+    "kind": "replay",
+    "outcome_status": "historical_replay",
+    "release_id": "replay-20140101",
+    "release_version": "1.0.0",
+    "schema_version": 1,
+    "sources": [
+      {
+        "canonical_url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+        "edition": "2013-08-30",
+        "evidence_through": "2013-08-30",
+        "issuer": "US FDA",
+        "member": "UCM163762.zip",
+        "published_on": "2013-09-06",
+        "retrieved_on": "2026-11-27",
+        "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+        "source_id": "orange-book-2013-08"
+      }
+    ]
+  },
+  "reveals": {
+    "U:A8910SQJ1U": {
+      "classification": "miss",
+      "development_queue_size": 108,
+      "development_rank": 143,
+      "first_final_anda_date": "2014-04-02",
+      "sources": [
+        {
+          "evidence": {
+            "claim_id": "evp/U:A8910SQJ1U/24",
+            "locator": "line:16",
+            "role": "observed",
+            "source_id": "evp-development",
+            "verification": "hash_matched"
+          },
+          "rights": {
+            "attribution": "Patent-to-Pilot / LOE-Bench, EVP development-only case table.",
+            "commercial_use": true,
+            "fields": [
+              "classification",
+              "first_final_anda_date",
+              "development_rank",
+              "development_queue_size"
+            ],
+            "id": "evp-development",
+            "license": "Apache-2.0",
+            "redistribution": true,
+            "terms_url": "https://www.apache.org/licenses/LICENSE-2.0"
+          },
+          "source": {
+            "canonical_url": "https://github.com/siriponsri/patent-to-pilot/blob/HEAD/docs/loe-bench/receipts/EVP.md",
+            "edition": "2026-11-28",
+            "evidence_through": "2026-11-28",
+            "issuer": "Patent-to-Pilot / LOE-Bench",
+            "member": "docs/loe-bench/receipts/EVP.md",
+            "published_on": "2026-11-28",
+            "retrieved_on": "2026-11-29",
+            "sha256": "b2000fb76206725f1cf8807f3c39754688789d641f4618c765ccf6cc8dfc4887",
+            "source_id": "evp-development"
+          }
+        },
+        {
+          "evidence": {
+            "claim_id": "letter/U:A8910SQJ1U/24",
+            "locator": "PDF pp. 1-2 (ANDA and approval eligibility)",
+            "role": "observed",
+            "source_id": "fda-approval-letter",
+            "verification": "hash_matched"
+          },
+          "rights": {
+            "attribution": "US FDA, final approval letter.",
+            "commercial_use": true,
+            "fields": [
+              "approval_letter_reference"
+            ],
+            "id": "fda-approval-letter",
+            "license": "US government public domain",
+            "redistribution": true,
+            "terms_url": "https://www.fda.gov/about-fda/about-website/website-policies#linking"
+          },
+          "source": {
+            "canonical_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/091464Orig1s000ltr.pdf",
+            "edition": "091464Orig1s000ltr.pdf",
+            "evidence_through": "2014-04-02",
+            "issuer": "US FDA",
+            "member": "091464Orig1s000ltr.pdf",
+            "published_on": "2026-11-28",
+            "retrieved_on": "2026-11-29",
+            "sha256": "62a111c32073c208e94dc3c921347a247187b2b0df7796903de4ebd96d3ee4ab",
+            "source_id": "fda-approval-letter"
+          }
+        }
+      ]
+    },
+    "U:AZV954TZ9N": {
+      "classification": "false_alarm",
+      "development_queue_size": 108,
+      "development_rank": 1,
+      "first_final_anda_date": null,
+      "sources": [
+        {
+          "evidence": {
+            "claim_id": "evp/U:AZV954TZ9N/24",
+            "locator": "line:15",
+            "role": "observed",
+            "source_id": "evp-development",
+            "verification": "hash_matched"
+          },
+          "rights": {
+            "attribution": "Patent-to-Pilot / LOE-Bench, EVP development-only case table.",
+            "commercial_use": true,
+            "fields": [
+              "classification",
+              "first_final_anda_date",
+              "development_rank",
+              "development_queue_size"
+            ],
+            "id": "evp-development",
+            "license": "Apache-2.0",
+            "redistribution": true,
+            "terms_url": "https://www.apache.org/licenses/LICENSE-2.0"
+          },
+          "source": {
+            "canonical_url": "https://github.com/siriponsri/patent-to-pilot/blob/HEAD/docs/loe-bench/receipts/EVP.md",
+            "edition": "2026-11-28",
+            "evidence_through": "2026-11-28",
+            "issuer": "Patent-to-Pilot / LOE-Bench",
+            "member": "docs/loe-bench/receipts/EVP.md",
+            "published_on": "2026-11-28",
+            "retrieved_on": "2026-11-29",
+            "sha256": "b2000fb76206725f1cf8807f3c39754688789d641f4618c765ccf6cc8dfc4887",
+            "source_id": "evp-development"
+          }
+        }
+      ]
+    },
+    "U:U188XYD42P": {
+      "classification": "catch",
+      "development_queue_size": 108,
+      "development_rank": 6,
+      "first_final_anda_date": "2014-02-18",
+      "sources": [
+        {
+          "evidence": {
+            "claim_id": "evp/U:U188XYD42P/24",
+            "locator": "line:11",
+            "role": "observed",
+            "source_id": "evp-development",
+            "verification": "hash_matched"
+          },
+          "rights": {
+            "attribution": "Patent-to-Pilot / LOE-Bench, EVP development-only case table.",
+            "commercial_use": true,
+            "fields": [
+              "classification",
+              "first_final_anda_date",
+              "development_rank",
+              "development_queue_size"
+            ],
+            "id": "evp-development",
+            "license": "Apache-2.0",
+            "redistribution": true,
+            "terms_url": "https://www.apache.org/licenses/LICENSE-2.0"
+          },
+          "source": {
+            "canonical_url": "https://github.com/siriponsri/patent-to-pilot/blob/HEAD/docs/loe-bench/receipts/EVP.md",
+            "edition": "2026-11-28",
+            "evidence_through": "2026-11-28",
+            "issuer": "Patent-to-Pilot / LOE-Bench",
+            "member": "docs/loe-bench/receipts/EVP.md",
+            "published_on": "2026-11-28",
+            "retrieved_on": "2026-11-29",
+            "sha256": "b2000fb76206725f1cf8807f3c39754688789d641f4618c765ccf6cc8dfc4887",
+            "source_id": "evp-development"
+          }
+        },
+        {
+          "evidence": {
+            "claim_id": "letter/U:U188XYD42P/24",
+            "locator": "PDF p. 1 (ANDA and reference product), p. 5 (signature)",
+            "role": "observed",
+            "source_id": "fda-approval-letter",
+            "verification": "hash_matched"
+          },
+          "rights": {
+            "attribution": "US FDA, final approval letter.",
+            "commercial_use": true,
+            "fields": [
+              "approval_letter_reference"
+            ],
+            "id": "fda-approval-letter",
+            "license": "US government public domain",
+            "redistribution": true,
+            "terms_url": "https://www.fda.gov/about-fda/about-website/website-policies#linking"
+          },
+          "source": {
+            "canonical_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/077437Orig1s000ltr.pdf",
+            "edition": "077437Orig1s000ltr.pdf",
+            "evidence_through": "2014-02-18",
+            "issuer": "US FDA",
+            "member": "077437Orig1s000ltr.pdf",
+            "published_on": "2014-02-18",
+            "retrieved_on": "2026-11-29",
+            "sha256": "29d55b9f74ad75cd05048411a41a91d421c083b19fb073c530914353e227c44e",
+            "source_id": "fda-approval-letter"
+          }
+        }
+      ]
+    }
+  },
+  "rights": {
+    "exclusions": [],
+    "fields": [
+      {
+        "attribution": "US FDA Orange Book, 2013-08-30 edition.",
+        "commercial_use": true,
+        "fields": [
+          "replay.json#listed_products",
+          "replay.json#listed_us_patent"
+        ],
+        "id": "orange-book-2013-08",
+        "license": "Public Domain and CC0-1.0",
+        "redistribution": true,
+        "terms_url": "https://open.fda.gov/data/orangebook/"
+      },
+      {
+        "attribution": "Market Window. Development case mapping from Patent-to-Pilot / LOE-Bench.",
+        "commercial_use": true,
+        "fields": [
+          "pack.json#*",
+          "replay.json#drug_id",
+          "replay.json#display_name",
+          "replay.json#products_evidence",
+          "replay.json#patent_evidence",
+          "rights.json#*",
+          "manifest.json#*",
+          "LICENSE#*"
+        ],
+        "id": "project",
+        "license": "Apache-2.0",
+        "redistribution": true,
+        "terms_url": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ]
+  }
+}

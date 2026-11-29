@@ -56,50 +56,69 @@ $revealPin = '1ca8b4d11b37188aa86ad5e75206768cdeeaad1f5b8ecdefb113a7103e9a3fa0'
 
 The explicit fictional reveal returns one event. The same request on Track A exits 1. All other commands above exit 0.
 
-## Run the tests
+## Rebuild the named Track A edition
 
-Use `--offline` for Cargo when the locked crates are already cached. The Python fixture tests require only the checked-in fixture and the standard library.
+Use the same verified Zenodo ZIP as above. The FDA latest URL may advance. The builder accepts the archived 4 August 2026 bytes by hash. For the captured edition, the downloaded ZIP was 20,344,194 bytes and its name member was 83,140,887 bytes. The ZIP SHA-256 is `c63082f452eed6a172bc90a9a09ef54e298373edfca790c82237997b5edf874e`. The member SHA-256 is `8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59`. Preserve a verified copy of the edition for later reproducibility. [FDA archive](https://precision.fda.gov/uniisearch/archive), [FDA UNII rights](https://open.fda.gov/data/unii/).
 
 ```powershell
-$env:MW_PACK_TEST_TMP = (Resolve-Path $scratch).Path
+$g2 = '../_scratch/mw-g2-data'
+$g2Target = Join-Path $g2 'cargo-target'
+cargo build --offline --locked --manifest-path $crate --target-dir $g2Target
+$mw = Join-Path $g2Target 'debug/mw-pack.exe'
+$namesDownload = Join-Path $g2 'unii-names'
+New-Item -ItemType Directory -Path $namesDownload
+$namesZip = Join-Path $namesDownload 'UNIIs.zip'
+curl.exe -fsSL --output $namesZip https://precision.fda.gov/uniisearch/archive/latest/UNIIs.zip
+$named = Join-Path $g2 'track-a-v1-named'
+py -3.12 -I data-pack/builder/build.py track-a $zip $named --retrieved-on 2026-11-29 --unii-names $namesZip --unii-retrieved-on 2026-11-29
+$namedPin = '1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a'
+if ((Get-FileHash (Join-Path $named 'manifest.json')).Hash -ne $namedPin) { throw 'Named manifest mismatch' }
+& $mw verify $named $namedPin
+& $mw search $named $namedPin 'Ozempic'
+```
+
+The named edition verifies as `track-a-20261127` version `1.1.0`, with 651 display names, 639 FDA UNII records and 5,002 retained synonyms. The other 28 identities use roster names. The first result for `Ozempic` is `U:53AXN4NNHX` (`SEMAGLUTIDE`). The complete edition is 1,715,960 bytes. `names.json` has SHA-256 `91d6043be99b260088ebe6b33a25a464c5581123b82fd9fd1fc2c1b70e8c2ad0`. Both horizons retain the exact roster, score and queue digests above. [Named edition manifest](track-a-v1-names.manifest.json).
+
+## Verify the historical replay
+
+The replay fixture contains a 1 January 2014 default and one explicit reveal per drug. Use a fresh destination to reproduce it. The optional archive check verifies exactly 44 source row locators against the original archived Orange Book.
+
+```powershell
+$history = 'data-pack/fixtures/historical-replay-v1'
+$replayPin = '78cf25b6bd2f487c0f1b2cdeb8a9c00d481106414f25ced98f7f0b18535b8646'
+$obDownload = Join-Path $g2 'orange-book-wayback'
+New-Item -ItemType Directory -Path $obDownload
+$ob = Join-Path $obDownload 'UCM163762.zip'
+$obUrl = 'https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip'
+curl.exe -fsSL --output $ob $obUrl
+py -3.12 -I data-pack/builder/build.py replay "$g2/replay-ob-verified" --orange-book $ob
+& $mw verify "$history/default" $replayPin
+& $mw case "$history/default" $replayPin 'U:A8910SQJ1U'
+$soliPin = '9fc3933568c057c83cb9eb816e7a960fe8c913dfb6b81a7e77fc21dacc07af40'
+& $mw reveal "$history/default" $replayPin "$history/reveals/A8910SQJ1U.json" $soliPin 'U:A8910SQJ1U' 24
+```
+
+The default case command resolves two date-eligible Orange Book claims to a single source. The explicit reveal returns one later result for the selected case. The replay fixture is 21,696 bytes. Use the pins below for additional reveal requests.
+
+| Stable drug ID | Reveal SHA-256 |
+| --- | --- |
+| `U:A8910SQJ1U` | `9fc3933568c057c83cb9eb816e7a960fe8c913dfb6b81a7e77fc21dacc07af40` |
+| `U:AZV954TZ9N` | `4469879eaf2d75d7f7a6cc98f4ad41af0a396be11f8af4dc71a9d010e7f08fe5` |
+| `U:U188XYD42P` | `f71991333f2d9b73919c0396f6b1d9ad0e0d82ef5b81dbf86383306788c2fd4c` |
+
+## Run all adapter checks
+
+The repository tests used Python 3.12.10, rustc and Cargo 1.100.1 on Windows GNU and jsonschema 4.26.0 for the optional schema check. The G2 run passed 5 Python tests and 11 Rust tests, including the full-roster name test below. Use `--include-ignored` with a rebuilt named pack to run all 10 sample name queries. Schema audit checks both Track A editions, both replay defaults and the four explicit reveals. The build has no Python package dependency. The audit imports the separately installed MIT-licensed `jsonschema`.
+
+```powershell
+$env:MW_PACK_TEST_TMP = (Resolve-Path $g2).Path
+$env:MW_PACK_NAMED_TRACK_A = (Resolve-Path $named).Path
 $env:TEMP = $env:MW_PACK_TEST_TMP
 $env:TMP = $env:MW_PACK_TEST_TMP
 py -3.12 -I data-pack/builder/test_build.py
-cargo test --offline --locked --manifest-path $crate --target-dir $target
+cargo test --offline --locked --manifest-path $crate --target-dir $g2Target -- --include-ignored
+$revealPaths = @(Get-ChildItem "$history/reveals/*.json" | Select-Object -ExpandProperty FullName)
+py -3.12 -I data-pack/builder/audit_schema.py $pack $named "$fixture/default" "$history/default" --fictional-reveal "$fixture/reveal.json" --historical-reveal @revealPaths
 ```
 
-The Python tests cover a wrong ZIP, a boundary tie and regeneration of every fixture byte. The Rust tests mutate every default member and the manifest, then verify rejection. They also cover nested reveal fields and later sources under recomputed manifests, unexpected entries, unapproved rights, invalid queue rows, wrong reveal scopes, failed activation, rollback and a corrupt previous pack. [Card receipt and recorded results](../docs/receipts/MW-G1.md).
-
-The optional schema audit used jsonschema 4.26.0 (MIT) from the test environment. It is separate from the builder's dependencies.
-
-```powershell
-@'
-import json, sys
-from pathlib import Path
-from jsonschema import Draft202012Validator, FormatChecker
-
-schema = json.loads(Path("data-pack/schema-v1.json").read_bytes())
-Draft202012Validator.check_schema(schema)
-documents = {
-    "manifest.json": "Manifest", "pack.json": "Metadata", "rights.json": "Rights",
-    "identities.json": "Identities", "forecast-12.json": "Forecast",
-    "forecast-24.json": "Forecast", "queue-12.json": "Queue", "queue-24.json": "Queue",
-}
-
-def verify(raw, definition):
-    validator = Draft202012Validator(
-        {**schema, "$ref": "#/$defs/" + definition}, format_checker=FormatChecker()
-    )
-    validator.validate(json.loads(raw))
-
-for root in map(Path, sys.argv[1:]):
-    for name, definition in documents.items():
-        verify((root / name).read_bytes(), definition)
-    rows = (root / "roster.jsonl").read_bytes().splitlines()
-    for row in rows:
-        verify(row, "RosterRow")
-    print(f"PASS {root.name}: {len(documents)} JSON documents and {len(rows)} roster lines")
-verify(Path("data-pack/fixtures/replay-v1/reveal.json").read_bytes(), "Reveal")
-print("PASS separate fictional reveal")
-'@ | py -3.12 -I - $pack "$fixture/default"
-```
+To check installation with the new kind, activate the named pack in a fresh store, activate the historical default, then roll back. The returned active manifest must be `$namedPin`. The store installs only the files inside the historical default. Build failures, test corrections and client acceptance limits are recorded in the [MW-G2-DATA receipt](../docs/receipts/MW-G2-DATA.md).

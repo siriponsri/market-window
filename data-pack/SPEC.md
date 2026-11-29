@@ -1,10 +1,10 @@
 # Market Window data pack v1
 
-Pack v1 is an offline directory for the frozen US Track A forecasts. The cutoff is 27 November 2026. The 12- and 24-month windows end on 27 November 2027 and 27 November 2028. The endpoint is first final US generic approval. M3 orders the review queue, and the prospective outcomes are pending. B1 and M1 are equal-budget comparators. [Public benchmark card](https://github.com/siriponsri/loe-bench-readout/blob/b78c774/docs/loe-bench/BENCHMARK-CARD.md), [versioned release](https://doi.org/10.5281/zenodo.24629100).
+Pack v1 is an offline directory for the frozen US Track A forecasts or a historical replay. The cutoff is 27 November 2026. The 12- and 24-month windows end on 27 November 2027 and 27 November 2028. The endpoint is first final US generic approval. M3 orders the review queue, and the prospective outcomes are pending. B1 and M1 are equal-budget comparators. [Public benchmark card](https://github.com/siriponsri/loe-bench-readout/blob/b78c774/docs/loe-bench/BENCHMARK-CARD.md), [versioned release](https://doi.org/10.5281/zenodo.24629100).
 
 ## Directory and schemas
 
-The default directory has these exact files. [JSON Schema v1](schema-v1.json) uses Draft 2020-12. Select the named definition for the file. The Rust reader also enforces the relationships and release pins below.
+The original Track A edition and the fictional fixture use these exact files. [JSON Schema v1](schema-v1.json) uses Draft 2020-12. Select the named definition for the file. The Rust reader also enforces the relationships and release pins below.
 
 | File | Schema | Contents |
 | --- | --- | --- |
@@ -21,6 +21,14 @@ The default directory has these exact files. [JSON Schema v1](schema-v1.json) us
 
 Each model claim carries its native score, calibrated score, review inclusion probability and evidence reference. Each horizon has the same 651 keys and 130 slots. Rank by descending native score. Equal scores share one competition rank. The remaining slots are spread uniformly across a boundary tie. Ascending keys set the display order within ties. Queue entries describe review selection and the weights sum to capacity. Both M3 queues in this specific release have 130 entries of weight 1. The builder and Rust reader independently check the ranking rule. The builder checks forecast and roster bytes against the release and freeze manifests before deriving any rows.
 
+## Track A names
+
+Track A edition 1.1.0 adds `names.json` (`NameCatalog`) and a rights row for its contents. It retains the 1.0.0 forecast, roster, identity and queue bytes. The catalog maps the 639 distinct active-moiety UNIIs to FDA GSRS preferred terms and official, common and trade names from the 4 August 2026 `UNII_Names_4Aug2026.txt` edition. `preferred_line` points to `DISPLAY_NAME` and each synonym's `line` points to `NAME`. Both are 1-based physical lines with the header at line 1. The archive and member have independent SHA-256 pins. Systematic names from the `sys` category and the `cd` code category stay outside the synonym index. [FDA data and terms](https://open.fda.gov/data/unii/), [FDA archive index](https://precision.fda.gov/uniisearch/archive).
+
+Construct a combination display name from its components in stable roster-key order. The 28 identities without a UNII use the released normalized names. These names have roster evidence and do not receive GSRS synonyms through a name-only join. Search the display name, each component, stable key, each UNII and admitted synonyms. Compare case-insensitively and collapse whitespace. Return exact matches before prefixes and substrings, ordered by stable key within each tier. Keep all matching identities when a component or alias is shared. The stable roster key remains the selection ID. English FDA and released names ship in this edition. Thai display names were outside this card's scope, and this edition has no verified Thai naming source.
+
+Rust consumers use `Pack::search_identities`, `Pack::display_name` and `Pack::name_catalog`. For the provenance of an FDA term, look up its UNII in `NameCatalog::substance` and join the exact line to the catalog source and the `fda-unii-names` rights row. Legacy packs fall back to released names or stable keys.
+
 ## Evidence and rights
 
 A typed identity or forecast record supplies the proposition. Its evidence reference supplies a stable `claim_id`, role, verification state, `source_id` and exact locator. Join it to the source catalog by ID to resolve issuer, edition, URL, publication date, retrieval date, evidence date and member SHA-256. `line:N` is 1-based within the member as published. An identity application link uses the JSON pointer `/roster_nda_ids/{drug_id}`. Repeated evidence IDs for the same identity stay stable across horizons. A selection exposes only the source references reachable from its visible claims.
@@ -31,9 +39,17 @@ The state `hash_matched` describes the builder's check of the source bytes and r
 
 ## Reveal
 
-Load and filter the default projection before building views, prompts, indexes, search results, counts, exports or tool responses. Its file inventory and nested objects are closed. Only the five admitted default source IDs can be referenced. A historical outcome, its source ID, title, locator, URL, snippets and counts must stay out of this projection. Consumers build record-level citations from the visible claim IDs and preserve numbering when moving between views. Serve typed records or scoped derivatives through the reader. A directory dump is a distribution operation.
+Load and filter the default projection before building views, prompts, indexes, search results, counts, exports or tool responses. Its file inventory and nested objects are closed. The forecast evidence references use the five frozen source IDs. Track A edition 1.1.0 adds one independent name catalog source. The historical replay defaults use one archived Orange Book source. A historical outcome, its source ID, title, locator, URL, snippets and counts must stay out of this projection. Consumers build record-level citations from the visible claim IDs and preserve numbering when moving between views. Serve typed records or scoped derivatives through the reader. A directory dump is a distribution operation.
 
 The fictional replay ships a separate `reveal.json` beside `default/`. Its `Reveal` schema carries one later event and its evidence. A deliberate reveal request specifies the default pack pin, separate payload pin, drug ID and horizon. The reader binds both pins, the release ID, drug, horizon and date window before returning it. The fiction and its separate reveal are Apache-2.0 project materials. Consumers keep reveal responses in the requested view, clear that view's revealed state when leaving it, and label any export of revealed evidence. Track A has no reveal route. Publication of a canonical prospective result does not change this pack's snapshot.
+
+### Historical replay
+
+The `replay` kind is a closed, development-only projection for 1 January 2014 and a 24-month window ending 1 January 2016. The default directory contains `manifest.json`, `pack.json`, `rights.json`, `LICENSE` and `replay.json` (`ReplayCases`). It contains the stable case IDs and names, archived Orange Book product observations and one listed U.S. patent per case. Each observation carries a stable claim ID and exact row locator. The source catalog contains the edition, archive capture/publication date, retrospective retrieval date and original ZIP SHA-256. The archive date controls historical eligibility. The reader pins the reviewed default members and checks the date and file inventory. It generates no forecast, queue or outcome-derived citation count from this release.
+
+Use `Pack::replay_case` or `Pack::replay_cases` for the default records. Build citation counts and reference lists from their reachable sources only. Each sibling `reveals/<UNII>.json` file is a `ReplayReveal`. Pass the exact drug ID, 24-month horizon, default manifest pin and independent payload pin to `Pack::reveal_replay`. The reader validates the selected tuple, result window, classification and later evidence. A null approval date represents no observed final original ANDA in the development window. This is a bounded observation, with no claim about later approvals. The later FDA letter references contain identifiers, page locators and hashes. The PDF files stay outside the pack. The retrospective 2026 development rank and case classification stay in the reveal payload. Keep the private transport or explicit read of reveal payloads outside the default render, prefetch, search and export paths. The manifest for the default directory lists no reveal filenames, hashes or counts.
+
+The recipe in `replay-input-v1.json` traces the three admitted cases back to the documented EVP development selection. It is a build input and includes later evidence. Distribute or mount the generated `default/` directory as the default view. Keep the recipe, receipt and the separate reveal material outside a default client payload.
 
 ## Integrity, versions and installation
 

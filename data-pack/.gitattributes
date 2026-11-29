@@ -1,3 +1,4 @@
 # Manifest pins cover exact bytes, including generated line endings.
 /fixtures/** -text
 /track-a-v1.manifest.json -text
+/track-a-v1-names.manifest.json -text

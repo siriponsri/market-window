@@ -21,41 +21,65 @@ pub(crate) struct Files {
     pack: FilePin,
     #[serde(rename = "rights.json")]
     rights: FilePin,
-    #[serde(rename = "identities.json")]
-    identities: FilePin,
-    #[serde(rename = "roster.jsonl")]
-    roster: FilePin,
-    #[serde(rename = "forecast-12.json")]
-    forecast_12: FilePin,
-    #[serde(rename = "forecast-24.json")]
-    forecast_24: FilePin,
-    #[serde(rename = "queue-12.json")]
-    queue_12: FilePin,
-    #[serde(rename = "queue-24.json")]
-    queue_24: FilePin,
+    #[serde(rename = "identities.json", default, deserialize_with = "optional_pin")]
+    identities: Option<FilePin>,
+    #[serde(rename = "roster.jsonl", default, deserialize_with = "optional_pin")]
+    roster: Option<FilePin>,
+    #[serde(
+        rename = "forecast-12.json",
+        default,
+        deserialize_with = "optional_pin"
+    )]
+    forecast_12: Option<FilePin>,
+    #[serde(
+        rename = "forecast-24.json",
+        default,
+        deserialize_with = "optional_pin"
+    )]
+    forecast_24: Option<FilePin>,
+    #[serde(rename = "queue-12.json", default, deserialize_with = "optional_pin")]
+    queue_12: Option<FilePin>,
+    #[serde(rename = "queue-24.json", default, deserialize_with = "optional_pin")]
+    queue_24: Option<FilePin>,
+    #[serde(rename = "NOTICE", default, deserialize_with = "optional_pin")]
+    notice: Option<FilePin>,
+    #[serde(
+        rename = "SOURCE-RECIPES.md",
+        default,
+        deserialize_with = "optional_pin"
+    )]
+    recipes: Option<FilePin>,
+    #[serde(rename = "names.json", default, deserialize_with = "optional_pin")]
+    names: Option<FilePin>,
+    #[serde(rename = "replay.json", default, deserialize_with = "optional_pin")]
+    replay: Option<FilePin>,
     #[serde(rename = "LICENSE")]
     license: FilePin,
-    #[serde(rename = "NOTICE")]
-    notice: FilePin,
-    #[serde(rename = "SOURCE-RECIPES.md")]
-    recipes: FilePin,
+}
+
+fn optional_pin<'de, D: serde::Deserializer<'de>>(reader: D) -> Result<Option<FilePin>, D::Error> {
+    FilePin::deserialize(reader).map(Some)
 }
 
 impl Files {
-    pub fn entries(&self) -> [(&'static str, &FilePin); 11] {
+    pub fn entries(&self) -> impl Iterator<Item = (&'static str, &FilePin)> {
         [
-            ("pack.json", &self.pack),
-            ("rights.json", &self.rights),
-            ("identities.json", &self.identities),
-            ("roster.jsonl", &self.roster),
-            ("forecast-12.json", &self.forecast_12),
-            ("forecast-24.json", &self.forecast_24),
-            ("queue-12.json", &self.queue_12),
-            ("queue-24.json", &self.queue_24),
-            ("LICENSE", &self.license),
-            ("NOTICE", &self.notice),
-            ("SOURCE-RECIPES.md", &self.recipes),
+            ("pack.json", Some(&self.pack)),
+            ("rights.json", Some(&self.rights)),
+            ("LICENSE", Some(&self.license)),
+            ("identities.json", self.identities.as_ref()),
+            ("roster.jsonl", self.roster.as_ref()),
+            ("forecast-12.json", self.forecast_12.as_ref()),
+            ("forecast-24.json", self.forecast_24.as_ref()),
+            ("queue-12.json", self.queue_12.as_ref()),
+            ("queue-24.json", self.queue_24.as_ref()),
+            ("NOTICE", self.notice.as_ref()),
+            ("SOURCE-RECIPES.md", self.recipes.as_ref()),
+            ("names.json", self.names.as_ref()),
+            ("replay.json", self.replay.as_ref()),
         ]
+        .into_iter()
+        .filter_map(|(name, pin)| pin.map(|pin| (name, pin)))
     }
 }
 
@@ -64,6 +88,7 @@ impl Files {
 pub enum Kind {
     TrackA,
     HistoricalFixture,
+    Replay,
 }
 
 #[derive(Debug, Deserialize)]
@@ -77,7 +102,7 @@ pub struct Metadata {
     pub jurisdiction: String,
     pub endpoint: String,
     pub outcome_status: String,
-    pub horizons: [Horizon; 2],
+    pub horizons: Vec<Horizon>,
     #[serde(deserialize_with = "Deserialize::deserialize")]
     pub freeze: Option<Freeze>,
     pub sources: Vec<Source>,
@@ -220,7 +245,7 @@ pub struct Rights {
     pub exclusions: Vec<RightsEntry>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RightsEntry {
     pub id: String,

@@ -249,3 +249,188 @@ fn rollback_refuses_corrupt_previous_pack_without_switching() {
         second_pin
     );
 }
+
+const REPLAY_PIN: &str = "78cf25b6bd2f487c0f1b2cdeb8a9c00d481106414f25ced98f7f0b18535b8646";
+
+fn historical() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data-pack/fixtures/historical-replay-v1")
+}
+
+#[test]
+fn three_historical_cases_keep_every_reveal_field_out_of_default() {
+    use crate::ReplayClassification::{Catch, FalseAlarm, Miss};
+    let root = historical();
+    let pack = Pack::open(root.join("default"), REPLAY_PIN).unwrap();
+    assert_eq!(pack.metadata().kind, Kind::Replay);
+    assert_eq!(pack.replay_cases().len(), 3);
+    assert!(pack.forecast(24).is_none());
+    assert!(pack.queue(24).is_none());
+    assert_eq!(pack.metadata().sources.len(), 1);
+    let cases = [
+        (
+            "A8910SQJ1U",
+            "9fc3933568c057c83cb9eb816e7a960fe8c913dfb6b81a7e77fc21dacc07af40",
+            Miss,
+            Some("2014-04-02"),
+            1,
+        ),
+        (
+            "AZV954TZ9N",
+            "4469879eaf2d75d7f7a6cc98f4ad41af0a396be11f8af4dc71a9d010e7f08fe5",
+            FalseAlarm,
+            None,
+            8,
+        ),
+        (
+            "U188XYD42P",
+            "f71991333f2d9b73919c0396f6b1d9ad0e0d82ef5b81dbf86383306788c2fd4c",
+            Catch,
+            Some("2014-02-18"),
+            4,
+        ),
+    ];
+    for (unii, pin, label, event, product_count) in cases {
+        let drug = format!("U:{unii}");
+        let case = pack.replay_case(&drug).unwrap();
+        assert_eq!(case.listed_products.len(), product_count);
+        let claims = [&case.products_evidence, &case.patent_evidence];
+        assert_ne!(claims[0].claim_id, claims[1].claim_id);
+        for claim in claims {
+            let src = pack.source_for(claim).unwrap();
+            assert_eq!(src.source_id, "orange-book-2013-08");
+            assert!(src.published_on <= pack.metadata().cutoff);
+            assert!(src.evidence_through <= pack.metadata().cutoff);
+        }
+        let reveal_file = root.join(format!("reveals/{unii}.json"));
+        let reveal = pack.reveal_replay(&reveal_file, pin, &drug, 24).unwrap();
+        assert_eq!(reveal.classification, label);
+        assert_eq!(reveal.first_final_anda_date.as_deref(), event);
+        assert_eq!(reveal.sources.len(), 1 + usize::from(event.is_some()));
+        assert!(pack.reveal_replay(&reveal_file, pin, &drug, 12).is_err());
+        assert!(
+            pack.reveal_replay(&reveal_file, REPLAY_PIN, &drug, 24)
+                .is_err()
+        );
+        let other = if unii == "AZV954TZ9N" {
+            "U:A8910SQJ1U"
+        } else {
+            "U:AZV954TZ9N"
+        };
+        assert!(pack.reveal_replay(&reveal_file, pin, other, 24).is_err());
+
+        for raw in pack.bytes.values() {
+            let text = std::str::from_utf8(raw).unwrap();
+            for forbidden in [
+                "first_final_anda_date",
+                "classification",
+                "development_rank",
+                "development_queue_size",
+                "091464",
+                "077437",
+                "false_alarm",
+                "app.dated_count",
+            ] {
+                assert!(!text.contains(forbidden), "{drug}: {forbidden}");
+            }
+            if let Some(date) = event {
+                assert!(!text.contains(date));
+            }
+            for entry in &reveal.sources {
+                let source = &entry.source;
+                assert!(pack.source_for(&entry.evidence).is_none());
+                assert!(!text.contains(&source.source_id));
+                assert!(!text.contains(source.canonical_url.as_ref().unwrap()));
+                assert!(!text.contains(&source.sha256));
+                assert!(!text.contains(&entry.evidence.claim_id));
+                assert!(!text.contains(&entry.evidence.locator));
+            }
+        }
+    }
+}
+
+#[test]
+fn historical_pack_rejects_rehashed_leaks_and_rolls_back() {
+    let temp = Temp::new();
+    let root = historical().join("default");
+    let store = Store::new(temp.0.join("store")).unwrap();
+    store
+        .activate(fixture().join("default"), FIXTURE_PIN)
+        .unwrap();
+    store.activate(&root, REPLAY_PIN).unwrap();
+
+    let edited = temp.0.join("edited");
+    fs::create_dir(&edited).unwrap();
+    for entry in fs::read_dir(&root).unwrap() {
+        let entry = entry.unwrap();
+        fs::copy(entry.path(), edited.join(entry.file_name())).unwrap();
+    }
+    let pin = repin(&edited, "replay.json", |value| {
+        value[0]["products_evidence"]["locator"] = json!("line:9619 ANDA091464 2014-04-02");
+    });
+    assert!(store.activate(&edited, &pin).is_err());
+    assert_eq!(
+        store.active().unwrap().unwrap().manifest_sha256(),
+        REPLAY_PIN
+    );
+    assert_eq!(store.rollback().unwrap().manifest_sha256(), FIXTURE_PIN);
+
+    let pin = repin(&edited, "pack.json", |value| {
+        value["sources"][0]["published_on"] = json!("2014-02-18");
+    });
+    assert!(
+        Pack::open(&edited, &pin)
+            .unwrap_err()
+            .to_string()
+            .contains("source date")
+    );
+}
+
+#[test]
+#[ignore = "requires the rebuilt public Track A pack; see data-pack/VERIFY.md"]
+fn full_track_a_name_queries() {
+    let path = std::env::var_os("MW_PACK_NAMED_TRACK_A")
+        .expect("Point MW_PACK_NAMED_TRACK_A at the rebuilt pack");
+    let pack = Pack::open(
+        path,
+        "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
+    )
+    .unwrap();
+    let catalog = pack.name_catalog().unwrap();
+    assert_eq!(catalog.rows.len(), 639);
+    assert_eq!(pack.identities().len(), 651);
+    assert!(pack.identities().iter().all(|row| {
+        pack.display_name(&row.drug_id)
+            .is_some_and(|name| !name.is_empty() && !name.contains("U:"))
+    }));
+    for (query, expected) in [
+        (" Ozempic ", "U:53AXN4NNHX"),
+        ("Xalkori", "U:53AH36668S"),
+        ("Lynparza", "U:WOH1JD9AR8"),
+        ("Mereletinib", "U:3C06JJ0Z2O"),
+        ("dolutegrav", "U:DKO1W9H7M1"),
+        ("LENVATINIB", "U:EE083865G2"),
+        ("RUXOLITINIB", "U:82S8X8XX8H"),
+        (
+            "vilanterol + Fluticasone  furoate",
+            "U:028LZY775B|U:JS86977WNV",
+        ),
+        ("DOXACURIUM CHLORIDE", "DOXACURIUM CHLORIDE"),
+        (
+            "sodium bicarbonate + tartaric acid",
+            "E:SODIUM BICARBONATE|TARTARIC ACID",
+        ),
+    ] {
+        assert_eq!(
+            pack.search_identities(query)
+                .first()
+                .map(|row| row.drug_id.as_str()),
+            Some(expected),
+            "{query}"
+        );
+    }
+    assert!(pack.search_identities("   ").is_empty());
+    assert!(
+        pack.search_identities("no such substance 123999")
+            .is_empty()
+    );
+}

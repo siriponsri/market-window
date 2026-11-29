@@ -1,10 +1,14 @@
 //! The default reader opens only verified, closed projections.
 
+mod names;
+mod replay;
 mod schema;
 mod store;
 #[cfg(test)]
 mod tests;
 
+pub use names::{NameCatalog, SubstanceNames, Synonym};
+pub use replay::{ReplayCase, ReplayClassification, ReplayReveal, RevealSource};
 pub use schema::{
     Evidence, Forecast, ForecastClaims, ForecastRow, Freeze, Horizon, Identity, IdentityEvidence,
     Kind, Metadata, ModelClaim, Queue, QueueSlot, Reveal, Rights, RightsEntry, Role, Source,
@@ -178,7 +182,16 @@ fn verify_metadata(meta: &Metadata) -> Result<usize> {
             && meta.endpoint == "first_final_us_generic_approval",
         "Unsupported pack metadata",
     )?;
-    for (months, horizon) in [12, 24].into_iter().zip(&meta.horizons) {
+    let expected_months: &[u8] = if meta.kind == Kind::Replay {
+        &[24]
+    } else {
+        &[12, 24]
+    };
+    require(
+        meta.horizons.len() == expected_months.len(),
+        "Invalid horizon inventory",
+    )?;
+    for (&months, horizon) in expected_months.iter().zip(&meta.horizons) {
         let expected = format!("{:04}-{month:02}-{day:02}", year + u32::from(months) / 12);
         require(
             horizon.months == months
@@ -187,6 +200,10 @@ fn verify_metadata(meta: &Metadata) -> Result<usize> {
             "Invalid horizon endpoint",
         )?;
     }
+    if meta.kind == Kind::Replay {
+        replay::verify_metadata(meta)?;
+        return Ok(0);
+    }
     let track_a = meta.kind == Kind::TrackA;
     if track_a {
         let freeze = meta.freeze.as_ref().ok_or("Missing Track A freeze")?;
@@ -194,7 +211,7 @@ fn verify_metadata(meta: &Metadata) -> Result<usize> {
             meta.release_id == "track-a-20261127"
                 && meta.cutoff == TRACK_A_CUTOFF
                 && meta.outcome_status == "pending"
-                && meta.release_version == "1.0.0"
+                && matches!(meta.release_version.as_str(), "1.0.0" | "1.1.0")
                 && freeze.tag == "loe-track-a-freeze-20261127"
                 && freeze.archive_sha256 == ARCHIVE_SHA
                 && freeze.release_sha256 == RELEASE_SHA
@@ -218,7 +235,12 @@ fn verify_metadata(meta: &Metadata) -> Result<usize> {
         require(
             source.source_id == id
                 && source.member == member
-                && source.edition == meta.release_version
+                && source.edition
+                    == if track_a {
+                        "1.0.0"
+                    } else {
+                        &meta.release_version
+                    }
                 && source.evidence_through <= meta.cutoff
                 && is_digest(&source.sha256),
             format!("Invalid or post-cutoff default source: {id}"),
@@ -243,7 +265,7 @@ fn verify_metadata(meta: &Metadata) -> Result<usize> {
     Ok(if track_a { 651 } else { 5 })
 }
 
-fn verify_rights(rights: &Rights, track_a: bool) -> Result<()> {
+fn verify_rights(rights: &Rights, track_a: bool, named: bool) -> Result<()> {
     let rules = [
         (
             "project",
@@ -271,7 +293,7 @@ fn verify_rights(rights: &Rights, track_a: bool) -> Result<()> {
         ),
     ];
     require(
-        rights.fields.len() == rules.len(),
+        rights.fields.len() == rules.len() + usize::from(named),
         "Incomplete rights coverage",
     )?;
     for ((id, fields, license), entry) in rules.into_iter().zip(&rights.fields) {
@@ -294,6 +316,9 @@ fn verify_rights(rights: &Rights, track_a: bool) -> Result<()> {
                 && entry.commercial_use,
             format!("Invalid field rights: {id}"),
         )?;
+    }
+    if named {
+        names::verify_rights(&rights.fields[rules.len()])?;
     }
     let [excluded] = rights.exclusions.as_slice() else {
         return Err("Missing rights exclusion".into());
@@ -442,8 +467,10 @@ pub struct Pack {
     metadata: Metadata,
     rights: Rights,
     identities: Vec<Identity>,
-    forecasts: [Forecast; 2],
-    queues: [Queue; 2],
+    forecasts: Vec<Forecast>,
+    queues: Vec<Queue>,
+    names: Option<NameCatalog>,
+    replay_cases: Vec<ReplayCase>,
 }
 
 impl Pack {
@@ -488,13 +515,49 @@ impl Pack {
         let metadata: Metadata = serde_json::from_slice(&bytes["pack.json"])?;
         let size = verify_metadata(&metadata)?;
         let rights: Rights = serde_json::from_slice(&bytes["rights.json"])?;
-        verify_rights(&rights, metadata.kind == Kind::TrackA)?;
+        if metadata.kind == Kind::Replay {
+            require(
+                bytes.len() == 5 && bytes.contains_key("replay.json"),
+                "Invalid replay default inventory",
+            )?;
+            let replay_cases = replay::verify_default(&bytes, &rights)?;
+            return Ok(Self {
+                manifest_sha256: manifest.to_owned(),
+                bytes,
+                metadata,
+                rights,
+                identities: Vec::new(),
+                forecasts: Vec::new(),
+                queues: Vec::new(),
+                names: None,
+                replay_cases,
+            });
+        }
+        let named = metadata.kind == Kind::TrackA && metadata.release_version == "1.1.0";
+        require(
+            bytes.len() == 12 + usize::from(named)
+                && bytes.contains_key("names.json") == named
+                && [
+                    "roster.jsonl",
+                    "identities.json",
+                    "forecast-12.json",
+                    "forecast-24.json",
+                    "queue-12.json",
+                    "queue-24.json",
+                    "NOTICE",
+                    "SOURCE-RECIPES.md",
+                ]
+                .iter()
+                .all(|name| bytes.contains_key(name)),
+            "Invalid forecast pack inventory",
+        )?;
+        verify_rights(&rights, metadata.kind == Kind::TrackA, named)?;
         let identities: Vec<Identity> = serde_json::from_slice(&bytes["identities.json"])?;
-        let forecasts: [Forecast; 2] = [
+        let forecasts: Vec<Forecast> = vec![
             serde_json::from_slice(&bytes["forecast-12.json"])?,
             serde_json::from_slice(&bytes["forecast-24.json"])?,
         ];
-        let queues: [Queue; 2] = [
+        let queues: Vec<Queue> = vec![
             serde_json::from_slice(&bytes["queue-12.json"])?,
             serde_json::from_slice(&bytes["queue-24.json"])?,
         ];
@@ -563,6 +626,10 @@ impl Pack {
             )?;
         }
         require(roster.next().is_none(), "Extra roster rows")?;
+        let names = bytes
+            .get("names.json")
+            .map(|raw| names::verify_catalog(raw, &identities, &metadata.cutoff))
+            .transpose()?;
         Ok(Self {
             manifest_sha256: manifest.to_owned(),
             bytes,
@@ -571,6 +638,8 @@ impl Pack {
             identities,
             forecasts,
             queues,
+            names,
+            replay_cases: Vec::new(),
         })
     }
 
@@ -593,6 +662,45 @@ impl Pack {
             .ok()?;
         Some(&self.identities[index])
     }
+    pub fn name_catalog(&self) -> Option<&NameCatalog> {
+        self.names.as_ref()
+    }
+
+    /// Display the FDA preferred terms for each known moiety and the roster names for name keys.
+    pub fn display_name(&self, drug: &str) -> Option<String> {
+        let row = self.identity(drug)?;
+        Some(names::display_name(row, self.names.as_ref()))
+    }
+
+    /// Case-insensitive exact, prefix and substring matches, in that order.
+    pub fn search_identities(&self, query: &str) -> Vec<&Identity> {
+        names::search(query, &self.identities, self.names.as_ref())
+    }
+
+    pub fn replay_cases(&self) -> &[ReplayCase] {
+        &self.replay_cases
+    }
+
+    pub fn replay_case(&self, drug: &str) -> Option<&ReplayCase> {
+        self.replay_cases.iter().find(|case| case.drug_id == drug)
+    }
+
+    /// Verify one deliberate historical reveal request without modifying the default reader.
+    pub fn reveal_replay(
+        &self,
+        path: impl AsRef<Path>,
+        expected_hash: &str,
+        drug: &str,
+        months: u8,
+    ) -> Result<ReplayReveal> {
+        require(
+            self.metadata.kind == Kind::Replay,
+            "This release has no historical reveal route",
+        )?;
+        require(self.replay_case(drug).is_some(), "Unknown replay identity")?;
+        replay::reveal(self, path.as_ref(), expected_hash, drug, months)
+    }
+
     pub fn forecast(&self, months: u8) -> Option<&Forecast> {
         self.forecasts
             .iter()
