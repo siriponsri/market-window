@@ -1,0 +1,70 @@
+{
+  "synthetic": true,
+  "schema_version": "mw-thai-fixture/1",
+  "records": [
+    {
+      "synthetic": true,
+      "id": "mw-demo-silaveyun",
+      "name_th": "ศิลาเวยุน เจเนอริกส์ (สมมติ)",
+      "name_en": "Silaveyun Generics (fictional)",
+      "province_th": "ปทุมธานี",
+      "province_en": "Pathum Thani",
+      "forms": [
+        "film-coated tablet"
+      ],
+      "gmp_status": "fictional_scope_current",
+      "gmp_framework": "Thai FDA GMP aligned with PIC/S",
+      "line_capacity_units_per_year": 9000000,
+      "capacity_unit": "tablet",
+      "channel": "public-hospital tender",
+      "gpo_context": "Independent bidder. GPO is an institutional supply context.",
+      "portfolio": [
+        "mw-demo-edoxaban",
+        "mw-demo-edoxaban-30"
+      ]
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-krailun",
+      "name_th": "ไกรลุน เวธารา ฟาร์มา (สมมติ)",
+      "name_en": "Krailun Vethara Pharma (fictional)",
+      "province_th": "สมุทรปราการ",
+      "province_en": "Samut Prakan",
+      "forms": [
+        "tablet",
+        "film-coated tablet"
+      ],
+      "gmp_status": "fictional_scope_current",
+      "gmp_framework": "Thai FDA GMP aligned with PIC/S",
+      "line_capacity_units_per_year": 18000000,
+      "capacity_unit": "tablet",
+      "channel": "hospital tenders and pharmacy wholesalers",
+      "gpo_context": "Independent maker with a hypothetical hospital-channel distribution agreement.",
+      "portfolio": [
+        "mw-demo-norfloxacin",
+        "mw-demo-alogliptin"
+      ]
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-noralak",
+      "name_th": "นอรลักษ์ พรูเมธ ฟาร์มา (สมมติ)",
+      "name_en": "Noralak Phrumet Pharma (fictional)",
+      "province_th": "พระนครศรีอยุธยา",
+      "province_en": "Phra Nakhon Si Ayutthaya",
+      "forms": [
+        "hard capsule"
+      ],
+      "gmp_status": "fictional_scope_extension_pending",
+      "gmp_framework": "Thai FDA GMP aligned with PIC/S",
+      "line_capacity_units_per_year": 480000,
+      "capacity_unit": "capsule",
+      "channel": "specialist hospital tender",
+      "gpo_context": "Potential future institutional buyer context, pending dossier review.",
+      "portfolio": [
+        "mw-demo-lenvatinib",
+        "mw-demo-lenvatinib-4"
+      ]
+    }
+  ]
+}

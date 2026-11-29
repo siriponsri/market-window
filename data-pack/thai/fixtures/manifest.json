@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "path": "companies.json",
+      "sha256": "2f09e6bf1fece6ee6a4960a003212fb37378ae034a3c0f8e7678fab0bce8859d",
+      "size_bytes": 2490,
+      "synthetic": true
+    },
+    {
+      "path": "portfolio-import.json",
+      "sha256": "b5e78f68cbee1206166e23aef9cda1f799eb5ce90b40ea47efb7b0840a5173de",
+      "size_bytes": 764,
+      "synthetic": true
+    },
+    {
+      "path": "portfolios.json",
+      "sha256": "33b7569111acd6237308d2551bcca7f751a3d37ec3d13c05410f0f458101d0c6",
+      "size_bytes": 3872,
+      "synthetic": true
+    },
+    {
+      "path": "procurement.json",
+      "sha256": "39dd9c3d4b2a887b04271f1fe1e04fa3195c1061d0f2f9c6f7331f07b999b083",
+      "size_bytes": 3597,
+      "synthetic": true
+    },
+    {
+      "path": "scout.json",
+      "sha256": "5f9443e7f050bdbe2efc68273e8abc31add4ac1fa836585cad0330d628384d6a",
+      "size_bytes": 602,
+      "synthetic": true
+    },
+    {
+      "path": "studio.json",
+      "sha256": "6a24fd234c2f622cad7d1d1a4df790627a62ffac43d326a70c4fb31ae0fd0aa2",
+      "size_bytes": 2172,
+      "synthetic": true
+    }
+  ],
+  "schema_version": 1,
+  "synthetic": true
+}

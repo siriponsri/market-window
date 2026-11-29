@@ -10,3 +10,4 @@ gcp-*.json
 __pycache__/
 target/
 node_modules/
+/local-data/

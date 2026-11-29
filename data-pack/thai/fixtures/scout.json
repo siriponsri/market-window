@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "schema_version": "mw-thai-fixture/1",
+  "records": [
+    {
+      "synthetic": true,
+      "id": "confirmed-mismatch",
+      "drug_id": "U:NDU3J18APO",
+      "W": 0.8,
+      "T": 1,
+      "F": 0,
+      "expected_points": 65,
+      "award_row": "demo-award-a",
+      "scenario_company_id": "mw-demo-noralak"
+    },
+    {
+      "synthetic": true,
+      "id": "incomplete-search",
+      "drug_id": "U:NDU3J18APO",
+      "W": 0.8,
+      "T": null,
+      "F": 0,
+      "expected_bounds": [
+        40,
+        65
+      ],
+      "scenario_company_id": "mw-demo-noralak"
+    }
+  ]
+}

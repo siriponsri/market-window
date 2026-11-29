@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "schema_version": "mw-thai-fixture/1",
+  "records": [
+    {
+      "synthetic": true,
+      "row": 1,
+      "original": "Edoxaban",
+      "state": "known",
+      "drug_ids": [
+        "U:NDU3J18APO"
+      ]
+    },
+    {
+      "synthetic": true,
+      "row": 2,
+      "original": "Edoxaban",
+      "state": "duplicate",
+      "drug_ids": [
+        "U:NDU3J18APO"
+      ]
+    },
+    {
+      "synthetic": true,
+      "row": 3,
+      "original": "MW-demo ambiguous brand KORAVYU",
+      "state": "ambiguous",
+      "drug_ids": [
+        "U:NDU3J18APO",
+        "U:JHC049LO86"
+      ]
+    },
+    {
+      "synthetic": true,
+      "row": 4,
+      "original": "MW-demo unmatched active",
+      "state": "unknown",
+      "drug_ids": []
+    }
+  ]
+}

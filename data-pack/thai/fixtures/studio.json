@@ -1,0 +1,84 @@
+{
+  "synthetic": true,
+  "schema_version": "mw-thai-fixture/1",
+  "records": [
+    {
+      "synthetic": true,
+      "id": "base",
+      "product_id": "mw-demo-edoxaban",
+      "calibration_id": "prd-arithmetic",
+      "territory": "TH",
+      "period_start": "2027-01-01",
+      "period_end": "2027-12-31",
+      "unit": "tablet",
+      "selling_months": 10,
+      "units_per_selling_month": 100,
+      "currency": "THB",
+      "unit_price": 100,
+      "unit_variable_cost": 60,
+      "fixed_cost": 5000,
+      "investment": 20000,
+      "expected": {
+        "synthetic": true,
+        "units": 1000,
+        "revenue": 100000,
+        "contribution": 40000,
+        "net_after_investment": 15000,
+        "simple_roi": 0.75,
+        "break_even_units": 625
+      }
+    },
+    {
+      "synthetic": true,
+      "id": "downside",
+      "product_id": "mw-demo-edoxaban",
+      "calibration_id": "prd-arithmetic",
+      "territory": "TH",
+      "period_start": "2027-01-01",
+      "period_end": "2027-12-31",
+      "unit": "tablet",
+      "selling_months": 10,
+      "units_per_selling_month": 80,
+      "currency": "THB",
+      "unit_price": 88,
+      "unit_variable_cost": 62,
+      "fixed_cost": 5000,
+      "investment": 20000,
+      "expected": {
+        "synthetic": true,
+        "units": 800,
+        "revenue": 70400,
+        "contribution": 20800,
+        "net_after_investment": -4200,
+        "simple_roi": -0.21,
+        "break_even_units": 962
+      }
+    },
+    {
+      "synthetic": true,
+      "id": "delayed",
+      "product_id": "mw-demo-edoxaban",
+      "calibration_id": "prd-arithmetic",
+      "territory": "TH",
+      "period_start": "2027-01-01",
+      "period_end": "2027-12-31",
+      "unit": "tablet",
+      "selling_months": 5,
+      "units_per_selling_month": 100,
+      "currency": "THB",
+      "unit_price": 100,
+      "unit_variable_cost": 60,
+      "fixed_cost": 5000,
+      "investment": 20000,
+      "expected": {
+        "synthetic": true,
+        "units": 500,
+        "revenue": 50000,
+        "contribution": 20000,
+        "net_after_investment": -5000,
+        "simple_roi": -0.25,
+        "break_even_units": 625
+      }
+    }
+  ]
+}
