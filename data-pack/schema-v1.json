@@ -1,0 +1,558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Market Window pack v1 documents",
+  "description": "Select the named definition per file as specified in SPEC.md. RosterRow applies to each line of roster.jsonl. The Rust reader also checks file-specific source, date and cross-record invariants.",
+  "$defs": {
+    "Manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "schema_version", "files" ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "pack.json", "rights.json", "roster.jsonl", "identities.json", "forecast-12.json", "forecast-24.json", "queue-12.json", "queue-24.json", "LICENSE", "NOTICE", "SOURCE-RECIPES.md" ],
+          "properties": {
+            "pack.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "rights.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "roster.jsonl": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "identities.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "forecast-12.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "forecast-24.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "queue-12.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "queue-24.json": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "LICENSE": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "NOTICE": {
+              "$ref": "#/$defs/FilePin"
+            },
+            "SOURCE-RECIPES.md": {
+              "$ref": "#/$defs/FilePin"
+            }
+          }
+        }
+      }
+    },
+    "FilePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "sha256", "size_bytes" ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        }
+      }
+    },
+    "Metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "schema_version", "kind", "release_id", "release_version", "cutoff", "jurisdiction", "endpoint", "outcome_status", "horizons", "freeze", "sources" ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "enum": [ "track_a", "historical_fixture" ]
+        },
+        "release_id": {
+          "enum": [ "track-a-20261127", "fictional-replay" ]
+        },
+        "release_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "cutoff": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "jurisdiction": {
+          "const": "US"
+        },
+        "endpoint": {
+          "const": "first_final_us_generic_approval"
+        },
+        "outcome_status": {
+          "enum": [ "pending", "historical_replay" ]
+        },
+        "horizons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Horizon"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "freeze": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Freeze"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DefaultSource"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        }
+      }
+    },
+    "Horizon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "months", "ends_on" ],
+      "properties": {
+        "months": {
+          "enum": [ 12, 24 ]
+        },
+        "ends_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "Freeze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "tag", "archive_sha256", "freeze_sha256", "release_sha256" ],
+      "properties": {
+        "tag": {
+          "const": "loe-track-a-freeze-20261127"
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "freeze_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "release_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "source_id", "member", "edition", "issuer", "canonical_url", "published_on", "retrieved_on", "evidence_through", "sha256" ],
+      "properties": {
+        "source_id": {
+          "enum": [ "roster", "identity", "b1", "m1", "m3", "outcome" ]
+        },
+        "member": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edition": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "published_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "retrieved_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "evidence_through": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "claim_id", "source_id", "locator", "role", "verification" ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "enum": [ "roster", "identity", "b1", "m1", "m3", "outcome" ]
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "^(line:[1-9][0-9]*|/[^\\n]+)$"
+        },
+        "role": {
+          "enum": [ "observed", "model_output" ]
+        },
+        "verification": {
+          "enum": [ "hash_matched", "synthetic" ]
+        }
+      }
+    },
+    "RosterRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "key", "t0", "horizon_months" ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "t0": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "horizon_months": {
+          "enum": [ 12, 24 ]
+        }
+      }
+    },
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "drug_id", "active_moiety_unii", "normalized_names", "nda_ids", "salt", "route", "form", "strength", "evidence" ],
+      "properties": {
+        "drug_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active_moiety_unii": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{10}$"
+          }
+        },
+        "normalized_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9 ]+$",
+            "maxLength": 128
+          }
+        },
+        "nda_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^NDA[0-9]{6}$"
+          },
+          "uniqueItems": true
+        },
+        "salt": {
+          "type": "null"
+        },
+        "route": {
+          "type": "null"
+        },
+        "form": {
+          "type": "null"
+        },
+        "strength": {
+          "type": "null"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "roster", "applications" ],
+          "properties": {
+            "roster": {
+              "$ref": "#/$defs/DefaultEvidence"
+            },
+            "applications": {
+              "$ref": "#/$defs/DefaultEvidence"
+            }
+          }
+        }
+      }
+    },
+    "Identities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Identity"
+      },
+      "minItems": 5,
+      "maxItems": 651
+    },
+    "Forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "horizon_months", "rows" ],
+      "properties": {
+        "horizon_months": {
+          "enum": [ 12, 24 ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ForecastRow"
+          },
+          "minItems": 5,
+          "maxItems": 651
+        }
+      }
+    },
+    "ForecastRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "drug_id", "claims" ],
+      "properties": {
+        "drug_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claims": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "b1", "m1", "m3" ],
+          "properties": {
+            "b1": {
+              "$ref": "#/$defs/ModelClaim"
+            },
+            "m1": {
+              "$ref": "#/$defs/ModelClaim"
+            },
+            "m3": {
+              "$ref": "#/$defs/ModelClaim"
+            }
+          }
+        }
+      }
+    },
+    "ModelClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "native", "calibrated", "inclusion_probability", "evidence" ],
+      "properties": {
+        "native": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calibrated": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "inclusion_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/DefaultEvidence"
+        }
+      }
+    },
+    "Queue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "arm", "horizon_months", "capacity", "slots" ],
+      "properties": {
+        "arm": {
+          "const": "m3"
+        },
+        "horizon_months": {
+          "enum": [ 12, 24 ]
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 130
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QueueSlot"
+          },
+          "minItems": 1,
+          "maxItems": 651
+        }
+      }
+    },
+    "QueueSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "drug_id", "rank", "inclusion_probability" ],
+      "properties": {
+        "drug_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 651
+        },
+        "inclusion_probability": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "Rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "fields", "exclusions" ],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RightsEntry"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RightsEntry"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      }
+    },
+    "RightsEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "id", "fields", "license", "terms_url", "attribution", "redistribution", "commercial_use" ],
+      "properties": {
+        "id": {
+          "enum": [ "project", "identity", "unknown", "documentation", "nber" ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "terms_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "redistribution": {
+          "type": "boolean"
+        },
+        "commercial_use": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DefaultSource": {
+      "allOf": [
+        { "$ref": "#/$defs/Source" },
+        { "properties": { "source_id": { "enum": ["roster", "identity", "b1", "m1", "m3"] } } }
+      ]
+    },
+    "DefaultEvidence": {
+      "allOf": [
+        { "$ref": "#/$defs/Evidence" },
+        { "properties": { "source_id": { "enum": ["roster", "identity", "b1", "m1", "m3"] } } }
+      ]
+    },
+    "Reveal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "schema_version", "default_manifest_sha256", "release_id", "drug_id", "horizon_months", "first_final_anda_date", "source", "evidence" ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "default_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "release_id": {
+          "const": "fictional-replay"
+        },
+        "drug_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "horizon_months": {
+          "enum": [ 12, 24 ]
+        },
+        "first_final_anda_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      }
+    }
+  }
+}

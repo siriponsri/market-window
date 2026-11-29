@@ -1,0 +1,46 @@
+# Market Window data pack v1
+
+Pack v1 is an offline directory for the frozen US Track A forecasts. The cutoff is 27 November 2026. The 12- and 24-month windows end on 27 November 2027 and 27 November 2028. The endpoint is first final US generic approval. M3 orders the review queue, and the prospective outcomes are pending. B1 and M1 are equal-budget comparators. [Public benchmark card](https://github.com/siriponsri/loe-bench-readout/blob/b78c774/docs/loe-bench/BENCHMARK-CARD.md), [versioned release](https://doi.org/10.5281/zenodo.24629100).
+
+## Directory and schemas
+
+The default directory has these exact files. [JSON Schema v1](schema-v1.json) uses Draft 2020-12. Select the named definition for the file. The Rust reader also enforces the relationships and release pins below.
+
+| File | Schema | Contents |
+| --- | --- | --- |
+| `manifest.json` | `Manifest` | Schema version and a SHA-256 and byte size for each other file. |
+| `pack.json` | `Metadata` | Release ID, version, kind, cutoff, two horizon endpoints, jurisdiction, endpoint, status, freeze pins and source editions. |
+| `rights.json` | `Rights` | Field selectors, licence, terms link, attribution, commercial reuse, redistribution and exclusions. |
+| `roster.jsonl` | `RosterRow` per line | Exact Zenodo roster bytes. Each row has `key`, `t0` and `horizon_months`. |
+| `identities.json` | `Identities` | One row per stable roster key, sorted by key. |
+| `forecast-12.json`, `forecast-24.json` | `Forecast` | Ordered claims for B1, M1 and M3, one forecast row per roster key. |
+| `queue-12.json`, `queue-24.json` | `Queue` | M3 capacity and entries with positive inclusion weight, in rank order. |
+| `LICENSE`, `NOTICE`, `SOURCE-RECIPES.md` | Plain text | The pinned upstream texts accompany redistribution. |
+
+`drug_id` is the exact roster key. Its `U:` components supply `active_moiety_unii`. Other components supply the released normalized names, including the names in electrolyte keys. These are identity leads rather than preferred ingredient labels. `nda_ids` is the sorted set of released baseline NDA links. Presentation fields `salt`, `route`, `form` and `strength` are independent and explicitly null in this edition. The builder reads the identity member to obtain `roster_nda_ids`. The other material in that member stays outside the pack.
+
+Each model claim carries its native score, calibrated score, review inclusion probability and evidence reference. Each horizon has the same 651 keys and 130 slots. Rank by descending native score. Equal scores share one competition rank. The remaining slots are spread uniformly across a boundary tie. Ascending keys set the display order within ties. Queue entries describe review selection and the weights sum to capacity. Both M3 queues in this specific release have 130 entries of weight 1. The builder and Rust reader independently check the ranking rule. The builder checks forecast and roster bytes against the release and freeze manifests before deriving any rows.
+
+## Evidence and rights
+
+A typed identity or forecast record supplies the proposition. Its evidence reference supplies a stable `claim_id`, role, verification state, `source_id` and exact locator. Join it to the source catalog by ID to resolve issuer, edition, URL, publication date, retrieval date, evidence date and member SHA-256. `line:N` is 1-based within the member as published. An identity application link uses the JSON pointer `/roster_nda_ids/{drug_id}`. Repeated evidence IDs for the same identity stay stable across horizons. A selection exposes only the source references reachable from its visible claims.
+
+The state `hash_matched` describes the builder's check of the source bytes and release pins. FDA status, legal scope and presentation-level support require their own evidence. The fixture uses `synthetic` and a null source URL. The source catalog distinguishes the public archive's publication and retrieval dates from `evidence_through`, the cutoff of the content represented in the projection. For the pinned Track A members, the public archive appeared on 28 November 2026 and contains the frozen 27 November snapshot and model outputs. The date check permits this pinned publication history. Historical fixture evidence available in the default view must have both an evidence date and a publication date on or before the cutoff.
+
+`rights.json` maps groups of paths to licence, permitted redistribution and commercial use, and attribution. The `#` delimiter selects fields of the file on its left. `#*` covers all fields, and `forecast-*.json` and `queue-*.json` refer to the two horizon files in each family. `pack.json#metadata` covers all top-level fields except `sources`, which has its own selector. Retain the Apache-2.0 licence, notice and project attribution. The identity rows use the release's CC0 1.0 source fields and Apache-2.0 adapter. The release marks NBER raw and derived inputs as excluded. The supplied recipe identifies how an independent auditor can obtain them under the provider's terms. The builder has no dependency on these inputs. [Pinned release and RIGHTS.csv](https://doi.org/10.5281/zenodo.24629100), [NBER terms](https://www.nber.org/terms-and-conditions).
+
+## Reveal
+
+Load and filter the default projection before building views, prompts, indexes, search results, counts, exports or tool responses. Its file inventory and nested objects are closed. Only the five admitted default source IDs can be referenced. A historical outcome, its source ID, title, locator, URL, snippets and counts must stay out of this projection. Consumers build record-level citations from the visible claim IDs and preserve numbering when moving between views. Serve typed records or scoped derivatives through the reader. A directory dump is a distribution operation.
+
+The fictional replay ships a separate `reveal.json` beside `default/`. Its `Reveal` schema carries one later event and its evidence. A deliberate reveal request specifies the default pack pin, separate payload pin, drug ID and horizon. The reader binds both pins, the release ID, drug, horizon and date window before returning it. The fiction and its separate reveal are Apache-2.0 project materials. Consumers keep reveal responses in the requested view, clear that view's revealed state when leaving it, and label any export of revealed evidence. Track A has no reveal route. Publication of a canonical prospective result does not change this pack's snapshot.
+
+## Integrity, versions and installation
+
+Verify SHA-256 over the exact UTF-8 bytes and retain all line endings. The generated JSON uses LF, a final newline and sorted keys. The roster and upstream notices retain their published bytes. Obtain the expected manifest SHA-256 through a trusted release channel independently of the pack directory. The manifest is unsigned. SHA-256 compares bytes to that trust pin. The reader checks byte sizes and digests, then parses the same bytes it verified. It rejects unexpected entries, malformed paths and schema violations. The pack directory and each member must be regular filesystem objects, with symbolic links and Windows reparse points excluded. Bounds are 16 KiB for the manifest and reveal, 8 MiB per pack member and 32 MiB per pack including the manifest. The v1 reader opens directories. The reference builder opens the pinned upstream ZIP by exact member name without extracting it or executing any bundled code.
+
+The numeric schema version identifies the file and disclosure contract. `release_id` identifies the frozen release and `release_version` identifies its pack edition. The manifest hash identifies the exact bytes. The committed full manifest pins a specific capture date. A later download can reproduce that pack using its recorded date when the archive SHA-256 matches. Record the later download date separately. Retain the original manifest with any decision, export or citation.
+
+For a refresh, acquire a new edition into a fresh staging location and record its source editions, retrieval dates, hashes and rights. Check counts, ordered keys, weighted slots, changed rows, failures and exclusions against the active pack. Reuse a previously verified edition with its original date if acquisition fails. New source layouts and new Track A releases need reviewed reader pins and a versioned contract update where the schema changes. Keep the frozen Track A pack available by its manifest.
+
+The store verifies a candidate, copies the checked bytes to staging on the same volume, reverifies staging and retains it at `packs/<manifest-sha256>/`. A filesystem lock serializes writers. One rename replaces the local `state.json` pointer with both active and previous hashes. A failed validation leaves the pointer in place. Rolling back revalidates the previous pack and swaps the two pointers. An already active install preserves the rollback target. The store assumes a managed local directory and same-volume atomic rename. File data is synced before the pointer swap. Power-loss durability and network-volume semantics are outside this acceptance test. [Rust file locks](https://doc.rust-lang.org/std/fs/struct.File.html#method.lock), [Rust rename semantics](https://doc.rust-lang.org/std/fs/fn.rename.html).
