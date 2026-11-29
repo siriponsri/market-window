@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 17:22 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 17:28 Bangkok time.
 
 ## Decisions so far
 
@@ -38,6 +38,6 @@ Cards write files directly into this working tree without git; the planner revie
 
 ## Next action
 
-- **D48 and D49 recorded.** PRD v2 draft merged (083af00); owner accepted all six recommendations. LLM route proposal: anthropic/claude-haiku-5.5 via OpenRouter, fallback deepseek/deepseek-v4-flash; USD 10 hard cap pending owner confirmation, so no paid call yet. G0 closes on that confirmation.
+- **D48 and D49 recorded.** PRD v2 draft merged (083af00); owner accepted all six recommendations. LLM route proposal: anthropic/claude-haiku-5.5 via OpenRouter, fallback deepseek/deepseek-v4-flash; **D50: USD 10 hard cap approved; first model deepseek/deepseek-v4.1-flash via OpenRouter (USD 0.051 / 0.567 per million tokens). Key requested via the secret card at G4. G0 closed.**
 - **Running:** MW-LANDING2 (Sonnet, more minimal landing), MW-G1 (Sol xhigh, public data pack: spec, Python builder, Rust verifier, reveal-aware projection).
 - **Next:** review both; then G2 (open one drug without a key) after G1.
