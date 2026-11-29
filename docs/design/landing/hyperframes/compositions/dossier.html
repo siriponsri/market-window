@@ -1,0 +1,192 @@
+<template>
+  <style>
+
+      :root {
+        --navy: #08182f; --navy2: #0b2545; --on-navy: #e9eff8; --muted-navy: #a9b9d2;
+        --mist: #eef2f6; --paper: #fff; --ink: #0e1b2e; --muted: #47566e; --line: #cbd5e3;
+        --accent: #1f5fbf; --amber-ink: #7a4200; --amber-bg: #fff1dc; --blue-ink: #164c9c; --blue-bg: #e4edfb;
+        --serif: "Source Serif 4", Georgia, serif; --sans: "Sarabun", system-ui, sans-serif;
+      }
+      #root * { margin: 0; padding: 0; box-sizing: border-box; }
+            #root { position: absolute; inset: 0; background: var(--mist); font-family: var(--sans); color: var(--ink); overflow: hidden; }
+      #hdr { position: absolute; left: 0; top: 0; width: 1280px; height: 84px; background: var(--navy); }
+      #brand { position: absolute; left: 64px; top: 38px; font: 600 24px/1 var(--serif); color: var(--on-navy); }
+      #dname { position: absolute; left: 330px; top: 41px; font: 400 19px/1 var(--sans); color: var(--muted-navy); }
+      #ver { position: absolute; left: 1040px; top: 41px; width: 176px; height: 22px; font: 600 19px/1 var(--sans); color: var(--on-navy); text-align: right; }
+      #ver span { position: absolute; right: 0; top: 0; }
+      #card { position: absolute; left: 64px; top: 104px; width: 1152px; height: 250px; background: var(--paper); border-radius: 12px; border: 1px solid var(--line); }
+      .tag { position: absolute; right: 24px; top: 16px; font: 600 19px/1 var(--sans); color: #3b4a63; background: #e8edf4; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+      .ctitle { position: absolute; left: 24px; top: 16px; font: 600 20px/1 var(--serif); }
+      .dt { position: absolute; top: 48px; }
+      .dt .l { display: block; font: 600 19px/1.2 var(--sans); color: var(--muted); }
+      .dt .v { display: block; font: 600 40px/1.15 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+      #d1 { left: 24px; }
+      #dg { left: 456px; width: 240px; text-align: center; color: var(--amber-ink); }
+      #dg .l { color: var(--muted); }
+      #d2 { right: 24px; text-align: right; }
+      #cnt { counter-reset: n var(--n); }
+      #cnt::before { content: counter(n); }
+      #cnt2 { counter-reset: n var(--n); }
+      #cnt2::before { content: counter(n); }
+      #axis { position: absolute; left: 24px; right: 24px; top: 190px; height: 1px; background: var(--line); }
+      #lane { position: absolute; left: 24px; right: 24px; top: 130px; height: 56px; }
+      #bar { position: absolute; left: 6.06%; width: 42.42%; top: 16px; height: 26px; border-radius: 4px; background: var(--accent); }
+      #mk1 { position: absolute; left: 48.48%; top: 8px; width: 2px; height: 42px; background: var(--accent); }
+      #mk1d { position: absolute; left: 48.48%; top: 6px; width: 12px; height: 12px; margin-left: -5px; background: var(--accent); }
+      #gap { position: absolute; left: 48.48%; width: 45.46%; top: 16px; height: 26px; border: 1px solid var(--amber-ink); border-left: 0; border-right: 0; background: var(--amber-bg); overflow: hidden; }
+      #hatch { position: absolute; left: -320px; top: 0; bottom: 0; width: calc(100% + 320px); background: repeating-linear-gradient(135deg, rgba(138,74,0,.55) 0 1.5px, transparent 1.5px 8px); }
+      #mk2 { position: absolute; left: 93.94%; top: 8px; width: 2px; height: 42px; background: var(--amber-ink); }
+      #mk2f { position: absolute; left: 93.94%; top: 8px; width: 14px; height: 12px; margin-left: 2px; background: var(--amber-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+      #glab { position: absolute; left: 71.2%; top: -8px; margin-left: -130px; width: 260px; text-align: center; font: 600 19px/1 var(--sans); color: var(--amber-ink); background: var(--amber-bg); border: 1px solid #e5b877; border-radius: 999px; padding: 6px 0; }
+      .tk { position: absolute; top: 198px; font: 400 19px/1 var(--sans); color: var(--muted); margin-left: -20px; width: 40px; text-align: center; }
+      #ccap { position: absolute; left: 24px; right: 24px; top: 224px; font: 400 19px/1 var(--sans); color: var(--muted); }
+      #tbl { position: absolute; left: 64px; top: 366px; width: 1152px; height: 318px; background: var(--paper); border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+      #strip { position: absolute; left: 0; top: 0; width: 100%; height: 48px; background: var(--mist); border-bottom: 1px solid var(--line); }
+      #sdot { position: absolute; left: 20px; top: 17px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+      #st1, #st2 { position: absolute; left: 48px; top: 14px; font: 600 19px/1.2 var(--sans); }
+      #scnt { position: absolute; right: 24px; top: 14px; font: 400 19px/1.2 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+      #rc { counter-reset: n var(--n); }
+      #rc::before { content: counter(n) " / 4"; }
+      .th { position: absolute; top: 54px; font: 600 19px/1 var(--sans); color: var(--muted); }
+      .row { position: absolute; left: 0; width: 100%; height: 54px; border-top: 1px solid #e3e9f1; }
+      .c1, .c2, .c3 { position: absolute; top: 14px; font: 400 20px/1.2 var(--sans); }
+      .c1 { left: 24px; font: 600 20px/1.2 var(--serif); }
+      .c2 { left: 468px; }
+      .c3 { left: 760px; }
+      .ev { display: inline-block; font: 400 19px/1 var(--sans); color: var(--blue-ink); background: var(--blue-bg); border: 1px solid #b9cff2; border-radius: 6px; padding: 4px 10px; }
+      .sk { position: absolute; height: 14px; border-radius: 7px; top: 20px; background: linear-gradient(90deg, #e3e9f1 0, #f2f5f9 45%, #e3e9f1 90%); background-size: 200% 100%; }
+      #sk-note { position: absolute; left: 24px; bottom: 10px; font: 600 19px/1 var(--sans); color: var(--amber-ink); }
+      #sk-tag { position: absolute; right: 24px; bottom: 10px; font: 600 19px/1 var(--sans); color: #3b4a63; }
+      .ch { opacity: 0; }
+    
+  </style>
+  <div id="root" data-composition-id="dossier" data-width="1280" data-height="720">
+
+        <div id="hdr">
+          <div id="brand">Market Window</div>
+          <div id="dname">Dossier: Drug A, 10 mg tablet</div>
+          <div id="ver"><span id="v3" data-layout-allow-overlap>Version 3</span><span id="v4" data-layout-allow-overlap>Version 4</span></div>
+        </div>
+
+        <div id="card">
+          <div class="ctitle" id="ct">Two dates on one card</div>
+          <div class="tag" id="ctag">Sample data</div>
+          <div class="dt" id="d1"><span class="l">Evidence ends</span><span class="v">2029-03</span></div>
+          <div class="dt" id="dg"><span class="l">Uncovered gap</span><span class="v"><span id="cnt"></span> months</span></div>
+          <div class="dt" id="d2"><span class="l">Target launch</span><span class="v">2031-09</span></div>
+          <div id="lane">
+            <div id="bar"></div>
+            <div id="mk1"></div><div id="mk1d"></div>
+            <div id="gap"><div id="hatch" data-layout-allow-overflow></div></div>
+            <div id="mk2"></div><div id="mk2f"></div>
+            <div id="glab"><span id="cnt2"></span> months without evidence</div>
+          </div>
+          <div id="axis"></div>
+          <div class="tk" style="left: 124px">2027</div>
+          <div class="tk" style="left: 325px">2028</div>
+          <div class="tk" style="left: 526px">2029</div>
+          <div class="tk" style="left: 727px">2030</div>
+          <div class="tk" style="left: 927px">2031</div>
+          <div class="tk" style="left: 1108px">2032</div>
+          <div id="ccap">Where evidence ends, the forecast stops. The gap is never filled with a guess.</div>
+        </div>
+
+        <div id="tbl">
+          <div id="strip">
+            <div id="sdot"></div>
+            <div id="st1">Agent is filling this table</div>
+            <div id="st2">Updated by agent, sample run</div>
+            <div id="scnt"><span id="rc"></span></div>
+          </div>
+          <div class="th" style="left: 24px">Product</div>
+          <div class="th" style="left: 468px">Status</div>
+          <div class="th" style="left: 760px">Evidence</div>
+
+          <div class="row" id="r1" style="top: 74px">
+            <div class="sk" style="left: 24px; width: 300px"></div><div class="sk" style="left: 468px; width: 150px"></div><div class="sk" style="left: 760px; width: 240px"></div>
+            <div class="ch"><div class="c1">Drug A 10 mg tablet (Company A)</div><div class="c2">Registered</div><div class="c3"><span class="ev">Register extract, 2026-11-20</span></div></div>
+          </div>
+          <div class="row" id="r2" style="top: 128px">
+            <div class="sk" style="left: 24px; width: 320px"></div><div class="sk" style="left: 468px; width: 150px"></div><div class="sk" style="left: 760px; width: 240px"></div>
+            <div class="ch"><div class="c1">Drug A 20 mg tablet (Company B)</div><div class="c2">Registered</div><div class="c3"><span class="ev">Register extract, 2026-11-20</span></div></div>
+          </div>
+          <div class="row" id="r3" style="top: 182px">
+            <div class="sk" style="left: 24px; width: 340px"></div><div class="sk" style="left: 468px; width: 150px"></div><div class="sk" style="left: 760px; width: 240px"></div>
+            <div class="ch"><div class="c1">Drug A oral solution (Company C)</div><div class="c2" id="typed"></div><div class="c3"><span class="ev">Register extract, 2026-11-20</span></div></div>
+          </div>
+          <div class="row" id="r4" style="top: 236px">
+            <div class="sk" style="left: 24px; width: 360px"></div><div class="sk" style="left: 468px; width: 150px"></div><div class="sk" style="left: 760px; width: 240px"></div>
+            <div class="ch"><div class="c1">Drug A 5 mg capsule (Company D)</div><div class="c2">No record found</div><div class="c3"><span class="ev">Register extract, 2026-11-20</span></div></div>
+          </div>
+          <div id="sk-note">Every row stays a draft until a person verifies it.</div>
+          <div id="sk-tag">Sample data: invented names and values</div>
+        </div>
+  </div>
+  <script>
+    var tl = gsap.timeline({ paused: true });
+      
+      var E = "expo.out";
+
+      /* typed cell: pre-split characters, revealed by stagger (no callbacks) */
+      var typedEl = document.getElementById("typed");
+      var full = "Application pending";
+      typedEl.innerHTML = full.split("").map(function (c) { return '<span class="chr" style="opacity:0">' + (c === " " ? "&nbsp;" : c) + "</span>"; }).join("");
+
+      /* initial states */
+      gsap.set(["#card", "#tbl"], { opacity: 0, y: 14 });
+      gsap.set("#mk1d", { rotation: 45 });
+      gsap.set(["#v4", "#st2"], { opacity: 0 });
+      gsap.set(".tk", { opacity: 0 });
+      gsap.set("#bar", { scaleX: 0, transformOrigin: "left center" });
+      gsap.set(["#mk1", "#mk1d", "#mk2", "#mk2f", "#glab", "#d1", "#dg", "#d2", "#ccap"], { opacity: 0 });
+      gsap.set("#gap", { clipPath: "inset(0 100% 0 0)" });
+      gsap.set("#sk-note, #sk-tag", { opacity: 0 });
+
+      /* 0.0 to 3.2 s: two dates, one gap */
+      tl.to("#card", { opacity: 1, y: 0, duration: 0.5, ease: E }, 0.1);
+      tl.to(".tk", { opacity: 1, duration: 0.3, stagger: 0.06, ease: "power2.out" }, 0.3);
+      tl.to("#bar", { scaleX: 1, duration: 0.9, ease: E }, 0.6);
+      tl.to(["#mk1", "#mk1d"], { opacity: 1, duration: 0.25 }, 1.4);
+      tl.fromTo("#mk1d", { y: -12 }, { y: 0, duration: 0.4, ease: E }, 1.4);
+      tl.to("#d1", { opacity: 1, duration: 0.4, ease: E }, 1.4);
+      tl.to("#gap", { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: E }, 1.8);
+      tl.to("#dg", { opacity: 1, duration: 0.4, ease: E }, 1.8);
+      tl.fromTo("#dg, #glab", { "--n": 0 }, { "--n": 30, duration: 0.9, ease: "power3.out" }, 1.8);
+      tl.to(["#mk2", "#mk2f", "#d2"], { opacity: 1, duration: 0.5, ease: E }, 2.6);
+      tl.fromTo("#mk2, #mk2f", { x: 40 }, { x: 0, duration: 0.6, ease: E }, 2.6);
+      tl.to("#glab", { opacity: 1, duration: 0.4, ease: E }, 3.1);
+      tl.to("#ccap", { opacity: 1, duration: 0.5 }, 3.3);
+      tl.fromTo("#hatch", { x: 0 }, { x: 294.156, duration: 10, ease: "none" }, 0);
+
+      /* 3.4 to 7.6 s: the agent fills the table */
+      tl.to("#tbl", { opacity: 1, y: 0, duration: 0.5, ease: E }, 3.4);
+      tl.fromTo("#sdot", { scale: 1 }, { scale: 1.45, duration: 0.8, yoyo: true, repeat: 5, ease: "sine.inOut" }, 3.9);
+      tl.fromTo(".sk", { backgroundPosition: "0% 0" }, { backgroundPosition: "-200% 0", duration: 1.4, repeat: 3, ease: "none" }, 3.9);
+      function fill(row, at) {
+        tl.to("#" + row + " .sk", { opacity: 0, duration: 0.25 }, at);
+        tl.to("#" + row + " .ch", { opacity: 1, duration: 0.3, ease: E }, at);
+      }
+      fill("r1", 4.5); tl.fromTo("#rc", { "--n": 0 }, { "--n": 1, duration: 0.01 }, 4.5);
+      fill("r2", 5.2); tl.to("#rc", { "--n": 2, duration: 0.01 }, 5.2);
+      tl.to("#r3 .sk", { opacity: 0, duration: 0.2 }, 5.9);
+      tl.to("#r3 .ch", { opacity: 1, duration: 0.2 }, 5.9);
+      tl.to("#r3 .c3", { opacity: 0, duration: 0.01 }, 5.9);
+      tl.to(".chr", { opacity: 1, duration: 0.01, stagger: 0.05 }, 6.0);
+      tl.to("#r3 .c3", { opacity: 1, duration: 0.3 }, 7.0);
+      tl.to("#rc", { "--n": 3, duration: 0.01 }, 7.0);
+      fill("r4", 7.2); tl.to("#rc", { "--n": 4, duration: 0.01 }, 7.2);
+      tl.to("#sk-note, #sk-tag", { opacity: 1, duration: 0.4 }, 7.2);
+
+      /* 7.4 to 10.0 s: the strip settles, the version changes, then the loop resets by fading content out */
+      tl.to(["#st1", "#sdot"], { opacity: 0, duration: 0.3 }, 7.4);
+      tl.to("#st2", { opacity: 1, duration: 0.4 }, 7.6);
+      tl.to("#v3", { opacity: 0, duration: 0.3 }, 7.6);
+      tl.to("#v4", { opacity: 1, duration: 0.3 }, 7.6);
+      tl.to(["#card", "#tbl"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.6);
+      tl.to("#v3", { opacity: 1, duration: 0.4 }, 9.6);
+      tl.to("#v4", { opacity: 0, duration: 0.4 }, 9.6);
+
+      
+    window.__timelines["dossier"] = tl;
+  </script>
+</template>

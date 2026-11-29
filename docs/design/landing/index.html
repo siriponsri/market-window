@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Window</title>
+<meta name="description" content="Pharmaceutical Opportunity Intelligence. From market signals to confident product decisions. Prototype landing page with sample data.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#08182F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2308182F%27/%3E%3Crect x=%274%27 y=%279%27 width=%2724%27 height=%2714%27 rx=%272%27 fill=%27none%27 stroke=%27%23E9EFF8%27 stroke-width=%272%27/%3E%3Cpath d=%27M17 12h8M17 16h8M17 20h8%27 stroke=%27%23F5B14C%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/SourceSerif4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Sarabun-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/SourceSerif4-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Noto Serif Thai';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/NotoSerifThai-thai-500-700.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'Sarabun';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Sarabun-thai-400.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'Sarabun';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Sarabun-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Sarabun';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Sarabun-thai-600.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:'Sarabun';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Sarabun-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<link rel="stylesheet" href="landing.css">
+<script>
+(function(){var r=document.documentElement,l=/[?&]lang=(th|en)/.exec(location.search),s=null;r.classList.add('js');
+try{s=localStorage.getItem('mw-lang')}catch(e){}
+if((l?l[1]:s)==='th'){r.classList.add('th-pending');
+['NotoSerifThai-thai-500-700','Sarabun-thai-400','Sarabun-thai-600'].forEach(function(n){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+n+'.woff2';document.head.appendChild(k)})}})();
+</script>
+<script src="landing.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2h5.5L12 4.5V14H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 8h4M6 10.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 14V2.5M4 3h8l-1.8 2.6L12 8.2H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 16 16"><rect x="2.500" y="3" width="11" height="7.500" rx="1" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M1.500 12.500h13" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></symbol>
+  <symbol id="i-win" viewBox="0 0 16 16"><path d="M2 3.2l5.2-.7v5H2zM8 2.4l6-.9v6H8zM2 8.5h5.200v5l-5.200-.7zM8 8.500h6v6l-6-.9z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Market Window">
+      <svg class="brand-mark" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M14 1v18" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M16 4l6 0M16 8l6 0M16 12l6 0M16 16l6 0" stroke="#F5B14C" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Market Window</span>
+    </a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO: the product at work, at life scale -->
+<section class="hero" id="top" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1 id="h-hero" data-i18n="hero.h1">From market signals to confident product decisions.</h1>
+      <div class="hero-side">
+        <p class="lead"><strong data-i18n="hero.tag">Pharmaceutical Opportunity Intelligence.</strong> <span data-i18n="hero.lead">One dated Digital Product Dossier per drug, with the evidence behind every figure.</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="cta-main" href="#download" data-os="win"><svg class="ico" width="16" height="16"><use href="#i-win"/></svg><span data-i18n="cta.win">Download for Windows</span></a>
+          <a class="btn btn-ghost" href="#download" data-i18n="cta.web">Open the web app</a>
+        </div>
+        <p class="cta-note"><span data-i18n="cta.note">macOS and Windows. Desktop builds are unsigned at first, so your system will show a warning.</span> <a href="#unsigned" data-i18n="cta.why">Why, and what to do</a></p>
+      </div>
+    </div>
+
+    <figure class="wcard" id="wcard" data-play aria-labelledby="wc-title">
+      <div class="wc-head">
+        <span class="wc-title" id="wc-title" data-i18n="card.title">Sample dossier: Drug A, 10 mg tablet</span>
+        <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
+      </div>
+      <div class="wc-dates">
+        <div class="wc-date wc-d1">
+          <span class="lbl" data-i18n="card.d1">Evidence ends</span>
+          <time class="val" datetime="2029-03">2029-03</time>
+        </div>
+        <div class="wc-date wc-dg">
+          <span class="lbl" data-i18n="card.gap">Uncovered gap</span>
+          <span class="val"><span id="gap-n">30</span> <span data-i18n="unit.months">months</span></span>
+        </div>
+        <div class="wc-date wc-d2">
+          <span class="lbl" data-i18n="card.d2">Target launch</span>
+          <time class="val" datetime="2031-09">2031-09</time>
+        </div>
+      </div>
+      <div class="wc-track" role="img" aria-label="Timeline from 2026 to 2032. Evidence supports the forecast until March 2029. The target launch is September 2031. The 30 months between them are shown as a hatched gap.">
+        <div class="wc-axis"></div>
+        <div class="wc-ticks" aria-hidden="true">
+          <span style="left:9.09%">2027</span><span style="left:27.27%">2028</span><span style="left:45.45%">2029</span><span style="left:63.64%">2030</span><span style="left:81.82%">2031</span><span style="left:100%">2032</span>
+        </div>
+        <div class="wc-lane" aria-hidden="true">
+          <div class="wc-bar"></div>
+          <div class="wc-mk wc-mk1"></div>
+          <div class="wc-gap"><span class="wc-hatch"></span></div>
+          <div class="wc-mk wc-mk2"></div>
+          <div class="wc-gaplabel"><span id="gap-n2">30</span> <span data-i18n="card.gaplabel">months without evidence</span></div>
+        </div>
+      </div>
+      <figcaption class="wc-cap" data-i18n="card.cap">Two dates on one card. Where evidence ends, the forecast stops and the gap stays visible. It is never filled with a guess.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- MOMENT 1: one review in five, scrubbed by scroll -->
+<section class="budget" id="review" aria-labelledby="h-budget">
+  <div class="budget-wrap">
+    <div class="budget-stage">
+      <div class="wrap budget-grid">
+        <div class="budget-copy">
+          <h2 id="h-budget" data-i18n="bud.h2">Review one in five. See what that budget catches.</h2>
+          <p class="sub" data-i18n="bud.sub">Rank the candidates, spend a fixed review budget on the top of the list, and see what it would have missed.</p>
+          <p class="phase" id="bud-phase" aria-live="polite" data-i18n="bud.p0">Candidates, unranked</p>
+          <ul class="legend">
+            <li><span class="sw sw-rev"></span><span data-i18n="bud.l1">Reviewed</span></li>
+            <li><span class="sw sw-hit"></span><span data-i18n="bud.l2">Relevant item found</span></li>
+            <li><span class="sw sw-miss"></span><span data-i18n="bud.l3">Relevant item outside the budget</span></li>
+          </ul>
+          <div class="reg" id="bud-reg">
+            <p class="reg-h" data-i18n="bud.reg">Registered result at one review in five</p>
+            <dl class="reg-nums">
+              <div><dt data-i18n="m.recall">Recall</dt><dd>66.85%</dd></div>
+              <div><dt data-i18n="m.prec">Precision</dt><dd>26.62%</dd></div>
+            </dl>
+          </div>
+          <p class="note" data-i18n="bud.note">The grid is an illustration with invented candidates. It is not the registered sample.</p>
+          <p class="scrollhint" id="bud-hint" data-i18n="bud.hint">Scroll to run the review</p>
+        </div>
+        <div class="grid100" id="grid100" role="img" aria-label="Illustration: one hundred candidates ranked by score, with the top twenty reviewed."></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENT 2: a wrong formulation is caught -->
+<section class="catch light" id="catch" aria-labelledby="h-catch">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-catch" data-i18n="cat.h2">Catch a wrong formulation before it enters the dossier.</h2>
+      <p class="sub" data-i18n="cat.sub">The check compares the candidate's formulation with the formulation in the source text. When they differ, the row is flagged and sent to counsel review.</p>
+    </div>
+    <div class="catch-card" id="catch-card" data-play>
+      <div class="cc-top">
+        <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
+        <button type="button" class="replay" data-replay="catch-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
+      </div>
+      <div class="cc-rows">
+        <div class="cc-row cc-cand">
+          <span class="cc-k" data-i18n="cat.cand">Candidate</span>
+          <p class="cc-v"><span data-i18n="cat.cand1">Drug A, 10 mg film-coated</span> <mark class="tok tok-a" data-i18n="cat.tablet">tablet</mark></p>
+        </div>
+        <div class="cc-link" aria-hidden="true">
+          <span class="cc-scan"></span>
+          <span class="cc-line"></span>
+          <span class="cc-ne">&ne;</span>
+        </div>
+        <div class="cc-row cc-src">
+          <span class="cc-k" data-i18n="cat.src">Source text, sample patent claim</span>
+          <p class="cc-v"><span data-i18n="cat.src1">A stable pharmaceutical composition of Drug A in the form of an</span> <mark class="tok tok-b" data-i18n="cat.solution">oral solution</mark><span data-i18n="cat.src2">, comprising a buffer and a preservative.</span></p>
+        </div>
+      </div>
+      <div class="cc-verdict" role="status">
+        <span class="pill pill-amber"><svg width="14" height="14"><use href="#i-flag"/></svg><span data-i18n="cat.pill">Formulation differs. For counsel.</span></span>
+        <span class="cc-note" data-i18n="cat.vnote">A flag for review, not a legal conclusion.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENT 3: a live agent fills a dossier table -->
+<section class="agent light alt" id="agent" aria-labelledby="h-agent">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-agent" data-i18n="ag.h2">Watch the agent fill the table. Then verify it.</h2>
+      <p class="sub" data-i18n="ag.sub">Rows arrive with a source and a date. Every row stays a draft until a person verifies it.</p>
+    </div>
+    <div class="agent-card" id="agent-card" data-play>
+      <div class="ag-strip">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="ag-status" id="ag-status" role="status" data-i18n="ag.working">Agent is filling this table</span>
+        <span class="ag-count"><span id="ag-n">0</span> / 5</span>
+        <button type="button" class="replay" id="ag-pause" aria-pressed="false"><span data-i18n="ag.pause">Pause</span></button>
+        <button type="button" class="replay" data-replay="agent-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
+      </div>
+      <table class="ag-table">
+        <caption class="sr" data-i18n="ag.cap">Competitor products, sample data filled by an agent</caption>
+        <thead><tr>
+          <th scope="col" data-i18n="ag.c1">Product</th>
+          <th scope="col" data-i18n="ag.c2">Status</th>
+          <th scope="col" data-i18n="ag.c3">Evidence</th>
+        </tr></thead>
+        <tbody id="ag-body"></tbody>
+      </table>
+      <div class="ag-foot">
+        <span class="tag-sample" data-i18n="tag.sample2">Sample data: invented names and values</span>
+        <span class="ag-draft" id="ag-draft" data-i18n="ag.draft">Agent draft. Not yet verified by a person.</span>
+      </div>
+    </div>
+    <figure class="loopfig" id="loopfig">
+      <h3 data-i18n="loop.h">The whole dossier in ten seconds</h3>
+      <video id="loopvid" muted loop playsinline preload="none" width="1280" height="720" data-poster="media/loop-poster.jpg" aria-label="Sample dossier: a timeline with a 30 month uncovered gap, then an agent filling a competitor table, then the version number increasing."><source src="media/loop.mp4" type="video/mp4"></video>
+      <figcaption data-i18n="loop.cap">The same dossier as a rendered 10 second loop, made with HyperFrames. Sample data. The text inside the video is English only.</figcaption>
+    </figure>
+    <div class="modules">
+      <h3 data-i18n="mod.h">Eight modules in one dossier</h3>
+      <ul class="chips">
+        <li data-i18n="mod.1">Market</li>
+        <li data-i18n="mod.2">Product Scout</li>
+        <li data-i18n="mod.3">Competitor</li>
+        <li data-i18n="mod.4">Scientific</li>
+        <li data-i18n="mod.5">Regulatory</li>
+        <li data-i18n="mod.6">Patent</li>
+        <li data-i18n="mod.7">FTO Workspace</li>
+        <li data-i18n="mod.8">Business Decision Studio</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="evidence light" id="evidence" aria-labelledby="h-ev">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-ev" data-i18n="ev.h2">What has been measured, and what has not.</h2>
+      <p class="sub" data-i18n="ev.sub">Registered LOE-Bench results, stated as they were recorded.</p>
+    </div>
+    <ol class="ledger" data-play id="ledger">
+      <li>
+        <span class="pill pill-blue"><svg width="14" height="14"><use href="#i-doc"/></svg><span data-i18n="ev.s1">Registered</span></span>
+        <div><h3 data-i18n="ev.t1">Recall 66.85% and precision 26.62% at one review in five.</h3>
+        <p data-i18n="ev.d1">Recall is the share of relevant items found. Precision is the share of reviewed items that were relevant.</p></div>
+      </li>
+      <li>
+        <span class="pill pill-green"><svg width="14" height="14"><use href="#i-check"/></svg><span data-i18n="ev.s2">Pass</span></span>
+        <div><h3 data-i18n="ev.t2">H1: +20.37 percentage points versus a label-only baseline.</h3>
+        <p data-i18n="ev.d2">Hypothesis H1 passed its registered test.</p></div>
+      </li>
+      <li>
+        <span class="pill pill-red"><svg width="14" height="14"><use href="#i-x"/></svg><span data-i18n="ev.s3">Failed</span></span>
+        <div><h3 data-i18n="ev.t3">H2 failed.</h3>
+        <p data-i18n="ev.d3">Reported as registered.</p></div>
+      </li>
+      <li>
+        <span class="pill pill-grey"><svg width="14" height="14"><use href="#i-clock"/></svg><span data-i18n="ev.s4">Pending</span></span>
+        <div><h3 data-i18n="ev.t4">Track A forecasts were frozen on 27 Nov 2026. Outcomes are pending.</h3>
+        <p data-i18n="ev.d4">No result is claimed until outcomes are observed.</p></div>
+      </li>
+    </ol>
+    <p class="fine" data-i18n="ev.fine">No time-saving or user-benefit claim is made. No user study has been run yet.</p>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="get" id="download" aria-labelledby="h-get">
+  <div class="wrap get-grid">
+    <div>
+      <h2 id="h-get" data-i18n="get.h2">Get Market Window.</h2>
+      <p class="sub" data-i18n="get.sub">Public and bring-your-own-key, on open data, in Thai and English. Use the desktop app or the web app, or call it from your own agents through MCP and A2A.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/siriponsri/market-window/releases"><svg class="ico" width="16" height="16"><use href="#i-apple"/></svg><span data-i18n="cta.mac">Download for macOS</span></a>
+        <a class="btn btn-primary" href="https://github.com/siriponsri/market-window/releases"><svg class="ico" width="16" height="16"><use href="#i-win"/></svg><span data-i18n="cta.win">Download for Windows</span></a>
+        <a class="btn btn-ghost" href="https://github.com/siriponsri/market-window" data-i18n="cta.web">Open the web app</a>
+      </div>
+      <p class="fine on-dark" data-i18n="get.proto">Prototype note: these buttons point to the public repository until installers are published.</p>
+    </div>
+    <aside class="unsigned" id="unsigned" aria-labelledby="h-unsigned">
+      <h3 id="h-unsigned" data-i18n="un.h">Your system will show a warning. Here is why.</h3>
+      <p data-i18n="un.p">The first desktop builds are not code-signed, because signing certificates cost money and need identity checks we have not finished. The warning means the system cannot identify the publisher. It does not mean the file was scanned and found unsafe.</p>
+      <dl class="steps">
+        <div><dt data-i18n="un.mac">macOS</dt><dd data-i18n="un.macs">Open the file. If macOS cannot verify the developer, open System Settings, then Privacy and Security, and choose Open Anyway.</dd></div>
+        <div><dt data-i18n="un.win">Windows</dt><dd data-i18n="un.wins">If SmartScreen shows Windows protected your PC, choose More info, then Run anyway.</dd></div>
+      </dl>
+      <p data-i18n="un.sum">Before you run it, compare the SHA-256 checksum on the release page with the file you downloaded.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="disc" data-i18n="foot.disc">Decision support only. Qualified counsel determines freedom to operate.</p>
+    <p class="foot-small" data-i18n="foot.note">Prototype landing page. Sample data is labelled. Registered values are quoted exactly from the LOE-Bench registration.</p>
+  </div>
+</footer>
+
+</body>
+</html>

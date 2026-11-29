@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <!-- Render-time dependency only: GSAP is not shipped to the landing page. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Source Serif 4"; font-weight: 500 700; src: url("assets/fonts/SourceSerif4-latin-500-700.woff2") format("woff2"); }
+      @font-face { font-family: "Sarabun"; font-weight: 400; src: url("assets/fonts/Sarabun-latin-400.woff2") format("woff2"); }
+      @font-face { font-family: "Sarabun"; font-weight: 600; src: url("assets/fonts/Sarabun-latin-600.woff2") format("woff2"); }
+      @property --n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: #eef2f6; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1280" data-height="720">
+      <div id="dossier" data-composition-id="dossier" data-composition-src="compositions/dossier.html" data-start="0" data-duration="10" data-track-index="0" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
