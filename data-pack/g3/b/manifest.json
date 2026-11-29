@@ -1,0 +1,32 @@
+{
+  "version": "mw-g3/1.0.0",
+  "lane": "b",
+  "edition": "mw-g3-b/1",
+  "asOf": "2026-11-30",
+  "compatibleBaseDigests": [
+    "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
+    "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
+    "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7"
+  ],
+  "rights": {
+    "redistribution": true,
+    "commercialUse": true,
+    "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0",
+    "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority",
+    "synthetic": false
+  },
+  "members": {
+    "modules.json": {
+      "sha256": "476b670854e23626426a07d111565470617cb5bb469f41acfe8751dee9ea32e9",
+      "size_bytes": 31355
+    },
+    "captured-observations.json": {
+      "sha256": "26dbfd975abecac42472de4007fdb44456705e82f4b4e87df10307c458902162",
+      "size_bytes": 80514
+    },
+    "orange-book.json": {
+      "sha256": "3986ea0232e1bfdec35e8cbe81dd63410051b5706a3d9e03daa1a7b5c19b29ab",
+      "size_bytes": 311720
+    }
+  }
+}

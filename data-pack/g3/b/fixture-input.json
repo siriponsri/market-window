@@ -1,0 +1,204 @@
+{
+  "dataset": "Fictional G3B acceptance cases",
+  "market": {
+    "cms": [
+      {
+        "quarter": "2025-Q1",
+        "channel": "FFSU",
+        "suppressed": false,
+        "prescriptions": 17,
+        "reimbursement": 1700
+      },
+      {
+        "quarter": "2025-Q2",
+        "channel": "FFSU",
+        "suppressed": true,
+        "prescriptions": null,
+        "reimbursement": null
+      },
+      {
+        "quarter": "2025-Q4",
+        "channel": "FFSU",
+        "suppressed": false,
+        "prescriptions": 0,
+        "reimbursement": 0
+      },
+      {
+        "quarter": "2025-Q4",
+        "channel": "MCOU",
+        "suppressed": false,
+        "prescriptions": 111,
+        "reimbursement": 11100
+      }
+    ],
+    "awards": [
+      {
+        "fiscalYear": 2568,
+        "project": "FIC-001",
+        "contract": "FIC-C1",
+        "lot": "1",
+        "date": "2025-02-01",
+        "ingredientCount": 1,
+        "original": "ยาตัวอย่าง ก",
+        "amount": 1000,
+        "currency": "THB",
+        "quantity": 100,
+        "pack": "10 tablets"
+      },
+      {
+        "fiscalYear": 2568,
+        "project": "FIC-001",
+        "contract": "FIC-C1",
+        "lot": "1",
+        "date": "2025-02-01",
+        "ingredientCount": 1,
+        "original": "ยาตัวอย่าง ก",
+        "amount": 1000,
+        "currency": "THB",
+        "quantity": 100,
+        "pack": "10 tablets"
+      },
+      {
+        "fiscalYear": 2568,
+        "project": "FIC-002",
+        "contract": "FIC-C2",
+        "lot": "",
+        "date": "2025-03-01",
+        "ingredientCount": 2,
+        "original": "ยาตัวอย่าง ก และ ข",
+        "amount": 9000,
+        "currency": "THB",
+        "quantity": null,
+        "pack": null
+      }
+    ],
+    "shortage": {
+      "value": 1
+    },
+    "prevalence": {
+      "value": 8.5
+    }
+  },
+  "competitor": {
+    "presentations": [
+      {
+        "id": "sg-demo-10",
+        "country": "SG",
+        "authority": "HSA",
+        "form": "Tablet",
+        "route": "Oral",
+        "strength": "10 mg",
+        "registrationDate": "2025-07-01"
+      },
+      {
+        "id": "sg-demo-20",
+        "country": "SG",
+        "authority": "HSA",
+        "form": "Tablet",
+        "route": "Oral",
+        "strength": "20 mg",
+        "registrationDate": "2025-07-01"
+      }
+    ],
+    "roles": [
+      {
+        "role": "holder",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "presentationId": "sg-demo-10",
+        "country": "SG"
+      },
+      {
+        "role": "holder",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "presentationId": "sg-demo-20",
+        "country": "SG"
+      },
+      {
+        "role": "manufacturer",
+        "originalName": "Fictional Delta Plant Ltd",
+        "presentationId": "sg-demo-10",
+        "country": "SG"
+      },
+      {
+        "role": "manufacturer",
+        "originalName": "Fictional Delta Plant Ltd",
+        "presentationId": "sg-demo-10",
+        "country": "SG"
+      },
+      {
+        "role": "manufacturer",
+        "originalName": "Fictional Cape Plant Ltd",
+        "presentationId": "sg-demo-20",
+        "country": "SG"
+      },
+      {
+        "role": "sponsor",
+        "originalName": "Fictional Meridian Research Ltd",
+        "presentationId": "sg-demo-20",
+        "country": "SG",
+        "trialId": "FIC-TRIAL-1"
+      },
+      {
+        "role": "applicant",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "presentationId": "sg-demo-20",
+        "country": "SG"
+      },
+      {
+        "role": "recorded-assignee",
+        "originalName": "Fictional Meridian IP Ltd",
+        "presentationId": "sg-demo-10",
+        "country": "SG"
+      }
+    ],
+    "aliases": [
+      {
+        "country": "SG",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "candidateName": "Meridian Pharma (fictional)"
+      }
+    ]
+  },
+  "regulatory": [
+    {
+      "id": "us-demo-psg",
+      "country": "US",
+      "authority": "FDA",
+      "edition": "Fictional July 2025",
+      "status": "draft",
+      "kind": "product-specific-guidance",
+      "form": "Tablet",
+      "route": "Oral"
+    },
+    {
+      "id": "sg-demo-registration",
+      "country": "SG",
+      "authority": "HSA",
+      "edition": "Fictional August 2025",
+      "status": "registered",
+      "kind": "registration",
+      "form": "Tablet",
+      "route": "Oral"
+    },
+    {
+      "id": "th-demo-candidate",
+      "country": "TH",
+      "authority": "Thai FDA",
+      "edition": "Fictional FY2568",
+      "status": "candidate",
+      "kind": "candidate",
+      "form": "Tablet",
+      "route": "Oral"
+    },
+    {
+      "id": "asean-demo-guidance",
+      "country": "ASEAN",
+      "authority": "ASEAN",
+      "edition": "Fictional 2025",
+      "status": "regional-guidance",
+      "kind": "regional-guidance",
+      "form": "Tablet",
+      "route": "Oral"
+    }
+  ]
+}

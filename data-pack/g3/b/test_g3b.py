@@ -1,0 +1,128 @@
+import json
+
+import pytest
+
+from build_g3b import HERE, cms_series, competitors, digest, fixture_entries, resolve_awards
+
+
+def fixture():
+    return json.loads((HERE / "fixture-input.json").read_bytes())
+
+
+def test_reproducible_fixture_member_and_pins():
+    manifest = json.loads((HERE / "manifest.json").read_bytes())
+    for name, pin in manifest["members"].items():
+        file = HERE / name
+        assert pin == {"sha256": digest(file), "size_bytes": file.stat().st_size}
+    stored = json.loads((HERE / "modules.json").read_bytes())
+    assert [entry for entry in stored["entries"] if entry["sources"][0].get("synthetic")] == list(
+        fixture_entries(fixture())
+    )
+
+
+def test_award_duplicates_and_conflict():
+    rows = fixture()["market"]["awards"]
+    award, tender = [item for item, _ in resolve_awards(rows)]
+    assert award["value"] == 1000 and award["duplicateCount"] == 1 and award["itemPrice"] == "10.00"
+    assert tender["tenderValue"] == 9000 and tender["value"] is None and tender["itemPrice"] is None
+    conflict, _ = next(resolve_awards([rows[0], dict(rows[0], amount=2000)]))
+    assert conflict["coverage"] == "review" and conflict["value"] is None and conflict["amount"] is None
+
+
+@pytest.mark.parametrize(("field", "missing"), [("quantity", None), ("quantity", 0), ("pack", ""), ("currency", None)])
+def test_item_price_requires_quantity_pack_and_currency(field, missing):
+    row = dict(fixture()["market"]["awards"][0], **{field: missing})
+    assert next(resolve_awards([row]))[0]["itemPrice"] is None
+
+
+def test_medicaid_denominators_suppression_and_observation_end():
+    rows = fixture()["market"]["cms"]
+    points = {point["id"]: point for point, _ in cms_series(rows, "2025-Q1", "2026-Q1")}
+    assert points["cms:FFSU:prescriptions:2025-Q2"]["coverage"] == "suppressed"
+    assert points["cms:FFSU:reimbursement:2025-Q2"]["value"] is None
+    assert points["cms:FFSU:prescriptions:2025-Q3"]["coverage"] == "missing-quarter"
+    assert points["cms:FFSU:prescriptions:2025-Q4"]["value"] == 0
+    assert points["cms:MCOU:prescriptions:2025-Q4"]["value"] == 111
+    assert points["cms:FFSU:prescriptions:2026-Q1"]["coverage"] == "after-observation"
+    with pytest.raises(ValueError, match="Duplicate Medicaid"):
+        list(cms_series([rows[0], rows[0]], "2025-Q1", "2026-Q1"))
+
+
+def test_role_join_rejects_cross_country_id():
+    data = fixture()["competitor"]
+    data["roles"][0]["country"] = "US"
+    with pytest.raises(ValueError, match="same-country"):
+        list(competitors(data))
+
+
+def test_orange_book_never_joins_across_product_keys():
+    orange = json.loads((HERE / "orange-book.json").read_bytes())
+    assert orange["source"]["rawBytes"] <= 25 * 1024**2
+    assert orange["source"]["expandedBytes"] <= 100 * 1024**2
+    for name in ("patents", "exclusivities"):
+        assert set(orange[name]) <= set(orange["products"])
+        assert all(record["locator"].startswith(("patent.txt line ", "exclusivity.txt line "))
+                   for records in orange[name].values() for record in records)
+        assert sum(map(len, orange[name].values())) == orange["counts"][name]["admittedRows"]
+    assert all(record["drugId"] in orange["seedIngredients"] for rows in orange["products"].values() for record in rows)
+
+def test_only_explicit_same_lot_amendment_supersedes():
+    row = fixture()["market"]["awards"][0]
+    amendment = dict(row, contract="FIC-A1", supersedesContract=row["contract"], date="2025-03-01", amount=1200)
+    other_lot = dict(row, lot="2")
+    items = [item for item, _ in resolve_awards([row, amendment, other_lot])]
+    assert [(item["contract"], item["lot"], item["value"]) for item in items] == [
+        ("FIC-A1", "1", 1200), (row["contract"], "2", 1000),
+    ]
+    unlinked = dict(amendment, lot="unmatched")
+    items = [item for item, _ in resolve_awards([row, unlinked])]
+    assert [item["coverage"] for item in items] == ["item", "review"]
+
+
+def test_live_admissions_are_bounded_and_drop_contact_fields():
+    observations = json.loads((HERE / "captured-observations.json").read_bytes())["entries"]
+    from collections import Counter
+    counts = Counter(item["sources"][0]["sourceId"] for item in observations)
+    assert counts == {"cms": 40, "shortage": 4, "wdi": 6, "hsa": 4}
+    assert all(item["availableOn"] == "2026-11-30" for item in observations)
+    assert all("contact_info" not in item["row"] and "related_info" not in item["row"] for item in observations)
+    shortage = [item["row"] for item in observations if item["sources"][0]["sourceId"] == "shortage"]
+    assert all(item["status"] == "To Be Discontinued" for item in shortage)
+    prevalence = [item for item in observations if item["sources"][0]["sourceId"] == "wdi"]
+    assert {item["drugId"] for item in prevalence} == {"U:JHC049LO86"}
+    assert {item["row"]["country"] for item in prevalence} == {"TH", "SG", "US"}
+
+def test_psg_keeps_draft_and_caps_distinct_document_links():
+    from psg_links import project
+
+    def row(document, status):
+        fields = ("Metformin Hydrochloride",
+                  f"https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_{document}.pdf",
+                  status, "Oral", "Tablet", document, "11/2026")
+        return '<tr class="drugData">' + "".join(f"<td>{field}</td>" for field in fields) + "</tr>"
+
+    result = project("<table>" + row("000001", "Draft") + row("000002", "Final")
+                     + row("000003", "Draft") + "</table>")
+    assert [link["status"] for link in result["links"]] == ["Draft", "Final"]
+    assert result["distinctLinks"] == 3 and result["truncated"] is True
+
+
+def test_capture_stops_at_limit_and_preserves_previous_snapshot(tmp_path, monkeypatch):
+    from io import BytesIO
+    import acquire
+
+    class Response(BytesIO):
+        status = 200
+        headers = {"Content-Length": "10"}
+
+    response = Response(b"0123456789")
+    monkeypatch.setattr(acquire, "RAW", tmp_path)
+    monkeypatch.setattr(acquire, "allowed", lambda url: 0)
+    monkeypatch.setattr(acquire, "request", lambda url, delay, data: response)
+    (tmp_path / "probe.raw").write_bytes(b"earlier")
+    (tmp_path / "probe.json").write_text('{"status":"captured"}', encoding="utf-8")
+    result = acquire.capture("probe", "https://example.invalid/source", 4)
+    assert result["truncated"] and result["status"] == "partial" and result["bytes"] == 4
+    assert (tmp_path / "probe.raw").read_bytes() == b"earlier"
+    assert (tmp_path / "probe.partial.raw").read_bytes() == b"0123"
+    assert json.loads((tmp_path / "probe.json").read_bytes())["status"] == "captured"

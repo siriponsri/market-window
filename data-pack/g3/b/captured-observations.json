@@ -1,0 +1,1857 @@
+{
+  "schema": "mw-g3b/1",
+  "entries": [
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q1",
+        "value": 109,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/5"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q2",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q2",
+        "value": 107,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/4"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q3",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q3",
+        "value": 71,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q4",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q4",
+        "value": 113,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2026-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q1",
+        "value": 103890.79,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/5"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q2",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q2",
+        "value": 102976.4,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/4"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q3",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q3",
+        "value": 69253.19,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q4",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q4",
+        "value": 106729.18,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2026-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:medicaid-reimbursement:2025-Q1",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q1",
+        "value": 103890.79,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/5"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:medicaid-reimbursement:2025-Q2",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q2",
+        "value": 98630.87,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/4"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:medicaid-reimbursement:2025-Q3",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q3",
+        "value": 68415.49,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:medicaid-reimbursement:2025-Q4",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q4",
+        "value": 104889.56,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:medicaid-reimbursement:2026-Q1",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:units-reimbursed:2025-Q1",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "FFSU",
+        "period": "2025-Q1",
+        "value": 218.0,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/5"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:units-reimbursed:2025-Q2",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "FFSU",
+        "period": "2025-Q2",
+        "value": 216.0,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/4"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:units-reimbursed:2025-Q3",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "FFSU",
+        "period": "2025-Q3",
+        "value": 144.0,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:units-reimbursed:2025-Q4",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "FFSU",
+        "period": "2025-Q4",
+        "value": 226.0,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:FFSU:units-reimbursed:2026-Q1",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "FFSU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q1",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q2",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q3",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q4",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q4",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2026-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q1",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q2",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q3",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q4",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q4",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2026-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:medicaid-reimbursement:2025-Q1",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q1",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:medicaid-reimbursement:2025-Q2",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:medicaid-reimbursement:2025-Q3",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:medicaid-reimbursement:2025-Q4",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q4",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:medicaid-reimbursement:2026-Q1",
+        "country": "US",
+        "measure": "medicaid-reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:units-reimbursed:2025-Q1",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "MCOU",
+        "period": "2025-Q1",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:units-reimbursed:2025-Q2",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "MCOU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:units-reimbursed:2025-Q3",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "MCOU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:units-reimbursed:2025-Q4",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "MCOU",
+        "period": "2025-Q4",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:CMS:00002143380",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "cms:MCOU:units-reimbursed:2026-Q1",
+        "country": "US",
+        "measure": "units-reimbursed",
+        "kind": "market-point",
+        "unit": "reimbursed units",
+        "channel": "MCOU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": null,
+        "ndc": "00002143380",
+        "state": "AK",
+        "originalName": "TRULICITY"
+      },
+      "sources": [
+        {
+          "sourceId": "cms",
+          "edition": "2025 SDUD, July 2026 update",
+          "sha256": "9dc0c4ebe5853c05d4777bc16cb2f9303706bcdab92af3a02e0a1153a6440be9",
+          "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0?limit=100&conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=AK&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=ndc&conditions%5B1%5D%5Bvalue%5D=00002143380&conditions%5B1%5D%5Boperator%5D=%3D&conditions%5B2%5D%5Bproperty%5D=year&conditions%5B2%5D%5Bvalue%5D=2025&conditions%5B2%5D%5Boperator%5D=%3D",
+          "issuer": "Centers for Medicare & Medicaid Services",
+          "license": "US Government Public Domain 1.0",
+          "termsUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+          "capturedAt": "2026-11-29T23:18:53+00:00",
+          "locator": "/results"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:FDA:OXALIPLATIN-INJECTION",
+      "availableOn": "2026-11-30",
+      "row": {
+        "package_ndc": "25021-233-20",
+        "generic_name": "Oxaliplatin Injection",
+        "dosage_form": "Injection",
+        "presentation": "Oxaliplatin, Injection, 5 mg/1 mL (NDC 25021-233-20)",
+        "company_name": "Jiangsu Hengrui Pharmaceuticals Co., Ltd.",
+        "status": "To Be Discontinued",
+        "initial_posting_date": "06/29/2026",
+        "update_date": "06/29/2026",
+        "discontinued_date": "06/29/2026",
+        "update_type": "New",
+        "id": "shortage:1",
+        "kind": "market-point",
+        "country": "US",
+        "unit": "package notices",
+        "measure": "shortage",
+        "channel": "FDA",
+        "period": "2026-06-29",
+        "lastObservation": "2026-06-29",
+        "coverage": "scoped-notice",
+        "value": 1
+      },
+      "sources": [
+        {
+          "sourceId": "shortage",
+          "edition": "2026-11-27",
+          "sha256": "c472762a2d256d1e1db99591cb579589d8259be4d991ed3c9f3de5290c92a7bb",
+          "url": "https://api.fda.gov/drug/shortages.json?search=generic_name%3A%22oxaliplatin%22&limit=100",
+          "issuer": "US Food and Drug Administration",
+          "license": "CC0 1.0, covered structured fields",
+          "termsUrl": "https://open.fda.gov/license/",
+          "capturedAt": "2026-11-29T23:05:30+00:00",
+          "locator": "/results/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:FDA:OXALIPLATIN-INJECTION",
+      "availableOn": "2026-11-30",
+      "row": {
+        "package_ndc": "25021-233-10",
+        "generic_name": "Oxaliplatin Injection",
+        "dosage_form": "Injection",
+        "presentation": "Oxaliplatin, Injection, 5 mg/1 mL (NDC 25021-233-10)",
+        "company_name": "Jiangsu Hengrui Pharmaceuticals Co., Ltd.",
+        "status": "To Be Discontinued",
+        "initial_posting_date": "06/29/2026",
+        "update_date": "06/29/2026",
+        "discontinued_date": "06/29/2026",
+        "update_type": "New",
+        "id": "shortage:2",
+        "kind": "market-point",
+        "country": "US",
+        "unit": "package notices",
+        "measure": "shortage",
+        "channel": "FDA",
+        "period": "2026-06-29",
+        "lastObservation": "2026-06-29",
+        "coverage": "scoped-notice",
+        "value": 1
+      },
+      "sources": [
+        {
+          "sourceId": "shortage",
+          "edition": "2026-11-27",
+          "sha256": "c472762a2d256d1e1db99591cb579589d8259be4d991ed3c9f3de5290c92a7bb",
+          "url": "https://api.fda.gov/drug/shortages.json?search=generic_name%3A%22oxaliplatin%22&limit=100",
+          "issuer": "US Food and Drug Administration",
+          "license": "CC0 1.0, covered structured fields",
+          "termsUrl": "https://open.fda.gov/license/",
+          "capturedAt": "2026-11-29T23:05:30+00:00",
+          "locator": "/results/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:FDA:OXALIPLATIN-INJECTION",
+      "availableOn": "2026-11-30",
+      "row": {
+        "package_ndc": "63323-750-10",
+        "generic_name": "Oxaliplatin Injection",
+        "dosage_form": "Injection",
+        "presentation": "Oxaliplatin, Injection, 5 mg/mL (NDC 63323-750-10)",
+        "company_name": "Fresenius Kabi USA, LLC",
+        "status": "To Be Discontinued",
+        "initial_posting_date": "02/25/2026",
+        "update_date": "02/25/2026",
+        "discontinued_date": "02/25/2026",
+        "update_type": "New",
+        "id": "shortage:3",
+        "kind": "market-point",
+        "country": "US",
+        "unit": "package notices",
+        "measure": "shortage",
+        "channel": "FDA",
+        "period": "2026-02-25",
+        "lastObservation": "2026-02-25",
+        "coverage": "scoped-notice",
+        "value": 1
+      },
+      "sources": [
+        {
+          "sourceId": "shortage",
+          "edition": "2026-11-27",
+          "sha256": "c472762a2d256d1e1db99591cb579589d8259be4d991ed3c9f3de5290c92a7bb",
+          "url": "https://api.fda.gov/drug/shortages.json?search=generic_name%3A%22oxaliplatin%22&limit=100",
+          "issuer": "US Food and Drug Administration",
+          "license": "CC0 1.0, covered structured fields",
+          "termsUrl": "https://open.fda.gov/license/",
+          "capturedAt": "2026-11-29T23:05:30+00:00",
+          "locator": "/results/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "B:FDA:OXALIPLATIN-INJECTION",
+      "availableOn": "2026-11-30",
+      "row": {
+        "package_ndc": "63323-750-20",
+        "generic_name": "Oxaliplatin Injection",
+        "dosage_form": "Injection",
+        "presentation": "Oxaliplatin, Injection, 5 mg/mL (NDC 63323-750-20)",
+        "company_name": "Fresenius Kabi USA, LLC",
+        "status": "To Be Discontinued",
+        "initial_posting_date": "02/25/2026",
+        "update_date": "02/25/2026",
+        "discontinued_date": "02/25/2026",
+        "update_type": "New",
+        "id": "shortage:4",
+        "kind": "market-point",
+        "country": "US",
+        "unit": "package notices",
+        "measure": "shortage",
+        "channel": "FDA",
+        "period": "2026-02-25",
+        "lastObservation": "2026-02-25",
+        "coverage": "scoped-notice",
+        "value": 1
+      },
+      "sources": [
+        {
+          "sourceId": "shortage",
+          "edition": "2026-11-27",
+          "sha256": "c472762a2d256d1e1db99591cb579589d8259be4d991ed3c9f3de5290c92a7bb",
+          "url": "https://api.fda.gov/drug/shortages.json?search=generic_name%3A%22oxaliplatin%22&limit=100",
+          "issuer": "US Food and Drug Administration",
+          "license": "CC0 1.0, covered structured fields",
+          "termsUrl": "https://open.fda.gov/license/",
+          "capturedAt": "2026-11-29T23:05:30+00:00",
+          "locator": "/results/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "U:JHC049LO86",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "wdi:SGP:2024",
+        "kind": "market-point",
+        "country": "SG",
+        "measure": "prevalence",
+        "unit": "% of ages 20 to 79",
+        "channel": "population",
+        "period": "2024",
+        "lastObservation": "2024",
+        "value": 11.4,
+        "coverage": "reported",
+        "indicator": "SH.STA.DIAB.ZS",
+        "originalName": "Diabetes prevalence (% of population ages 20 to 79)",
+        "atlasEdition": "11th (reference year 2024)"
+      },
+      "sources": [
+        {
+          "sourceId": "wdi",
+          "edition": "WDI 2026-11-11, IDF Atlas series",
+          "sha256": "3ae47988677d84e3faa111028fe19a977cf2a18d8214767bf6f014f58479b717",
+          "url": "https://api.worldbank.org/v2/country/THA;SGP;USA/indicator/SH.STA.DIAB.ZS?format=json&date=2000:2024&per_page=100",
+          "issuer": "International Diabetes Federation / World Bank",
+          "license": "CC BY 4.0",
+          "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedAt": "2026-11-29T23:05:33+00:00",
+          "locator": "/1/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "U:JHC049LO86",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "wdi:SGP:2011",
+        "kind": "market-point",
+        "country": "SG",
+        "measure": "prevalence",
+        "unit": "% of ages 20 to 79",
+        "channel": "population",
+        "period": "2011",
+        "lastObservation": "2024",
+        "value": 9.5,
+        "coverage": "reported",
+        "indicator": "SH.STA.DIAB.ZS",
+        "originalName": "Diabetes prevalence (% of population ages 20 to 79)",
+        "atlasEdition": null
+      },
+      "sources": [
+        {
+          "sourceId": "wdi",
+          "edition": "WDI 2026-11-11, IDF Atlas series",
+          "sha256": "3ae47988677d84e3faa111028fe19a977cf2a18d8214767bf6f014f58479b717",
+          "url": "https://api.worldbank.org/v2/country/THA;SGP;USA/indicator/SH.STA.DIAB.ZS?format=json&date=2000:2024&per_page=100",
+          "issuer": "International Diabetes Federation / World Bank",
+          "license": "CC BY 4.0",
+          "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedAt": "2026-11-29T23:05:33+00:00",
+          "locator": "/1/13"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "U:JHC049LO86",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "wdi:THA:2024",
+        "kind": "market-point",
+        "country": "TH",
+        "measure": "prevalence",
+        "unit": "% of ages 20 to 79",
+        "channel": "population",
+        "period": "2024",
+        "lastObservation": "2024",
+        "value": 10.2,
+        "coverage": "reported",
+        "indicator": "SH.STA.DIAB.ZS",
+        "originalName": "Diabetes prevalence (% of population ages 20 to 79)",
+        "atlasEdition": "11th (reference year 2024)"
+      },
+      "sources": [
+        {
+          "sourceId": "wdi",
+          "edition": "WDI 2026-11-11, IDF Atlas series",
+          "sha256": "3ae47988677d84e3faa111028fe19a977cf2a18d8214767bf6f014f58479b717",
+          "url": "https://api.worldbank.org/v2/country/THA;SGP;USA/indicator/SH.STA.DIAB.ZS?format=json&date=2000:2024&per_page=100",
+          "issuer": "International Diabetes Federation / World Bank",
+          "license": "CC BY 4.0",
+          "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedAt": "2026-11-29T23:05:33+00:00",
+          "locator": "/1/25"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "U:JHC049LO86",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "wdi:THA:2011",
+        "kind": "market-point",
+        "country": "TH",
+        "measure": "prevalence",
+        "unit": "% of ages 20 to 79",
+        "channel": "population",
+        "period": "2011",
+        "lastObservation": "2024",
+        "value": 7.5,
+        "coverage": "reported",
+        "indicator": "SH.STA.DIAB.ZS",
+        "originalName": "Diabetes prevalence (% of population ages 20 to 79)",
+        "atlasEdition": null
+      },
+      "sources": [
+        {
+          "sourceId": "wdi",
+          "edition": "WDI 2026-11-11, IDF Atlas series",
+          "sha256": "3ae47988677d84e3faa111028fe19a977cf2a18d8214767bf6f014f58479b717",
+          "url": "https://api.worldbank.org/v2/country/THA;SGP;USA/indicator/SH.STA.DIAB.ZS?format=json&date=2000:2024&per_page=100",
+          "issuer": "International Diabetes Federation / World Bank",
+          "license": "CC BY 4.0",
+          "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedAt": "2026-11-29T23:05:33+00:00",
+          "locator": "/1/38"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "U:JHC049LO86",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "wdi:USA:2024",
+        "kind": "market-point",
+        "country": "US",
+        "measure": "prevalence",
+        "unit": "% of ages 20 to 79",
+        "channel": "population",
+        "period": "2024",
+        "lastObservation": "2024",
+        "value": 13.7,
+        "coverage": "reported",
+        "indicator": "SH.STA.DIAB.ZS",
+        "originalName": "Diabetes prevalence (% of population ages 20 to 79)",
+        "atlasEdition": "11th (reference year 2024)"
+      },
+      "sources": [
+        {
+          "sourceId": "wdi",
+          "edition": "WDI 2026-11-11, IDF Atlas series",
+          "sha256": "3ae47988677d84e3faa111028fe19a977cf2a18d8214767bf6f014f58479b717",
+          "url": "https://api.worldbank.org/v2/country/THA;SGP;USA/indicator/SH.STA.DIAB.ZS?format=json&date=2000:2024&per_page=100",
+          "issuer": "International Diabetes Federation / World Bank",
+          "license": "CC BY 4.0",
+          "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedAt": "2026-11-29T23:05:33+00:00",
+          "locator": "/1/50"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "U:JHC049LO86",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "wdi:USA:2011",
+        "kind": "market-point",
+        "country": "US",
+        "measure": "prevalence",
+        "unit": "% of ages 20 to 79",
+        "channel": "population",
+        "period": "2011",
+        "lastObservation": "2024",
+        "value": 9.4,
+        "coverage": "reported",
+        "indicator": "SH.STA.DIAB.ZS",
+        "originalName": "Diabetes prevalence (% of population ages 20 to 79)",
+        "atlasEdition": null
+      },
+      "sources": [
+        {
+          "sourceId": "wdi",
+          "edition": "WDI 2026-11-11, IDF Atlas series",
+          "sha256": "3ae47988677d84e3faa111028fe19a977cf2a18d8214767bf6f014f58479b717",
+          "url": "https://api.worldbank.org/v2/country/THA;SGP;USA/indicator/SH.STA.DIAB.ZS?format=json&date=2000:2024&per_page=100",
+          "issuer": "International Diabetes Federation / World Bank",
+          "license": "CC BY 4.0",
+          "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedAt": "2026-11-29T23:05:33+00:00",
+          "locator": "/1/63"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "U:N0F8P22L1P",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "hsa:SIN08998P",
+        "kind": "presentation",
+        "country": "SG",
+        "authority": "HSA",
+        "form": "TABLET, FILM COATED",
+        "route": "ORAL",
+        "strength": "400 mg",
+        "originalName": "LOXONE-400 TABLET 400 mg",
+        "registrationDate": "1996-11-07",
+        "launchDate": null
+      },
+      "sources": [
+        {
+          "sourceId": "hsa",
+          "edition": "Catalogue 7 August 2026, exact ingredient sample",
+          "sha256": "8a42fc4a32fe85134987d548f893e74337e53d126662de6ccca170954de91d3f",
+          "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_767279312753558cbf19d48344577084&limit=100&filters=%7B%22Activeingredients%22%3A+%5B%22EDOXABAN+TOSYLATE%22%2C+%22LENVATINIB+MESILATE%22%2C+%22NORFLOXACIN%22%2C+%22ALOGLIPTIN+BENZOATE%22%5D%7D",
+          "issuer": "Singapore Health Sciences Authority",
+          "license": "Singapore Open Data Licence 1.0",
+          "termsUrl": "https://data.gov.sg/open-data-licence",
+          "capturedAt": "2026-11-29T23:05:37+00:00",
+          "locator": "/result/records/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "U:N0F8P22L1P",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "hsa:SIN08998P:holder",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "holder",
+        "originalName": "NAINA MOHAMED & SONS PRIVATE LIMITED",
+        "presentationIds": [
+          "hsa:SIN08998P"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "hsa",
+          "edition": "Catalogue 7 August 2026, exact ingredient sample",
+          "sha256": "8a42fc4a32fe85134987d548f893e74337e53d126662de6ccca170954de91d3f",
+          "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_767279312753558cbf19d48344577084&limit=100&filters=%7B%22Activeingredients%22%3A+%5B%22EDOXABAN+TOSYLATE%22%2C+%22LENVATINIB+MESILATE%22%2C+%22NORFLOXACIN%22%2C+%22ALOGLIPTIN+BENZOATE%22%5D%7D",
+          "issuer": "Singapore Health Sciences Authority",
+          "license": "Singapore Open Data Licence 1.0",
+          "termsUrl": "https://data.gov.sg/open-data-licence",
+          "capturedAt": "2026-11-29T23:05:37+00:00",
+          "locator": "/result/records/0/Licenseholder"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "U:N0F8P22L1P",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "hsa:SIN08998P:manufacturer",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "manufacturer",
+        "originalName": "MICRO LABS LTD",
+        "presentationIds": [
+          "hsa:SIN08998P"
+        ],
+        "manufacturerCountry": "INDIA"
+      },
+      "sources": [
+        {
+          "sourceId": "hsa",
+          "edition": "Catalogue 7 August 2026, exact ingredient sample",
+          "sha256": "8a42fc4a32fe85134987d548f893e74337e53d126662de6ccca170954de91d3f",
+          "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_767279312753558cbf19d48344577084&limit=100&filters=%7B%22Activeingredients%22%3A+%5B%22EDOXABAN+TOSYLATE%22%2C+%22LENVATINIB+MESILATE%22%2C+%22NORFLOXACIN%22%2C+%22ALOGLIPTIN+BENZOATE%22%5D%7D",
+          "issuer": "Singapore Health Sciences Authority",
+          "license": "Singapore Open Data Licence 1.0",
+          "termsUrl": "https://data.gov.sg/open-data-licence",
+          "capturedAt": "2026-11-29T23:05:37+00:00",
+          "locator": "/result/records/0/Manufacturer"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "regulatory",
+      "drugId": "U:N0F8P22L1P",
+      "availableOn": "2026-11-30",
+      "row": {
+        "id": "hsa:SIN08998P",
+        "country": "SG",
+        "authority": "HSA",
+        "form": "TABLET, FILM COATED",
+        "route": "ORAL",
+        "strength": "400 mg",
+        "registrationDate": "1996-11-07",
+        "status": "registered",
+        "kind": "registration",
+        "edition": "Catalogue 7 August 2026, exact ingredient sample",
+        "registrationStatus": "registered",
+        "beWaiverStatus": null,
+        "nationalAdoptionStatus": null
+      },
+      "sources": [
+        {
+          "sourceId": "hsa",
+          "edition": "Catalogue 7 August 2026, exact ingredient sample",
+          "sha256": "8a42fc4a32fe85134987d548f893e74337e53d126662de6ccca170954de91d3f",
+          "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_767279312753558cbf19d48344577084&limit=100&filters=%7B%22Activeingredients%22%3A+%5B%22EDOXABAN+TOSYLATE%22%2C+%22LENVATINIB+MESILATE%22%2C+%22NORFLOXACIN%22%2C+%22ALOGLIPTIN+BENZOATE%22%5D%7D",
+          "issuer": "Singapore Health Sciences Authority",
+          "license": "Singapore Open Data Licence 1.0",
+          "termsUrl": "https://data.gov.sg/open-data-licence",
+          "capturedAt": "2026-11-29T23:05:37+00:00",
+          "locator": "/result/records/0"
+        }
+      ],
+      "tasks": []
+    }
+  ]
+}

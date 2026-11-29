@@ -1,0 +1,1088 @@
+{
+  "schema": "mw-g3b/1",
+  "entries": [
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q1",
+        "value": 17,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q2",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q3",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2025-Q4",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2025-Q4",
+        "value": 0,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:prescriptions:2026-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "FFSU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q1",
+        "value": 1700,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q2",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "suppressed",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q3",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2025-Q4",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2025-Q4",
+        "value": 0,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:FFSU:reimbursement:2026-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "FFSU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q1",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q2",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q3",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2025-Q4",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2025-Q4",
+        "value": 111,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:prescriptions:2026-Q1",
+        "country": "US",
+        "measure": "prescriptions",
+        "kind": "market-point",
+        "unit": "prescriptions",
+        "channel": "MCOU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q1",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q2",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q2",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q3",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q3",
+        "value": null,
+        "coverage": "missing-quarter",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2025-Q4",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2025-Q4",
+        "value": 11100,
+        "coverage": "reported",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "cms:MCOU:reimbursement:2026-Q1",
+        "country": "US",
+        "measure": "reimbursement",
+        "kind": "market-point",
+        "unit": "USD",
+        "channel": "MCOU",
+        "period": "2026-Q1",
+        "value": null,
+        "coverage": "after-observation",
+        "lastObservation": "2025-Q4",
+        "state": "AK",
+        "ndc": "SYNTHETIC"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "fiscalYear": 2568,
+        "project": "FIC-001",
+        "contract": "FIC-C1",
+        "lot": "1",
+        "date": "2025-02-01",
+        "ingredientCount": 1,
+        "original": "ยาตัวอย่าง ก",
+        "amount": 1000,
+        "currency": "THB",
+        "quantity": 100,
+        "pack": "10 tablets",
+        "id": "egp:2568:FIC-001:FIC-C1:1",
+        "country": "TH",
+        "kind": "market-point",
+        "measure": "awards",
+        "channel": "public-procurement",
+        "period": "2025-02-01",
+        "unit": "THB",
+        "coverage": "item",
+        "allocation": "item",
+        "tenderValue": null,
+        "value": 1000,
+        "itemPrice": "10.00",
+        "lastObservation": "2025-02-01",
+        "duplicateCount": 1
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/awards/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "fiscalYear": 2568,
+        "project": "FIC-002",
+        "contract": "FIC-C2",
+        "lot": "",
+        "date": "2025-03-01",
+        "ingredientCount": 2,
+        "original": "ยาตัวอย่าง ก และ ข",
+        "amount": 9000,
+        "currency": "THB",
+        "quantity": null,
+        "pack": null,
+        "id": "egp:2568:FIC-002:FIC-C2:",
+        "country": "TH",
+        "kind": "market-point",
+        "measure": "awards",
+        "channel": "public-procurement",
+        "period": "2025-03-01",
+        "unit": "THB",
+        "coverage": "tender",
+        "allocation": "tender",
+        "tenderValue": 9000,
+        "value": null,
+        "itemPrice": null,
+        "lastObservation": "2025-03-01",
+        "duplicateCount": 0
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/awards/2"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "fixture:shortage",
+        "kind": "market-point",
+        "country": "US",
+        "channel": "FDA",
+        "period": "2025-Q4",
+        "lastObservation": "2025-Q4",
+        "unit": "package notices",
+        "measure": "shortage",
+        "value": 1,
+        "coverage": "reported"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/shortage"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "fixture:prevalence",
+        "kind": "market-point",
+        "country": "TH",
+        "channel": "population",
+        "period": "2025",
+        "lastObservation": "2025",
+        "unit": "% of ages 20 to 79",
+        "measure": "prevalence",
+        "value": 8.5,
+        "coverage": "reported"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/market/prevalence"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "sg-demo-10",
+        "country": "SG",
+        "authority": "HSA",
+        "form": "Tablet",
+        "route": "Oral",
+        "strength": "10 mg",
+        "registrationDate": "2025-07-01",
+        "kind": "presentation",
+        "launchDate": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/presentations/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "sg-demo-20",
+        "country": "SG",
+        "authority": "HSA",
+        "form": "Tablet",
+        "route": "Oral",
+        "strength": "20 mg",
+        "registrationDate": "2025-07-01",
+        "kind": "presentation",
+        "launchDate": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/presentations/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "role:1",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "holder",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "trialId": null,
+        "presentationIds": [
+          "sg-demo-10",
+          "sg-demo-20"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/roles/0, /competitor/roles/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "role:2",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "manufacturer",
+        "originalName": "Fictional Delta Plant Ltd",
+        "trialId": null,
+        "presentationIds": [
+          "sg-demo-10"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/roles/2, /competitor/roles/3"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "role:3",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "manufacturer",
+        "originalName": "Fictional Cape Plant Ltd",
+        "trialId": null,
+        "presentationIds": [
+          "sg-demo-20"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/roles/4"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "role:4",
+        "kind": "pipeline-lead",
+        "country": "SG",
+        "role": "sponsor",
+        "originalName": "Fictional Meridian Research Ltd",
+        "trialId": "FIC-TRIAL-1",
+        "presentationIds": [
+          "sg-demo-20"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/roles/5"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "role:5",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "applicant",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "trialId": null,
+        "presentationIds": [
+          "sg-demo-20"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/roles/6"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "role:6",
+        "kind": "company-role",
+        "country": "SG",
+        "role": "recorded-assignee",
+        "originalName": "Fictional Meridian IP Ltd",
+        "trialId": null,
+        "presentationIds": [
+          "sg-demo-10"
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/roles/7"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "competitor",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "country": "SG",
+        "originalName": "Fictional Meridian Pharma Ltd",
+        "candidateName": "Meridian Pharma (fictional)",
+        "id": "alias:1",
+        "kind": "alias-proposal",
+        "status": "unconfirmed"
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/competitor/aliases/0"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "confirm:alias:1",
+          "rowId": "alias:1",
+          "label": "Confirm the company alias",
+          "owner": "reviewer"
+        }
+      ]
+    },
+    {
+      "module": "regulatory",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "us-demo-psg",
+        "country": "US",
+        "authority": "FDA",
+        "edition": "Fictional July 2025",
+        "status": "draft",
+        "kind": "product-specific-guidance",
+        "form": "Tablet",
+        "route": "Oral",
+        "registrationStatus": null,
+        "beWaiverStatus": null,
+        "nationalAdoptionStatus": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/regulatory/0"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "regulatory",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "sg-demo-registration",
+        "country": "SG",
+        "authority": "HSA",
+        "edition": "Fictional August 2025",
+        "status": "registered",
+        "kind": "registration",
+        "form": "Tablet",
+        "route": "Oral",
+        "registrationStatus": "registered",
+        "beWaiverStatus": null,
+        "nationalAdoptionStatus": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/regulatory/1"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "regulatory",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "th-demo-candidate",
+        "country": "TH",
+        "authority": "Thai FDA",
+        "edition": "Fictional FY2568",
+        "status": "candidate",
+        "kind": "candidate",
+        "form": "Tablet",
+        "route": "Oral",
+        "registrationStatus": null,
+        "beWaiverStatus": null,
+        "nationalAdoptionStatus": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/regulatory/2"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "verify:th-demo-candidate",
+          "rowId": "th-demo-candidate",
+          "owner": "regulatory",
+          "label": "Verify Thai registration and any BE waiver with the Thai FDA"
+        }
+      ]
+    },
+    {
+      "module": "regulatory",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2025-12-31",
+      "row": {
+        "id": "asean-demo-guidance",
+        "country": "ASEAN",
+        "authority": "ASEAN",
+        "edition": "Fictional 2025",
+        "status": "regional-guidance",
+        "kind": "regional-guidance",
+        "form": "Tablet",
+        "route": "Oral",
+        "registrationStatus": null,
+        "beWaiverStatus": null,
+        "nationalAdoptionStatus": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "synthetic": true,
+          "locator": "/regulatory/3"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "verify:asean-demo-guidance",
+          "rowId": "asean-demo-guidance",
+          "owner": "regulatory",
+          "label": "Locate a dated national adoption record for the form and route"
+        }
+      ]
+    }
+  ]
+}

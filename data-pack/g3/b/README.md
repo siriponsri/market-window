@@ -1,0 +1,26 @@
+# G3B data and reader contract
+
+`modules.json` and `captured-observations.json` use schema `mw-g3b/1`. Each entry carries a module, exact dossier `drugId`, `availableOn` (ISO date), row, source references and open tasks. Readers scope rows, locators and tasks to the requested drug, evidence cutoff and one territory. Use `ALL` for a cross-country comparison. Use a current evidence cutoff for the current dossier. The G2 forecast origin remains independent. The fixture drug is `FICTIONAL SAMPLE 1`. Its evidence becomes available on 2025-12-31. All fixture references carry `synthetic: true`.
+
+| Module | Row kinds and fields |
+| --- | --- |
+| Market | `market-point` has `country`, `measure`, `unit`, `channel`, `period`, `coverage`, `lastObservation` and nullable `value`. A null amount breaks the chart. Keep state, NDC, channel, measure and unit in separate series keys. `reported` includes genuine zero. `suppressed`, `missing-quarter` and `after-observation` are separate. Awards additionally carry `allocation`, `tenderValue`, `itemPrice`, pack, quantity and currency. |
+| Competitor | `presentation` has authority, form, route, strength, registration date and nullable launch date. `company-role` groups the original name by country and recorded role, linked to presentation IDs. `pipeline-lead` gives the sponsor and trial ID. `alias-proposal` remains open for reviewer confirmation. |
+| Regulatory | Each row carries country, authority, document edition, status, kind, form and route. Thai registration and BE waiver use null for unresolved. ASEAN guidance carries its own jurisdiction and an adoption-evidence task. |
+
+Counts should use presentation rows, distinct holder role rows and distinct manufacturer role rows respectively. A trial lead remains a separate row. Every projected row includes its source references, and the source drawer may use the view-level union.
+
+For a regulatory export preview call `runLocalAction({module:"regulatory",action:"exportReferral",payload:{drugId,territory,cutoff,release}})` with the verified sidecar edition ID or base digest as `release`. The action reads the pinned members and returns only allowlisted evidence. The caller's notes or contact fields never enter the export.
+
+The public keyed Orange Book extract is `orange-book.json` with schema `mw-orange-book-slice/1`. Tables `products`, `patents` and `exclusivities` map strings such as `N:206316:001` to arrays of records. Products carry `drugId`, source ingredient, dosage form and route, strength, applicant and approval date. Patent and exclusivity arrays carry FDA columns for listing numbers, codes and dates. Each row has the exact text-file line. A missing key in an ancillary table means no row in this extract. The snapshot cannot establish historic availability, present legal status or a Thai fact.
+
+Run from the repository root.
+
+```powershell
+py -3.12 -B data-pack/g3/b/orange.py
+py -3.12 -B data-pack/g3/b/admit.py
+py -3.12 -B data-pack/g3/b/build_g3b.py
+py -3.12 -B -m pytest -q -p no:cacheprovider data-pack/g3/b
+```
+
+Refresh recipes and reuse decisions appear in the receipt. Raw captures remain under ignored `local-data/g3b/`. The sidecar validator must check both the lane and the shared release pins before passing members to either reader.
