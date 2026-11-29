@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/mw-app-core", "src-tauri"]
+
+[workspace.package]
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.89"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

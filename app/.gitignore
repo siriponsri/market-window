@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+test-results/
+playwright-report/
+.vite/
+*.log
+# Full Track A pack is staged locally, never committed (see README).
+public/pack/
+src-tauri/resources/pack/
+src-tauri/gen/
+.tmp/

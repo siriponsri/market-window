@@ -1,0 +1,20 @@
+[package]
+name = "market-window"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Market Window desktop shell"
+
+[lib]
+name = "market_window_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+mw-app-core = { path = "../crates/mw-app-core" }
+mw-pack = { path = "../../crates/mw-pack" }
+tauri = { version = "2", features = [] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }

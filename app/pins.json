@@ -1,0 +1,7 @@
+{
+  "comment": "Trusted manifest SHA-256 values. A pack is opened only if its manifest bytes hash to one of these. Source: data-pack/VERIFY.md and data-pack/track-a-v1.manifest.json.",
+  "packs": {
+    "track-a-v1": "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
+    "replay-v1": "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7"
+  }
+}
