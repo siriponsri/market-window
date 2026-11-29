@@ -1,0 +1,93 @@
+{
+ "tool": "Lighthouse 12.8.2, Chromium 159, local static server without compression, simulated Slow 4G and 4x CPU for mobile",
+ "after_fix": [
+  {
+   "run": "d-en-1",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0.0,
+   "tbt_ms": 0,
+   "lcp_ms": 512,
+   "transfer_kib": 154
+  },
+  {
+   "run": "d-th-1",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0,
+   "tbt_ms": 0,
+   "lcp_ms": 606,
+   "transfer_kib": 154
+  },
+  {
+   "run": "m-en-1",
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0.0228,
+   "tbt_ms": 16,
+   "lcp_ms": 1890,
+   "transfer_kib": 154
+  },
+  {
+   "run": "m-en-2",
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0.0001,
+   "tbt_ms": 88,
+   "lcp_ms": 1902,
+   "transfer_kib": 154
+  },
+  {
+   "run": "m-en-3",
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0.0001,
+   "tbt_ms": 80,
+   "lcp_ms": 1894,
+   "transfer_kib": 154
+  },
+  {
+   "run": "m-th-1",
+   "performance": 94,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0,
+   "tbt_ms": 219,
+   "lcp_ms": 2338,
+   "transfer_kib": 154
+  },
+  {
+   "run": "m-th-2",
+   "performance": 98,
+   "accessibility": 100,
+   "best_practices": 100,
+   "cls": 0,
+   "tbt_ms": 89,
+   "lcp_ms": 2186,
+   "transfer_kib": 154
+  }
+ ],
+ "before_fix_mobile_performance": {
+  "EN": [
+   81,
+   97,
+   70,
+   61,
+   69,
+   67,
+   72
+  ],
+  "TH": [
+   89,
+   71,
+   68,
+   67,
+   63
+  ]
+ }
+}

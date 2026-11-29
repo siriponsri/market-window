@@ -5,73 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Window</title>
 <meta name="description" content="Pharmaceutical Opportunity Intelligence. From market signals to confident product decisions. Prototype with sample data.">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#08182F">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2308182F%27/%3E%3Crect x=%274%27 y=%279%27 width=%2724%27 height=%2714%27 rx=%272%27 fill=%27none%27 stroke=%27%23E9EFF8%27 stroke-width=%272%27/%3E%3Cpath d=%27M17 12h8M17 16h8M17 20h8%27 stroke=%27%23F5B14C%27 stroke-width=%272%27/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/SourceSerif4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Sarabun-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/SourceSerif4-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Noto Serif Thai';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/NotoSerifThai-thai-500-700.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
-@font-face{font-family:'Sarabun';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Sarabun-thai-400.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
-@font-face{font-family:'Sarabun';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Sarabun-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Sarabun';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Sarabun-thai-600.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
-@font-face{font-family:'Sarabun';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Sarabun-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b2545" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2710%27 fill=%27%230b2545%27/%3E%3Cpath d=%27M24 14H58L72 28V82H24Z%27 fill=%27%23fff%27/%3E%3Cpolyline points=%2732,64 40,58 50,46 58,51 64,40%27 fill=%27none%27 stroke=%27%230b2545%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="landing.css">
 <script>
-(function(){var r=document.documentElement,l=/[?&]lang=(th|en)/.exec(location.search),s=null;r.classList.add('js');
-try{s=localStorage.getItem('mw-lang')}catch(e){}
+(function(){var r=document.documentElement,l=/[?&]lang=(th|en)/.exec(location.search),s=null,t=null;r.classList.add('js');
+try{s=localStorage.getItem('mw-lang');t=localStorage.getItem('mw-theme')}catch(e){}
+if(t==='dark'||t==='light')r.dataset.theme=t;
 if((l?l[1]:s)==='th'){r.classList.add('th-pending');
-['NotoSerifThai-thai-500-700','Sarabun-thai-400','Sarabun-thai-600','Sarabun-latin-600'].forEach(function(n){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+n+'.woff2';document.head.appendChild(k)})}})();
+var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/noto-sans-thai-thai-wght-normal.woff2';document.head.appendChild(k)}})();
 </script>
 <script src="landing.js" defer></script>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.800 8.700l3.300 3.100.2-.1L13.200 4.600" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.800 4.200l8.300 7.700M12.200 3.700L4 12.300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3.200 8.300l9.600-.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 14V2.5M4 3h8l-1.8 2.6L12 8.2H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-  <symbol id="i-apple" viewBox="0 0 16 16"><rect x="2.500" y="3" width="11" height="7.500" rx="1" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M1.500 12.500h13" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></symbol>
-  <symbol id="i-win" viewBox="0 0 16 16"><path d="M2 3.2l5.2-.7v5H2zM8 2.4l6-.9v6H8zM2 8.5h5.200v5l-5.200-.7zM8 8.500h6v6l-6-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="10" fill="#0b2545"/><path d="M24 14H58L72 28V82H24Z" fill="#fff"/><path d="M58 14V28H72Z" fill="#c9d6ea"/><rect x="45" y="25" width="14" height="47" fill="#0b5cad" opacity=".16"/><path d="M32 72H64" stroke="#0b2545" stroke-width="2" stroke-linecap="round" opacity=".35"/><polyline points="32,64 40,58 50,46 58,51 64,40" fill="none" stroke="#0b2545" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14"/><path d="M16 5v14"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="7.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 12.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-win" viewBox="0 0 16 16"><path d="M2 3.2l5.2-.7v5H2zM8 2.4l6-.9v6H8zM2 8.5h5.2v5l-5.2-.7zM8 8.5h6v6l-6-.9z" fill="currentColor"/></symbol>
 </svg>
 
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="Market Window">
-      <svg class="brand-mark" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">
-        <rect x="1" y="1" width="26" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <path d="M14 1v18" stroke="currentColor" stroke-width="1.6"/>
-        <path d="M16 4l6 0M16 8l6 0M16 12l6 0M16 16l6 0" stroke="#F5B14C" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span class="brand-name">Market Window</span>
-    </a>
-    <nav class="top-nav" aria-label="Primary">
+  <div class="top-in">
+    <a class="wordmark" href="#top" aria-label="Market Window"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Market Window</span></a>
+    <nav class="topnav" aria-label="Main">
       <a href="#evidence" data-i18n="nav.evidence">Evidence</a>
       <a href="#download" data-i18n="nav.download">Download</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Theme" id="theme-seg">
+        <button type="button" data-theme="light" aria-pressed="true" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button type="button" data-theme="dark" aria-pressed="false" aria-label="Dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </div>
+      <div class="seg lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
         <button type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
       </div>
-    </nav>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-<!-- 1. Hero: the evidence line drawn as an instrument -->
+<!-- 1. Hero: the launch-window card drawn as an instrument -->
 <section class="hero sheet" id="top" aria-labelledby="h-hero">
   <div class="wrap hero-copy">
     <h1 id="h-hero" data-i18n="hero.h1">From market signals to confident product decisions.</h1>
     <p class="lead" data-i18n="hero.lead">Pharmaceutical Opportunity Intelligence.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" id="cta-main" href="#download" data-os="win"><svg class="ico" width="16" height="16"><use href="#i-win"/></svg><span data-i18n="cta.win">Download for Windows</span></a>
-      <a class="textlink" href="#download" data-i18n="cta.web">Open the web app</a>
+      <a class="btn" id="cta-main" href="#download" data-os="win"><svg class="icon ico" aria-hidden="true"><use href="#i-win"/></svg><span data-i18n="cta.win">Download for Windows</span></a>
+      <a class="btn btn-2" href="#download" data-i18n="cta.web">Open the web app</a>
     </div>
     <p class="cta-note"><span data-i18n="cta.note">Installers are unsigned, so your system will warn you.</span> <a href="#unsigned" data-i18n="cta.why">Why</a></p>
   </div>
@@ -80,27 +77,27 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
     <div class="inst-in">
       <div class="wc-head">
         <span class="wc-title" id="wc-title" data-i18n="card.title">Drug A, 10 mg tablet</span>
-        <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
+        <span class="chip" data-i18n="tag.sample">Sample data</span>
       </div>
       <div class="inst-draw" id="inst-draw">
-        <svg class="inst-svg" id="inst-svg" role="img" aria-label="Timeline from 2026 to 2032. Evidence supports the forecast until March 2029. The target launch is September 2031. The 30 months between them are drawn as a hatched gap." focusable="false"></svg>
+        <svg class="inst-svg" id="inst-svg" role="img" aria-label="Timeline from 2026 to 2032. The forecast is supported until 15 March 2029. The team launch target is 15 September 2031. The 30 months between them have no forecast and are drawn as a hatched gap." focusable="false"></svg>
         <div class="wc-date wc-d1">
-          <span class="lbl" data-i18n="card.d1">Evidence ends</span>
-          <time class="val" datetime="2029-03">2029-03</time>
+          <span class="lbl" data-i18n="card.d1">Last supported US forecast date</span>
+          <time class="val" datetime="2029-03-15" data-i18n="card.v1">15 Mar 2029</time>
         </div>
         <div class="wc-date wc-d2">
-          <span class="lbl" data-i18n="card.d2">Target launch</span>
-          <time class="val" datetime="2031-09">2031-09</time>
+          <span class="lbl" data-i18n="card.d2">Team launch target</span>
+          <time class="val" datetime="2031-09-15" data-i18n="card.v2">15 Sep 2031</time>
         </div>
         <div class="inst-years" aria-hidden="true">
           <span style="left:9.09%">2027</span><span style="left:27.27%">2028</span><span style="left:45.45%">2029</span><span style="left:63.64%">2030</span><span style="left:81.82%">2031</span><span style="left:100%">2032</span>
         </div>
         <div class="wc-dg">
-          <span class="lbl" data-i18n="card.gap">Gap</span>
           <span class="val"><span id="gap-n">30</span> <span data-i18n="unit.months">months</span></span>
+          <span class="gapnote" data-i18n="card.gap">with no forecast</span>
         </div>
       </div>
-      <figcaption class="wc-cap" data-i18n="card.cap">Where evidence ends, the forecast stops.</figcaption>
+      <figcaption class="wc-cap" data-i18n="card.cap">Nothing is forecast for the hatched period. Thai demand is unknown.</figcaption>
     </div>
   </figure>
 </section>
@@ -141,8 +138,8 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
     <h2 id="h-catch" data-i18n="cat.h2">Catch a wrong formulation.</h2>
     <div class="catch-card" id="catch-card" data-play>
       <div class="cc-top">
-        <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
-        <button type="button" class="replay" data-replay="catch-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
+        <span class="chip" data-i18n="tag.sample">Sample data</span>
+        <button type="button" class="btn btn-2 btn-sm" data-replay="catch-card"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-i18n="replay">Replay</span></button>
       </div>
       <div class="cc-stage" id="cc-stage">
         <div class="cc-doc" id="cc-doc">
@@ -157,12 +154,12 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
         </div>
         <svg class="cc-svg" id="cc-svg" aria-hidden="true" focusable="false"></svg>
       </div>
-      <p class="cc-verdict" role="status"><svg width="16" height="16"><use href="#i-flag"/></svg><span data-i18n="cat.pill">Formulation differs. For counsel review.</span></p>
+      <p class="cc-verdict" role="status"><span class="tag tag-flag"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="cat.pill1">Formulation differs</span></span><span class="tag tag-counsel" data-i18n="cat.pill2">For counsel</span></p>
     </div>
   </div>
 </section>
 
-<!-- 4. A live agent fills a dossier table: the product, drawn and working -->
+<!-- 4. A live agent fills a dossier table: the app window, annotated -->
 <section class="agent sheet" id="agent" aria-labelledby="h-agent">
   <div class="wrap">
     <h2 id="h-agent" data-i18n="ag.h2">Watch the agent fill the table.</h2>
@@ -171,43 +168,60 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
   <div class="wrap pw-wrap">
     <div class="pwin" id="agent-card" data-play>
       <svg class="pw-svg" id="pw-svg" aria-hidden="true" focusable="false"></svg>
-      <div class="pw-bar" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 28 20" width="28" height="20"><rect x="1" y="1" width="26" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 1v18" stroke="currentColor" stroke-width="1.6"/><path d="M16 4h6M16 8h6M16 12h6M16 16h6" stroke="#F5B14C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-      <div class="pw-rail" aria-hidden="true"></div>
-      <div class="pw-main">
-        <div class="ag-strip">
+      <svg class="pw-late" id="pw-late" aria-hidden="true" focusable="false"></svg>
+      <div class="ap-top" aria-hidden="true"><svg><use href="#i-logo"/></svg><span>Market Window</span></div>
+      <div class="ap-rail" aria-hidden="true">
+        <div>
+          <span data-i18n="mod.overview">Overview</span><hr>
+          <span data-i18n="mod.market">Market</span>
+          <span data-i18n="mod.scout">Product Scout</span>
+          <span class="cur" data-i18n="mod.competitor">Competitor</span>
+          <span data-i18n="mod.scientific">Scientific</span>
+          <span data-i18n="mod.regulatory">Regulatory</span><hr>
+          <span data-i18n="mod.patent">Patent</span>
+          <span data-i18n="mod.fto">FTO Workspace</span>
+          <span data-i18n="mod.studio">Decision Studio</span>
+        </div>
+      </div>
+      <div class="ap-main">
+        <h3 class="ap-h" data-i18n="mod.competitor">Competitor</h3>
+        <div class="ap-chips"><span class="chip" data-i18n="tag.sample">Sample data</span></div>
+        <div class="agent-strip">
           <span class="dot" aria-hidden="true"></span>
           <span class="ag-status" id="ag-status" role="status" data-i18n="ag.working">Agent is filling the table</span>
           <span class="ag-count"><span id="ag-n">0</span> / 5</span>
-          <button type="button" class="replay" id="ag-pause" aria-pressed="false"><span data-i18n="ag.pause">Pause</span></button>
-          <button type="button" class="replay" data-replay="agent-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
+          <button type="button" class="btn btn-2 btn-sm" id="ag-pause" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span data-i18n="ag.pause">Pause</span></button>
+          <button type="button" class="btn btn-2 btn-sm" data-replay="agent-card"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-i18n="replay">Replay</span></button>
         </div>
-        <div class="ag-tw">
-          <table class="ag-table">
-            <caption class="sr" data-i18n="ag.cap">Competitor products, sample data filled by an agent</caption>
-            <thead><tr>
-              <th scope="col" data-i18n="ag.c1">Product</th>
-              <th scope="col" data-i18n="ag.c2">Status</th>
-              <th scope="col" data-i18n="ag.c3">Evidence</th>
-            </tr></thead>
-            <tbody id="ag-body"></tbody>
-          </table>
-          <span class="ag-pen" id="ag-pen" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 20l1.2-4.6L16.600 4a1.800 1.800 0 0 1 2.500 0l.9.9a1.800 1.800 0 0 1 0 2.500L8.600 18.800zM14.500 6.200l3.300 3.300M5.200 15.400l3.400 3.400" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
+        <section class="panel">
+          <div class="panel-head"><h3 data-i18n="ag.title">Competitor products</h3><span class="panel-meta" data-i18n="card.title">Drug A, 10 mg tablet</span></div>
+          <div class="ag-tw tablewrap">
+            <table class="ag-table">
+              <caption class="sr" data-i18n="ag.cap">Competitor products, sample data filled by an agent</caption>
+              <thead><tr>
+                <th scope="col" data-i18n="ag.c1">Product</th>
+                <th scope="col" data-i18n="ag.c2">Status</th>
+                <th scope="col" data-i18n="ag.c3">Evidence</th>
+              </tr></thead>
+              <tbody id="ag-body"></tbody>
+            </table>
+            <span class="ag-pen" id="ag-pen" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 20l1.2-4.6L16.600 4a1.800 1.800 0 0 1 2.500 0l.9.9a1.800 1.800 0 0 1 0 2.500L8.600 18.800zM14.500 6.200l3.300 3.300M5.200 15.400l3.400 3.400" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </section>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. Get it, and what has been measured -->
+<!-- 5. Get it, the real app, and what has been measured -->
 <section class="get sheet" id="download" aria-labelledby="h-get">
   <div class="wrap">
     <h2 id="h-get" data-i18n="get.h2">Get Market Window.</h2>
     <p class="sub" data-i18n="get.sub">Public, bring your own key, built on open data, in Thai and English.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/siriponsri/market-window/releases"><svg class="ico" width="16" height="16"><use href="#i-apple"/></svg><span data-i18n="cta.mac">Download for macOS</span></a>
-      <a class="btn btn-primary" href="https://github.com/siriponsri/market-window/releases"><svg class="ico" width="16" height="16"><use href="#i-win"/></svg><span data-i18n="cta.win">Download for Windows</span></a>
-      <a class="textlink" href="https://github.com/siriponsri/market-window" data-i18n="cta.web">Open the web app</a>
+      <a class="btn" href="https://github.com/siriponsri/market-window/releases"><svg class="icon ico" aria-hidden="true"><use href="#i-apple"/></svg><span data-i18n="cta.mac">Download for macOS</span></a>
+      <a class="btn" href="https://github.com/siriponsri/market-window/releases"><svg class="icon ico" aria-hidden="true"><use href="#i-win"/></svg><span data-i18n="cta.win">Download for Windows</span></a>
+      <a class="btn btn-2" href="https://github.com/siriponsri/market-window" data-i18n="cta.web">Open the web app</a>
     </div>
     <details class="more" id="unsigned">
       <summary data-i18n="un.h">Why your system shows a warning</summary>
@@ -216,12 +230,17 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
       <p><strong data-i18n="un.win">Windows</strong> <span data-i18n="un.wins">More info, then Run anyway.</span></p>
     </details>
 
+    <figure class="shot" id="shot" data-play>
+      <img id="shot-img" src="shots/app-desktop-en-light.webp" width="1920" height="1170" loading="lazy" decoding="async" alt="The Market Window app on a sample dossier. The launch window card shows the last supported forecast date, 30 months with no forecast, and the team launch target.">
+      <svg class="shot-svg" id="shot-svg" aria-hidden="true" focusable="false"></svg>
+    </figure>
+
     <div class="evidence" id="evidence">
       <h3 data-i18n="ev.h2">What has been measured</h3>
       <ul class="ledger" data-play id="ledger">
-        <li><span class="st st-green"><svg width="16" height="16"><use href="#i-check"/></svg><span data-i18n="ev.s2">Pass</span></span><span data-i18n="ev.t2">H1: +20.37 percentage points over a label-only baseline.</span></li>
-        <li><span class="st st-red"><svg width="16" height="16"><use href="#i-x"/></svg><span data-i18n="ev.s3">Failed</span></span><span data-i18n="ev.t3">H2 failed.</span></li>
-        <li><span class="st st-grey"><svg width="16" height="16"><use href="#i-clock"/></svg><span data-i18n="ev.s4">Pending</span></span><span data-i18n="ev.t4">Track A, frozen 27 Nov 2026. Outcomes pending.</span></li>
+        <li><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ev.s2">Pass</span></span><span data-i18n="ev.t2">H1: +20.37 percentage points over a label-only baseline.</span></li>
+        <li><span class="tag tag-none"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="ev.s3">Failed</span></span><span data-i18n="ev.t3">H2 failed.</span></li>
+        <li><span class="tag tag-assume"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="ev.s4">Pending</span></span><span data-i18n="ev.t4">Track A, frozen 27 Nov 2026. Outcomes pending.</span></li>
       </ul>
       <p class="fine" data-i18n="ev.fine">No user study has been run yet.</p>
       <details class="more">
@@ -235,11 +254,9 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <p class="disc" data-i18n="foot.disc">Decision support only. Qualified counsel determines freedom to operate.</p>
-    <p class="foot-small" data-i18n="foot.note">Prototype. Sample data is labelled. Download links point to the repository for now.</p>
-  </div>
+<footer class="legal">
+  <b data-i18n="foot.disc">Decision support only. Qualified counsel determines freedom to operate.</b>
+  <span data-i18n="foot.note">Prototype. Sample data is labelled. Download links point to the repository for now.</span>
 </footer>
 
 </body>

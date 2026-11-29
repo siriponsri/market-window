@@ -18,9 +18,9 @@
     'cta.note': 'ตัวติดตั้งยังไม่ลงนามดิจิทัล ระบบจะแสดงคำเตือน', 'cta.why': 'เหตุผล',
     'tag.sample': 'ข้อมูลตัวอย่าง',
     'card.title': 'ยา A เม็ด 10 มก.',
-    'card.d1': 'หลักฐานสิ้นสุด', 'card.gap': 'ช่วงว่าง', 'card.d2': 'เป้าหมายเปิดตัว',
+    'card.d1': 'วันสุดท้ายที่พยากรณ์สหรัฐฯ รองรับ', 'card.v1': '15 มี.ค. 2572', 'card.gap': 'ที่ไม่มีการพยากรณ์', 'card.d2': 'เป้าหมายเปิดตลาดของทีม', 'card.v2': '15 ก.ย. 2574',
     'unit.months': 'เดือน',
-    'card.cap': 'เมื่อหลักฐานสิ้นสุด การพยากรณ์ก็หยุด',
+    'card.cap': 'ไม่มีการพยากรณ์สำหรับช่วงที่แรเงา ความต้องการยาในไทยไม่ทราบ',
     'bud.h2': 'ทบทวนหนึ่งในห้า',
     'bud.p0': 'ผู้สมัครที่ยังไม่จัดอันดับ', 'bud.p1': 'จัดอันดับตามคะแนน', 'bud.p2': 'กำลังทบทวน 130 จาก 651',
     'bud.p3': 'ทบทวนครบ 130 จาก 651',
@@ -33,17 +33,18 @@
     'cat.cand': 'ผลิตภัณฑ์ที่พิจารณา', 'cat.cand1': 'ยา A เคลือบฟิล์ม 10 มก.', 'cat.tablet': 'ยาเม็ด',
     'cat.src': 'ข้อความต้นทาง ตัวอย่างข้อถือสิทธิ', 'cat.src1': 'ตำรับยา A ที่เสถียร ในรูปแบบ', 'cat.solution': 'ยาน้ำสำหรับรับประทาน',
     'cat.src2': '',
-    'cat.pill': 'สูตรตำรับต่างกัน ส่งให้ที่ปรึกษากฎหมายตรวจ',
+    'cat.pill1': 'รูปแบบยาต่างกัน', 'cat.pill2': 'ส่งที่ปรึกษากฎหมาย',
     'ag.h2': 'ดูเอเจนต์เติมตาราง',
     'ag.sub': 'ทุกแถวเป็นร่างจนกว่าจะมีผู้ตรวจสอบ',
     'ag.working': 'เอเจนต์กำลังเติมตาราง', 'ag.pause': 'หยุดชั่วคราว', 'ag.resume': 'ทำต่อ', 'ag.done': 'ร่างเสร็จแล้ว ยังไม่ได้ตรวจสอบ',
     'ag.paused': 'หยุดชั่วคราว',
-    'ag.cap': 'ผลิตภัณฑ์คู่แข่ง ข้อมูลตัวอย่างที่เอเจนต์เติม',
+    'ag.cap': 'ผลิตภัณฑ์คู่แข่ง ข้อมูลตัวอย่างที่เอเจนต์เติม', 'ag.title': 'ผลิตภัณฑ์คู่แข่ง',
+    'mod.overview': 'ภาพรวม', 'mod.market': 'ตลาด', 'mod.scout': 'คัดเลือกผลิตภัณฑ์', 'mod.competitor': 'คู่แข่ง', 'mod.scientific': 'วิทยาศาสตร์', 'mod.regulatory': 'กำกับดูแล', 'mod.patent': 'สิทธิบัตร', 'mod.fto': 'พื้นที่ทำงาน FTO', 'mod.studio': 'สตูดิโอตัดสินใจ',
     'ag.c1': 'ผลิตภัณฑ์', 'ag.c2': 'สถานะ', 'ag.c3': 'หลักฐาน',
     'ag.r1': 'ยา A เม็ด 10 มก. (บริษัท ก)', 'ag.r2': 'ยา A เม็ด 20 มก. (บริษัท ข)', 'ag.r3': 'ยา A ยาน้ำสำหรับรับประทาน (บริษัท ค)',
     'ag.r4': 'ยา A เม็ดเคลือบฟิล์ม 10 มก. (บริษัท ง)', 'ag.r5': 'ยา A แคปซูล 5 มก. (บริษัท จ)',
     'ag.s1': 'ขึ้นทะเบียนแล้ว', 'ag.s2': 'ขึ้นทะเบียนแล้ว', 'ag.s3': 'อยู่ระหว่างยื่นคำขอ', 'ag.s4': 'ขึ้นทะเบียนแล้ว', 'ag.s5': 'ไม่พบรายการ',
-    'ag.ev': 'ทะเบียน',
+    'ag.ev': 'ทะเบียน 20 พ.ย. 2569',
     'get.h2': 'เริ่มใช้ Market Window',
     'get.sub': 'ใช้ได้สาธารณะ นำกุญแจของคุณมาเอง บนข้อมูลเปิด ทั้งไทยและอังกฤษ',
     'un.h': 'เหตุใดระบบจึงแสดงคำเตือน',
@@ -59,7 +60,7 @@
     'ev.more': 'นิยามและข้อจำกัด',
     'ev.d1': 'ลงทะเบียนไว้เมื่อทบทวนหนึ่งในห้า: recall 66.85% precision 26.62% Recall คือสัดส่วนรายการเกี่ยวข้องที่พบ Precision คือสัดส่วนรายการที่ทบทวนแล้วเกี่ยวข้องจริง',
     'ev.d2': 'ไม่อ้างว่าช่วยประหยัดเวลาหรือเกิดประโยชน์ต่อผู้ใช้',
-    'foot.disc': 'เป็นเพียงเครื่องมือสนับสนุนการตัดสินใจ ที่ปรึกษากฎหมายที่มีคุณสมบัติเหมาะสมเป็นผู้กำหนดเสรีภาพในการดำเนินการ',
+    'foot.disc': 'ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)',
     'foot.note': 'ต้นแบบ ข้อมูลตัวอย่างมีป้ายกำกับ ปุ่มดาวน์โหลดชี้ไปยังที่เก็บสาธารณะก่อน'
   };
   var EN_EXTRA = {
@@ -68,8 +69,10 @@
     'ag.r1': 'Drug A 10 mg tablet (Company A)', 'ag.r2': 'Drug A 20 mg tablet (Company B)', 'ag.r3': 'Drug A oral solution (Company C)',
     'ag.r4': 'Drug A 10 mg film-coated tablet (Company D)', 'ag.r5': 'Drug A 5 mg capsule (Company E)',
     'ag.s1': 'Registered', 'ag.s2': 'Registered', 'ag.s3': 'Application pending', 'ag.s4': 'Registered', 'ag.s5': 'No record found',
-    'ag.ev': 'Register', 'bud.p0': 'Candidates, unranked'
+    'ag.ev': 'Register, 20 Nov 2026', 'bud.p0': 'Candidates, unranked'
   };
+  var TH_UI = { theme: 'ธีม', light: 'ธีมสว่าง', dark: 'ธีมมืด', language: 'ภาษา', main: 'เมนูหลัก', shotAlt: 'แอป Market Window บนแฟ้มข้อมูลตัวอย่าง การ์ดช่วงเวลาเปิดตลาดแสดงวันสุดท้ายที่พยากรณ์รองรับ 30 เดือนที่ไม่มีการพยากรณ์ และเป้าหมายเปิดตลาดของทีม' };
+  var EN_UI = { theme: 'Theme', light: 'Light theme', dark: 'Dark theme', language: 'Language', main: 'Main', shotAlt: 'The Market Window app on a sample dossier. The launch window card shows the last supported forecast date, 30 months with no forecast, and the team launch target.' };
   var lang = 'en', EN = {};
   $$('[data-i18n]').forEach(function (el) { el.dataset.en = el.textContent; EN[el.dataset.i18n] = el.textContent; });
   Object.keys(EN_EXTRA).forEach(function (k) { if (!(k in EN)) EN[k] = EN_EXTRA[k]; });
@@ -84,9 +87,43 @@
       : 'Timeline from 2026 to 2032. Evidence supports the forecast until March 2029. The target launch is September 2031. The 30 months between them are drawn as a hatched gap.');
     var g = $('#field-slot');
     if (g) g.setAttribute('aria-label', l === 'th' ? 'ภาพประกอบ: ยา 651 รายการวาดเป็นรอยดินสอ จัดอันดับตามคะแนน และทบทวน 130 อันดับแรก' : 'Illustration: 651 drugs drawn as pencil marks, ranked by score, with the top 130 reviewed.');
+    var ui = l === 'th' ? TH_UI : EN_UI;
+    $('#theme-seg').setAttribute('aria-label', ui.theme);
+    $$('#theme-seg button').forEach(function (b) { b.setAttribute('aria-label', ui[b.dataset.theme]); });
+    $('.lang').setAttribute('aria-label', ui.language); $('.topnav').setAttribute('aria-label', ui.main);
+    var im = $('#shot-img'); if (im) im.setAttribute('alt', ui.shotAlt);
     try { localStorage.setItem('mw-lang', l); } catch (e) {}
+    shotRefresh();
     if (!silent) { playAgent(true); updateBudget(true); buildCatch(); }
   }
+
+  /* ---------- theme: follows the system until the person picks one, as in the app ---------- */
+  var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function theme() { return root.dataset.theme === 'dark' || root.dataset.theme === 'light' ? root.dataset.theme : (mqDark.matches ? 'dark' : 'light'); }
+  var PAL = {};
+  function readPal() {
+    var cs = getComputedStyle(root);
+    ['--muted', '--ink-2', '--bar', '--green', '--amber', '--head', '--link'].forEach(function (n) {
+      var v = cs.getPropertyValue(n).trim(), m = /^#([0-9a-f]{6})$/i.exec(v), x = m ? parseInt(m[1], 16) : 0;
+      PAL[n] = [x >> 16, (x >> 8) & 255, x & 255];
+    });
+  }
+  function rgba(n, a) { var c = PAL[n]; return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function themeChanged() {
+    $$('#theme-seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === theme())); });
+    var tc = $$('meta[name="theme-color"]'); if (root.dataset.theme) { tc.forEach(function (m) { m.removeAttribute('media'); m.content = theme() === 'dark' ? '#08111f' : '#0b2545'; }); }
+    readPal(); F.dirty = true; if (F.vis && F.w) drawField(performance.now());
+    shotRefresh();
+  }
+  $$('#theme-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.dataset.theme = b.dataset.theme;
+      try { localStorage.setItem('mw-theme', b.dataset.theme); } catch (e) {}
+      themeChanged();
+    });
+  });
+  if (mqDark.addEventListener) mqDark.addEventListener('change', function () { if (!root.dataset.theme) themeChanged(); });
+  readPal();
 
   /* ---------- OS detection for the primary download button ---------- */
   (function () {
@@ -177,6 +214,7 @@
     ents.forEach(function (e) {
       var el = e.target;
       if (el.id === 'wcard') { el.classList.toggle('is-off', !e.isIntersecting); return; }
+      if (el.id === 'agent-card') el.classList.toggle('is-off', !e.isIntersecting);
       if (e.isIntersecting && !el.classList.contains('is-play')) { playOnce(el); if (el.id === 'agent-card') playAgent(); }
     });
   }, { threshold: 0.25 }) : null;
@@ -203,12 +241,12 @@
     if (!draw || !isvg) return;
     var W = draw.clientWidth; if (W < 50) return; lastW = W;
     var sm_ = W < 700, g = {
-      leader: sm_ ? 66 : 96, barTop: sm_ ? 104 : 138, barH: sm_ ? 46 : 64
+      leader: sm_ ? 88 : 100, barTop: sm_ ? 128 : 146, barH: sm_ ? 46 : 64
     };
-    g.axis = g.barTop + g.barH + (sm_ ? 24 : 30); g.dim = g.axis + (sm_ ? 52 : 60); g.H = g.dim + (sm_ ? 68 : 142);
+    g.axis = g.barTop + g.barH + (sm_ ? 24 : 30); g.dim = g.axis + (sm_ ? 52 : 60); g.H = g.dim + (sm_ ? 92 : 168);
     draw.style.setProperty('--ih', g.H + 'px'); draw.style.setProperty('--yt', (g.axis + 12) + 'px');
     var r = rng(11), r2 = rng(97), x32 = W * X32, x62 = W * X62, o = '', i, s = 0.8;
-    var sky = 'var(--pen-sky)', amb = 'var(--pen-amber)', pen = 'var(--pen)';
+    var sky = 'var(--pen-ev)', amb = 'var(--pen-gap)', hat = 'var(--pen-hatch)', pen = 'var(--pen)';
     // axis and month ticks
     o += P(line(r, -4, g.axis, W + 4, g.axis, 1.4), { col: pen, w: 1.8, dl: .1 * s, du: 900 });
     for (i = 0; i <= 66; i++) {
@@ -225,11 +263,12 @@
     var dm = sm_ ? 5 : 7;
     o += P(line(r, x32, g.barTop - 8 - dm, x32 + dm, g.barTop - 8, .4) + line(r, x32 + dm, g.barTop - 8, x32, g.barTop - 8 + dm, .4) + line(r, x32, g.barTop - 8 + dm, x32 - dm, g.barTop - 8, .4) + line(r, x32 - dm, g.barTop - 8, x32, g.barTop - 8 - dm, .4), { col: sky, w: 1.6, dl: 2.5 * s, du: 400 });
     o += P(ell(r, x32, g.barTop + g.barH / 2, g.barH * .5, g.barH * .78, 1.12), { col: pen, w: 1.7, dl: 2.7 * s, du: 800 });
-    // the gap: amber outline, two drafts of hatching, dimension line
+    // the gap: paper tint (as the app's hatched span), amber outline, two drafts of hatching, dimension line
+    o += '<rect class="gfill" x="' + f(x32) + '" y="' + g.barTop + '" width="' + f(x62 - x32) + '" height="' + g.barH + '"/>';
     o += P(rect(r, x32, g.barTop, x62 - x32, g.barH, 1, 3), { col: amb, w: 1.8, dl: 3.0 * s, du: 900 });
     var ha = hatch(r, x32 + 1, g.barTop + 1, x62 - x32 - 2, g.barH - 2, sm_ ? 7 : 10, .9), hb = hatch(r2, x32 + 1, g.barTop + 1, x62 - x32 - 2, g.barH - 2, sm_ ? 7 : 10, 1.2);
-    ha.forEach(function (d, k) { o += P(d, { c: 'hatch-a', col: amb, w: 1.3, so: .85, dl: (3.1 + k * .03) * s, du: 360 }); });
-    hb.forEach(function (d, k) { o += P(d, { c: 'hatch-b', col: amb, w: 1.3, so: .85, dl: (3.1 + k * .03) * s, du: 360 }); });
+    ha.forEach(function (d, k) { o += P(d, { c: 'hatch-a', col: hat, w: 1.3, so: .85, dl: (3.1 + k * .03) * s, du: 360 }); });
+    hb.forEach(function (d, k) { o += P(d, { c: 'hatch-b', col: hat, w: 1.3, so: .85, dl: (3.1 + k * .03) * s, du: 360 }); });
     var ty = g.dim, cap = sm_ ? 8 : 12;
     o += P(line(r, x32 + 2, ty, x62 - 2, ty, 1), { col: amb, w: 1.8, dl: 4.0 * s, du: 800 });
     o += P(line(r, x32, ty - cap, x32, ty + cap, .6) + line(r, x62, ty - cap, x62, ty + cap, .6), { col: amb, w: 1.8, dl: 4.0 * s, du: 300 });
@@ -300,7 +339,7 @@
     var kr = $('.budget-copy').getBoundingClientRect(); F.cx0 = kr.left - cr.left - 16; F.cx1 = kr.right - cr.left + 16; F.cy0 = kr.top - cr.top - 12; F.cy1 = kr.bottom - cr.top + 12;
     F.pitch = pitch; F.mx = sr.left - cr.left + (sw - pitch * COLS) / 2; F.my = sr.top - cr.top + (sh - pitch * FROWS) / 2;
   }
-  if (cv && 'ResizeObserver' in window) { var fro = new ResizeObserver(function () { fieldGeom(); if (F.w) drawField(performance.now()); }); fro.observe(stage); fro.observe(slot); fro.observe($('.budget-copy')); }
+  if (cv && 'ResizeObserver' in window) { var fro = new ResizeObserver(function () { if (!F.vis) return; fieldGeom(); if (F.w) drawField(performance.now()); }); fro.observe(stage); fro.observe(slot); fro.observe($('.budget-copy')); }
   var ease3 = function (x) { return 1 - Math.pow(1 - x, 3); };
   function drawField(now) {
     if (!cv || !F.w) return;
@@ -320,25 +359,25 @@
       if (e > .02 && e < .985 && !reduced()) { c.moveTo(dt.px || x, dt.py || y); c.lineTo(x, y); streak = true; }
       dt.cx = x; dt.cy = y; dt.e = e; dt.px = x; dt.py = y;
     }
-    if (streak) { c.strokeStyle = 'rgba(169,185,210,.22)'; c.lineWidth = 1; c.stroke(); }
+    if (streak) { c.strokeStyle = rgba('--muted', .3); c.lineWidth = 1; c.stroke(); }
     for (i = 0; i < N; i++) {
       dt = F.dots[i];
       var inQ = dt.rk < QUEUE, seen = dt.rk < rev, sc = rad * (dt.e < 1 ? (.55 + dt.z * .6) : 1), v = (i + fr) & 3;
       var under = dt.e < 1 && dt.cx > F.cx0 && dt.cx < F.cx1 && dt.cy > F.cy0 && dt.cy < F.cy1, fa = under ? .22 : 1;
-      var sty = 'rgba(169,185,210,' + ((.30 + .30 * dt.z) * fa) + ')', lw = 1.2;
-      if (k >= .98 && !done && rev === 0) sty = 'rgba(169,185,210,.62)';
-      if (rev > 0 || done) sty = inQ ? 'rgba(169,185,210,.5)' : 'rgba(169,185,210,.26)';
+      var sty = rgba('--muted', (.34 + .30 * dt.z) * fa), lw = 1.2;
+      if (k >= .98 && !done && rev === 0) sty = rgba('--muted', .7);
+      if (rev > 0 || done) sty = inQ ? rgba('--muted', .55) : rgba('--muted', .3);
       c.setTransform(dpr * sc, 0, 0, dpr * sc, dt.cx * dpr, dt.cy * dpr);
       if (seen) {
         var hitIn = dt.hit;
-        c.strokeStyle = hitIn ? '#5FD9A0' : '#8DB8FF'; c.lineWidth = (hitIn ? 1.8 : 1.5) / sc; c.stroke(F.variants[v]);
+        c.strokeStyle = hitIn ? rgba('--green', 1) : rgba('--bar', 1); c.lineWidth = (hitIn ? 1.8 : 1.5) / sc; c.stroke(F.variants[v]);
         c.lineWidth = (hitIn ? 1.4 : 1) / sc; c.globalAlpha = hitIn ? .95 : .7; c.stroke(F.hatchV[(v + 1) & 3]); if (hitIn) c.stroke(F.hatchV[(v + 2) & 3]); c.globalAlpha = 1;
       } else {
         c.strokeStyle = sty; c.lineWidth = lw / sc; c.stroke(F.variants[v]);
       }
       if (done && !inQ && dt.hit) {
         var pulse = .55 + .45 * Math.sin(tm * 2.2 + i), a = clamp(F.bT / 500 - .3);
-        c.strokeStyle = 'rgba(245,177,76,' + (a * (.75 + .25 * pulse)) + ')'; c.lineWidth = 1.9 / sc; c.stroke(F.variants[(v + 2) & 3]);
+        c.strokeStyle = rgba('--amber', a * (.75 + .25 * pulse)); c.lineWidth = 1.9 / sc; c.stroke(F.variants[(v + 2) & 3]);
         c.setTransform(dpr * sc * 1.5, 0, 0, dpr * sc * 1.5, dt.cx * dpr, dt.cy * dpr); c.lineWidth = 1.4 / sc / 1.5; c.stroke(F.variants[(v + 1) & 3]);
       }
     }
@@ -346,7 +385,7 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (rev > 0 && !done) {
       var sy2 = F.my + (rev / COLS) * pitch;
-      c.strokeStyle = 'rgba(141,184,255,.7)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(F.mx - pitch * .6, sy2);
+      c.strokeStyle = rgba('--link', .8); c.lineWidth = 1.5; c.beginPath(); c.moveTo(F.mx - pitch * .6, sy2);
       for (var q = 1; q <= 24; q++) c.lineTo(F.mx - pitch * .6 + (pitch * (COLS + 1.2)) * q / 24, sy2 + Math.sin(q * 1.3 + fr) * 1.1);
       c.stroke();
     }
@@ -356,7 +395,7 @@
       var pts = [[x0, y0], [x1, y0], [x1, yA], [F.mx + part * pitch + m * .4, yA], [F.mx + part * pitch + m * .4, yB + m * .3], [x0, yB + m * .3], [x0, y0 - 2]];
       var tot = 0, seg = []; for (i = 1; i < pts.length; i++) { var sl = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(sl); tot += sl; }
       var upto = tot * ease3(fin), acc = 0;
-      c.strokeStyle = '#8DB8FF'; c.lineWidth = 2; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+      c.strokeStyle = rgba('--head', 1); c.lineWidth = 2; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
       for (i = 1; i < pts.length; i++) {
         var br = F.brk[i % 12], rem = upto - acc; if (rem <= 0) break;
         var kk = Math.min(1, rem / seg[i - 1]), px = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * kk, py = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * kk;
@@ -377,7 +416,7 @@
   }
   function kick() { if (!F.raf) { F.last = 0; F.raf = requestAnimationFrame(frame); } }
   if (cv && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { F.vis = e[0].isIntersecting; if (F.vis) { fieldGeom(); kick(); } }, { rootMargin: '120px' }).observe(stage);
+    new IntersectionObserver(function (e) { F.vis = e[0].isIntersecting; if (F.vis) { fieldGeom(); F.dirty = true; kick(); } }, { rootMargin: '0px' }).observe(stage);
   } else if (cv) { F.vis = true; }
 
   /* ---------- budget scrub (scroll-linked) ---------- */
@@ -388,14 +427,14 @@
     if (ph !== lastPhase) { $('#bud-phase').textContent = t('bud.p' + ph); $('#bud-phase').dataset.i18n = 'bud.p' + ph; lastPhase = ph; }
     $('#bud-reg').classList.toggle('on', r >= 1);
     $('#bud-hint').classList.toggle('gone', p > 0.05);
-    if (reduced() || !F.raf) { if (F.w) drawField(performance.now()); }
+    if ((reduced() || !F.raf) && F.vis) { if (F.w) drawField(performance.now()); }
   }
   var stageTop = 0;
   function readStageTop() { stageTop = parseFloat(getComputedStyle(stage).top) || 0; }
   function updateBudget(force) {
     if (!cv) return;
     if (force) lastPhase = -1;
-    if (reduced()) { fieldGeom(); setBudget(1, 1, 1); F.bT = 1e6; drawField(0); return; }
+    if (reduced()) { if (F.vis) fieldGeom(); setBudget(1, 1, 1); F.bT = 1e6; if (F.vis) drawField(0); return; }
     var r = wrap.getBoundingClientRect(), total = r.height - stage.offsetHeight;
     var p = total > 0 ? clamp(-(r.top - stageTop) / total) : 1;
     setBudget(clamp((p - 0.06) / 0.42), clamp((p - 0.55) / 0.35), p);
@@ -419,7 +458,7 @@
   }, { passive: true });
   var rzT = 0;
   window.addEventListener('resize', function () {
-    readStageTop(); fieldGeom(); updateBudget(true); camera();
+    readStageTop(); if (F.vis) fieldGeom(); updateBudget(true); camera();
     clearTimeout(rzT); rzT = setTimeout(function () { buildCatch(true); buildWindow(true); }, 150);
   });
 
@@ -437,14 +476,14 @@
     var sr = ccStage.getBoundingClientRect(), s = sr.width / W || 1, r = rng(31), o = '';
     var widest = function (a) { return a.reduce(function (m, q) { return !m || q.w > m.w ? q : m; }, null); }, ta = widest(rects($('#tok-a'), sr, s)), tb = widest(rects($('#tok-b'), sr, s)), chip = rects($('#cc-chip'), sr, s)[0], doc = rects($('#cc-doc'), sr, s)[0], lab = rects($('.cc-src .cc-k'), sr, s)[0], cv_ = rects($('.cc-src .cc-v'), sr, s);
     if (!ta || !tb || !chip || !doc) return;
-    var ink = '#47566E', amb = '#B45F06', left = doc.x + 36, right = doc.x + doc.w - 36, sm_ = W < 640;
+    var ink = 'var(--pen-dim)', amb = 'var(--pen-gap)', left = doc.x + 36, right = doc.x + doc.w - 36, sm_ = W < 640;
     // unread lines of the page, pencilled in above and below the claim
     var y = chip.y + chip.h + 26, k = 0, lw = [.92, .74, .86, .6];
     while (y < lab.y - 22 && k < 4) { o += P(squig(r, left, y, (right - left) * lw[k % 4], 2.2), { col: ink, w: 1.3, so: .5, dl: (.4 + k * .2), du: 800 }); y += 26; k++; }
     var cvb = cv_[cv_.length - 1], by = cvb.y + cvb.h + 30; k = 0;
     while (by < doc.y + doc.h - 30 && k < 3) { o += P(squig(r, left, by, (right - left) * [.88, .7, .5][k], 2.2), { col: ink, w: 1.3, so: .5, dl: (.7 + k * .2), du: 800 }); by += 26; k++; }
     // marker pen under both words, then a loop round each
-    var hl = function (q, dl) { return P('M' + f(q.x - 2) + ' ' + f(q.y + q.h * .55) + 'L' + f(q.x + q.w + 3) + ' ' + f(q.y + q.h * .5), { col: '#F5B14C', w: q.h * .82, so: .42, dl: dl, du: 700 }); };
+    var hl = function (q, dl) { return P('M' + f(q.x - 2) + ' ' + f(q.y + q.h * .55) + 'L' + f(q.x + q.w + 3) + ' ' + f(q.y + q.h * .5), { col: 'var(--pen-hatch)', w: q.h * .82, so: .5, dl: dl, du: 700 }); };
     o += hl(ta, 1.5) + hl(tb, 1.9);
     o += P(ell(r, ta.x + ta.w / 2, ta.y + ta.h / 2, ta.w / 2 + 9, ta.h / 2 + 6, 1.12), { col: amb, w: 2, dl: 1.7, du: 800 });
     o += P(ell(r, tb.x + tb.w / 2, tb.y + tb.h / 2, tb.w / 2 + 9, tb.h / 2 + 6, 1.12), { col: amb, w: 2, dl: 2.1, du: 900 });
@@ -461,44 +500,47 @@
   }
 
   /* =====================================================================
-     4. The product window: drawn on the page, filled by an agent
+     4. The app window: the app's own styles, pen annotations over it, filled by an agent
      ===================================================================== */
-  var pwin = $('#agent-card'), pwSvg = $('#pw-svg'), body = $('#ag-body'), tw = $('.ag-tw'), pen = $('#ag-pen');
+  var pwin = $('#agent-card'), pwSvg = $('#pw-svg'), pwLate = $('#pw-late'), body = $('#ag-body'), tw = $('.ag-tw'), pen = $('#ag-pen'), strip = $('.agent-strip');
   var SCHED = [];
-  function buildWindow(quiet) {
+  /* layout position of el inside host (immune to the tilt transform) */
+  function offs(el, host) { var x = 0, y = 0, e = el; while (e && e !== host) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight }; }
+  function buildWindow(quiet, skipLate) {
     if (!pwin || !pwSvg || !built.pw) return;
     var W = pwin.offsetWidth, H = pwin.offsetHeight; if (W < 50) return;
-    var r = rng(77), o = '', bar = W < 641 ? 44 : 56, rail = $('.pw-rail').offsetWidth, i, pen_ = 'var(--pen)';
-    o += P(rect(r, 0, 0, W, H, 1.2, 4), { col: pen_, w: 1.8, so: .85, dl: 0, du: 1400 });
-    o += P(line(r, 0, bar, W, bar, 1), { col: pen_, w: 1.4, so: .6, dl: .5, du: 800 });
-    o += P(line(r, rail, bar, rail, H, 1), { col: pen_, w: 1.4, so: .6, dl: .7, du: 800 });
-    for (i = 0; i < 3; i++) o += P(squig(r, 62 + i * 92, bar / 2, 56 + i * 8, 1.8), { col: pen_, w: 1.5, so: .65, dl: .9 + i * .12, du: 500 });
-    if (rail > 60) for (i = 0; i < 5; i++) o += P(squig(r, 14, bar + 34 + i * 36, rail - 34 - (i % 2) * 16, 1.8), { col: i === 2 ? 'var(--pen-sky)' : pen_, w: i === 2 ? 2 : 1.4, so: i === 2 ? .95 : .55, dl: 1.1 + i * .12, du: 500 });
-    if (tw) {
-      var tbl = $('.ag-table'), th = $('thead', tbl), x0 = tw.offsetLeft, x1 = tw.offsetLeft + tw.offsetWidth, ty = tw.offsetTop + tbl.offsetTop + th.offsetHeight, rh = body.firstElementChild ? body.firstElementChild.offsetHeight : 66;
-      o += P(line(r, x0, ty, x1, ty, .8), { col: pen_, w: 1.6, so: .8, dl: 1.3, du: 700 });
-      var dls = SCHED.length ? SCHED : [2.2, 3.7, 6.9, 8.4, 9.9];
-      for (i = 0; i < 5; i++) { var tr_ = body.children[i], yy = tr_ ? tw.offsetTop + tbl.offsetTop + tr_.offsetTop + tr_.offsetHeight : ty + (i + 1) * rh; o += P(line(r, x0, yy, x1, yy, .8), { col: pen_, w: 1.1, so: .4, dl: dls[i], du: 600 }); }
-    }
+    var r = rng(77), o = '', pen_ = 'var(--pen)', sr = offs(strip, pwin);
+    // a second hand-drawn frame laid a little off the window, and the agent strip boxed by hand
+    o += P(rect(r, -7, -6, W + 14, H + 12, 1.6, 6), { col: pen_, w: 1.6, so: .55, dl: 0, du: 1400 });
+    o += P(rect(r, sr.x - 6, sr.y - 5, sr.w + 12, sr.h + 10, 1.1, 4), { col: pen_, w: 1.8, so: .9, dl: 1.1, du: 900 });
     setSvg(pwSvg, W, H, o);
+    if (!skipLate) lateMarks(quiet);
     if (quiet && pwin.classList.contains('is-play')) pwin.classList.add('nodraw'); else pwin.classList.remove('nodraw');
+  }
+  /* once the draft is complete: a ring round the pending application and an underline under the status */
+  function lateMarks(quiet) {
+    if (!pwLate) return;
+    if (!pwin.classList.contains('finished') || !built.pw) { pwLate.innerHTML = ''; return; }
+    var W = pwin.offsetWidth, H = pwin.offsetHeight, r = rng(91), o = '', tg = body.children[2] && $('.tag', body.children[2]), du = quiet ? 1 : 800, dl = quiet ? 0 : .1;
+    if (tg) { var q = offs(tg, pwin); o += P(ell(r, q.x + q.w / 2, q.y + q.h / 2, q.w / 2 + 12, q.h / 2 + 9, 1.12), { c: 'late', col: 'var(--pen)', w: 2, dl: dl, du: du }); }
+    var rg = d.createRange(); rg.selectNodeContents(statusEl); var tr_ = rg.getBoundingClientRect(), sb = offs(statusEl, pwin), tx = Math.min(tr_.width, sb.w);
+    o += P(line(r, sb.x, sb.y + sb.h + 2, sb.x + tx, sb.y + sb.h + 1, 1.2), { c: 'late', col: 'var(--pen)', w: 1.8, dl: quiet ? 0 : .5, du: quiet ? 1 : 600 });
+    o += P(line(r, sb.x + 8, sb.y + sb.h + 6, sb.x + tx * .72, sb.y + sb.h + 5, 1), { c: 'late', col: 'var(--pen)', w: 1.2, so: .7, dl: quiet ? 0 : .8, du: quiet ? 1 : 450 });
+    setSvg(pwLate, W, H, o);
   }
 
   /* ---------- agent fills a table ---------- */
   var pauseLbl = $('#ag-pause span'), nEl = $('#ag-n'), pauseBtn = $('#ag-pause'), statusEl = $('#ag-status');
   var ROWS = 5, timers = [], paused = false, runId = 0;
-  var SQ = (function () { var q = rng(3), a = []; for (var i = 0; i < 3; i++) a.push(squig(q, 1, 5, 98, 2.2)); return a; })();
-  function boxPath(seed) { var q = rng(seed); return rect(q, 2, 3, 96, 24, 1, 2).replace(/(\d+\.?\d*)/g, function (m) { return m; }); }
-  function box(seed, w) { return '<svg class="bx" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="' + boxPath(seed) + '" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'; }
-  var ICON = ['i-check', 'i-check', 'i-clock', 'i-check', 'i-minus'], TONE = ['g', 'g', 'a', 'g', 'n'];
-  function tag(k, txt) { return '<span class="tg tg-' + TONE[k - 1] + '">' + box(40 + k, 1) + '<svg class="i" width="16" height="16" aria-hidden="true"><use href="#' + ICON[k - 1] + '"/></svg>' + txt + '</span>'; }
-  function sq(w, v) { return '<svg class="sq w' + w + '" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="' + SQ[v % 3] + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'; }
-  function evHtml(k) { return '<span class="ev row-in">' + box(60 + k, 1) + t('ag.ev') + ', 2026-11-20</span>'; }
+  var ICON = ['i-check', 'i-check', 'i-clock', 'i-check', 'i-x'], TONE = ['observed', 'observed', 'ambig', 'observed', 'none'];
+  function tag(k, txt) { return '<span class="tag tag-' + TONE[k - 1] + ' tag-d"><svg class="icon" aria-hidden="true" focusable="false"><use href="#' + ICON[k - 1] + '"/></svg>' + txt + '</span>'; }
+  function sk(w) { return '<span class="skel w' + w + '"></span>'; }
+  function evHtml(k) { return '<span class="row-in"><span class="cite">[' + k + ']</span> <span class="ev">' + t('ag.ev') + '</span></span>'; }
   function rowHtml(i, state) {
     var k = i + 1;
-    var prod = '<td>' + (state === 'skel' ? sq(3, i) : '<span data-ag="r' + k + '">' + t('ag.r' + k) + '</span>') + '</td>';
-    var status = '<td>' + (state === 'skel' ? sq(2, i + 1) : tag(k, t('ag.s' + k))) + '</td>';
-    var ev = '<td>' + (state === 'skel' ? sq(1, i + 2) : evHtml(k)) + '</td>';
+    var prod = '<td>' + (state === 'skel' ? sk(3) : '<span data-ag="r' + k + '">' + t('ag.r' + k) + '</span>') + '</td>';
+    var status = '<td>' + (state === 'skel' ? sk(2) : tag(k, t('ag.s' + k))) + '</td>';
+    var ev = '<td>' + (state === 'skel' ? sk(1) : evHtml(k)) + '</td>';
     return prod + status + ev;
   }
   function buildAgentRows() {
@@ -513,11 +555,11 @@
     pwin.classList.remove('run', 'paused'); pwin.classList.add('finished');
     statusEl.textContent = t('ag.done'); statusEl.dataset.i18n = 'ag.done';
     pauseBtn.disabled = true; nEl.textContent = String(ROWS);
-    buildWindow(true);
+    buildWindow(true, true); lateMarks(reduced());
   }
   function playAgent(force) {
     runId++; var id = runId; clearTimers(); paused = false;
-    pwin.classList.remove('paused', 'finished'); pauseBtn.disabled = false;
+    pwin.classList.remove('paused', 'finished'); pauseBtn.disabled = false; if (pwLate) pwLate.innerHTML = '';
     pauseBtn.setAttribute('aria-pressed', 'false'); pauseLbl.textContent = t('ag.pause'); pauseLbl.dataset.i18n = 'ag.pause';
     statusEl.textContent = t('ag.working'); statusEl.dataset.i18n = 'ag.working';
     if (reduced()) { buildAgentRows(); finish(); buildWindow(true); return; }
@@ -535,9 +577,9 @@
     tr.children[0].innerHTML = '<span data-ag="r' + (ri + 1) + '">' + t('ag.r' + (ri + 1)) + '</span>';
     tr.children[0].classList.add('row-in');
     tr.children[1].innerHTML = '<span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span><span class="sr">' + full + '</span>';
-    tr.children[2].innerHTML = sq(1, ri + 2);
-    var typed = $('.typed', tr), caret = $('.caret', tr), tbl = $('.ag-table'), i = 0;
-    var follow = function (fast) { penTo(tbl.offsetLeft + caret.offsetLeft - 4, tbl.offsetTop + caret.offsetTop - 22, fast); };
+    tr.children[2].innerHTML = sk(1);
+    var typed = $('.typed', tr), caret = $('.caret', tr), i = 0;
+    var follow = function (fast) { var q = offs(caret, tw); penTo(q.x - 4, q.y - 22, fast); };
     follow(false);
     (function nextChar() {
       if (id !== runId) return;
@@ -565,7 +607,7 @@
     $$('main h2').forEach(function (h) {
       if (h.closest('.hero')) return;
       var s = d.createElementNS(NS, 'svg'); s.setAttribute('class', 'h-ul'); s.setAttribute('viewBox', '0 0 260 14'); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = P(line(q, 2, 7, 258, 6, 1.6), { col: 'var(--pen-amber)', w: 2, dl: .1, du: 700 }) + P(line(q, 14, 11, 214, 10, 1.4), { col: 'var(--pen-amber)', w: 1.4, so: .7, dl: .55, du: 500 });
+      s.innerHTML = P(line(q, 2, 7, 258, 6, 1.6), { col: 'var(--pen)', w: 2, dl: .1, du: 700 }) + P(line(q, 14, 11, 214, 10, 1.4), { col: 'var(--pen)', w: 1.4, so: .7, dl: .55, du: 500 });
       h.insertAdjacentElement('afterend', s); if (seen) seen.observe(s); else s.classList.add('is-seen');
     });
     var ev = $('.evidence');
@@ -577,6 +619,35 @@
   function openUnsigned() { var u = $('#unsigned'); if (u) u.open = true; }
   $$('a[href="#unsigned"]').forEach(function (a) { a.addEventListener('click', openUnsigned); });
   if (location.hash === '#unsigned') openUnsigned();
+
+  /* =====================================================================
+     5. A screenshot of the built app, with pen annotations over it
+     Rectangles are CSS pixels inside the screenshot, measured in the built app (fixture pack, launch target 1 Jul 2018).
+     ===================================================================== */
+  var shot = $('#shot'), shotImg = $('#shot-img'), shotSvg = $('#shot-svg'), mqNarrow = window.matchMedia('(max-width: 640px)'), shotKey = '', shotW = 0, shotReady = false;
+  var SHOT = {
+    d: { size: [1280, 780], en: { pill: [497.3, 399.2, 181.4, 28], gap: [554, 625.3, 341, 22] }, th: { pill: [496.4, 440.7, 183.2, 30], gap: [554, 676.5, 341, 22] } },
+    m: { size: [390, 1100], en: { pill: [33, 539.7, 181.4, 28], gap: [177, 850, 180, 22] }, th: { pill: [33, 656.8, 183.2, 30], gap: [177, 968.3, 180, 22] } }
+  };
+  function buildShot() {
+    if (!shotSvg) return;
+    var bk = mqNarrow.matches ? 'm' : 'd', S = SHOT[bk], R = S[lang], r = rng(bk === 'm' ? 5 : 8), o = '', W = S.size[0], H = S.size[1];
+    var k = W / (shot.clientWidth || W), pl = R.pill, gp = R.gap;
+    o += P(ell(r, pl[0] + pl[2] / 2, pl[1] + pl[3] / 2, pl[2] / 2 + 16, pl[3] / 2 + 10, 1.12), { col: 'var(--pen)', w: 2.2 * k, dl: .2, du: 900 });
+    o += P(rect(r, gp[0] - 6, gp[1] - 6, gp[2] + 12, gp[3] + 12, 1.2 * k, 5), { col: 'var(--pen)', w: 2.2 * k, dl: 1.1, du: 1000 });
+    setSvg(shotSvg, W, H, o);
+    if (shot.classList.contains('is-play')) shot.classList.add('nodraw');
+  }
+  function shotRefresh() {
+    if (!shotImg) return;
+    var bk = mqNarrow.matches ? 'm' : 'd', file = 'shots/app-' + (bk === 'm' ? 'mobile' : 'desktop') + '-' + lang + '-' + theme() + '.webp';
+    if (shotImg.dataset.file !== file) { shotImg.dataset.file = file; shotImg.width = bk === 'm' ? 585 : 1920; shotImg.height = bk === 'm' ? 1650 : 1170; shotImg.src = file; }
+    if (shotReady && shotKey !== bk + lang) { shotKey = bk + lang; buildShot(); }
+  }
+  if (shot && 'ResizeObserver' in window) new ResizeObserver(function () { if (!shotReady) return; var w = shot.clientWidth; if (Math.abs(w - shotW) < 2) return; shotW = w; buildShot(); }).observe(shot);
+  if (shot && 'IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { shotReady = true; shotRefresh(); o.disconnect(); } }, { rootMargin: '1200px 0px' }).observe(shot);
+  else shotReady = true;
+  if (mqNarrow.addEventListener) mqNarrow.addEventListener('change', shotRefresh);
 
   /* ---------- replay buttons, language buttons and init ---------- */
   $$('[data-replay]').forEach(function (b) {
@@ -594,9 +665,10 @@
   if (want === 'th' && d.fonts && d.fonts.load) {
     var revealed = false, reveal = function () { if (!revealed) { revealed = true; root.classList.remove('th-pending'); buildCatch(true); buildWindow(true); } };
     setTimeout(reveal, 1500);
-    Promise.all([d.fonts.load('600 1em "Noto Serif Thai"', 'ก'), d.fonts.load('400 1em Sarabun', 'ก'), d.fonts.load('600 1em Sarabun', 'ก'), d.fonts.load('600 1em Sarabun', 'A')]).then(reveal, reveal);
+    Promise.all([d.fonts.load('700 1em "Noto Sans Thai"', 'ก'), d.fonts.load('400 1em "Noto Sans Thai"', 'ก'), d.fonts.load('700 1em "Source Sans 3"', 'A'), d.fonts.load('400 1em "Source Sans 3"', 'A')]).then(reveal, reveal);
   } else root.classList.remove('th-pending');
 
+  readPal(); themeChanged();
   buildInstrument();
   /* the two lower drawings are built when they come within one screen of the viewport, which keeps the first load light */
   if ('IntersectionObserver' in window && !reduced()) {
@@ -609,7 +681,7 @@
     if (io) io.observe(el); else playOnce(el);
   });
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { buildCatch(true); buildWindow(true); });
-  requestAnimationFrame(function () { requestAnimationFrame(function () { readStageTop(); fieldGeom(); updateBudget(true); camera(); }); });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { readStageTop(); if (F.vis) fieldGeom(); updateBudget(true); camera(); }); });
   if (reduced()) { built.cc = built.pw = true; $$('[data-play]').forEach(playOnce); buildAgentRows(); finish(); buildCatch(true); buildWindow(true); }
   window.__mw = { ready: true, F: F, draw: drawField };
 })();

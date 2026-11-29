@@ -1,182 +1,168 @@
-[
- {
-  "vw": 1440,
-  "docScroll": 1440,
-  "items": [],
-  "width": 1440,
-  "lang": "en",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 1440,
-  "docScroll": 1440,
-  "items": [],
-  "width": 1440,
-  "lang": "en",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 1440,
-  "docScroll": 1440,
-  "items": [],
-  "width": 1440,
-  "lang": "th",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 1440,
-  "docScroll": 1440,
-  "items": [],
-  "width": 1440,
-  "lang": "th",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 1280,
-  "docScroll": 1280,
-  "items": [],
-  "width": 1280,
-  "lang": "en",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 1280,
-  "docScroll": 1280,
-  "items": [],
-  "width": 1280,
-  "lang": "en",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 1280,
-  "docScroll": 1280,
-  "items": [],
-  "width": 1280,
-  "lang": "th",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 1280,
-  "docScroll": 1280,
-  "items": [],
-  "width": 1280,
-  "lang": "th",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 768,
-  "docScroll": 768,
-  "items": [],
-  "width": 768,
-  "lang": "en",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 768,
-  "docScroll": 768,
-  "items": [],
-  "width": 768,
-  "lang": "en",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 768,
-  "docScroll": 768,
-  "items": [],
-  "width": 768,
-  "lang": "th",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 768,
-  "docScroll": 768,
-  "items": [],
-  "width": 768,
-  "lang": "th",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 390,
-  "docScroll": 390,
-  "items": [],
-  "width": 390,
-  "lang": "en",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 390,
-  "docScroll": 390,
-  "items": [],
-  "width": 390,
-  "lang": "en",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 390,
-  "docScroll": 390,
-  "items": [],
-  "width": 390,
-  "lang": "th",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 390,
-  "docScroll": 390,
-  "items": [],
-  "width": 390,
-  "lang": "th",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 360,
-  "docScroll": 360,
-  "items": [],
-  "width": 360,
-  "lang": "en",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 360,
-  "docScroll": 360,
-  "items": [],
-  "width": 360,
-  "lang": "en",
-  "reduced": true,
-  "violations": 0
- },
- {
-  "vw": 360,
-  "docScroll": 360,
-  "items": [],
-  "width": 360,
-  "lang": "th",
-  "reduced": false,
-  "violations": 0
- },
- {
-  "vw": 360,
-  "docScroll": 360,
-  "items": [],
-  "width": 360,
-  "lang": "th",
-  "reduced": true,
-  "violations": 0
- }
-]
+{
+ "tool": "Playwright Chromium, bounding boxes of all rendered text, every scroll state",
+ "runs": [
+  {
+   "width": 1440,
+   "lang": "en",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "lang": "en",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "lang": "th",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "lang": "th",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "lang": "en",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "lang": "en",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "lang": "th",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "lang": "th",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "lang": "en",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "lang": "en",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "lang": "th",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "lang": "th",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "lang": "en",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "lang": "en",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "lang": "th",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "lang": "th",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "lang": "en",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "lang": "en",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "lang": "th",
+   "motion": "no-preference",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "lang": "th",
+   "motion": "reduce",
+   "violations": 0,
+   "detail": [],
+   "consoleErrors": []
+  }
+ ],
+ "total": 20,
+ "totalViolations": 0,
+ "page": "docs/design/landing/index.html (revision 4)"
+}

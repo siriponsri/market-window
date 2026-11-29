@@ -273,3 +273,105 @@ New in [landing/shots/](landing/shots/): 1440 and 390 hero and full-page shots, 
 - The impeccable reviewer subagents (finish and motion) were not spawned; the review was by the detector, captured frames, filmstrip and the measurements above.
 - HyperFrames: a sketch-style 90 second demo clip is not rendered.
 - Next: planner review of the full page against the owner's "stand out" feedback; decide whether to reconcile the landing tokens with DESIGN.md or record the divergence; optional Thai native review.
+
+
+## 12. Revision 4: alignment with the app (MW-LANDING4, owner decision D51, 29 Nov 2026)
+
+Owner request: make the landing page fit the app UI. Planner decision: yes, align them, so the landing reads as the same product. Mode stays Persuade, but the page now borrows the app's tokens, type, components and wording, and shows the real app in two moments. The sketch layer (pen drawings, stroke-by-stroke reveal), the minimal layout, every registered value, the "Sample data" labels, the disclaimer, the unsigned-installer note, EN and ไทย, full reduced-motion support and the budgets are kept. Evidence labels as in section 11: **verified** (measured here), **inference**, **hypothesis**. Nothing was tested with users.
+
+### 12.1 What changed
+
+| Aspect | Revision 3 | Revision 4 |
+|---|---|---|
+| Ground | Dark navy "drafting paper" with a grain tile, radial gradients and landing-only navies | The app's page tone (#f3f5f8) in the light theme and the DESIGN.md dark tokens in the dark theme. It follows `prefers-color-scheme` until the person uses the sun and moon toggle (stored as `mw-theme`, the app's key). No grain and no gradient fills. One faint ruled sheet (hairline colour) stays behind the hero drawing |
+| Colour | About 20 landing-only hex values (sky blue, mint, a second amber, ink and paper greys) | The DESIGN.md tokens under the app's own variable names (`--head`, `--ink`, `--muted`, `--line`, `--page`, `--surface`, `--bar`, `--amber`, `--amber-line`, `--green` and the rest). The only hex values outside the DESIGN.md frontmatter are two the app itself uses: #7e94b6 (top bar segmented-control border) and #a9ccf6 (dark primary hover) |
+| Pen colours | Pale ink, sky, amber, mint on navy | Ink is the heading navy (dark theme: the dark heading), evidence is the data navy, the uncovered gap is Gap Amber outline with Gap Amber Line hatching on the Gap Amber tint (the app's hatched span), found items are Observed Green. Amber no longer decorates: the section underlines are navy ink (The One Warning Rule) |
+| Type | Source Serif 4 and Noto Serif Thai for headings and figures, Sarabun for body | Source Sans 3 and Noto Sans Thai everywhere, the same two woff2 files as the app. Thai root size 17 px, as the app |
+| Header | Custom brand, two links and an underlined EN or ไทย | The app's top bar: navy, the app's logo mark and wordmark, the same segmented sun and moon and EN and ไทย controls |
+| Buttons and chips | 52 px buttons with 8 px radius, text links, bare "Sample data" text | The app's `.btn` (36 px, 3 px radius, 700), `.btn-2` with the control-border ring for secondary actions and Replay and Pause (`.btn-sm`), the `.chip` for "Sample data", the same focus ring (2 px Reference Blue, 2 px offset; white on the navy bar) |
+| Status words | Coloured text with an icon | The app's tags with icon and word: Pass (Observed Green), Failed (Alert Red), Pending (neutral), Formulation differs (amber, flag icon), For counsel (outlined), Registered, Application pending, No record found |
+| Launch-window card wording | "Evidence ends", "Target launch", "Gap" | The app's words: "Last supported US forecast date", "Team launch target", the amber dashed pill "with no forecast", the app's footnote "Nothing is forecast for the hatched period. Thai demand is unknown.", dates in the app's format (15 Mar 2029, Thai Buddhist year 15 มี.ค. 2572) |
+| Module names | Not shown | The app's nine names in its three groups (Overview; Market, Product Scout, Competitor, Scientific, Regulatory; Patent, FTO Workspace, Decision Studio), EN and Thai as in `app/src/lib/i18n.ts` |
+| Disclaimer | A serif sentence in the footer | The app's bottom bar (bold sentence left, small note right). It is not sticky here, see 12.6. Thai uses the app's Thai sentence |
+| Real UI | None (drawn wireframe window) | Two moments, see 12.3 |
+
+**Serif decision (recorded as asked): dropped.** D48 allowed a serif display face for the large headlines. With the app's humanist sans at weight 700 the hero and section headlines hold their own, the figures match the app's Figure style, and a serif face read as a second product beside the Source Sans app UI in the screenshots. It also removes three font families (about 97 KB of woff2) and the Thai serif fallback risk; the two app files total 56 KB. This is a design judgment, not a measured result. If the owner wants the serif back, only the `h1` and `h2` font stack changes.
+
+### 12.2 Technique
+
+- Tokens and components are copied into `landing.css` (names and values as in `app/src/app.css` and the prototypes' `mw.css`); nothing imports app code. Theme: `:root` light tokens, the dark block under `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`, and `:root[data-theme="dark"]`.
+- The pens read tokens: SVG strokes use `currentColor` set to CSS variables, so the theme toggle recolours the drawings with no redraw. The Canvas field (651 marks) reads the tokens once into an RGB table (`readPal`) and redraws on a theme change.
+- The sketch engine is unchanged (about 16.9 KB gzip JavaScript in all, budget 150 KB).
+- The agent shimmer, pulse and caret animations now run only while the window is on screen (see 12.4).
+
+### 12.3 Real app UI in two moments
+
+1. **Agent moment: the app window, rendered with the app's own styles.** The page renders the window as the app would draw it: the navy top bar with the logo, the nine-name module rail with Competitor current, the page title, the "Sample data" chip, the **agent strip** (agent status, count, Pause), a panel with the table, tags with icon and word, `[n]` evidence cites, shimmer skeleton rows, a typing caret, and the dashed outline that marks an agent draft. This follows the "Agent strip and live table" and review-table rules in DESIGN.md and the `portfolio-scout` and `fto-review` prototypes. It cannot be a screenshot because the built app has no agent table yet (FTO Workspace and the agent screens open the "not built" page). Pen annotations are drawn over it: a second hand-drawn frame laid off the window, the agent strip boxed by hand, and, once the draft is complete, a ring round the pending application and a double underline under "Draft complete. Not yet verified." (Pen ink is navy, not amber: amber means a gap and nothing else.)
+2. **Launch-window moment: real headless screenshots of the built web app.** The built app in `app/dist` (built after the latest source change; fixture pack of 5 fictional drugs) was served read-only from a throwaway static server and captured with Chromium (1280 by 780 at 1.5x, and 390 by 1100 at 1.5x for phones), for EN and Thai and the light and dark themes: 8 WebP images, 64 to 104 KB each. The dossier "FICTIONAL SAMPLE 1" with a launch target of 1 Jul 2018 against a last supported date of 1 Jan 2016 shows the same "30 months with no forecast" as the hero card. The page swaps the image with the theme, the language and the screen width. A pen ring is drawn round the amber pill and a hand-drawn box round the hatched span. The rectangles came from the app's DOM (bounding boxes of the pill and the track) for each language and width. `stage-pack` was not run because `app/dist` already held the fixture pack; no app file was changed.
+
+The hero card stays a sketch of the same card (the launch-window language: evidence span, uncovered gap, target), so the page shows the product's central idea first as an annotation and then as the real screen.
+
+### 12.4 Evidence
+
+External references, not measured on Market Window users (DOIs checked against Crossref on 29 Nov 2026):
+
+| Source | Supports | Status |
+|---|---|---|
+| Nielsen (1994), [Enhancing the explanatory power of usability heuristics, CHI '94](https://doi.org/10.1145/191666.191729) | Heuristic "consistency and standards": the same words and the same look for the same thing across surfaces. Supports using the app's own wording, tags and tokens on the landing | External reference |
+| Lindgaard, Fernandes, Dudek, Brown (2006), [Attention web designers: you have 50 milliseconds to make a good first impression!, Behaviour and Information Technology](https://doi.org/10.1080/01449290500330448) | Visual appeal is judged in the first fractions of a second and is stable. Supports making the very first look the same as the product's look, so a visitor's first impression matches what they will open | External reference |
+| Wood et al. (2012) and Boukhelifa et al. (2012), section 11.3 | Sketchy rendering and sketchiness as a variable for uncertainty. Still the reason registered values stay in clean type and the gap carries the hatching | External reference |
+
+Named comparators: t3.codes and traycer.ai (large product-in-motion pattern, section 1; observed by name earlier, not re-observed in this revision). Neither was tested head to head. Whether alignment with the app raises trust or conversion is a hypothesis; the only test would be the unapproved user study.
+
+### 12.5 Measurements (headless Chromium 159 on a shared Windows laptop, local static server without compression, single sessions; "before" is the revision 3 record in 11.4, because the revision 3 page was overwritten and could not be re-measured)
+
+**A performance regression was found and fixed during this revision.** The first Lighthouse runs of the aligned page gave mobile performance 61 to 97 (TBT up to 3.8 s). A CPU-throttled profile showed the cause: on a 412 px phone the pinned review canvas sits 912 px down, inside the 120 px look-ahead margin of its visibility observer, so its 651-mark canvas redrew every frame from load. It now starts only when its stage is actually on screen, its geometry and backing store are sized at that point, and the screenshot overlay is built when the figure is within one screen. In a 4x CPU-throttled load the summed long-task time over 5.5 s went from 2.6 and 2.9 s to 0.07 and 0.3 s. The shimmer, pulse and caret animations were also limited to while the agent window is on screen. The failed runs are kept in this record (before the fix, mobile EN scored 81, 97, 70, 61, 69, 67 and 72, and mobile TH 89, 71, 68, 67 and 63; the machine was also busy with a virus scan and a cloud-sync client, so load was not the only factor, but the profile points at the canvas).
+
+| Measure | Target | Rev 3 | Rev 4 mobile EN (3 runs) | Rev 4 mobile TH (2 runs) | Rev 4 desktop EN, TH |
+|---|---|---|---|---|---|
+| Performance (Lighthouse 12.8.2, simulated Slow 4G and 4x CPU for mobile) | 90 or more | EN 98, 99, 98; TH 97, 97; desktop 100, 100 | 99, 99, 99 | 94, 98 | 100, 100 |
+| Accessibility | 100 | 100 | 100, 100, 100 | 100, 100 | 100, 100 |
+| Best practices | | not recorded | 100, 100, 100 | 100, 100 | 100, 100 |
+| CLS | under 0.05 | 0.0004, 0.006, 0.0004 (EN); 0, 0 (TH) | 0.0228, 0.0001, 0.0001 | 0, 0 | 0, 0 |
+| TBT | | 100, 0, 70 ms (EN); 120, 100 (TH) | 16, 88, 80 ms | 219, 89 ms | 0, 0 ms |
+| LCP | | 2.1 to 2.2 s (EN), 2.4 s (TH) | 1.89, 1.90, 1.89 s | 2.34, 2.19 s | 0.51 s, 0.61 s |
+| First-load transfer | | 142 KiB (EN), 184 KiB (TH) | 154 KiB | 154 KiB | 154 KiB |
+
+The one CLS of 0.0228 (also seen in several earlier runs) appears when the first paint arrives before the Source Sans file and the headline re-wraps. It is under the budget; a metric-matched fallback font would remove it.
+
+Weight: JavaScript 53.9 KB raw, 16.9 KB gzip (revision 3: 14.5 KB; budget 150 KB); CSS 29.5 KB raw, 7.9 KB gzip; HTML 18.0 KB raw, 5.4 KB gzip; fonts 56 KB (revision 3: 104 KB). Lazy screenshot images are not part of the first load (64 to 104 KB each when requested).
+
+Words (page text with `innerText`, disclosures opened, same method as 11.4):
+
+| Measure | Rev 3 | Rev 4 |
+|---|---|---|
+| English, all text (opened) | 399 | 432 (+33) |
+| English, visible without opening anything | 312 | 349 (+37) |
+| Thai, all text (segmenter) | 499 | 554 (+55) |
+| Thai, visible | 402 | 457 (+55) |
+
+The page is not as spare as revision 3 in word count: about 12 English words are the nine module names in the app window rail (hidden from screen readers), the window title and the logo bar; about 10 are the app's longer launch-window labels and footnote (for example "Last supported US forecast date" replaced "Evidence ends"); the rest are the app's tag words. Nothing was added to the hero headline, supporting line or section headings. A cut would be possible at the cost of the app-matching wording; this is an open choice for the planner.
+
+Overflow and layout (bounding boxes of all rendered text, checked against the viewport and against every clipping container, EN and TH, motion allowed and reduced, every scroll state and the agent run, after the last edit): 20 runs at 1440, 1280, 768, 390 and 360 wide, 0 violations and 0 console errors (an identical sweep on the build before the last small edits and the performance fix also gave 0 in 20). Report: [checks/overflow-report.json](landing/checks/overflow-report.json).
+
+Token diff against DESIGN.md (impeccable detect on `index.html` and `landing.css`):
+
+| Rule | Rev 3 advisories | Rev 4 advisories |
+|---|---|---|
+| Undocumented colour | 25 | 2 (#7e94b6 and a black shadow tint; both are the app's own values) |
+| Off-ramp font size | 18 | 8 (the display sizes of the hero, section headlines, hero figures and the registered numbers, plus the 17 px Thai root size that DESIGN.md prescribes) |
+| Undocumented font family | 3 | 0 |
+| Radius outside the scale | 7 | 0 |
+| Grid and stripe backgrounds | 3 | 3 (the ruled hero sheet, the ruled source page, the 14 px legend swatch hatch; deliberate drawing surfaces) |
+| Total | 53 | 13 |
+
+### 12.6 Assets, limits and next actions
+
+Assets in [landing/shots/](landing/shots/): 1440 and 390 hero and full-page shots for EN and TH in light and dark (`landing-{en,th}-{1440,390}-{hero,full}-{light,dark}.webp`, all under 600 KB; full-page shots use reduced motion so every finished drawing shows), the 8 app screenshots the page uses (`app-{desktop,mobile}-{en,th}-{light,dark}.webp`), and `landing-en-1440-full-rev3.webp` for comparison. The revision 3 motion video and review filmstrip showed the previous look and were removed (section 11.5 describes them as they were); the 90 second HyperFrames clip is still not rendered.
+
+- The bottom disclaimer bar is not sticky, unlike the app's, because a persistent bar would cover the pinned review scene. It carries the app's sentence and styling. Making it sticky needs the scene height reduced by the bar height.
+- Hypotheses, not results: that alignment raises trust, comprehension or conversion; that the sketch layer still reads as formal on the light ground (the annotations are now navy on paper, close to the app's own ink).
+- Headless software rendering only; no real laptop or phone, no screen reader pass, no native Thai review (the Thai uses the app's own strings where they exist), Windows only, single Lighthouse sessions with a visible spread on a busy machine.
+- The app screenshots are of the fixture pack ("Fictional replay data" chip). They must be retaken when the app's overview changes, or replaced by real Track A screens when the owner approves showing them.
+- The impeccable reviewer subagents were not spawned (this task ran as a delegated sub-agent); review was by detector, captured frames, profiles and the measurements above.
+- Next: planner reviews the full page in both themes against the owner's request; decide the word-count trade-off and the sticky bar; optional native Thai review; optional metric-matched fallback font for the one CLS spike.
