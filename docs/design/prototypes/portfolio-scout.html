@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Market Window: portfolio scout" data-th="Market Window: คัดเลือกพอร์ตโฟลิโอ">Market Window: portfolio scout</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="mw.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="10" fill="#0b2545"/><path d="M24 14H58L72 28V82H24Z" fill="#fff"/><path d="M58 14V28H72Z" fill="#c9d6ea"/><rect x="45" y="25" width="14" height="47" fill="#0b5cad" opacity=".16"/><path d="M32 72H64" stroke="#0b2545" stroke-width="2" stroke-linecap="round" opacity=".35"/><polyline points="32,64 40,58 50,46 58,51 64,40" fill="none" stroke="#0b2545" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-draft" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-counsel" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 21h16"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M4 21h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14"/><path d="M16 5v14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="wordmark" href="dossier-overview.html"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Market Window</span></a>
+  <nav class="topnav" aria-label="Main"><a href="portfolio-scout.html" aria-current="page"><span lang="en">Scout</span><span lang="th">คัดเลือกยา</span></a><a href="dossier-overview.html"><span lang="en">Dossier</span><span lang="th">แฟ้มข้อมูลยา</span></a><a href="fto-review.html"><span lang="en">FTO review</span><span lang="th">ตรวจ FTO</span></a><a href="#"><span lang="en">Sources</span><span lang="th">แหล่งข้อมูล</span></a></nav>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" class="themebtn" data-theme-set="light" aria-pressed="true" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" class="themebtn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+    </div>
+  </div>
+</header>
+<div class="shell solo">
+
+<main class="main" id="main">
+
+<div class="pagehead" style="margin-top:0">
+  <div><h1><span lang="en">Scout: portfolio</span><span lang="th">คัดเลือกยา: พอร์ตโฟลิโอ</span></h1>
+  <p class="small" style="margin-top:6px;max-width:70ch"><span lang="en">Rows keep your import order. Window rank comes from the registered model. Team priority is your own preference, not a forecast.</span><span lang="th">แถวคงลำดับตามที่นำเข้า อันดับช่วงเวลามาจากแบบจำลองที่ลงทะเบียนไว้ ลำดับความสำคัญของทีมเป็นความชอบของคุณเอง ไม่ใช่การพยากรณ์</span></p></div>
+  <div class="actions"><button type="button" class="btn btn-2"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span lang="en">Import portfolio</span><span lang="th">นำเข้าพอร์ตโฟลิโอ</span></button><button type="button" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span lang="en">Export</span><span lang="th">ส่งออก</span></button></div>
+</div>
+<div class="chips"><span class="chip"><span lang="en">Sample data, fictional portfolio</span><span lang="th">ข้อมูลตัวอย่าง พอร์ตโฟลิโอสมมติ</span></span></div>
+
+<div class="grid-2" style="grid-template-columns:minmax(0,1fr) 340px">
+ <section aria-labelledby="t-h">
+  <div class="agent" role="status"><span class="dot" aria-hidden="true"></span>
+    <div class="grow"><b><span lang="en">Matching agent</span><span lang="th">เอเจนต์จับคู่</span></b> <span lang="en">is filling this table, row 9 of 12.</span><span lang="th">กำลังเติมตารางนี้ แถวที่ 9 จาก 12</span> <span lang="en">Every row stays a draft until you confirm it.</span><span lang="th">ทุกแถวเป็นฉบับร่างจนกว่าคุณจะยืนยัน</span></div>
+    <button type="button" class="btn btn-2 btn-sm" id="pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span lang="en">Pause</span><span lang="th">หยุดชั่วคราว</span></button></div>
+  <div class="panel">
+    <div class="panel-head"><h2 id="t-h">portfolio-sample.csv</h2><span class="panel-meta"><span lang="en">12 rows, 8 matched</span><span lang="th">12 แถว จับคู่แล้ว 8</span></span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="c-num">#</th><th><span lang="en">As imported</span><span lang="th">ตามที่นำเข้า</span></th><th><span lang="en">Matched ingredient</span><span lang="th">สารออกฤทธิ์ที่จับคู่</span></th><th class="c-num"><span lang="en">Window rank, 24 months</span><span lang="th">อันดับช่วงเวลา 24 เดือน</span></th><th class="c-num"><span lang="en">Team priority</span><span lang="th">ลำดับของทีม</span></th><th><span lang="en">Status</span><span lang="th">สถานะ</span></th></tr></thead>
+      <tbody><tr><td class="c-num">1</td><td>Daravexin 400 mg tab</td><td>Daravexin</td><td class="c-num"><span class="who2 inl"><span lang="en">Inside budget</span><span lang="th">อยู่ในงบตรวจ</span></span><span class="num">27</span></td><td class="c-num">78</td><td><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Matched</span><span lang="th">จับคู่แล้ว</span></span></td></tr><tr><td class="c-num">2</td><td>Zentrolax (brand)</td><td><span lang="en">Two ingredients possible</span><span lang="th">อาจเป็นได้สองสารออกฤทธิ์</span></td><td class="c-num">–</td><td class="c-num">–</td><td><span class="tag tag-ambig"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg><span lang="en">Choose one</span><span lang="th">เลือกหนึ่งรายการ</span></span></td></tr><tr><td class="c-num">3</td><td>Pemirova 10 mg</td><td>Pemirova</td><td class="c-num"><span class="who2 inl"><span lang="en">Inside budget</span><span lang="th">อยู่ในงบตรวจ</span></span><span class="num">112</span></td><td class="c-num">64</td><td><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Matched</span><span lang="th">จับคู่แล้ว</span></span></td></tr><tr><td class="c-num">4</td><td>Calmisore cream</td><td><span lang="en">Not in the queue</span><span lang="th">ไม่อยู่ในคิว</span></td><td class="c-num">–</td><td class="c-num">–</td><td><span class="tag tag-none"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg><span lang="en">No match found</span><span lang="th">ไม่พบรายการที่ตรงกัน</span></span></td></tr><tr><td class="c-num">5</td><td>Orvanex XR</td><td>Orvanex</td><td class="c-num"><span class="who2 inl"><span lang="en">Inside budget</span><span lang="th">อยู่ในงบตรวจ</span></span><span class="num">8</span></td><td class="c-num">85</td><td><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Matched</span><span lang="th">จับคู่แล้ว</span></span></td></tr><tr><td class="c-num">6</td><td>Tessoril 50 mg</td><td>Tessoril</td><td class="c-num"><span class="who2 inl"><span lang="en">Outside budget</span><span lang="th">เกินงบตรวจ</span></span><span class="num">203</span></td><td class="c-num">52</td><td><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Matched</span><span lang="th">จับคู่แล้ว</span></span></td></tr><tr><td class="c-num">7</td><td>Valdiran injectable</td><td>Valdiran</td><td class="c-num"><span lang="en">Not ranked</span><span lang="th">ไม่มีอันดับ</span></td><td class="c-num">–</td><td><span class="tag tag-assume"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg><span lang="en">Outside first-approval queue</span><span lang="th">อยู่นอกคิวการอนุมัติรายแรก</span></span></td></tr><tr><td class="c-num">8</td><td>Lumifen 5 mg</td><td>Lumifen</td><td class="c-num"><span class="who2 inl"><span lang="en">Inside budget</span><span lang="th">อยู่ในงบตรวจ</span></span><span class="num">64</span></td><td class="c-num">71</td><td><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">Matched</span><span lang="th">จับคู่แล้ว</span></span></td></tr><tr><td class="c-num">9</td><td>Brevacet 250 mg</td><td><span class="caret">Brevacet</span></td><td class="c-num"><span class="skel" style="width:40px;margin-left:auto"></span></td><td class="c-num"><span class="skel" style="width:30px;margin-left:auto"></span></td><td><span class="tag tag-draft"><svg class="icon" aria-hidden="true"><use href="#i-draft"/></svg><span lang="en">Matching</span><span lang="th">กำลังจับคู่</span></span></td></tr><tr class="is-skel"><td class="c-num">10</td><td>Ostivane 20 mg</td><td><span class="skel" style="width:110px"></span></td><td class="c-num"><span class="skel" style="width:40px;margin-left:auto"></span></td><td class="c-num"><span class="skel" style="width:30px;margin-left:auto"></span></td><td><span class="skel" style="width:90px"></span></td></tr><tr class="is-skel"><td class="c-num">11</td><td>Kelmora 100 mg</td><td><span class="skel" style="width:110px"></span></td><td class="c-num"><span class="skel" style="width:40px;margin-left:auto"></span></td><td class="c-num"><span class="skel" style="width:30px;margin-left:auto"></span></td><td><span class="skel" style="width:90px"></span></td></tr><tr class="is-skel"><td class="c-num">12</td><td>Nutrasyn gel</td><td><span class="skel" style="width:110px"></span></td><td class="c-num"><span class="skel" style="width:40px;margin-left:auto"></span></td><td class="c-num"><span class="skel" style="width:30px;margin-left:auto"></span></td><td><span class="skel" style="width:90px"></span></td></tr></tbody></table></div>
+    <div class="panel-body" style="border-top:1px solid var(--line)"><p class="small"><span lang="en">Window rank from the frozen release of 27 Nov 2026</span><span lang="th">อันดับช่วงเวลามาจากรุ่นที่ล็อกไว้เมื่อ 27 พ.ย. 2569</span> <button type="button" class="cite" data-n="1" aria-label="Source 1">[1]</button> <span lang="en">Team priority combines window rank with your own weights.</span><span lang="th">ลำดับของทีมรวมอันดับช่วงเวลากับน้ำหนักที่คุณกำหนด</span></p></div>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="b-h">
+  <div class="panel-head"><h2 id="b-h"><span lang="en">Review budget</span><span lang="th">งบการตรวจ</span></h2><span class="chip chip-navy"><span lang="en">1 in 5</span><span lang="th">1 ใน 5</span></span></div>
+  <div class="panel-body">
+    <p class="small" style="margin-bottom:16px"><span lang="en">Historical benchmark: what each queue rule found when one entry in five was reviewed.</span><span lang="th">เกณฑ์ทดสอบย้อนหลัง: แต่ละวิธีจัดคิวพบอะไรเมื่อตรวจ 1 ใน 5 ของรายการ</span></p>
+    <div class="bar-group"><h3><span lang="en">Events found</span><span lang="th">เหตุการณ์ที่พบ</span></h3>
+      <div class="bars">
+        <div class="bar-row"><div class="lab"><span><span lang="en">Evidence model (M3)</span><span lang="th">แบบจำลองหลักฐาน (M3)</span></span><b>66.85%</b></div><div class="rail2"><span style="--w:66.85%"></span></div></div>
+        <div class="bar-row alt"><div class="lab"><span><span lang="en">Drug age only (B1)</span><span lang="th">อายุยาอย่างเดียว (B1)</span></span><b>46.48%</b></div><div class="rail2"><span style="--w:46.48%"></span></div></div>
+      </div></div>
+    <div class="bar-group"><h3><span lang="en">Reviewed entries that had an event</span><span lang="th">รายการที่ตรวจแล้วมีเหตุการณ์</span></h3>
+      <div class="bars">
+        <div class="bar-row"><div class="lab"><span><span lang="en">Evidence model (M3)</span><span lang="th">แบบจำลองหลักฐาน (M3)</span></span><b>26.62%</b></div><div class="rail2"><span style="--w:26.62%"></span></div></div>
+        <div class="bar-row alt"><div class="lab"><span><span lang="en">Drug age only (B1)</span><span lang="th">อายุยาอย่างเดียว (B1)</span></span><b>18.51%</b></div><div class="rail2"><span style="--w:18.51%"></span></div></div>
+      </div></div>
+    <div class="bar-group"><p><b>+20.37 pp</b> <span lang="en">more events found than the age baseline (95% CI +14.37 to +26.16). Registered test H1 passed.</span><span lang="th">พบเหตุการณ์มากกว่าเกณฑ์อายุยา (ช่วงความเชื่อมั่น 95% +14.37 ถึง +26.16) การทดสอบที่ลงทะเบียน H1 ผ่าน</span></p>
+      <p class="small" style="margin-top:8px"><span lang="en">A cohort result on historical data. It is not the chance for any single drug.</span><span lang="th">เป็นผลระดับกลุ่มบนข้อมูลย้อนหลัง ไม่ใช่โอกาสของยารายใดรายหนึ่ง</span></p></div>
+  </div>
+ </section>
+</div>
+
+</main>
+</div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dr-h">
+  <header><h2 id="dr-h"><span lang="en">Source</span><span lang="th">แหล่งข้อมูล</span> [<span data-cite-n>1</span>]</h2>
+    <button type="button" class="btn btn-2 btn-sm close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span lang="en">Close</span><span lang="th">ปิด</span></button></header>
+  <div class="body"><dl>
+    <dt><span lang="en">Title</span><span lang="th">ชื่อ</span></dt><dd>FDA Orange Book data files, edition 10 Jul 2026 (sample record)</dd>
+    <dt><span lang="en">Issuer</span><span lang="th">ผู้เผยแพร่</span></dt><dd>US Food and Drug Administration</dd>
+    <dt><span lang="en">Retrieved</span><span lang="th">ดึงเมื่อ</span></dt><dd><span lang="en">27 Nov 2026</span><span lang="th">27 พ.ย. 2569</span></dd>
+    <dt><span lang="en">Locator</span><span lang="th">ตำแหน่ง</span></dt><dd>products.txt, row 18422</dd>
+    <dt>SHA-256</dt><dd class="hash">f0155a30ba…63f6c0</dd>
+    <dt><span lang="en">Rights</span><span lang="th">สิทธิ์</span></dt><dd><span lang="en">US government work, open data</span><span lang="th">งานของรัฐบาลสหรัฐฯ ข้อมูลเปิด</span></dd>
+  </dl>
+  <p class="small" style="margin-top:12px"><span lang="en">A matching hash shows the file is unchanged. A reviewer still checks that the passage supports the statement.</span><span lang="th">แฮชที่ตรงกันแสดงว่าไฟล์ไม่เปลี่ยน ผู้ตรวจยังต้องตรวจว่าข้อความสนับสนุนข้อความที่อ้าง</span></p></div>
+</aside>
+<footer class="legal">
+  <p><b><span lang="en">Decision support only. Qualified counsel determines freedom to operate.</span><span lang="th">ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)</span></b></p>
+  <p><span lang="en">Sample data, fictional drug and company. Analysis plan registered at</span><span lang="th">ข้อมูลตัวอย่าง ยาและบริษัทสมมติ แผนวิเคราะห์ลงทะเบียนที่</span> <a href="https://doi.org/10.17605/OSF.IO/P2SMD">doi:10.17605/OSF.IO/P2SMD</a></p>
+</footer>
+<script src="mw.js"></script>
+</body>
+</html>
