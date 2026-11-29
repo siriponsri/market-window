@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 19:47 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 19:49 Bangkok time.
 
 ## Decisions so far
 
@@ -46,4 +46,5 @@ Cards write files directly into this working tree without git; the planner revie
 - **MW-LANDING3 merged (ab0ccd4):** sketch-style pen-and-ink graphics; rendered HyperFrames loop removed from the page (source kept for the demo clip).
 - **Running:** MW-LANDING4 (Sonnet, UI only): align landing with the app (DESIGN.md tokens, app fonts, same components, real app screens with sketch annotations). Planner decision on owner request.
 - **To fix later:** receipts link to patent-to-pilot on GitHub; those links break when patent-to-pilot goes private. Repoint to loe-bench-readout or public copies.
-- **Next:** G3 (modules) as paired cards (Claude UI, Codex back end and tests); then G4 (AI pillars; request the OpenRouter key then).
+- **PAUSED by the owner after G2 (29 Nov, 19:49).** Planner sent a detailed report of the remaining goals G3 to G8; no new cards until the owner resumes. MW-LANDING4 was already running when the pause was requested.
+- **Next on resume:** G3 (modules) as paired cards (Claude UI, Codex back end and tests); then G4 (AI pillars; request the OpenRouter key then).
