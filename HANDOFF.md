@@ -1,11 +1,21 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 16:03 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 16:12 Bangkok time.
 
 ## Decisions so far
 
 - **D45 (29 Nov 2026).** Product moves out of patent-to-pilot into this public repository. Public bring-your-own-key use, or use through MCP or A2A. Two AI pillars: Launch Scenario Assistant and FTO Prep Agent. Full scope, goal-based rather than date-based.
 - **D46 (29 Nov 2026).** Name **Market Window**, taglines "Pharmaceutical Opportunity Intelligence" and "From market signals to confident product decisions." Accepted all UXREV-P1 ideas plus the planner's live-agent moment. Demo becomes a 90-second presentation clip with Gemini TTS, made after the product is done. The product centres on a **Digital Product Dossier** per drug instead of a chatbot. Owner proposed eight modules (Market, Product Scout, Competitor, Scientific, Regulatory, Patent, FTO Workspace, Business Decision Studio). Screens must look formal, modern and impressive. Studies first; the owner and planner draft the PRD together after the studies.
+
+- **D47 (29 Nov 2026).** Tauri v2 + TypeScript/Svelte; Rust only for shell and backend. Unsigned installers first. Landing page in the spirit of t3.codes and traycer.ai: motion-led, minimal, formal. Visual: neither concept A nor B; refine the existing product look with less detail using the impeccable skill. Company sales data stays local. PRD after detailed visual and document studies.
+
+## Detailed study cards (running)
+
+| Card | Owner model | Output |
+|---|---|---|
+| MW-VISUAL2 | Claude Sonnet 5.5 medium (Product Owner) | PRODUCT.md, DESIGN.md, docs/design/VISUAL-STUDY-2.md, prototypes (dossier, portfolio, FTO review) |
+| MW-LANDING | Claude Sonnet 5.5 medium (Product Owner) | docs/design/LANDING-STUDY.md and a motion prototype in docs/design/landing/ |
+| MW-DOCS2 | GPT-6.2 Sol high | docs/design/DOCUMENT-SYSTEM.md, ten rendered TH/EN templates, lint script |
 
 ## Inputs carried over from patent-to-pilot (read-only there)
 
