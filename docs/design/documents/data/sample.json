@@ -1,0 +1,48 @@
+{
+  "edition": "0.1",
+  "publication_date": "2026-11-29",
+  "retrieved": "2026-11-29",
+  "issuer": "Market Window design study",
+  "company": "North Quay Formulations",
+  "company_th": "บริษัท นอร์ทคีย์ ฟอร์มูเลชันส์",
+  "drug": "velanotride",
+  "drug_th": "เวลานอไตรด์",
+  "D01": {
+    "strength_mg": 20,
+    "form": "film-coated tablet",
+    "route": "oral",
+    "jurisdiction": "Thailand",
+    "regulatory_status": null,
+    "proposed_acts": ["manufacture", "offer for sale", "sell"],
+    "planning_year_ce": 2028,
+    "registry_result": null,
+    "family_fixture": {
+      "id": "SIM-F1",
+      "locator": "illustrative claim 1; dependent claim 3",
+      "claim_1": "tablet containing velanotride and polymer P",
+      "claim_3": "claim 1 with 10 to 15 percent polymer P by dry tablet mass",
+      "current_th_status": null,
+      "proposed_polymer_percent": null
+    }
+  },
+  "B01": {
+    "currency": "THB",
+    "price_date": "2026-11-29",
+    "review_spend_cap": 450000,
+    "programme": "60-day feasibility review",
+    "year_1_units": {"downside": 40000, "base": 80000, "upside": 120000},
+    "net_price_per_pack": 70,
+    "variable_cost_per_pack": 45,
+    "year_1_fixed_cost": 1500000
+  },
+  "P01": {
+    "universe": 5,
+    "eligible": 4,
+    "deferred": 1,
+    "review_slots": 1,
+    "horizon_months": 24,
+    "method": "SIM v0.1: three points for complete identity; two for a dated source; one for an assigned owner",
+    "rows": [["SIM-P1", 6], ["SIM-P2", 5], ["SIM-P3", 3], ["SIM-P4", 3], ["SIM-P5", null]],
+    "tie_break": "ascending fixture ID"
+  }
+}

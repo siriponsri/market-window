@@ -1,0 +1,42 @@
+{
+  "dossier.en": {
+    "id": "MW-SIM-D01",
+    "title": "Digital Product Dossier"
+  },
+  "dossier.th": {
+    "id": "MW-SIM-D01",
+    "title": "แฟ้มข้อมูลผลิตภัณฑ์"
+  },
+  "fto.en": {
+    "id": "MW-SIM-FTO",
+    "title": "FTO Evidence Pack"
+  },
+  "fto.th": {
+    "id": "MW-SIM-FTO",
+    "title": "ชุดหลักฐานเพื่อทบทวนสิทธิบัตร"
+  },
+  "investment.en": {
+    "id": "MW-SIM-B01",
+    "title": "Product Investment Proposal"
+  },
+  "investment.th": {
+    "id": "MW-SIM-B01",
+    "title": "ข้อเสนอการลงทุนในผลิตภัณฑ์"
+  },
+  "letter.en": {
+    "id": "MW-SIM-L01",
+    "title": "Hand-off Letter Drafts"
+  },
+  "letter.th": {
+    "id": "MW-SIM-L01",
+    "title": "ร่างหนังสือส่งต่อ"
+  },
+  "portfolio.en": {
+    "id": "MW-SIM-P01",
+    "title": "Portfolio Screening Report"
+  },
+  "portfolio.th": {
+    "id": "MW-SIM-P01",
+    "title": "รายงานคัดกรองกลุ่มผลิตภัณฑ์"
+  }
+}

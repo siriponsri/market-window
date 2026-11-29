@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<title>$title</title>
+<link rel="stylesheet" href="../print.css">
+<style>
+@page {
+  @bottom-left { content: "$footer"; font: 9pt Sarabun; color: #444c54; }
+  @bottom-right { content: "$page_prefix " counter(page) " $page_between " counter(pages); font: 9pt Sarabun; color: #444c54; }
+}
+</style>
+</head>
+<body>
+<main>
+$body
+</main>
+</body>
+</html>

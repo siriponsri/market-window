@@ -1,0 +1,106 @@
+@font-face {
+  font-family: Sarabun;
+  src: url("fonts/Sarabun-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: Sarabun;
+  src: url("fonts/Sarabun-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: block;
+}
+@page { size: A4 portrait; margin: 21mm 21mm 20mm 24mm; }
+@page correspondence { margin: 25mm 20mm 22mm 30mm; }
+:root {
+  --ink: #191c20;
+  --navy: #20394f;
+  --muted: #444c54;
+  --rule: #89929a;
+  --pale: #edf0f2;
+}
+* { box-sizing: border-box; }
+html { font-family: Sarabun, sans-serif; color: var(--ink); font-synthesis: none; }
+body { margin: 0; font-size: 11pt; line-height: 1.46; }
+html:lang(th) body { font-size: 12pt; line-height: 1.55; }
+.sheet { break-inside: avoid; }
+.sheet + .sheet { break-before: page; }
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  padding-bottom: 3mm;
+  margin-bottom: 10mm;
+  border-bottom: 0.6pt solid var(--navy);
+}
+.brand { font-size: 12pt; font-weight: 700; color: var(--navy); }
+.marker { font-size: 10pt; color: var(--muted); }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; break-after: avoid; }
+h1 { margin: 0 0 3mm; font-size: 29pt; }
+h2 { margin: 7mm 0 2.5mm; font-size: 16pt; }
+h3 { margin: 4mm 0 1.5mm; font-size: 12pt; }
+.appendix-title { margin-top: 0; font-size: 23pt; }
+.subtitle { margin: 0 0 6mm; color: var(--muted); font-size: 15pt; }
+p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+.control {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 6mm;
+  border-top: 0.5pt solid var(--rule);
+  border-bottom: 0.5pt solid var(--rule);
+  column-gap: 4mm;
+  padding: 3mm 0;
+  row-gap: 2mm;
+}
+dt { color: var(--muted); font-size: 9pt; }
+dd { margin: 0; font-weight: 700; font-size: 10.5pt; }
+.scope { border-left: 2pt solid var(--navy); padding-left: 3mm; color: var(--muted); font-size: 10.5pt; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 10.5pt; }
+html:lang(th) table { font-size: 11pt; }
+caption { text-align: left; font-weight: 700; color: var(--navy); padding-bottom: 2mm; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { text-align: start; vertical-align: top; padding: 2mm 2.4mm; border-bottom: 0.45pt solid var(--rule); }
+thead th { background: var(--pale); border-top: 0.6pt solid var(--navy); }
+tbody th { font-weight: 700; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.source-note, .reference { font-size: 9.5pt; color: var(--muted); }
+.hash { font-family: Sarabun, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+a { color: var(--navy); text-decoration: underline; text-underline-offset: 0.11em; }
+.list { margin: 0 0 4mm; padding-left: 6mm; }
+.list li { margin-bottom: 2mm; }
+.keep { white-space: nowrap; }
+.signoff { margin-top: 5mm; break-inside: avoid; }
+.signature-line { min-height: 7mm; width: 61mm; border-bottom: 0.5pt solid var(--rule); margin-bottom: 2mm; }
+figure { margin: 4mm 0; break-inside: avoid; }
+figcaption { color: var(--navy); font-weight: 700; margin-bottom: 2mm; }
+.bar-row { display: grid; grid-template-columns: 30mm 1fr 20mm; gap: 3mm; align-items: center; margin: 2mm 0; }
+.track { height: 4mm; border: 0.35pt solid var(--rule); }
+.fill { width: var(--value); height: 100%; background: var(--navy); print-color-adjust: exact; }
+.letter { page: correspondence; font-size: 12pt; line-height: 1.45; }
+html:lang(th) .letter { font-size: 16pt; line-height: 1.42; }
+.letter .masthead { margin-bottom: 4mm; }
+.letter h1 { font-size: 17pt; margin: 0 0 3mm; }
+.letter .scope { margin-bottom: 4mm; }
+.letter .letter-date { text-align: right; margin-bottom: 4mm; }
+.letter p { margin-bottom: 3mm; }
+.letter .signoff { margin-top: 4mm; }
+.letter .signature-line { min-height: 10mm; }
+.letter .review-copy { margin-top: 4mm; border-top: 0.5pt solid var(--rule); padding-top: 3mm; }
+.letter .review-copy .control { margin-bottom: 2mm; padding: 2mm 0; }
+.letter .review-copy h2 { margin: 0 0 2mm; font-size: 12pt; }
+@media screen {
+  body { background: #edf0f2; }
+  .sheet { width: 210mm; min-height: 297mm; background: #fff; margin: 8mm auto; padding: 21mm 21mm 20mm 24mm; }
+  .letter { padding: 25mm 20mm 22mm 30mm; }
+}
+
+
+.company { margin: 0 0 1.5mm; color: var(--muted); font-size: 10.5pt; }
+.dense .masthead { margin-bottom: 6mm; }
+.dense h2 { margin-top: 4mm; }
+.dense .appendix-title { margin-top: 0; }
+.dense th, .dense td { padding-block: 1.6mm; }
+
+html:lang(en) { font-variant-ligatures: no-common-ligatures; }
