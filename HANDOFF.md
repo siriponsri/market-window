@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 19:20 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 19:47 Bangkok time.
 
 ## Decisions so far
 
@@ -42,6 +42,8 @@ Cards write files directly into this working tree without git; the planner revie
 - **G1 closed (497c14d).** Public data pack v1: rosters 651 per horizon and 130 slots each reproduced from the Zenodo ZIP (acb533af..., pinned in loe-bench-readout); planner reran Python 3/3 and Rust 8/8.
 - **Merged:** MW-LANDING2 6a1209a (minimal landing), MW-G2-DATA c4e8a91 (replay miss/catch/false alarm, GSRS names; planner reran Python 5/5, Rust 10 plus 1 ignored full-pack test), MW-G2-UI bfbe83e (Tauri v2 + Svelte 5 scaffold; planner reran vitest 32 plus 2 skipped, Rust 10/10).
 - **Planner decision:** the M3 value is labelled "Model estimate (M3)", not "chance" (claim register: no single-drug probability claim).
-- **Running:** MW-LANDING3 (Sonnet, sketch-style graphics) and MW-G2-UI2 (Sonnet, UI only per D51) both stopped on the Claude account 2 session limit at about 19:1x and were resumed at 19:20 in the same threads; MW-G2-BE (Codex Sol high: readers to pack 1.1, replay reveal API, linker warning, all G2 tests) unaffected.
+- **G2 CLOSED (7bb8d8f).** Names for all 651 drugs, historical replay (miss, catch, false alarm) with decide-first and explicit Reveal, "Model estimate (M3)" wording, NSIS manifest warning fixed (installer 1.5 MB with pack). Planner reran vitest 44 plus 15 full-pack skips, Rust 12/12, svelte-check clean, Playwright 56/56 after staging the fixture with replay. NOT_RUN: desktop WebView launch, clean-machine install, macOS.
+- **MW-LANDING3 merged (ab0ccd4):** sketch-style pen-and-ink graphics; rendered HyperFrames loop removed from the page (source kept for the demo clip).
+- **Running:** MW-LANDING4 (Sonnet, UI only): align landing with the app (DESIGN.md tokens, app fonts, same components, real app screens with sketch annotations). Planner decision on owner request.
 - **To fix later:** receipts link to patent-to-pilot on GitHub; those links break when patent-to-pilot goes private. Repoint to loe-bench-readout or public copies.
-- **Next:** close G2; then G3 (modules) and G4 (AI pillars; request the OpenRouter key then).
+- **Next:** G3 (modules) as paired cards (Claude UI, Codex back end and tests); then G4 (AI pillars; request the OpenRouter key then).
