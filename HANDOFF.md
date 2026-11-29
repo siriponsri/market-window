@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 17:28 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 17:46 Bangkok time.
 
 ## Decisions so far
 
@@ -39,5 +39,6 @@ Cards write files directly into this working tree without git; the planner revie
 ## Next action
 
 - **D48 and D49 recorded.** PRD v2 draft merged (083af00); owner accepted all six recommendations. LLM route proposal: anthropic/claude-haiku-5.5 via OpenRouter, fallback deepseek/deepseek-v4-flash; **D50: USD 10 hard cap approved; first model deepseek/deepseek-v4.1-flash via OpenRouter (USD 0.051 / 0.567 per million tokens). Key requested via the secret card at G4. G0 closed.**
-- **Running:** MW-LANDING2 (Sonnet, more minimal landing), MW-G1 (Sol xhigh, public data pack: spec, Python builder, Rust verifier, reveal-aware projection).
-- **Next:** review both; then G2 (open one drug without a key) after G1.
+- **G1 closed (497c14d).** Public data pack v1: rosters 651 per horizon and 130 slots each reproduced from the Zenodo ZIP (acb533af..., pinned in loe-bench-readout); planner reran Python 3/3 and Rust 8/8.
+- **Running:** MW-LANDING2 (Sonnet, more minimal landing), MW-G2-DATA (Sol high: replay cases miss/catch/false alarm with reveal audit, name lookup), MW-G2-UI (Sonnet: Tauri v2 + Svelte 5 scaffold, keyless dossier overview, web and desktop parity).
+- **Next:** review G2 cards; close G2; then G3 (modules) and G4 (AI pillars; request the OpenRouter key then).
