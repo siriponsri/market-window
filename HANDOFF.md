@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 16:58 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 17:22 Bangkok time.
 
 ## Decisions so far
 
@@ -38,4 +38,6 @@ Cards write files directly into this working tree without git; the planner revie
 
 ## Next action
 
-All eight studies are merged. Open items for the owner: font reconciliation (landing uses a serif display face, DESIGN.md uses Source Sans 3), module rail grouping, FTO table columns at 1280 px, PDF/A and PDF/UA conversion step. Then the planner and co-planner draft PRD v2 from the studies with open questions, and go through it with the owner to set the goals.
+- **D48 and D49 recorded.** PRD v2 draft merged (083af00); owner accepted all six recommendations. LLM route proposal: anthropic/claude-haiku-5.5 via OpenRouter, fallback deepseek/deepseek-v4-flash; USD 10 hard cap pending owner confirmation, so no paid call yet. G0 closes on that confirmation.
+- **Running:** MW-LANDING2 (Sonnet, more minimal landing), MW-G1 (Sol xhigh, public data pack: spec, Python builder, Rust verifier, reveal-aware projection).
+- **Next:** review both; then G2 (open one drug without a key) after G1.
