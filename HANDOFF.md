@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 17:46 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 18:50 Bangkok time.
 
 ## Decisions so far
 
@@ -40,5 +40,8 @@ Cards write files directly into this working tree without git; the planner revie
 
 - **D48 and D49 recorded.** PRD v2 draft merged (083af00); owner accepted all six recommendations. LLM route proposal: anthropic/claude-haiku-5.5 via OpenRouter, fallback deepseek/deepseek-v4-flash; **D50: USD 10 hard cap approved; first model deepseek/deepseek-v4.1-flash via OpenRouter (USD 0.051 / 0.567 per million tokens). Key requested via the secret card at G4. G0 closed.**
 - **G1 closed (497c14d).** Public data pack v1: rosters 651 per horizon and 130 slots each reproduced from the Zenodo ZIP (acb533af..., pinned in loe-bench-readout); planner reran Python 3/3 and Rust 8/8.
-- **Running:** MW-LANDING2 (Sonnet, more minimal landing), MW-G2-DATA (Sol high: replay cases miss/catch/false alarm with reveal audit, name lookup), MW-G2-UI (Sonnet: Tauri v2 + Svelte 5 scaffold, keyless dossier overview, web and desktop parity).
-- **Next:** review G2 cards; close G2; then G3 (modules) and G4 (AI pillars; request the OpenRouter key then).
+- **Merged:** MW-LANDING2 6a1209a (minimal landing), MW-G2-DATA c4e8a91 (replay miss/catch/false alarm, GSRS names; planner reran Python 5/5, Rust 10 plus 1 ignored full-pack test), MW-G2-UI bfbe83e (Tauri v2 + Svelte 5 scaffold; planner reran vitest 32 plus 2 skipped, Rust 10/10).
+- **Planner decision:** the M3 value is labelled "Model estimate (M3)", not "chance" (claim register: no single-drug probability claim).
+- **Running:** MW-LANDING3 (Sonnet: sketch-style hand-drawn animation graphics), MW-G2-UI2 (Sonnet: pack 1.1 names, replay time machine with explicit reveal, linker warning, G2 exit checklist).
+- **To fix later:** receipts link to patent-to-pilot on GitHub; those links break when patent-to-pilot goes private. Repoint to loe-bench-readout or public copies.
+- **Next:** close G2; then G3 (modules) and G4 (AI pillars; request the OpenRouter key then).
