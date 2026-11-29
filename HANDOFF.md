@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 15:3x Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 15:35 Bangkok time.
 
 ## Decisions so far
 
@@ -18,7 +18,13 @@ Owner of this file: the main planner. Last update: 29 Nov 2026, 15:3x Bangkok ti
 
 | Card | Owner model | Output |
 |---|---|---|
-| (filled in at dispatch) | | |
+| MW-FEAT | GPT-6.2 Astra high (co-planner) | `docs/research/FEATURE-FEASIBILITY.md`: eight modules on open data, dossier architecture, Product Scout scoring, goal list |
+| MW-DOCS | GPT-6.2 Sol high | `docs/research/FORMAL-DOCUMENTS.md`: Thai and English formal export documents, lint rules, PDF engine with measured samples |
+| MW-STACK | GPT-6.2 Sol xhigh | `docs/research/TECH-STACK.md`: stack comparison incl. Rust, measured spikes, distribution for macOS and Windows |
+| MW-UXAUDIT | GPT-6.2 Sol high | `docs/research/UX-AUDIT.md`: audit of the existing front end and back end, keep, fix or rebuild |
+| MW-VISUAL | Claude Sonnet 5.5 medium (Product Owner) | `docs/design/VISUAL-DIRECTION.md` and two hi-fi dossier concepts |
+
+Cards write files directly into this working tree without git; the planner reviews and commits each one (delegated tasks cannot run in a separate checkout of this repository).
 
 ## Next action
 
