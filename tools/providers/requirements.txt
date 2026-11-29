@@ -1,0 +1,4 @@
+# BSD-3-Clause
+python-dotenv==1.2.4
+# Apache-2.0
+google-cloud-bigquery==3.47.0
