@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 16:12 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 16:58 Bangkok time.
 
 ## Decisions so far
 
@@ -9,7 +9,7 @@ Owner of this file: the main planner. Last update: 29 Nov 2026, 16:12 Bangkok ti
 
 - **D47 (29 Nov 2026).** Tauri v2 + TypeScript/Svelte; Rust only for shell and backend. Unsigned installers first. Landing page in the spirit of t3.codes and traycer.ai: motion-led, minimal, formal. Visual: neither concept A nor B; refine the existing product look with less detail using the impeccable skill. Company sales data stays local. PRD after detailed visual and document studies.
 
-## Detailed study cards (running)
+## Detailed study cards (all merged by the planner, 29 Nov: MW-DOCS2 56f0d54, MW-VISUAL2 08bff8c, MW-LANDING this commit)
 
 | Card | Owner model | Output |
 |---|---|---|
@@ -38,4 +38,4 @@ Cards write files directly into this working tree without git; the planner revie
 
 ## Next action
 
-Studies done: MW-FEAT 21cb70f, MW-DOCS 1fad225, MW-UXAUDIT 7d94f0e, MW-VISUAL f859cc5, MW-STACK (this commit series). Planner summarized them to the owner in Thai with the open decisions. Next: owner answers, then the owner and planner draft the PRD together.
+All eight studies are merged. Open items for the owner: font reconciliation (landing uses a serif display face, DESIGN.md uses Source Sans 3), module rail grouping, FTO table columns at 1280 px, PDF/A and PDF/UA conversion step. Then the planner and co-planner draft PRD v2 from the studies with open questions, and go through it with the owner to set the goals.
