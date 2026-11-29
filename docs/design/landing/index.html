@@ -30,8 +30,9 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.800 8.700l3.300 3.100.2-.1L13.200 4.600" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.800 4.200l8.300 7.700M12.200 3.700L4 12.300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3.200 8.300l9.600-.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 14V2.5M4 3h8l-1.8 2.6L12 8.2H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-apple" viewBox="0 0 16 16"><rect x="2.500" y="3" width="11" height="7.500" rx="1" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M1.500 12.500h13" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></symbol>
@@ -63,9 +64,9 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
 
 <main id="main">
 
-<!-- 1. Hero: the product at work -->
-<section class="hero" id="top" aria-labelledby="h-hero">
-  <div class="wrap">
+<!-- 1. Hero: the evidence line drawn as an instrument -->
+<section class="hero sheet" id="top" aria-labelledby="h-hero">
+  <div class="wrap hero-copy">
     <h1 id="h-hero" data-i18n="hero.h1">From market signals to confident product decisions.</h1>
     <p class="lead" data-i18n="hero.lead">Pharmaceutical Opportunity Intelligence.</p>
     <div class="cta-row">
@@ -73,47 +74,42 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
       <a class="textlink" href="#download" data-i18n="cta.web">Open the web app</a>
     </div>
     <p class="cta-note"><span data-i18n="cta.note">Installers are unsigned, so your system will warn you.</span> <a href="#unsigned" data-i18n="cta.why">Why</a></p>
+  </div>
 
-    <figure class="wcard" id="wcard" data-play aria-labelledby="wc-title">
+  <figure class="inst" id="wcard" data-play aria-labelledby="wc-title">
+    <div class="inst-in">
       <div class="wc-head">
         <span class="wc-title" id="wc-title" data-i18n="card.title">Drug A, 10 mg tablet</span>
         <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
       </div>
-      <div class="wc-dates">
+      <div class="inst-draw" id="inst-draw">
+        <svg class="inst-svg" id="inst-svg" role="img" aria-label="Timeline from 2026 to 2032. Evidence supports the forecast until March 2029. The target launch is September 2031. The 30 months between them are drawn as a hatched gap." focusable="false"></svg>
         <div class="wc-date wc-d1">
           <span class="lbl" data-i18n="card.d1">Evidence ends</span>
           <time class="val" datetime="2029-03">2029-03</time>
-        </div>
-        <div class="wc-date wc-dg">
-          <span class="lbl" data-i18n="card.gap">Gap</span>
-          <span class="val"><span id="gap-n">30</span> <span data-i18n="unit.months">months</span></span>
         </div>
         <div class="wc-date wc-d2">
           <span class="lbl" data-i18n="card.d2">Target launch</span>
           <time class="val" datetime="2031-09">2031-09</time>
         </div>
-      </div>
-      <div class="wc-track" role="img" aria-label="Timeline from 2026 to 2032. Evidence supports the forecast until March 2029. The target launch is September 2031. The 30 months between them are shown as a hatched gap.">
-        <div class="wc-axis"></div>
-        <div class="wc-ticks" aria-hidden="true">
+        <div class="inst-years" aria-hidden="true">
           <span style="left:9.09%">2027</span><span style="left:27.27%">2028</span><span style="left:45.45%">2029</span><span style="left:63.64%">2030</span><span style="left:81.82%">2031</span><span style="left:100%">2032</span>
         </div>
-        <div class="wc-lane" aria-hidden="true">
-          <div class="wc-bar"></div>
-          <div class="wc-mk wc-mk1"></div>
-          <div class="wc-gap"><span class="wc-hatch"></span></div>
-          <div class="wc-mk wc-mk2"></div>
+        <div class="wc-dg">
+          <span class="lbl" data-i18n="card.gap">Gap</span>
+          <span class="val"><span id="gap-n">30</span> <span data-i18n="unit.months">months</span></span>
         </div>
       </div>
       <figcaption class="wc-cap" data-i18n="card.cap">Where evidence ends, the forecast stops.</figcaption>
-    </figure>
-  </div>
+    </div>
+  </figure>
 </section>
 
-<!-- 2. One review in five, scrubbed by scroll -->
-<section class="budget" id="review" aria-labelledby="h-budget">
+<!-- 2. One review in five: 651 drugs, scrubbed by scroll -->
+<section class="budget sheet" id="review" aria-labelledby="h-budget">
   <div class="budget-wrap">
     <div class="budget-stage">
+      <canvas class="fx" id="fx-rev" aria-hidden="true"></canvas>
       <div class="wrap budget-grid">
         <div class="budget-copy">
           <h2 id="h-budget" data-i18n="bud.h2">Review one in five.</h2>
@@ -133,14 +129,14 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
           <p class="note" data-i18n="bud.note">Illustration with invented candidates.</p>
           <p class="scrollhint" id="bud-hint" data-i18n="bud.hint">Scroll to run the review</p>
         </div>
-        <div class="grid100" id="grid100" role="img" aria-label="Illustration: one hundred candidates ranked by score, with the top twenty reviewed."></div>
+        <div class="field-slot" id="field-slot" role="img" aria-label="Illustration: 651 drugs drawn as pencil marks, ranked by score, with the top 130 reviewed."></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3. A wrong formulation is caught -->
-<section class="catch light" id="catch" aria-labelledby="h-catch">
+<!-- 3. A wrong formulation is caught, on the page -->
+<section class="catch sheet" id="catch" aria-labelledby="h-catch">
   <div class="wrap">
     <h2 id="h-catch" data-i18n="cat.h2">Catch a wrong formulation.</h2>
     <div class="catch-card" id="catch-card" data-play>
@@ -148,59 +144,63 @@ if((l?l[1]:s)==='th'){r.classList.add('th-pending');
         <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
         <button type="button" class="replay" data-replay="catch-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
       </div>
-      <div class="cc-rows">
-        <div class="cc-row cc-cand">
+      <div class="cc-stage" id="cc-stage">
+        <div class="cc-doc" id="cc-doc">
+          <div class="cc-src">
+            <span class="cc-k" data-i18n="cat.src">Source text, sample claim</span>
+            <p class="cc-v"><span data-i18n="cat.src1">A stable composition of Drug A as an</span> <mark class="tok tok-b" id="tok-b" data-i18n="cat.solution">oral solution</mark><span data-i18n="cat.src2">.</span></p>
+          </div>
+        </div>
+        <div class="cc-chip" id="cc-chip">
           <span class="cc-k" data-i18n="cat.cand">Candidate</span>
-          <p class="cc-v"><span data-i18n="cat.cand1">Drug A, 10 mg film-coated</span> <mark class="tok tok-a" data-i18n="cat.tablet">tablet</mark></p>
+          <p class="cc-v"><span data-i18n="cat.cand1">Drug A, 10 mg film-coated</span> <mark class="tok tok-a" id="tok-a" data-i18n="cat.tablet">tablet</mark></p>
         </div>
-        <div class="cc-link" aria-hidden="true">
-          <span class="cc-scan"></span>
-          <span class="cc-line"></span>
-          <span class="cc-ne">&ne;</span>
-        </div>
-        <div class="cc-row cc-src">
-          <span class="cc-k" data-i18n="cat.src">Source text, sample claim</span>
-          <p class="cc-v"><span data-i18n="cat.src1">A stable composition of Drug A as an</span> <mark class="tok tok-b" data-i18n="cat.solution">oral solution</mark><span data-i18n="cat.src2">.</span></p>
-        </div>
+        <svg class="cc-svg" id="cc-svg" aria-hidden="true" focusable="false"></svg>
       </div>
       <p class="cc-verdict" role="status"><svg width="16" height="16"><use href="#i-flag"/></svg><span data-i18n="cat.pill">Formulation differs. For counsel review.</span></p>
     </div>
   </div>
 </section>
 
-<!-- 4. A live agent fills a dossier table, then the rendered loop -->
-<section class="agent light" id="agent" aria-labelledby="h-agent">
+<!-- 4. A live agent fills a dossier table: the product, drawn and working -->
+<section class="agent sheet" id="agent" aria-labelledby="h-agent">
   <div class="wrap">
     <h2 id="h-agent" data-i18n="ag.h2">Watch the agent fill the table.</h2>
     <p class="sub" data-i18n="ag.sub">Every row stays a draft until a person verifies it.</p>
-    <div class="agent-card" id="agent-card" data-play>
-      <div class="ag-strip">
-        <span class="dot" aria-hidden="true"></span>
-        <span class="ag-status" id="ag-status" role="status" data-i18n="ag.working">Agent is filling the table</span>
-        <span class="ag-count"><span id="ag-n">0</span> / 5</span>
-        <button type="button" class="replay" id="ag-pause" aria-pressed="false"><span data-i18n="ag.pause">Pause</span></button>
-        <button type="button" class="replay" data-replay="agent-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
+  </div>
+  <div class="wrap pw-wrap">
+    <div class="pwin" id="agent-card" data-play>
+      <svg class="pw-svg" id="pw-svg" aria-hidden="true" focusable="false"></svg>
+      <div class="pw-bar" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 28 20" width="28" height="20"><rect x="1" y="1" width="26" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 1v18" stroke="currentColor" stroke-width="1.6"/><path d="M16 4h6M16 8h6M16 12h6M16 16h6" stroke="#F5B14C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="pw-rail" aria-hidden="true"></div>
+      <div class="pw-main">
+        <div class="ag-strip">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="ag-status" id="ag-status" role="status" data-i18n="ag.working">Agent is filling the table</span>
+          <span class="ag-count"><span id="ag-n">0</span> / 5</span>
+          <button type="button" class="replay" id="ag-pause" aria-pressed="false"><span data-i18n="ag.pause">Pause</span></button>
+          <button type="button" class="replay" data-replay="agent-card"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.600-3.700M13 2.500v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="replay">Replay</span></button>
+        </div>
+        <div class="ag-tw">
+          <table class="ag-table">
+            <caption class="sr" data-i18n="ag.cap">Competitor products, sample data filled by an agent</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="ag.c1">Product</th>
+              <th scope="col" data-i18n="ag.c2">Status</th>
+              <th scope="col" data-i18n="ag.c3">Evidence</th>
+            </tr></thead>
+            <tbody id="ag-body"></tbody>
+          </table>
+          <span class="ag-pen" id="ag-pen" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 20l1.2-4.6L16.600 4a1.800 1.800 0 0 1 2.500 0l.9.9a1.800 1.800 0 0 1 0 2.500L8.600 18.800zM14.500 6.200l3.300 3.300M5.200 15.400l3.400 3.400" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
       </div>
-      <table class="ag-table">
-        <caption class="sr" data-i18n="ag.cap">Competitor products, sample data filled by an agent</caption>
-        <thead><tr>
-          <th scope="col" data-i18n="ag.c1">Product</th>
-          <th scope="col" data-i18n="ag.c2">Status</th>
-          <th scope="col" data-i18n="ag.c3">Evidence</th>
-        </tr></thead>
-        <tbody id="ag-body"></tbody>
-      </table>
-      <span class="tag-sample" data-i18n="tag.sample">Sample data</span>
     </div>
-    <figure class="loopfig" id="loopfig">
-      <video id="loopvid" muted loop playsinline preload="none" width="1280" height="720" data-poster="media/loop-poster.jpg" aria-label="Sample dossier: a timeline with a 30 month uncovered gap, then an agent filling a competitor table, then the version number increasing."><source src="media/loop.mp4" type="video/mp4"></video>
-      <figcaption data-i18n="loop.cap">Ten seconds, rendered with HyperFrames. Sample data. Video text is English only.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- 5. Get it, and what has been measured -->
-<section class="get" id="download" aria-labelledby="h-get">
+<section class="get sheet" id="download" aria-labelledby="h-get">
   <div class="wrap">
     <h2 id="h-get" data-i18n="get.h2">Get Market Window.</h2>
     <p class="sub" data-i18n="get.sub">Public, bring your own key, built on open data, in Thai and English.</p>

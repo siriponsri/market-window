@@ -8,3 +8,5 @@ A 10 second, 1280x720, 30 fps deterministic loop of the sample dossier: two date
 - Render: `npx hyperframes@0.9.106 render --format mp4 --quality looks -o ../media/loop.mp4` (and `--format webm` for `loop.webm`).
 - Check: `npx hyperframes@0.9.106 check` reported 0 errors and 0 warnings on lint, runtime, layout, motion, contrast and craft.
 - Not committed: `.hyperframes/` history, renders and `node_modules/`.
+
+Status after revision 3 (MW-LANDING3, 29 Nov 2026): the landing page no longer embeds this loop. The page now draws its own sketch-style moments live, and a rendered loop in the older flat style would no longer match. The source stays for the planned 90 second demo clip, which would need a re-render in the sketch style.

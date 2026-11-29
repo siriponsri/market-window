@@ -178,3 +178,98 @@ Measured before and after (same method on both: Chromium headless, reduced motio
 One regression found and fixed: the first Thai mobile run showed a layout shift of 0.089 (the download button wrapped when a late Latin weight arrived). The Thai reveal now waits for its fonts (1.5 s cap) and preloads that weight; the shift is 0 in two later runs.
 
 Limits: single browser, one engine, Lighthouse performance varies by a few points between runs; the Thai copy was shortened without a native review; no user test, so "more minimal" is a design judgment checked by counts, not a measured effect on comprehension or conversion. The old 48 s motion video was removed because it showed the previous design; the filmstrip is regenerated. Screenshots in `landing/shots/` are new, plus `landing-en-1440-full-before.png` for comparison.
+
+
+## 11. Revision 3: sketched instruments (MW-LANDING3, 29 Nov 2026)
+
+Owner feedback after revision 2: the motion and the minimal layout are liked, but the graphics look like illustrations on a presentation slide (flat boxes, small charts and tables on a plain ground). Planner steer the same day: draw them in a sketching style (pen and ink, a draughtsman's or analyst's working notebook), drawn stroke by stroke, formal and precise, not cartoonish. Mode: Persuade. Evidence labels as before: **verified** (measured here), **inference**, **hypothesis**. Nothing was tested with users.
+
+### 11.1 Direction and rationale
+
+Thesis: the product's central idea is that a forecast must show where evidence ends. A hand-drawn instrument says that in its own material: the evidence is shaded in one pen direction, the uncovered gap is cross-hatched in another and in another ink, and a dimension line measures the gap the way a drawing does. The page keeps its dark drafting-paper ground (navy with a CSS grain tile) and the serif display face. Pen colours are the existing ones: pale ink, sky for evidence, amber for the gap, green and amber only for states.
+
+Each signature moment became a full-bleed or close-up drawing instead of a small diagram in a box:
+
+| Moment | Rev 2 | Rev 3 |
+|---|---|---|
+| Hero | Two dates, a bar and a hatched gap in a 920 px column | One drawing across the whole viewport: a ruled month axis (66 ticks), evidence shaded with back-slanted pen hatching, the end of evidence circled, the gap cross-hatched in amber with a dimension line and a 100 px "30 months", a flag on a pole for the launch. The hatch is drawn twice and the two drafts alternate, so the pencil "boils" slightly while the page rests |
+| Review one in five | 100 square cells | 651 drugs (registered cohort) as pencil circles. They start as a drifting scatter across the whole stage, fly to a ranked 31 by 21 matrix (arc paths, short streaks), the top 130 (one in five, registered) are reviewed by a pen line sweeping down the rows, relevant ones are hatched green, and a hand-drawn bracket closes round the queue. Missed relevant drugs get amber double rings. Marks are redrawn from four variants seven times a second |
+| Wrong formulation | Two text lines with a connector | A close-up of the source page (graph paper, grain, slight rotation, shadow) with unread lines pencilled in as squiggles, the candidate as a note card laid above it, both words marked with a marker stroke and circled, an arrow between them, a not-equal sign and a double underline, all drawn in pen order. The sheet settles toward the reader as it scrolls into view |
+| Agent table | A table on the page and a rendered video loop | The product window drawn as a sketched wireframe (frame, bar, rail, row rules drawn as each row completes), with real text typed into it. Status tags and evidence chips are hand-boxed, skeleton rows are squiggles, a pen follows the caret. The window tilts back and settles flat on scroll |
+| Headings and rule | None | A two-stroke amber pen underline under each section heading and a hand-ruled line above the measured results |
+
+Registered values are set in clean type and are never sketched, because sketchiness can read as "provisional" (Boukhelifa et al., below). The sketch is the drawing, not the numbers.
+
+### 11.2 Technique and licences
+
+- Own code, no library: about 14.5 KB gzip of JavaScript in total. A small path generator makes wobbly lines, rough rectangles, overshooting ellipses, hatching and squiggles as SVG path strings with a seeded random source. Each stroke is revealed with `stroke-dashoffset` (`pathLength` 1) in pen order. Rough.js (MIT) was considered and not needed.
+- The review field is Canvas 2D: 651 marks from four precomputed `Path2D` variants, glow-free, redrawn only when something moves or every seventh of a second. It runs only while its stage is on screen.
+- Paper texture is one inline SVG noise tile in CSS (no image file). No new font. No third-party asset, no CDN. Licences: unchanged, the bundled Source Serif 4, Noto Serif Thai and Sarabun are SIL OFL 1.1 (see `fonts/LICENSES.md`).
+- The lower two drawings (formulation, agent window) are built when they come within one screen of the viewport, which keeps first load light. The review stage uses `contain: paint` and a composited canvas.
+- The rendered HyperFrames loop was removed from the page. It showed the old flat style and the live agent window replaces it. Its source stays in `hyperframes/` for the later 90 second demo clip and would need a re-render in the sketch style. Files deleted: `media/loop.mp4`, `media/loop-poster.jpg`.
+- Reduced motion: nothing is hidden or animated. Every drawing is shown finished, the 651 marks sit in the ranked matrix with the queue reviewed and the bracket drawn, the table is full, the scroll pin and the tilt are removed, and Pause and Replay are hidden.
+
+### 11.3 Evidence
+
+External references, not measured on Market Window users (DOIs checked against Crossref on 29 Nov 2026):
+
+| Source | Supports | Status |
+|---|---|---|
+| Wood, Kachkaev, Dykes (2012), [Sketchy Rendering for Information Visualization, IEEE TVCG](https://doi.org/10.1109/TVCG.2012.262) | Sketchy rendering of graphics is a usable stylistic choice for visualisation and changes how the viewer reads the work (more informal, draft-like). Supports using it for drawings and keeping registered values in clean type | External reference |
+| Boukhelifa, Bezerianos, Isenberg, Fekete (2012), [Evaluating Sketchiness as a Visual Variable for the Depiction of Qualitative Uncertainty, IEEE TVCG](https://doi.org/10.1109/TVCG.2012.220) | Sketchiness works as a variable for showing that something is uncertain or incomplete. Supports hatching and a rougher line for the uncovered gap, and is the reason numbers are not sketched | External reference |
+| Chevalier et al. (2016) and Bartram et al. (2003), see section 8 | Purposeful, staged motion; motion captures attention, so one focal sequence per moment and pausing off screen | External reference |
+
+Named comparators: t3.codes and traycer.ai (large product-in-motion pattern, section 1) and Excalidraw (a hand-drawn diagram style in wide use; observed by name only, nothing copied). None of these was tested head to head. Whether a sketched style raises comprehension, trust or conversion for this audience is a hypothesis; the same papers warn it can lower perceived rigour, so a user study (not approved) is the only test.
+
+### 11.4 Measurements (headless Chromium 158 on a shared Windows laptop, local static server without compression; single sessions)
+
+Words. Page text counted with `innerText` after opening disclosures, EN by whitespace and TH by `Intl.Segmenter`. The only text change since revision 2 is the removed loop caption (12 English words; the Thai caption likewise), so rev 3 is lower than rev 2 by that caption. The figures recorded in section 10 (369 and 286 English, 498 and 401 Thai) came from a method I could not reproduce (the same method gives higher numbers for both revisions), so use the delta, not the absolutes.
+
+| Measure | Rev 2 | Rev 3 |
+|---|---|---|
+| English, all text (opened) | 369 as recorded; 411 by the method below | 399 (segmenter), 381 by whitespace |
+| English, visible without opening anything | 286 as recorded; 324 by the method below | 312 (segmenter), 298 by whitespace |
+| Thai, all text (segmenter) | 498 as recorded | 499 (not lower by a caption because of the recorded-number mismatch; see note) |
+| Thai, visible (segmenter) | 401 as recorded | 402 |
+
+Note: rev 2 by the same method is the rev 3 count plus the loop caption (12 English words). The Thai counts above are within 1 word of the recorded rev 2 numbers even though the Thai loop caption is gone, so the recorded Thai numbers were probably taken with a slightly different scope; this is a limit of the comparison, and the copy itself did not grow. Added copy: none visible. The hidden definitions line is unchanged.
+
+Performance (Lighthouse 12.8.2, simulated Slow 4G and 4x CPU for mobile, three runs EN, two TH, one each desktop):
+
+| Measure | Target | Rev 2 | Rev 3 mobile EN | Rev 3 mobile TH | Rev 3 desktop EN, TH |
+|---|---|---|---|---|---|
+| Performance | 90 or more | 94 to 100 | 98, 99, 98 | 97, 97 | 100, 100 |
+| Accessibility | 100 | 100 | 100 | 100 | 100 |
+| CLS | under 0.05 | 0 to 0.002 | 0.0004, 0.006, 0.0004 | 0, 0 | 0.0001, 0 |
+| TBT | | 0 to 240 ms | 100, 0, 70 ms | 120, 100 ms | 0, 0 ms |
+| LCP | | 1.9 s | 2.1 to 2.2 s | 2.4 s | 0.6 to 0.7 s |
+| First-load transfer | | 113 KiB EN, 155 KiB TH | 142 KiB | 184 KiB | 142 KiB, 184 KiB |
+
+Weight: JavaScript 46 KB raw, 14.5 KB gzip (budget 150 KB); CSS 25 KB raw, 6.9 KB gzip; HTML 18 KB raw, 5.1 KB gzip; fonts 104 KB total as before. Earlier runs while other agents were using the machine gave mobile scores from 76 to 97 and one CLS of 0.076; the source of that shift was the instrument container whose CSS height default differed from the script's height, now identical (CLS 0.0004 to 0.006 in the runs above, and 0 shifts in four throttled repeat loads).
+
+Frame timing (rAF deltas in headless Chromium with software rendering, 60 fps = 16.7 ms; this is a conservative proxy for a mid-range laptop with a GPU, not a device test):
+
+| Moment | Desktop 1440 | Mobile 390 |
+|---|---|---|
+| Hero drawing, 6.5 s | 60.0 fps, p95 16.8 ms | 59.7 fps, p95 16.7 ms |
+| Review scrub, 5 s of scrolling | 55 to 58 fps in the quiet runs (p50 16.7 ms, p95 16.8 to 33 ms); 48 fps in a run with other load | 52 to 60 fps |
+| Agent window and typing, 8 s | 59.1 fps, p95 16.8 ms | 59.1 fps |
+
+The canvas redraw costs about 3 ms of script per frame (measured), so the remaining cost is compositing. Before `contain: paint` and the composited canvas the same scrub measured 25 to 45 fps in this environment. Measurements on this shared machine vary from run to run, and one first-run frame took 0.5 to 2 s in some passes (first raster); that was not reproduced in the final runs.
+
+Overflow and layout (bounding boxes of all rendered text, EN and TH, motion allowed and reduced, after scrolling every state; report in [checks/overflow-report.json](landing/checks/overflow-report.json)): widths 1440, 1280, 768, 390 and 360, 20 runs, 0 violations. A real overflow was found and fixed at 1280 (the registered numbers were 39 px wider than their column); 1024 and 960 were also checked once (0). Thai wraps the status tags inside the narrow table at 390 and 360 and stays inside the window.
+
+Detector (impeccable): only the known token drift against DESIGN.md plus two advisories for grid and stripe backgrounds, which are deliberate here: the ruled hero sheet and the graph-paper source page are drawing surfaces, and the legend swatch hatch is a 14 px swatch. One advisory about a 5.4 px "months" label was a detector artefact (computed 14 px minimum is now enforced with `max()`).
+
+### 11.5 Assets
+
+New in [landing/shots/](landing/shots/): 1440 and 390 hero and full-page shots, EN and TH (1440 shots are lossy WebP at quality 84 to 88 because grain and hand hatching made PNG over 1.3 MB; 390 shots are palette PNG, all under 600 KB), `landing-review-sequence.webp` (five scroll states of the review moment), `landing-motion.webm` (1.3 MB, 1280 wide, about 32 s: hero drawing, review scrub, formulation catch, agent table), and `landing-en-1440-full-rev2.png` kept for comparison. Full-page shots are taken with reduced motion so every finished drawing is visible, since a pinned scroll scene cannot be shown in one still. The previous filmstrip and the "before" shot of revision 2 were removed.
+
+### 11.6 Limits and next actions
+
+- Hypotheses, not results: that the sketch style raises attention, trust or comprehension. It may also read as informal for a regulatory audience; the planner and owner should judge the full page, and the clean-type rule for registered values is the safeguard.
+- Headless software rendering only; no real laptop or phone measurement, no screen reader pass, no native Thai review, Windows only, Lighthouse single sessions.
+- The 651 marks and their outcomes are invented (35 relevant in the queue, 17 outside, about 27 percent and 67 percent), labelled "Illustration with invented candidates". Only 651, 130, 66.85 percent and 26.62 percent are registered.
+- The impeccable reviewer subagents (finish and motion) were not spawned; the review was by the detector, captured frames, filmstrip and the measurements above.
+- HyperFrames: a sketch-style 90 second demo clip is not rendered.
+- Next: planner review of the full page against the owner's "stand out" feedback; decide whether to reconcile the landing tokens with DESIGN.md or record the divergence; optional Thai native review.
