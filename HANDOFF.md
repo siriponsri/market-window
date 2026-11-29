@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 20:42 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 21:09 Bangkok time.
 
 ## Decisions so far
 
@@ -48,7 +48,7 @@ Cards write files directly into this working tree without git; the planner revie
 - **To fix later:** receipts link to patent-to-pilot on GitHub; those links break when patent-to-pilot goes private. Repoint to loe-bench-readout or public copies.
 - **PAUSED by the owner after G2 (29 Nov, 19:49).** Planner sent a detailed report of the remaining goals G3 to G8; no new cards until the owner resumes. MW-LANDING4 was already running when the pause was requested.
 - **Merged:** MW-G3-PREP ca309cc (G3 plan, 6 approvals A01 to A06, 16 executor answers), MW-KEYCHECK 400fa78 (OpenRouter and Gemini PASS, spend USD 0.0000105; Typhoon needs TYPHOON_MODEL=typhoon-v2.5-30b-a3b-instruct; BigQuery credentials path not found), MW-LANDING4 ea085a4 (landing aligned with the app; serif dropped; words 432 EN; disclaimer static). **D53 recorded and provider rerun all PASS** (OpenRouter, Typhoon typhoon-v2.5-30b-a3b-instruct, BigQuery dry-run 3.42 GB on patents.publications and SELECT 1 billed 0, Gemini). G3 starts 30 Nov on the owner's go: dispatch MW-G3A-BE and MW-G3A-UI first per docs/plan/G3-PLAN.md.
-- **D54 (29 Nov): no real company data exists. Thai open data first; otherwise realistic mock data focused on Thai pharma companies, clearly labelled synthetic.** Running: MW-G3-DATA-TH (Codex Sol high): Thai open-data survey, local acquisition into git-ignored local-data/, Thai reference tables mapped to the 651 roster, 3 to 5 fictional Thai generic makers with calibrated mock values, recipes and tests under data-pack/thai/. Planner reviews it before G3 starts.
+- **D54 (29 Nov): no real company data exists. Thai open data first; otherwise realistic mock data focused on Thai pharma companies, clearly labelled synthetic.** Merged MW-G3-DATA-TH (planner checked: tests 5/5, local-data/ 233 MB git-ignored, fixtures 93 KB, fictional names): Thai FDA licensees 751 (160 manufacturers, 591 importers), e-GP FY2567-68 partial 40,276 projects, 1,741 single-substance matches to Track A (unconfirmed), 6 reference prices, 12 HS 3003/3004 yearly values, 3 fictional makers. Gaps: e-GP CC BY version unconfirmed (so not shippable yet), DBD 403, NCI PDF not directly reachable. Card was (Codex Sol high): Thai open-data survey, local acquisition into git-ignored local-data/, Thai reference tables mapped to the 651 roster, 3 to 5 fictional Thai generic makers with calibrated mock values, recipes and tests under data-pack/thai/. Planner reviews it before G3 starts.
 
 ## Resume runbook for 30 Nov (any account)
 
