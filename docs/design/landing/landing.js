@@ -11,83 +11,71 @@
     'skip': 'ข้ามไปยังเนื้อหา',
     'nav.evidence': 'หลักฐาน', 'nav.download': 'ดาวน์โหลด',
     'hero.h1': 'จากสัญญาณตลาดสู่การตัดสินใจด้านผลิตภัณฑ์อย่างมั่นใจ',
-    'hero.tag': 'ข่าวกรองโอกาสทางเภสัชกรรม',
-    'hero.lead': 'แฟ้มผลิตภัณฑ์ดิจิทัลหนึ่งฉบับต่อยาหนึ่งตัว พร้อมหลักฐานที่มาของทุกตัวเลข',
+    'hero.lead': 'ข่าวกรองโอกาสทางเภสัชกรรม',
     'cta.win': 'ดาวน์โหลดสำหรับ Windows', 'cta.mac': 'ดาวน์โหลดสำหรับ macOS', 'cta.web': 'เปิดเว็บแอป',
-    'cta.note': 'รองรับ macOS และ Windows ตัวติดตั้งรุ่นแรกยังไม่ได้ลงนามดิจิทัล ระบบของคุณจึงจะแสดงคำเตือน',
-    'cta.why': 'เหตุผลและสิ่งที่ต้องทำ',
-    'tag.sample': 'ข้อมูลตัวอย่าง', 'tag.sample2': 'ข้อมูลตัวอย่าง: ชื่อและค่าที่สมมติขึ้น',
-    'card.title': 'ตัวอย่างแฟ้มผลิตภัณฑ์: ยา A เม็ด 10 มก.',
-    'card.d1': 'หลักฐานสิ้นสุด', 'card.gap': 'ช่วงที่ไม่มีหลักฐาน', 'card.d2': 'เป้าหมายเปิดตัว',
-    'unit.months': 'เดือน', 'card.gaplabel': 'เดือนที่ไม่มีหลักฐาน',
-    'card.cap': 'สองวันที่ในการ์ดใบเดียว เมื่อหลักฐานสิ้นสุด การพยากรณ์จะหยุด และช่วงว่างจะยังมองเห็นอยู่ ไม่มีการเดาเติมให้เต็ม',
-    'bud.h2': 'ทบทวนหนึ่งในห้า แล้วดูว่างบทบทวนนั้นจับอะไรได้',
-    'bud.sub': 'จัดอันดับผู้สมัคร ใช้งบทบทวนคงที่กับส่วนบนของรายการ แล้วดูว่าอะไรจะหลุดไป',
-    'bud.p0': 'ผู้สมัครที่ยังไม่จัดอันดับ', 'bud.p1': 'จัดอันดับตามคะแนนของโมเดล', 'bud.p2': 'กำลังทบทวน 20 อันดับแรกจาก 100',
+    'cta.note': 'ตัวติดตั้งยังไม่ลงนามดิจิทัล ระบบจะแสดงคำเตือน', 'cta.why': 'เหตุผล',
+    'tag.sample': 'ข้อมูลตัวอย่าง',
+    'card.title': 'ยา A เม็ด 10 มก.',
+    'card.d1': 'หลักฐานสิ้นสุด', 'card.gap': 'ช่วงว่าง', 'card.d2': 'เป้าหมายเปิดตัว',
+    'unit.months': 'เดือน',
+    'card.cap': 'เมื่อหลักฐานสิ้นสุด การพยากรณ์ก็หยุด',
+    'bud.h2': 'ทบทวนหนึ่งในห้า',
+    'bud.p0': 'ผู้สมัครที่ยังไม่จัดอันดับ', 'bud.p1': 'จัดอันดับตามคะแนน', 'bud.p2': 'กำลังทบทวน 20 จาก 100',
     'bud.p3': 'ทบทวนครบ 20 จาก 100',
-    'bud.l1': 'ทบทวนแล้ว', 'bud.l2': 'พบรายการที่เกี่ยวข้อง', 'bud.l3': 'รายการที่เกี่ยวข้องแต่อยู่นอกงบ',
-    'bud.reg': 'ผลที่ลงทะเบียนไว้เมื่อทบทวนหนึ่งในห้า', 'm.recall': 'Recall', 'm.prec': 'Precision',
-    'bud.note': 'ตารางนี้เป็นภาพประกอบที่ใช้ผู้สมัครสมมติ ไม่ใช่ตัวอย่างที่ลงทะเบียนไว้',
+    'bud.l1': 'ทบทวนแล้ว', 'bud.l2': 'เกี่ยวข้อง พบ', 'bud.l3': 'เกี่ยวข้อง พลาด',
+    'bud.reg': 'ผลที่ลงทะเบียนไว้', 'm.recall': 'Recall', 'm.prec': 'Precision',
+    'bud.note': 'ภาพประกอบ ใช้ผู้สมัครสมมติ',
     'bud.hint': 'เลื่อนหน้าเพื่อดูการทบทวน',
-    'cat.h2': 'จับสูตรตำรับที่ไม่ตรงกัน ก่อนเข้าแฟ้ม',
-    'cat.sub': 'ระบบเทียบสูตรตำรับของผลิตภัณฑ์ที่พิจารณากับสูตรตำรับในข้อความต้นทาง หากต่างกัน แถวนั้นจะถูกติดธงและส่งให้ที่ปรึกษากฎหมายตรวจสอบ',
+    'cat.h2': 'จับสูตรตำรับที่ไม่ตรงกัน',
     'replay': 'เล่นซ้ำ',
     'cat.cand': 'ผลิตภัณฑ์ที่พิจารณา', 'cat.cand1': 'ยา A เคลือบฟิล์ม 10 มก.', 'cat.tablet': 'ยาเม็ด',
     'cat.src': 'ข้อความต้นทาง ตัวอย่างข้อถือสิทธิ', 'cat.src1': 'ตำรับยา A ที่เสถียร ในรูปแบบ', 'cat.solution': 'ยาน้ำสำหรับรับประทาน',
-    'cat.src2': ' ซึ่งประกอบด้วยบัฟเฟอร์และสารกันเสีย',
-    'cat.pill': 'สูตรตำรับต่างกัน ส่งให้ที่ปรึกษากฎหมาย', 'cat.vnote': 'เป็นธงให้ตรวจสอบ ไม่ใช่ข้อสรุปทางกฎหมาย',
-    'ag.h2': 'ดูเอเจนต์เติมตาราง แล้วตรวจสอบโดยบุคคล',
-    'ag.sub': 'แต่ละแถวมาพร้อมแหล่งที่มาและวันที่ และเป็นร่างจนกว่าจะมีผู้ตรวจสอบยืนยัน',
-    'ag.working': 'เอเจนต์กำลังเติมตารางนี้', 'ag.pause': 'หยุดชั่วคราว', 'ag.resume': 'ทำต่อ', 'ag.done': 'เติมตารางเสร็จแล้ว',
+    'cat.src2': '',
+    'cat.pill': 'สูตรตำรับต่างกัน ส่งให้ที่ปรึกษากฎหมายตรวจ',
+    'ag.h2': 'ดูเอเจนต์เติมตาราง',
+    'ag.sub': 'ทุกแถวเป็นร่างจนกว่าจะมีผู้ตรวจสอบ',
+    'ag.working': 'เอเจนต์กำลังเติมตาราง', 'ag.pause': 'หยุดชั่วคราว', 'ag.resume': 'ทำต่อ', 'ag.done': 'ร่างเสร็จแล้ว ยังไม่ได้ตรวจสอบ',
     'ag.paused': 'หยุดชั่วคราว',
     'ag.cap': 'ผลิตภัณฑ์คู่แข่ง ข้อมูลตัวอย่างที่เอเจนต์เติม',
     'ag.c1': 'ผลิตภัณฑ์', 'ag.c2': 'สถานะ', 'ag.c3': 'หลักฐาน',
-    'ag.draft': 'ร่างจากเอเจนต์ ยังไม่ได้รับการตรวจสอบโดยบุคคล',
     'ag.r1': 'ยา A เม็ด 10 มก. (บริษัท ก)', 'ag.r2': 'ยา A เม็ด 20 มก. (บริษัท ข)', 'ag.r3': 'ยา A ยาน้ำสำหรับรับประทาน (บริษัท ค)',
     'ag.r4': 'ยา A เม็ดเคลือบฟิล์ม 10 มก. (บริษัท ง)', 'ag.r5': 'ยา A แคปซูล 5 มก. (บริษัท จ)',
     'ag.s1': 'ขึ้นทะเบียนแล้ว', 'ag.s2': 'ขึ้นทะเบียนแล้ว', 'ag.s3': 'อยู่ระหว่างยื่นคำขอ', 'ag.s4': 'ขึ้นทะเบียนแล้ว', 'ag.s5': 'ไม่พบรายการ',
-    'ag.ev': 'ข้อมูลทะเบียน',
-    'loop.h': 'ทั้งแฟ้มในสิบวินาที',
-    'loop.cap': 'แฟ้มเดียวกันในรูปวิดีโอวนซ้ำ 10 วินาที เรนเดอร์ด้วย HyperFrames ข้อมูลเป็นตัวอย่าง ข้อความในวิดีโอเป็นภาษาอังกฤษเท่านั้น',
-    'mod.h': 'แปดโมดูลในแฟ้มเดียว',
-    'mod.1': 'ตลาด', 'mod.2': 'Product Scout', 'mod.3': 'คู่แข่ง', 'mod.4': 'วิทยาศาสตร์', 'mod.5': 'กำกับดูแล', 'mod.6': 'สิทธิบัตร', 'mod.7': 'พื้นที่งาน FTO', 'mod.8': 'Business Decision Studio',
-    'ev.h2': 'สิ่งที่วัดได้แล้ว และสิ่งที่ยังไม่ได้วัด',
-    'ev.sub': 'ผล LOE-Bench ที่ลงทะเบียนไว้ รายงานตามที่บันทึกจริง',
-    'ev.s1': 'ลงทะเบียนแล้ว', 'ev.s2': 'ผ่าน', 'ev.s3': 'ไม่ผ่าน', 'ev.s4': 'รอผล',
-    'ev.t1': 'Recall 66.85% และ precision 26.62% เมื่อทบทวนหนึ่งในห้า',
-    'ev.d1': 'Recall คือสัดส่วนรายการที่เกี่ยวข้องซึ่งพบ ส่วน precision คือสัดส่วนของรายการที่ทบทวนแล้วซึ่งเกี่ยวข้องจริง',
-    'ev.t2': 'H1: +20.37 จุดเปอร์เซ็นต์ เทียบกับฐานเปรียบเทียบที่ใช้เฉพาะป้ายกำกับ',
-    'ev.d2': 'สมมติฐาน H1 ผ่านการทดสอบที่ลงทะเบียนไว้',
-    'ev.t3': 'H2 ไม่ผ่าน', 'ev.d3': 'รายงานตามที่ลงทะเบียนไว้',
-    'ev.t4': 'ล็อกผลพยากรณ์ Track A เมื่อ 27 พ.ย. 2026 และยังรอผลลัพธ์จริง',
-    'ev.d4': 'ไม่อ้างผลใดจนกว่าจะสังเกตผลลัพธ์ได้',
-    'ev.fine': 'ไม่อ้างว่าช่วยประหยัดเวลาหรือเกิดประโยชน์ต่อผู้ใช้ เพราะยังไม่ได้ทำการศึกษากับผู้ใช้',
+    'ag.ev': 'ทะเบียน',
+    'loop.cap': 'วิดีโอ 10 วินาที เรนเดอร์ด้วย HyperFrames ข้อมูลตัวอย่าง ข้อความในวิดีโอเป็นภาษาอังกฤษ',
     'get.h2': 'เริ่มใช้ Market Window',
-    'get.sub': 'ใช้ได้สาธารณะแบบนำกุญแจของคุณมาเอง บนข้อมูลเปิด ทั้งภาษาไทยและอังกฤษ ใช้แอปเดสก์ท็อปหรือเว็บแอป หรือเรียกจากเอเจนต์ของคุณผ่าน MCP และ A2A',
-    'get.proto': 'หมายเหตุต้นแบบ: ปุ่มเหล่านี้ชี้ไปยังที่เก็บสาธารณะ จนกว่าจะเผยแพร่ตัวติดตั้ง',
-    'un.h': 'ระบบของคุณจะแสดงคำเตือน นี่คือเหตุผล',
-    'un.p': 'ตัวติดตั้งรุ่นแรกยังไม่ได้ลงนามรหัส เพราะใบรับรองมีค่าใช้จ่ายและต้องผ่านการตรวจสอบตัวตนซึ่งเรายังทำไม่เสร็จ คำเตือนหมายความว่าระบบระบุผู้เผยแพร่ไม่ได้ ไม่ได้หมายความว่าไฟล์ถูกสแกนแล้วพบว่าไม่ปลอดภัย',
-    'un.mac': 'macOS', 'un.macs': 'เปิดไฟล์ หาก macOS ยืนยันผู้พัฒนาไม่ได้ ให้เปิด System Settings แล้วไปที่ Privacy & Security และเลือก Open Anyway',
-    'un.win': 'Windows', 'un.wins': 'หาก SmartScreen แสดง Windows protected your PC ให้เลือก More info แล้วเลือก Run anyway',
-    'un.sum': 'ก่อนเปิดใช้ ให้เทียบค่า SHA-256 ในหน้ารุ่นที่เผยแพร่กับไฟล์ที่คุณดาวน์โหลด',
+    'get.sub': 'ใช้ได้สาธารณะ นำกุญแจของคุณมาเอง บนข้อมูลเปิด ทั้งไทยและอังกฤษ',
+    'un.h': 'เหตุใดระบบจึงแสดงคำเตือน',
+    'un.p': 'ตัวติดตั้งรุ่นแรกยังไม่ได้ลงนามรหัส คำเตือนหมายความว่าระบบระบุผู้เผยแพร่ไม่ได้ ไม่ได้หมายความว่าไฟล์ไม่ปลอดภัย ก่อนเปิดใช้ ให้เทียบค่า SHA-256 ในหน้ารุ่นที่เผยแพร่',
+    'un.mac': 'macOS', 'un.macs': 'Privacy & Security แล้วเลือก Open Anyway',
+    'un.win': 'Windows', 'un.wins': 'More info แล้วเลือก Run anyway',
+    'ev.h2': 'สิ่งที่วัดได้แล้ว',
+    'ev.s2': 'ผ่าน', 'ev.s3': 'ไม่ผ่าน', 'ev.s4': 'รอผล',
+    'ev.t2': 'H1: +20.37 จุดเปอร์เซ็นต์ เทียบกับฐานที่ใช้เฉพาะป้ายกำกับ',
+    'ev.t3': 'H2 ไม่ผ่าน',
+    'ev.t4': 'Track A ล็อกผลเมื่อ 27 พ.ย. 2026 ยังรอผลลัพธ์',
+    'ev.fine': 'ยังไม่ได้ศึกษากับผู้ใช้',
+    'ev.more': 'นิยามและข้อจำกัด',
+    'ev.d1': 'ลงทะเบียนไว้เมื่อทบทวนหนึ่งในห้า: recall 66.85% precision 26.62% Recall คือสัดส่วนรายการเกี่ยวข้องที่พบ Precision คือสัดส่วนรายการที่ทบทวนแล้วเกี่ยวข้องจริง',
+    'ev.d2': 'ไม่อ้างว่าช่วยประหยัดเวลาหรือเกิดประโยชน์ต่อผู้ใช้',
     'foot.disc': 'เป็นเพียงเครื่องมือสนับสนุนการตัดสินใจ ที่ปรึกษากฎหมายที่มีคุณสมบัติเหมาะสมเป็นผู้กำหนดเสรีภาพในการดำเนินการ',
-    'foot.note': 'หน้าเว็บต้นแบบ ข้อมูลตัวอย่างมีป้ายกำกับ ค่าที่ลงทะเบียนไว้อ้างตรงตามเอกสารลงทะเบียน LOE-Bench'
+    'foot.note': 'ต้นแบบ ข้อมูลตัวอย่างมีป้ายกำกับ ปุ่มดาวน์โหลดชี้ไปยังที่เก็บสาธารณะก่อน'
   };
   var EN_EXTRA = {
     'bud.p1': 'Ranked by model score', 'bud.p2': 'Reviewing the top 20 of 100', 'bud.p3': 'Reviewed 20 of 100',
-    'ag.resume': 'Resume', 'ag.done': 'Table filled by agent', 'ag.paused': 'Paused', 'ag.working': 'Agent is filling this table', 'ag.pause': 'Pause',
+    'ag.resume': 'Resume', 'ag.done': 'Draft complete. Not yet verified.', 'ag.paused': 'Paused', 'ag.working': 'Agent is filling the table', 'ag.pause': 'Pause',
     'ag.r1': 'Drug A 10 mg tablet (Company A)', 'ag.r2': 'Drug A 20 mg tablet (Company B)', 'ag.r3': 'Drug A oral solution (Company C)',
     'ag.r4': 'Drug A 10 mg film-coated tablet (Company D)', 'ag.r5': 'Drug A 5 mg capsule (Company E)',
     'ag.s1': 'Registered', 'ag.s2': 'Registered', 'ag.s3': 'Application pending', 'ag.s4': 'Registered', 'ag.s5': 'No record found',
-    'ag.ev': 'Register extract', 'bud.p0': 'Candidates, unranked'
+    'ag.ev': 'Register', 'bud.p0': 'Candidates, unranked'
   };
   var lang = 'en', EN = {};
   $$('[data-i18n]').forEach(function (el) { el.dataset.en = el.textContent; EN[el.dataset.i18n] = el.textContent; });
   Object.keys(EN_EXTRA).forEach(function (k) { if (!(k in EN)) EN[k] = EN_EXTRA[k]; });
-  function t(k) { return lang === 'th' ? (TH[k] || EN[k] || k) : (EN[k] || k); }
+  function t(k) { return lang === 'th' ? (k in TH ? TH[k] : (EN[k] || k)) : (EN[k] || k); }
   function setLang(l, silent) {
     lang = l; root.lang = l;
-    $$('[data-i18n]').forEach(function (el) { el.textContent = l === 'th' ? (TH[el.dataset.i18n] || el.dataset.en) : el.dataset.en; });
+    $$('[data-i18n]').forEach(function (el) { el.textContent = l === 'th' && el.dataset.i18n in TH ? TH[el.dataset.i18n] : el.dataset.en; });
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     var tr = $('.wc-track');
     if (tr) tr.setAttribute('aria-label', l === 'th'
@@ -132,13 +120,13 @@
 
   /* gap months counter, synced to the CSS wipe (starts 1.8 s, 1.0 s long) */
   function gapCounter() {
-    var n = $('#gap-n'), n2 = $('#gap-n2'); if (!n) return;
-    if (reduced()) { n.textContent = n2.textContent = '30'; return; }
-    n.textContent = n2.textContent = '0';
+    var n = $('#gap-n'); if (!n) return;
+    if (reduced()) { n.textContent = '30'; return; }
+    n.textContent = '0';
     var start = performance.now() + 1800, dur = 1000;
     (function tick(now) {
       var p = Math.min(Math.max((now - start) / dur, 0), 1), v = Math.round(30 * (1 - Math.pow(1 - p, 3)));
-      n.textContent = n2.textContent = String(v);
+      n.textContent = String(v);
       if (p < 1) requestAnimationFrame(tick);
     })(performance.now());
   }
@@ -203,7 +191,7 @@
     var k = i + 1;
     var prod = '<td>' + (state === 'skel' ? '<span class="sk w3"></span>' : '<span data-ag="r' + k + '">' + t('ag.r' + k) + '</span>') + '</td>';
     var status = '<td>' + (state === 'skel' ? '<span class="sk w2"></span>' : state === 'type' ? '<span class="typed" aria-hidden="true"></span><span class="caret"></span>' : t('ag.s' + k)) + '</td>';
-    var ev = '<td>' + (state === 'skel' ? '<span class="sk w1"></span><span class="sk w2"></span>' : state === 'type' ? '<span class="sk w1"></span>' : '<span class="ev"><svg width="12" height="12"><use href="#i-doc"/></svg>' + t('ag.ev') + ', 2026-11-20</span>') + '</td>';
+    var ev = '<td>' + (state === 'skel' ? '<span class="sk w1"></span><span class="sk w2"></span>' : state === 'type' ? '<span class="sk w1"></span>' : '<span class="ev">' + t('ag.ev') + ', 2026-11-20</span>') + '</td>';
     return prod + status + ev;
   }
   function buildAgentRows() {
@@ -250,7 +238,7 @@
       i++; typed.textContent = Array.from(full).slice(0, i).join('');
       if (i < Array.from(full).length) { later(nextChar, 55, id); return; }
       tr.children[1].innerHTML = full;
-      tr.children[2].innerHTML = '<span class="ev row-in"><svg width="12" height="12"><use href="#i-doc"/></svg>' + t('ag.ev') + ', 2026-11-20</span>';
+      tr.children[2].innerHTML = '<span class="ev row-in">' + t('ag.ev') + ', 2026-11-20</span>';
       nEl.textContent = String(ri + 1);
       if (ri === ROWS - 1) finish();
     })();
@@ -280,13 +268,23 @@
     }, { threshold: 0.25, rootMargin: '0px 0px 200px 0px' }).observe(v);
   })();
 
+  /* ---------- the warning link opens its disclosure ---------- */
+  function openUnsigned() { var u = $('#unsigned'); if (u) u.open = true; }
+  $$('a[href="#unsigned"]').forEach(function (a) { a.addEventListener('click', openUnsigned); });
+  if (location.hash === '#unsigned') openUnsigned();
+
   /* ---------- language buttons and init ---------- */
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }); });
   var q = /[?&]lang=(th|en)/.exec(location.search), stored = null;
   try { stored = localStorage.getItem('mw-lang'); } catch (e) {}
   var want = q ? q[1] : (stored === 'th' ? 'th' : 'en');
   if (want === 'th') setLang('th', true);
-  root.classList.remove('th-pending');
+  /* Thai: reveal once its fonts are in (or after 1.5 s), so the headline does not reflow */
+  if (want === 'th' && d.fonts && d.fonts.load) {
+    var revealed = false, reveal = function () { if (!revealed) { revealed = true; root.classList.remove('th-pending'); } };
+    setTimeout(reveal, 1500);
+    Promise.all([d.fonts.load('600 1em "Noto Serif Thai"', 'ก'), d.fonts.load('400 1em Sarabun', 'ก'), d.fonts.load('600 1em Sarabun', 'ก'), d.fonts.load('600 1em Sarabun', 'A')]).then(reveal, reveal);
+  } else root.classList.remove('th-pending');
   requestAnimationFrame(function () { requestAnimationFrame(function () { readStageTop(); updateBudget(true); }); });
   if (reduced()) { $$('[data-play]').forEach(playOnce); buildAgentRows(); finish(); }
   window.__mw = { ready: true };

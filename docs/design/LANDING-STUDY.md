@@ -146,3 +146,35 @@ Named comparators: t3.codes and traycer.ai (motion patterns), DrugPatentWatch (p
 - No screen reader pass; no real mobile device test; Lighthouse single runs; Windows only.
 - The impeccable finish-reviewer and motion-reviewer subagents were not spawned (a nested subagent was not available to me); I audited with the detector, Lighthouse, the overflow script and by looking at captured frames. The planner may run them.
 - Next: reconcile tokens with DESIGN.md or record the divergence there, native Thai review, decide hosting, and (if approved) one more HyperFrames pass for a Thai loop.
+
+## 10. Revision 2: more minimal (MW-LANDING2, owner decision D48, 29 Nov 2026)
+
+Owner feedback: the animations are good, but the page was too dense. The page keeps every animation (hero two-dates card, one-in-five budget replay, wrong-formulation catch, live agent table, HyperFrames loop) and the serif display face, and is reduced to one idea per screen, following the t3.codes and traycer.ai pattern of large type, empty space and few words. Method and playbooks: the impeccable distill and quieter references; the detector reports only the known token drift against DESIGN.md plus the false cramped-padding finding on the pinned section.
+
+What changed:
+- Six sections became five: hero, review, catch, agent (table, then the loop), and one closing screen (download, then the measured results). The evidence section, the eight-module chips, the install-warning panel and the loop heading are gone as separate blocks.
+- Behind a disclosure: why the system shows a warning (with checksum advice), and the recall and precision definitions with the no-benefit-claim limit. Visible by default: the H1 pass (+20.37 pp), "H2 failed", Track A pending, "No user study has been run yet", the disclaimer, the unsigned-installer note and every "Sample data" label.
+- Boxes and chrome removed: no card panels, pills, chips, header rule, language box, replay and pause borders, table row rules, or the registered-result box. Status keeps an icon and a word. One filled button style remains; other actions are text links.
+- Copy cut to headings of three to six words, one supporting line, and short labels. Registered values (66.85%, 26.62%, +20.37 pp, H2 failed, Track A pending) are unchanged.
+- More space: section padding up to 176 px, hero headline up to 76 px, the hero card sits directly on the page.
+
+Measured before and after (same method on both: Chromium headless, reduced motion so the final table state is counted, text of the whole page including collapsed disclosures):
+
+| Measure | Before | After |
+|---|---|---|
+| Words, English (all text) | 681 | 369 (-46%) |
+| Words, English (visible without opening anything) | 681 | 286 (-58%) |
+| Words, Thai (Intl.Segmenter, all text) | 887 | 498 (-44%) |
+| Words, Thai (visible without opening anything) | 887 | 401 (-55%) |
+| Sections | 6 | 5 (plus 2 disclosures) |
+| Bordered or filled boxes, first viewport (1440 x 900) | 9 | 4 (CTA, language underline, two chart marks) |
+| Bordered or filled boxes, first 1800 px | 15 | 5 |
+| Lighthouse 12.8.2, mobile EN: performance, accessibility | 99, 100 | 95, 94, 100 in three runs; 100 (the spread is total blocking time, 0 to 240 ms) |
+| Lighthouse, mobile TH | 99, 100 | 98 to 99, 100; CLS 0 after the font fix below |
+| Lighthouse, desktop EN and TH | 100, 100 | 100, 100 |
+| First load, EN and TH | 126 KiB, 168 KiB | 113 KiB, 155 KiB |
+| Overflow, 5 widths x EN and TH x motion allowed and reduced (20 runs) | 0 violations | 0 violations |
+
+One regression found and fixed: the first Thai mobile run showed a layout shift of 0.089 (the download button wrapped when a late Latin weight arrived). The Thai reveal now waits for its fonts (1.5 s cap) and preloads that weight; the shift is 0 in two later runs.
+
+Limits: single browser, one engine, Lighthouse performance varies by a few points between runs; the Thai copy was shortened without a native review; no user test, so "more minimal" is a design judgment checked by counts, not a measured effect on comprehension or conversion. The old 48 s motion video was removed because it showed the previous design; the filmstrip is regenerated. Screenshots in `landing/shots/` are new, plus `landing-en-1440-full-before.png` for comparison.

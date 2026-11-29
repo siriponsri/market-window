@@ -4,207 +4,201 @@
    "lang": "en",
    "w": 1440,
    "motion": "no-preference",
-   "checked": 117,
+   "checked": 200,
    "docScrollW": 1440,
    "vw": 1440,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 1440,
    "motion": "reduce",
-   "checked": 116,
+   "checked": 193,
    "docScrollW": 1440,
    "vw": 1440,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 1280,
    "motion": "no-preference",
-   "checked": 117,
+   "checked": 200,
    "docScrollW": 1280,
    "vw": 1280,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 1280,
    "motion": "reduce",
-   "checked": 116,
+   "checked": 193,
    "docScrollW": 1280,
    "vw": 1280,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 768,
    "motion": "no-preference",
-   "checked": 115,
+   "checked": 202,
    "docScrollW": 768,
    "vw": 768,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 768,
    "motion": "reduce",
-   "checked": 116,
+   "checked": 193,
    "docScrollW": 768,
    "vw": 768,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 390,
    "motion": "no-preference",
-   "checked": 113,
+   "checked": 195,
    "docScrollW": 390,
    "vw": 390,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 390,
    "motion": "reduce",
-   "checked": 114,
+   "checked": 188,
    "docScrollW": 390,
    "vw": 390,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 360,
    "motion": "no-preference",
-   "checked": 113,
+   "checked": 197,
    "docScrollW": 360,
    "vw": 360,
-   "violations": 1
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "en",
    "w": 360,
    "motion": "reduce",
-   "checked": 114,
+   "checked": 188,
    "docScrollW": 360,
    "vw": 360,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 1440,
    "motion": "no-preference",
-   "checked": 117,
+   "checked": 200,
    "docScrollW": 1440,
    "vw": 1440,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 1440,
    "motion": "reduce",
-   "checked": 116,
+   "checked": 193,
    "docScrollW": 1440,
    "vw": 1440,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 1280,
    "motion": "no-preference",
-   "checked": 117,
+   "checked": 200,
    "docScrollW": 1280,
    "vw": 1280,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 1280,
    "motion": "reduce",
-   "checked": 116,
+   "checked": 193,
    "docScrollW": 1280,
    "vw": 1280,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 768,
    "motion": "no-preference",
-   "checked": 115,
+   "checked": 200,
    "docScrollW": 768,
    "vw": 768,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 768,
    "motion": "reduce",
-   "checked": 116,
+   "checked": 193,
    "docScrollW": 768,
    "vw": 768,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 390,
    "motion": "no-preference",
-   "checked": 113,
+   "checked": 195,
    "docScrollW": 390,
    "vw": 390,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 390,
    "motion": "reduce",
-   "checked": 114,
+   "checked": 188,
    "docScrollW": 390,
    "vw": 390,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 360,
    "motion": "no-preference",
-   "checked": 113,
+   "checked": 195,
    "docScrollW": 360,
    "vw": 360,
-   "violations": 1
+   "violations": 0,
+   "detail": []
   },
   {
    "lang": "th",
    "w": 360,
    "motion": "reduce",
-   "checked": 114,
+   "checked": 188,
    "docScrollW": 360,
    "vw": 360,
-   "violations": 0
+   "violations": 0,
+   "detail": []
   }
- ],
- "violations": [
-  {
-   "kind": "escapes-box",
-   "tag": "li",
-   "txt": "Business Decision Studio",
-   "box": "section#agent.agent",
-   "lang": "en",
-   "w": 360,
-   "motion": "no-preference"
-  },
-  {
-   "kind": "escapes-box",
-   "tag": "li",
-   "txt": "Business Decision Studio",
-   "box": "section#agent.agent",
-   "lang": "th",
-   "w": 360,
-   "motion": "no-preference"
-  }
- ],
- "fonts": [
-  "600 20px \"Source Serif 4\":true",
-  "400 16px Sarabun:true",
-  "600 16px Sarabun:true",
-  "600 20px \"Noto Serif Thai\":true"
  ]
 }
