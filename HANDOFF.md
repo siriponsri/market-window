@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 15:35 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 16:03 Bangkok time.
 
 ## Decisions so far
 
@@ -14,7 +14,7 @@ Owner of this file: the main planner. Last update: 29 Nov 2026, 15:35 Bangkok ti
 - Existing product code: `product/` (demo, desktop, mwd, gateway, mcp, site, evp). It moves here in a later card.
 - Research results: LOE-Bench (H1 PASS +20.37 pp, H2 FAIL, H3 descriptive; Track A frozen 27 Nov 2026).
 
-## Running cards
+## Study cards (all five merged by the planner, 29 Nov)
 
 | Card | Owner model | Output |
 |---|---|---|
@@ -28,4 +28,4 @@ Cards write files directly into this working tree without git; the planner revie
 
 ## Next action
 
-Collect the five studies, review them, then consult the owner and draft the PRD together.
+Studies done: MW-FEAT 21cb70f, MW-DOCS 1fad225, MW-UXAUDIT 7d94f0e, MW-VISUAL f859cc5, MW-STACK (this commit series). Planner summarized them to the owner in Thai with the open decisions. Next: owner answers, then the owner and planner draft the PRD together.
