@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 20:39 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 20:42 Bangkok time.
 
 ## Decisions so far
 
@@ -47,6 +47,15 @@ Cards write files directly into this working tree without git; the planner revie
 - **Running:** MW-LANDING4 (Sonnet, UI only): align landing with the app (DESIGN.md tokens, app fonts, same components, real app screens with sketch annotations). Planner decision on owner request.
 - **To fix later:** receipts link to patent-to-pilot on GitHub; those links break when patent-to-pilot goes private. Repoint to loe-bench-readout or public copies.
 - **PAUSED by the owner after G2 (29 Nov, 19:49).** Planner sent a detailed report of the remaining goals G3 to G8; no new cards until the owner resumes. MW-LANDING4 was already running when the pause was requested.
-- **Merged:** MW-G3-PREP ca309cc (G3 plan, 6 approvals A01 to A06, 16 executor answers), MW-KEYCHECK 400fa78 (OpenRouter and Gemini PASS, spend USD 0.0000105; Typhoon needs TYPHOON_MODEL=typhoon-v2.5-30b-a3b-instruct; BigQuery credentials path not found), MW-LANDING4 ea085a4 (landing aligned with the app; serif dropped; words 432 EN; disclaimer static). **D53 recorded and provider rerun all PASS** (OpenRouter, Typhoon typhoon-v2.5-30b-a3b-instruct, BigQuery dry-run 3.42 GB on patents.publications and SELECT 1 billed 0, Gemini). G3 starts 30 Nov on the owner's go: dispatch MW-G3A-BE and MW-G3A-UI first per docs/plan/G3-PLAN.md. Nothing running.
+- **Merged:** MW-G3-PREP ca309cc (G3 plan, 6 approvals A01 to A06, 16 executor answers), MW-KEYCHECK 400fa78 (OpenRouter and Gemini PASS, spend USD 0.0000105; Typhoon needs TYPHOON_MODEL=typhoon-v2.5-30b-a3b-instruct; BigQuery credentials path not found), MW-LANDING4 ea085a4 (landing aligned with the app; serif dropped; words 432 EN; disclaimer static). **D53 recorded and provider rerun all PASS** (OpenRouter, Typhoon typhoon-v2.5-30b-a3b-instruct, BigQuery dry-run 3.42 GB on patents.publications and SELECT 1 billed 0, Gemini). G3 starts 30 Nov on the owner's go: dispatch MW-G3A-BE and MW-G3A-UI first per docs/plan/G3-PLAN.md.
+- **D54 (29 Nov): no real company data exists. Thai open data first; otherwise realistic mock data focused on Thai pharma companies, clearly labelled synthetic.** Running: MW-G3-DATA-TH (Codex Sol high): Thai open-data survey, local acquisition into git-ignored local-data/, Thai reference tables mapped to the 651 roster, 3 to 5 fictional Thai generic makers with calibrated mock values, recipes and tests under data-pack/thai/. Planner reviews it before G3 starts.
+
+## Resume runbook for 30 Nov (any account)
+
+1. Read this file, docs/plan/G3-PLAN.md, G3-APPROVALS.md (answered in D53), G3-QUESTIONS.md and docs/receipts/MW-G3-DATA-TH.md.
+2. Review and commit MW-G3-DATA-TH (local-data/ never committed).
+3. Dispatch MW-G3A-BE (Codex Sol high or xhigh for ranking and arithmetic) and MW-G3A-UI (Claude Sonnet medium, UI only) with the file ownership in G3-PLAN.md; cards write without git; planner commits after review and reruns tests.
+4. Then G3B and G3C pairs; at most one Claude UI card at a time; on a Claude session-limit stop, resend the card's thread a short resume message after the reset.
+5. BigQuery: at most 3 live jobs, each under 10 GB billed, 25 GB total, dry-run first (D53 A02). Results stay local (A06).
 - **Owner filled .env (D52) and asked to prepare G3 for a long run on 30 Nov.** Running: MW-KEYCHECK (Codex: tools/providers/check.py, redacted smoke test of OpenRouter, Typhoon, BigQuery dry-run, Gemini model list; spend ledger) and MW-G3-PREP (Astra: docs/plan/G3-PLAN.md, G3-APPROVALS.md, G3-QUESTIONS.md with a session-limit-aware schedule). After both: planner reviews, owner answers approvals, then Codex tooling for G3 data.
 - **Next on resume:** G3 (modules) as paired cards (Claude UI, Codex back end and tests); then G4 (AI pillars; request the OpenRouter key then).
