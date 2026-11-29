@@ -1,6 +1,6 @@
 # Market Window handoff
 
-Owner of this file: the main planner. Last update: 29 Nov 2026, 19:49 Bangkok time.
+Owner of this file: the main planner. Last update: 29 Nov 2026, 20:21 Bangkok time.
 
 ## Decisions so far
 
@@ -47,4 +47,5 @@ Cards write files directly into this working tree without git; the planner revie
 - **Running:** MW-LANDING4 (Sonnet, UI only): align landing with the app (DESIGN.md tokens, app fonts, same components, real app screens with sketch annotations). Planner decision on owner request.
 - **To fix later:** receipts link to patent-to-pilot on GitHub; those links break when patent-to-pilot goes private. Repoint to loe-bench-readout or public copies.
 - **PAUSED by the owner after G2 (29 Nov, 19:49).** Planner sent a detailed report of the remaining goals G3 to G8; no new cards until the owner resumes. MW-LANDING4 was already running when the pause was requested.
+- **Owner filled .env (D52) and asked to prepare G3 for a long run on 30 Nov.** Running: MW-KEYCHECK (Codex: tools/providers/check.py, redacted smoke test of OpenRouter, Typhoon, BigQuery dry-run, Gemini model list; spend ledger) and MW-G3-PREP (Astra: docs/plan/G3-PLAN.md, G3-APPROVALS.md, G3-QUESTIONS.md with a session-limit-aware schedule). After both: planner reviews, owner answers approvals, then Codex tooling for G3 data.
 - **Next on resume:** G3 (modules) as paired cards (Claude UI, Codex back end and tests); then G4 (AI pillars; request the OpenRouter key then).
