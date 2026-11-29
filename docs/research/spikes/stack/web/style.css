@@ -1,0 +1,11 @@
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: #16253a; font: 18px "Leelawadee UI", sans-serif; }
+h1 { position: absolute; margin: 0; top: 36px; left: 24px; font-size: 24px; }
+input { position: absolute; box-sizing: border-box; top: 92px; left: 24px; width: 370px; height: 38px; font: inherit; }
+figure { margin: 0; }
+.bar { width: 44px; position: absolute; top: 252px; transform: translateY(-100%); background: #168b65; }
+.a { left: 24px; height: 30px; }
+.b { left: 84px; height: 60px; }
+.c { left: 144px; height: 90px; }
+figcaption { position: absolute; top: 256px; left: 24px; display: flex; }
+figcaption span { width: 60px; }

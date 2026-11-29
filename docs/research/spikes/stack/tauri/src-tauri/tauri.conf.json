@@ -1,0 +1,19 @@
+{
+  "productName": "MW Tauri Spike",
+  "version": "0.1.0",
+  "identifier": "org.marketwindow.stack.tauri",
+  "build": { "frontendDist": "../../web" },
+  "app": {
+    "windows": [{ "title": "MW Tauri Spike", "width": 640, "height": 400, "center": true }],
+    "security": { "csp": "default-src 'self'; style-src 'self'" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "compression": "lzma" }
+    }
+  }
+}

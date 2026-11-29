@@ -1,0 +1,1 @@
+{"name":"mw-tauri-spike","private":true,"version":"0.1.0","scripts":{"build":"tauri build --ci -- --locked"},"devDependencies":{"@tauri-apps/cli":"2.13.0"}}

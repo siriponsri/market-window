@@ -1,0 +1,15 @@
+[package]
+name = "mw-slint-spike"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+slint = { version = "=1.19.1", default-features = false, features = ["backend-winit", "renderer-software", "accessibility", "compat-1-2"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
