@@ -8,7 +8,7 @@ const pages: { name: string; hash: string; prepare?: (page: Page) => Promise<voi
   { name: "start", hash: "#/" },
   { name: "dossier without target", hash: `#/drug/${DRUG}` },
   { name: "dossier with gap", hash: `#/drug/${DRUG}?target=2099-03-01` },
-  { name: "dossier with target inside", hash: `#/drug/${DRUG}?target=2015-06-01` },
+  { name: "dossier with target inside", hash: `#/drug/${DRUG}?target=${FULL ? "2028-06-01" : "2015-06-01"}` },
   { name: "dossier with source drawer", hash: `#/drug/${DRUG}`, prepare: async (p) => void (await p.getByRole("button", { name: /(Source|แหล่งข้อมูล) 3/ }).first().click()) },
   { name: "module not built", hash: `#/drug/${DRUG}/patent` },
 ];

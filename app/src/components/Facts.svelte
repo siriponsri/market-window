@@ -33,8 +33,8 @@
   <div class="panel-body">
     <dl class="facts">
       {#each view.horizons as h (h.months)}
-        <div class="row" data-testid="chance-{h.months}">
-          <dt>{tr("chanceLabel", { m: h.months })}<small>{tr("chanceSub", { date: formatDay(h.ends_on, ui.lang) })}</small></dt>
+        <div class="row" data-testid="estimate-{h.months}">
+          <dt>{tr("estimateLabel")}<small>{tr("estimateSub", { m: h.months })}</small></dt>
           <dd>{percent(h.m3.calibrated)}</dd>
           {@render who(h)}
         </div>

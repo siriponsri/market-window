@@ -7,23 +7,27 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deepStrictEqual } from "node:assert";
-import { openPack } from "../src/lib/packReader.ts";
-import { buildDossier, searchDrugs, summarize } from "../src/lib/view.ts";
+import { openPack, openReplayPack, revealReplay } from "../src/lib/packReader.ts";
+import { summarize } from "../src/lib/view.ts";
+import { buildNamedDossier, buildReplayCase, buildReplayReveal, listReplayCases, searchNamedDrugs } from "../src/lib/commandViews.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const [source = "fixture", binArg] = process.argv.slice(2);
 const dir = source === "fixture" ? join(root, "../data-pack/fixtures/replay-v1/default") : resolve(source);
 const pinsPath = join(root, "pins.json");
-const pins = Object.values(JSON.parse(readFileSync(pinsPath, "utf8")).packs);
+const trusted = JSON.parse(readFileSync(pinsPath, "utf8"));
+const pins = Object.values(trusted.packs);
 const bin =
   binArg ??
   process.env.MW_APP_JSON ??
-  join(root, "../../_scratch/mw-g2-ui/cargo-target/debug", process.platform === "win32" ? "mw-app-json.exe" : "mw-app-json");
+  join(root, "../../_scratch/mw-g2-be/cargo-target/debug", process.platform === "win32" ? "mw-app-json.exe" : "mw-app-json");
 if (!existsSync(bin)) throw new Error(`mw-app-json not found at ${bin}. Build it with cargo build -p mw-app-core.`);
 
-const rust = (...args) => JSON.parse(execFileSync(bin, [dir, pinsPath, ...args], { encoding: "utf8", maxBuffer: 1 << 26 }));
+const rustAt = (path, ...args) => JSON.parse(execFileSync(bin, [path, pinsPath, ...args], { encoding: "utf8", maxBuffer: 1 << 26 }));
+const rust = (...args) => rustAt(dir, ...args);
+const readAt = (path) => async (name) => new Uint8Array(readFileSync(join(path, name)));
 
-const pack = await openPack(async (name) => new Uint8Array(readFileSync(join(dir, name))), pins);
+const pack = await openPack(readAt(dir), pins);
 
 // Five sample drugs: head of the 24 month queue, the last slot, the first outside, a middle row and the last row.
 const ids = pack.identities.map((i) => i.drug_id);
@@ -43,26 +47,37 @@ for (const id of ids) {
 }
 
 const first = pack.identities[0];
+const query = pack.names ? "semaglutide" : first.normalized_names[0]?.slice(0, 5).toLowerCase() ?? "a";
+const replayRoot = join(root, "../data-pack/fixtures/historical-replay-v1");
+const replay = await openReplayPack(readAt(join(replayRoot, "default")), [trusted.packs["historical-replay-v1"]]);
+const readReveal = readAt(join(replayRoot, "reveals"));
 const cases = [
   ["summary", () => [rust("summary"), summarize(pack)]],
-  ["search '' (queue head)", () => [rust("search", ""), searchDrugs(pack, "")]],
-  [`search '${first.normalized_names[0]?.slice(0, 5).toLowerCase()}'`, () => [rust("search", first.normalized_names[0]?.slice(0, 5).toLowerCase() ?? "a"), searchDrugs(pack, first.normalized_names[0]?.slice(0, 5).toLowerCase() ?? "a")]],
-  ["search '  spaced   query  '", () => [rust("search", "  air   polymer "), searchDrugs(pack, "  air   polymer ")]],
-  ["search no match", () => [rust("search", "zzzzzz"), searchDrugs(pack, "zzzzzz")]],
+  ["search '' (queue head)", () => [rust("search", ""), searchNamedDrugs(pack, "")]],
+  [`search '${query}'`, () => [rust("search", query), searchNamedDrugs(pack, query)]],
+  ...(pack.names ? [["search 'Ozempic'", () => [rust("search", "Ozempic"), searchNamedDrugs(pack, "Ozempic")]]] : []),
+  ["search '  spaced   query  '", () => [rust("search", "  air   polymer "), searchNamedDrugs(pack, "  air   polymer ")]],
+  ["search no match", () => [rust("search", "zzzzzz"), searchNamedDrugs(pack, "zzzzzz")]],
   ...(pack.identities.find((i) => i.active_moiety_unii.length)
     ? [(() => {
         const unii = pack.identities.find((i) => i.active_moiety_unii.length).active_moiety_unii[0];
-        return [`search UNII ${unii}`, () => [rust("search", unii.toLowerCase()), searchDrugs(pack, unii.toLowerCase())]];
+        return [`search UNII ${unii}`, () => [rust("search", unii.toLowerCase()), searchNamedDrugs(pack, unii.toLowerCase())]];
       })()]
     : []),
-  ...samples.map((id) => [`dossier ${id}`, () => [rust("dossier", id), buildDossier(pack, id)]]),
-  ["dossier unknown drug", () => [rust("dossier", "NO SUCH DRUG"), buildDossier(pack, "NO SUCH DRUG")]],
+  ...samples.map((id) => [`dossier ${id}`, () => [rust("dossier", id), buildNamedDossier(pack, id)]]),
+  ["dossier unknown drug", () => [rust("dossier", "NO SUCH DRUG"), buildNamedDossier(pack, "NO SUCH DRUG")]],
+  ["replay list", () => [rustAt(replayRoot, "replay-list"), listReplayCases(replay)]],
+  ...replay.cases.flatMap(({ drug_id: id }) => [
+    [`replay default ${id}`, () => [rustAt(replayRoot, "replay-case", id), buildReplayCase(replay, id)]],
+    [`explicit reveal ${id}`, async () => [rustAt(replayRoot, "reveal", id),
+      buildReplayReveal(replay, await revealReplay(replay, readReveal, trusted.reveals[id], id, replay.metadata.horizons[0].months))]],
+  ]),
 ];
 
 let failed = 0;
 console.log(`Pack ${pack.metadata.release_id} ${pack.metadata.release_version}, manifest ${pack.manifestSha256}`);
 for (const [name, run] of cases) {
-  const [fromRust, fromWeb] = run();
+  const [fromRust, fromWeb] = await run();
   const web = JSON.parse(JSON.stringify(fromWeb)); // drop undefined, normalise like JSON on the wire
   try {
     deepStrictEqual(web, fromRust);

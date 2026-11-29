@@ -28,31 +28,42 @@ Deploy `dist/` to Cloudflare Pages. `public/_headers` sets a restrictive content
 
 ## Tests and checks
 
-```powershell
-npm test                                   # vitest: reader, tamper, reveal safety, views, dates
-npm run check                              # svelte-check
-npm run e2e                                # headless Chromium: journey, axe WCAG 2.2 AA, overflow EN and TH
-$env:MW_E2E_FULL = "1"; npm run e2e        # same, against a staged full pack
-$env:MW_FULL_PACK_DIR = "<full pack dir>"; npm test   # adds the 651 drug checks
-```
-
-Rust (needs Rust 1.89 or newer; on Windows GNU also put a MinGW-w64 `bin` on PATH, for Tauri only):
+Rebuild the named Track A pack using [data-pack/VERIFY.md](../data-pack/VERIFY.md). Run the commands below from `app/`. Use a scratch directory outside the checkout for test and build output.
 
 ```powershell
-cargo test -p mw-app-core --target-dir ../../_scratch/mw-g2-ui/cargo-target
-cargo build -p mw-app-core --target-dir ../../_scratch/mw-g2-ui/cargo-target
-node scripts/parity.mjs fixture            # web reader against the Rust command layer
-node scripts/parity.mjs <full pack dir>
+$env:MW_FULL_PACK_DIR = (Resolve-Path '<named pack dir>').Path
+$work = (New-Item -ItemType Directory -Force '<scratch dir>').FullName
+$env:MW_STAGE_DIR = Join-Path $work 'stage'
+$env:MW_WEB_OUT_DIR = Join-Path $work 'web-dist'
+$env:MW_E2E_OUTPUT_DIR = Join-Path $work 'browser-results'
+npm test
+npm run check
+
+cargo test --locked -p mw-app-core --target-dir "$work/core-target"
+cargo build --locked -p mw-app-core --target-dir "$work/core-target"
+node scripts/parity.mjs $env:MW_FULL_PACK_DIR "$work/core-target/debug/mw-app-json.exe"
+
+node scripts/stage-pack.mjs $env:MW_FULL_PACK_DIR web
+$env:MW_E2E_FULL = '1'
+npm run e2e
 ```
+
+Vitest and Rust cover preferred names, synonyms, identity lookup, digest failures and the historical reveal boundary. The parity check compares five dossier identities, search and all three historical defaults and reveals. The browser suite starts and stops headless Chromium and its preview server. It checks search, EN and TH keyboard journeys, reveal disclosure, axe WCAG 2.2 AA and bounds at 1440, 1280 and 390 CSS px.
+
+Use `node scripts/stage-pack.mjs fixture web` and clear `MW_E2E_FULL` to run with the fictional forecast fixture. Both staging modes include the separate historical replay. Set `MW_E2E_BASE_ONLY=1` to run the forecast screens while replay UI integration is pending. Leave it unset for G2 acceptance.
 
 ## Build the Windows installer
 
-Stage the pack for the desktop bundle, then build. The desktop build leaves the web pack out and reads the pack from the bundled resource directory. `MW_PACK_DIR` overrides it in development.
+Use Rust 1.89 or newer. On Windows GNU, put the MinGW-w64 `bin` directory on PATH. Run from `app/` using the named Track A pack.
 
 ```powershell
-node scripts/stage-pack.mjs <pack dir> desktop
-$env:CARGO_TARGET_DIR = "<scratch>/cargo-target"
-npx tauri build --ci                       # per-user NSIS installer, unsigned
+pwsh -File scripts/build-windows.ps1 -Pack '<named pack dir>' -Scratch '<scratch dir>'
 ```
 
-The installer is written to `<target>/release/bundle/nsis/`. It is unsigned (D47): Windows SmartScreen will warn. Do not run the built app on a machine in use unless you intend to.
+The script stages the verified pack, the historical defaults and the separate replay reveal payloads. It writes an unsigned per-user NSIS installer to `<scratch dir>/cargo-target/release/bundle/nsis/`. When WinLibs injects a default executable manifest, the script uses a build-local GCC specs override so Tauri's manifest can link on its own. Development can override the bundled forecast and replay directories with `MW_PACK_DIR` and `MW_REPLAY_DIR`.
+
+## Screens added in MW-G2-UI2
+
+- Names: search results and the dossier show the FDA or roster display name; the UNII stays visible. A result that matched only a registry synonym says which one. The dossier lists up to five aliases and a name source citation.
+- Historical replay (`#/replay`, `#/replay/<id>`): three real drugs as of 1 Jan 2014. The user chooses first, then presses Reveal, which calls the separate reveal API. Before the reveal no outcome, later date, later source or later citation is rendered (the drawer, page title, print text and URL included). Leaving the view or pressing "Hide the outcome again" clears the outcome. The screens expect the reader shapes in `src/lib/contract.ts`.
+- Key figures read "Model estimate (M3)" with the sub-line that the score is not validated for a single drug.

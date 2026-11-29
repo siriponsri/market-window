@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { MEMBERS, PackError, openPack } from "../src/lib/packReader.ts";
+import pins from "../pins.json";
 import { FIXTURE_DIR, FULL_PACK_DIR, dirReader, fixturePin, rehash, sha } from "./helpers.ts";
 
 const pin = fixturePin();
@@ -19,7 +20,7 @@ describe("pack reader: verified open", () => {
     "opens the full Track A pack: 651 drugs, 130 slots per horizon",
     async () => {
       const trackPin = sha(readFileSync(join(FULL_PACK_DIR, "manifest.json")));
-      expect(trackPin).toBe("001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec");
+      expect([pins.packs["track-a-v1"], pins.packs["track-a-v1-names"]]).toContain(trackPin);
       const pack = await openPack(dirReader(FULL_PACK_DIR), [trackPin]);
       expect(pack.identities).toHaveLength(651);
       expect(pack.queues.map((q) => q.capacity)).toEqual([130, 130]);

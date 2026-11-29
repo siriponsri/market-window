@@ -6,8 +6,8 @@ export default defineConfig({
   base: "./",
   // The desktop bundle reads its pack from the Tauri resource directory, so the web pack and the
   // Cloudflare headers file stay out of that build. The Tauri CLI sets TAURI_ENV_PLATFORM.
-  publicDir: process.env.TAURI_ENV_PLATFORM ? false : "public",
+  publicDir: process.env.TAURI_ENV_PLATFORM ? false : (process.env.MW_STAGE_DIR ? `${process.env.MW_STAGE_DIR}/web` : "public"),
   plugins: [svelte()],
-  build: { target: "es2022", sourcemap: false },
+  build: { target: "es2022", sourcemap: false, outDir: process.env.MW_WEB_OUT_DIR ?? "dist", emptyOutDir: true },
   test: { include: ["tests/**/*.test.ts"] },
 });

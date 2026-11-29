@@ -8,6 +8,8 @@
   import Rail from "./components/Rail.svelte";
   import Start from "./components/Start.svelte";
   import Dossier from "./components/Dossier.svelte";
+  import Replay from "./components/Replay.svelte";
+  import ReplayCase from "./components/ReplayCase.svelte";
   import NotBuilt from "./components/NotBuilt.svelte";
   import Drawer from "./components/Drawer.svelte";
 
@@ -67,6 +69,10 @@
       </div>
     {:else if route.current.name === "start"}
       <Start {backend} summary={pack.summary} />
+    {:else if route.current.name === "replay"}
+      <Replay {backend} />
+    {:else if route.current.name === "replayCase"}
+      <ReplayCase {backend} id={route.current.id} />
     {:else if route.current.name === "place"}
       <NotBuilt name={placeName} back="#/" backLabel={tr("backToSearch")} />
     {:else if route.current.module !== "overview"}
@@ -85,7 +91,9 @@
 <Drawer />
 <footer class="legal">
   <p><b>{tr("legal")}</b></p>
-  {#if pack.status === "ready"}
+  {#if route.current.name === "replay" || route.current.name === "replayCase"}
+    <p>{tr("legalReplay")}</p>
+  {:else if pack.status === "ready"}
     <p>{tr("legalData", { n: pack.summary.roster_size, date: formatDay(pack.summary.cutoff, ui.lang) })}</p>
   {/if}
 </footer>

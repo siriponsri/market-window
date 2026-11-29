@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { MEMBERS, type ReadFile } from "../src/lib/packReader.ts";
+import { type ReadFile } from "../src/lib/packReader.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const FIXTURE_DIR = join(here, "../../data-pack/fixtures/replay-v1/default");
@@ -36,7 +36,7 @@ export function rehash(
 ): { overrides: Record<string, Uint8Array>; pin: string } {
   const overrides: Record<string, Uint8Array> = {};
   const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
-  for (const name of MEMBERS) {
+  for (const name of Object.keys(manifest.files)) {
     const text = readFileSync(join(dir, name), "utf8");
     const bytes = new TextEncoder().encode(edit(name, text));
     overrides[name] = bytes;

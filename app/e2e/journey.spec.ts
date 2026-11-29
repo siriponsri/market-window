@@ -1,8 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 // Runs against whichever pack is staged in public/pack. The committed default is the fictional
 // replay fixture (5 drugs). MW_E2E_FULL=1 expects the staged Track A pack (651 drugs).
 const FULL = process.env.MW_E2E_FULL === "1";
+const SEARCH_LABEL = { en: "Drug name, synonym or UNII", th: "ชื่อยา ชื่อพ้อง หรือรหัส UNII" } as const;
+const ESTIMATE_LABEL = { en: "Model estimate (M3)", th: "ค่าประมาณจากแบบจำลอง (M3)" } as const;
 const LEGAL = "Decision support only. Qualified counsel determines freedom to operate.";
 
 test("search, open a dossier, enter a target, switch language and theme", async ({ page }) => {
@@ -10,19 +12,22 @@ test("search, open a dossier, enter a target, switch language and theme", async 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open one drug");
   await expect(page.getByText(LEGAL)).toBeVisible();
 
-  const box = page.getByLabel("Name, UNII or active moiety");
+  const box = page.getByRole("searchbox", { name: SEARCH_LABEL.en, exact: true });
   if (FULL) {
     await expect(page.getByText(/Top of the review queue at 24 months/)).toBeVisible();
-    await box.fill("air polymer");
+    await box.fill("semaglutide");
   } else {
     await box.fill("sample 3");
   }
-  const first = page.locator("table a.drug").first();
+  const first = page.locator("table a.drug").filter({ hasText: FULL ? /^semaglutide$/i : /sample 3/i }).first();
   await expect(first).toBeVisible();
   const name = (await first.textContent())!.trim();
   await first.click();
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  for (const months of [12, 24]) {
+    await expect(page.getByTestId(`estimate-${months}`)).toContainText(ESTIMATE_LABEL.en);
+  }
   await expect(page.getByText(LEGAL)).toBeVisible();
   const last = (await page.getByTestId("last-supported").textContent())!;
   expect(last).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
@@ -50,6 +55,9 @@ test("search, open a dossier, enter a target, switch language and theme", async 
   // Language: Thai with a Buddhist year, legal line in Thai.
   await page.getByRole("button", { name: "ไทย" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "th");
+  for (const months of [12, 24]) {
+    await expect(page.getByTestId(`estimate-${months}`)).toContainText(ESTIMATE_LABEL.th);
+  }
   await expect(page.getByTestId("target-shown")).toHaveText("1 มี.ค. 2642");
   await expect(page.getByText("ใช้สนับสนุนการตัดสินใจเท่านั้น")).toBeVisible();
   await expect(page.getByTestId("gap-pill")).toContainText("ที่ไม่มีการพยากรณ์");
@@ -112,12 +120,32 @@ test("an unknown drug and a failed pack both fail closed", async ({ page }) => {
   await expect(page.locator("table")).toHaveCount(0);
 });
 
-test("keyboard path: tab to search, type, Enter opens the dossier", async ({ page }) => {
-  await page.goto("/");
-  await page.keyboard.press("Tab"); // skip link
-  await page.getByLabel("Name, UNII or active moiety").focus();
-  await page.keyboard.type(FULL ? "air polymer" : "sample 2");
-  await page.keyboard.press("Enter");
-  await expect(page.getByTestId("last-supported")).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(FULL ? "AIR POLYMER" : "SAMPLE 2");
-});
+async function tabTo(page: Page, target: Locator): Promise<void> {
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((node) => node === document.activeElement)) return;
+  }
+  await expect(target).toBeFocused();
+}
+
+for (const lang of ["en", "th"] as const) {
+  test(`keyboard-only search, dossier and citation in ${lang}`, async ({ page }) => {
+    await page.goto(`/?lang=${lang}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    const search = page.getByRole("searchbox", { name: SEARCH_LABEL[lang], exact: true });
+    await expect(search).toBeVisible();
+    await tabTo(page, search);
+    await page.keyboard.type(FULL ? "Ozempic" : "sample 2");
+    const result = page.locator("table a.drug").filter({ hasText: FULL ? /^semaglutide$/i : /sample 2/i }).first();
+    await expect(result).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("last-supported")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(FULL ? /SEMAGLUTIDE/i : /SAMPLE 2/i);
+    const citation = page.getByRole("button", { name: /^(Source|แหล่งข้อมูล) 3$/ }).first();
+    await tabTo(page, citation);
+    await page.keyboard.press("Enter");
+    await expect(page.locator("aside.drawer")).toHaveClass(/open/);
+    await page.keyboard.press("Escape");
+    await expect(citation).toBeFocused();
+  });
+}

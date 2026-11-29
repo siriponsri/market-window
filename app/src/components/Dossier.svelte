@@ -1,9 +1,8 @@
 <script lang="ts">
-  import type { Backend } from "../lib/backend.ts";
-  import type { DossierView } from "../lib/view.ts";
-  import { drugLabel } from "../lib/label.ts";
+  import type { Backend, DossierView } from "../lib/backend.ts";
+  import { nameOf } from "../lib/label.ts";
   import { formatDay } from "../lib/dates.ts";
-  import { setTarget, tr, ui } from "../lib/state.svelte.ts";
+  import { openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
 
@@ -31,7 +30,7 @@
   });
 
   $effect(() => {
-    document.title = state.status === "ready" ? `${drugLabel(state.view.drug.normalized_names, state.view.drug.active_moiety_unii)} | Market Window` : "Market Window";
+    document.title = state.status === "ready" ? `${nameOf(state.view.drug)} | Market Window` : "Market Window";
     return () => {
       document.title = "Market Window";
     };
@@ -46,7 +45,8 @@
   <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{state.message}</code></p></div>
 {:else}
   {@const view = state.view}
-  {@const label = drugLabel(view.drug.normalized_names, view.drug.active_moiety_unii)}
+  {@const label = nameOf(view.drug)}
+  {@const nameCite = view.citations.find((c) => c.n === view.drug.name_cite)}
   {@const lastHorizon = view.horizons[1]}
   <nav class="crumb" aria-label={tr("crumbLabel")}>
     <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span lang="en">{label}</span>
@@ -56,9 +56,17 @@
     <span>{tr("metaOrigin")} <b>{formatDay(view.window.cutoff, ui.lang)}</b></span>
     <span>{tr("metaRelease")} <b lang="en">{view.release.release_id} {view.release.release_version}</b></span>
     <span>{tr("metaMarket")} <b>{tr("metaMarketValue")}</b></span>
-    <span>{tr("metaUnii")} <b>{view.drug.active_moiety_unii.join(", ") || tr("metaNone")}</b></span>
+    <span>{tr("metaUnii")} <b data-testid="unii">{view.drug.active_moiety_unii.join(", ") || tr("metaNone")}</b></span>
     <span>{tr("metaNda")} <b lang="en">{view.drug.nda_ids.join(", ") || tr("metaNone")}</b></span>
   </p>
+  {#if view.drug.aliases?.length}
+    <p class="aliases small" data-testid="aliases">
+      {tr("alsoKnown")}: <span lang="en">{view.drug.aliases.join(", ")}</span>{#if view.drug.alias_total > view.drug.aliases.length}, {tr("aliasMore", { n: view.drug.alias_total - view.drug.aliases.length })}{/if}
+      {#if nameCite}<button type="button" class="cite" aria-expanded={ui.drawer?.n === nameCite.n} aria-label={tr("nameCiteLabel", { n: nameCite.n })} onclick={(e) => openCite(nameCite, e.currentTarget)}>[{nameCite.n}]</button>{/if}
+    </p>
+  {:else if nameCite}
+    <p class="aliases small"><button type="button" class="cite" aria-label={tr("nameCiteLabel", { n: nameCite.n })} onclick={(e) => openCite(nameCite, e.currentTarget)}>{tr("nameSource")} [{nameCite.n}]</button></p>
+  {/if}
   <div class="chips">
     {#if lastHorizon.budget === "inside"}<span class="chip chip-navy">{tr("budgetInside")}</span>
     {:else if lastHorizon.budget === "boundary"}<span class="chip">{tr("budgetBoundary")}</span>

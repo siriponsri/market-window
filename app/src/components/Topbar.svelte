@@ -6,6 +6,7 @@
   <a class="wordmark" href="#/"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Market Window</span></a>
   <nav class="topnav" aria-label={tr("navMain")}>
     <a href="#/" aria-current={route.current.name === "start" || route.current.name === "drug" ? "page" : undefined}>{tr("navDossiers")}</a>
+    <a href="#/replay" aria-current={route.current.name === "replay" || route.current.name === "replayCase" ? "page" : undefined}>{tr("navReplay")}</a>
     <a href="#/scout" aria-current={route.current.name === "place" && route.current.place === "scout" ? "page" : undefined}>{tr("navScout")}</a>
     <a href="#/fto" aria-current={route.current.name === "place" && route.current.place === "fto" ? "page" : undefined}>{tr("navFto")}</a>
   </nav>

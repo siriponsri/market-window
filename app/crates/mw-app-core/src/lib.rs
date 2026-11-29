@@ -11,6 +11,8 @@ use std::fs;
 use std::path::Path;
 
 pub use mw_pack::Result;
+mod replay;
+pub use replay::{ReplayCaseView, ReplayListView, ReplayRevealView, ReplaySession};
 
 pub const SEARCH_LIMIT: usize = 50;
 pub const QUEUE_PREVIEW: usize = 10;
@@ -40,8 +42,10 @@ pub struct HorizonEnd {
 #[derive(Serialize, Debug, PartialEq)]
 pub struct SearchHit {
     pub drug_id: String,
+    pub display_name: String,
     pub normalized_names: Vec<String>,
     pub active_moiety_unii: Vec<String>,
+    pub matched_alias: Option<String>,
     pub rank_24: usize,
     pub budget_24: &'static str,
 }
@@ -107,9 +111,13 @@ pub struct ReleaseView {
 #[derive(Serialize, Debug, PartialEq)]
 pub struct DrugView {
     pub drug_id: String,
+    pub display_name: String,
     pub normalized_names: Vec<String>,
     pub active_moiety_unii: Vec<String>,
     pub nda_ids: Vec<String>,
+    pub aliases: Vec<String>,
+    pub alias_total: usize,
+    pub name_cite: Option<usize>,
     pub salt: Option<String>,
     pub route: Option<String>,
     pub form: Option<String>,
@@ -138,6 +146,10 @@ fn kind_name(kind: Kind) -> &'static str {
         Kind::HistoricalFixture => "historical_fixture",
         Kind::Replay => "replay",
     }
+}
+
+fn normalize_search(query: &str) -> String {
+    query.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()
 }
 
 fn budget_of(probability: f64) -> &'static str {
@@ -248,14 +260,31 @@ impl Session {
         }
     }
 
-    fn hit(&self, drug_id: &str) -> SearchHit {
+    fn records<'a>(&'a self, row: &'a mw_pack::Identity) -> impl Iterator<Item = &'a mw_pack::SubstanceNames> {
+        row.active_moiety_unii.iter().filter_map(|unii| self.pack.name_catalog()?.substance(unii))
+    }
+
+    fn hit(&self, drug_id: &str, query: &str) -> SearchHit {
         let at = self.index[drug_id];
         let id = &self.pack.identities()[at];
         let claim = &self.pack.forecast(24).expect("verified horizon").rows[at].claims.m3;
+        let display_name = self.pack.display_name(drug_id).expect("verified identity");
+        let matched_alias = if normalize_search(&display_name).contains(query) {
+            None
+        } else {
+            self.records(id).flat_map(|record| &record.synonyms).filter_map(|alias| {
+                let name = normalize_search(&alias.name);
+                let grade = if name == query { 0 } else if name.starts_with(query) { 1 }
+                    else if name.contains(query) { 2 } else { return None };
+                Some((grade, &alias.name))
+            }).min_by_key(|(grade, _)| *grade).map(|(_, name)| name.clone())
+        };
         SearchHit {
             drug_id: id.drug_id.clone(),
+            display_name,
             normalized_names: id.normalized_names.clone(),
             active_moiety_unii: id.active_moiety_unii.clone(),
+            matched_alias,
             rank_24: self.ranks[1][drug_id],
             budget_24: budget_of(claim.inclusion_probability),
         }
@@ -263,11 +292,7 @@ impl Session {
 
     /// Empty query lists the head of the 24 month M3 queue. Otherwise match name, UNII or drug ID.
     pub fn search(&self, query: &str) -> SearchResult {
-        let q = query
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ")
-            .to_ascii_uppercase();
+        let q = normalize_search(query);
         if q.is_empty() {
             let queue = self.pack.queue(24).expect("verified horizon");
             return SearchResult {
@@ -278,28 +303,14 @@ impl Session {
                     .slots
                     .iter()
                     .take(QUEUE_PREVIEW)
-                    .map(|slot| self.hit(&slot.drug_id))
+                    .map(|slot| self.hit(&slot.drug_id, ""))
                     .collect(),
             };
         }
-        let mut scored: Vec<(u8, &str)> = Vec::new();
-        for id in self.pack.identities() {
-            let exact = id.normalized_names.iter().any(|n| n.starts_with(&q))
-                || id.active_moiety_unii.iter().any(|u| *u == q);
-            let loose = id.drug_id.contains(&q)
-                || id.normalized_names.iter().any(|n| n.contains(&q))
-                || id.active_moiety_unii.iter().any(|u| u.starts_with(&q));
-            if exact || loose {
-                scored.push((if exact { 0 } else { 1 }, id.drug_id.as_str()));
-            }
-        }
-        scored.sort();
-        SearchResult {
-            query: q,
-            mode: "search",
-            total: scored.len(),
-            hits: scored.iter().take(SEARCH_LIMIT).map(|(_, id)| self.hit(id)).collect(),
-        }
+        let hits = self.pack.search_identities(&q);
+        let total = hits.len();
+        let hits = hits.iter().take(SEARCH_LIMIT).map(|row| self.hit(&row.drug_id, &q)).collect();
+        SearchResult { query: q, mode: "search", total, hits }
     }
 
     fn rights(&self, id: &str) -> RightsView {
@@ -366,6 +377,25 @@ impl Session {
                 cite: n,
             });
         }
+        let mut seen = std::collections::HashSet::new();
+        let aliases: Vec<_> = self.records(id).flat_map(|record| &record.synonyms)
+            .filter(|alias| seen.insert(alias.name.as_str())).collect();
+        let first_aliases: Vec<_> = aliases.iter().take(5).cloned().collect();
+        let mut lines: Vec<_> = self.records(id).map(|record| record.preferred_line).collect();
+        let name_cite = self.pack.name_catalog().filter(|_| !lines.is_empty()).map(|catalog| {
+            lines.extend(first_aliases.iter().map(|alias| alias.line));
+            let n = citations.len() + 1;
+            citations.push(Citation {
+                n,
+                claim_id: format!("fda-unii-names/{drug_id}"),
+                locator: lines.iter().map(|line| format!("line:{line}")).collect::<Vec<_>>().join(", "),
+                role: mw_pack::Role::Observed,
+                verification: mw_pack::Verification::HashMatched,
+                source: clone_source(&catalog.source),
+                rights: self.rights("fda-unii-names"),
+            });
+            n
+        });
         Some(DossierView {
             release: ReleaseView {
                 release_id: summary.release_id,
@@ -379,9 +409,13 @@ impl Session {
             },
             drug: DrugView {
                 drug_id: id.drug_id.clone(),
+                display_name: self.pack.display_name(drug_id).expect("verified identity"),
                 normalized_names: id.normalized_names.clone(),
                 active_moiety_unii: id.active_moiety_unii.clone(),
                 nda_ids: id.nda_ids.clone(),
+                aliases: first_aliases.iter().map(|alias| alias.name.clone()).collect(),
+                alias_total: aliases.len(),
+                name_cite,
                 salt: None,
                 route: None,
                 form: None,

@@ -29,7 +29,7 @@ export interface Horizon {
 }
 export interface Metadata {
   schema_version: number;
-  kind: "track_a" | "historical_fixture";
+  kind: "track_a" | "historical_fixture" | "replay";
   release_id: string;
   release_version: string;
   cutoff: string;
@@ -89,10 +89,54 @@ export interface Queue {
   capacity: number;
   slots: QueueSlot[];
 }
-export interface Pack {
+export interface SubstanceNames {
+  unii: string;
+  preferred_name: string;
+  preferred_line: number;
+  synonyms: { name: string; line: number }[];
+}
+export interface NameCatalog {
+  source: Source;
+  archive_sha256: string;
+  rows: SubstanceNames[];
+}
+export interface ReplayCase {
+  drug_id: string;
+  display_name: string;
+  listed_products: string[];
+  listed_us_patent: string;
+  products_evidence: Evidence;
+  patent_evidence: Evidence;
+}
+export interface ReplaySource {
+  source: Source;
+  rights: RightsEntry;
+  evidence: Evidence;
+}
+export interface ReplayReveal {
+  schema_version: number;
+  default_manifest_sha256: string;
+  release_id: string;
+  drug_id: string;
+  horizon_months: number;
+  classification: "miss" | "catch" | "false_alarm";
+  first_final_anda_date: string | null;
+  development_rank: number;
+  development_queue_size: number;
+  sources: ReplaySource[];
+}
+interface Projection {
   manifestSha256: string;
   metadata: Metadata;
   rights: Rights;
+}
+export interface ReplayPack extends Projection {
+  cases: ReplayCase[];
+}
+export interface Pack extends Projection {
+  metadata: Metadata & { kind: "track_a" | "historical_fixture" };
+  names: NameCatalog | null;
+  namesByUnii: Map<string, SubstanceNames>;
   identities: Identity[];
   forecasts: [Forecast, Forecast];
   queues: [Queue, Queue];
@@ -133,7 +177,7 @@ export const MEMBERS = [
 ] as const;
 
 /** Keys that exist only in a reveal payload or describe a later outcome. */
-const REVEAL_ONLY = /^(first_final_.*|anda.*|reveal.*|outcome|outcome_(date|source|event|id).*|later_.*)$/i;
+const REVEAL_ONLY = /^(first_final_.*|anda.*|reveal.*|outcome|outcome_(date|source|event|id).*|later_.*|classification|development_rank|development_queue_size|default_manifest_sha256)$/i;
 
 function require(condition: boolean, message: string): asserts condition {
   if (!condition) throw new PackError(message);
@@ -144,15 +188,41 @@ export async function sha256(bytes: Uint8Array): Promise<string> {
   return Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const sameStrings = (a: string[], b: string[]) => a.length === b.length && a.every((value, i) => value === b[i]);
+
 const isDigest = (text: unknown): boolean => typeof text === "string" && /^[0-9a-f]{64}$/.test(text);
 
 function parseJson(bytes: Uint8Array, name: string): unknown {
+  let source: string;
+  let value: unknown;
   try {
     // ignoreBOM keeps a BOM in the text so JSON.parse rejects it, as serde_json does.
-    return JSON.parse(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes));
+    source = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    value = JSON.parse(source);
   } catch {
     throw new PackError(`Invalid JSON: ${name}`);
   }
+  // JSON.parse overwrites duplicate keys and accepts unpaired surrogate escapes.
+  // Check tokens after parsing, when their JSON syntax is already known to be valid.
+  const containers: (Set<string> | null)[] = [];
+  for (const match of source.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[{}\[\]]/gu)) {
+    switch (match[0]) {
+      case "{": containers.push(new Set()); break;
+      case "[": containers.push(null); break;
+      case "}":
+      case "]": containers.pop(); break;
+      default: {
+        const text: string = JSON.parse(match[1] ? match[0].slice(0, -match[1].length) : match[0]);
+        require(!/[\uD800-\uDFFF]/u.test(text), `Invalid JSON string in ${name}`);
+        if (match[1]) {
+          const keys = containers.at(-1)!;
+          require(!keys.has(text), `Duplicate field in ${name}: ${text}`);
+          keys.add(text);
+        }
+      }
+    }
+  }
+  return value;
 }
 
 /** Refuse a reveal-only field anywhere in a parsed member, before any schema check. */
@@ -172,6 +242,8 @@ type V = (x: unknown, path: string) => void;
 const isObject = (x: unknown): x is Record<string, unknown> =>
   typeof x === "object" && x !== null && !Array.isArray(x);
 const str: V = (x, p) => require(typeof x === "string", `Expected string at ${p}`);
+const uint = (max: number): V => (x, p) =>
+  require(typeof x === "number" && Number.isSafeInteger(x) && x >= 0 && x <= max, `Expected unsigned integer at ${p}`);
 const int: V = (x, p) => require(Number.isInteger(x), `Expected integer at ${p}`);
 const num: V = (x, p) => require(typeof x === "number" && Number.isFinite(x), `Expected number at ${p}`);
 const bool: V = (x, p) => require(typeof x === "boolean", `Expected boolean at ${p}`);
@@ -186,8 +258,8 @@ const arr = (v: V): V => (x, p) => {
 const obj = (spec: Record<string, V>): V => (x, p) => {
   require(isObject(x), `Expected object at ${p}`);
   const keys = Object.keys(x);
-  for (const key of keys) require(key in spec, `Unknown field at ${p}: ${key}`);
-  for (const key of Object.keys(spec)) require(key in x, `Missing field at ${p}: ${key}`);
+  for (const key of keys) require(Object.hasOwn(spec, key), `Unknown field at ${p}: ${key}`);
+  for (const key of Object.keys(spec)) require(Object.hasOwn(x, key), `Missing field at ${p}: ${key}`);
   for (const key of keys) spec[key](x[key], `${p}.${key}`);
 };
 
@@ -219,14 +291,31 @@ const rightsEntryV = obj({
   commercial_use: bool,
 });
 const claimV = obj({ native: num, calibrated: num, inclusion_probability: num, evidence: evidenceV });
-const filePinV = obj({ sha256: str, size_bytes: int });
-const manifestV = obj({
-  schema_version: int,
-  files: obj(Object.fromEntries(MEMBERS.map((m) => [m, filePinV]))),
+const filePinV = obj({ sha256: str, size_bytes: uint(MAX_MEMBER) });
+const REPLAY_MEMBERS = ["pack.json", "rights.json", "LICENSE", "replay.json"];
+const ALLOWED_MEMBERS = new Set<string>([...MEMBERS, "names.json", "replay.json"]);
+const REPLAY_MEMBER_PINS = {
+  "pack.json": "902312bcf6e62ed108bbf928b920bb48f0764f8fdeee7ce24daeb8802cdc5c1c",
+  "replay.json": "6618f299eeb39b0db7bc9a28521c01f74810c39d555b35fe53aba37f8452f0f4",
+  "rights.json": "81c5610b944da514d9bc4b6308f4c4d955f4520adb1112e7bd6b67095996799b",
+  "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+};
+const manifestV: V = obj({
+  schema_version: uint(255),
+  files: (x, p) => {
+    require(isObject(x), `Expected object at ${p}`);
+    for (const key of Object.keys(x)) {
+      require(ALLOWED_MEMBERS.has(key), `Unknown field at ${p}: ${key}`);
+      filePinV(x[key], `${p}.${key}`);
+    }
+    for (const key of ["pack.json", "rights.json", "LICENSE"]) {
+      require(Object.hasOwn(x, key), `Missing field at ${p}: ${key}`);
+    }
+  },
 });
 const metadataV = obj({
   schema_version: int,
-  kind: oneOf("track_a", "historical_fixture"),
+  kind: oneOf("track_a", "historical_fixture", "replay"),
   release_id: str,
   release_version: str,
   cutoff: str,
@@ -296,12 +385,25 @@ function verifyMetadata(meta: Metadata): number {
       meta.endpoint === "first_final_us_generic_approval",
     "Unsupported pack metadata",
   );
-  require(meta.horizons.length === 2, "Invalid horizon endpoint");
-  [12, 24].forEach((months, i) => {
+  const monthsList = meta.kind === "replay" ? [24] : [12, 24];
+  require(meta.horizons.length === monthsList.length, "Invalid horizon inventory");
+  monthsList.forEach((months, i) => {
     const expected = `${pad(year + months / 12, 4)}-${pad(month, 2)}-${pad(day, 2)}`;
     const h = meta.horizons[i];
     require(h.months === months && h.ends_on === expected && roundtripDay(h.ends_on) !== null, "Invalid horizon endpoint");
   });
+  if (meta.kind === "replay") {
+    require(meta.sources.length === 1, "Unexpected replay default source inventory");
+    const source = meta.sources[0];
+    verifyDates(source);
+    require(
+      meta.release_id === "replay-20140101" && meta.release_version === "1.0.0" &&
+      meta.cutoff === "2014-01-01" && meta.outcome_status === "historical_replay" &&
+      meta.freeze === null && source.published_on <= meta.cutoff && source.source_id === "orange-book-2013-08",
+      "Invalid replay edition or default source date",
+    );
+    return 0;
+  }
   const trackA = meta.kind === "track_a";
   if (trackA) {
     const f = meta.freeze;
@@ -310,7 +412,7 @@ function verifyMetadata(meta: Metadata): number {
       meta.release_id === "track-a-20261127" &&
         meta.cutoff === TRACK_A_CUTOFF &&
         meta.outcome_status === "pending" &&
-        meta.release_version === "1.0.0" &&
+        ["1.0.0", "1.1.0"].includes(meta.release_version) &&
         f.tag === "loe-track-a-freeze-20261127" &&
         f.archive_sha256 === ARCHIVE_SHA &&
         f.release_sha256 === RELEASE_SHA &&
@@ -331,7 +433,7 @@ function verifyMetadata(meta: Metadata): number {
     require(
       s.source_id === id &&
         s.member === member &&
-        s.edition === meta.release_version &&
+        s.edition === (trackA ? "1.0.0" : meta.release_version) &&
         s.evidence_through <= meta.cutoff &&
         isDigest(s.sha256),
       `Invalid or post-cutoff default source: ${id}`,
@@ -356,7 +458,7 @@ function verifyMetadata(meta: Metadata): number {
   return trackA ? 651 : 5;
 }
 
-function verifyRights(rights: Rights, trackA: boolean): void {
+function verifyRights(rights: Rights, trackA: boolean, named: boolean): void {
   const rules: [string, string, string][] = [
     [
       "project",
@@ -379,13 +481,13 @@ function verifyRights(rights: Rights, trackA: boolean): void {
       "Apache-2.0",
     ],
   ];
-  require(rights.fields.length === rules.length, "Incomplete rights coverage");
+  require(rights.fields.length === rules.length + Number(named), "Incomplete rights coverage");
   rules.forEach(([id, fields, license], i) => {
     const e = rights.fields[i];
     const terms = id === "identity" && trackA ? DOI : "https://www.apache.org/licenses/LICENSE-2.0";
     require(
       e.id === id &&
-        e.fields.join(" ") === fields &&
+        sameStrings(e.fields, fields.split(" ")) &&
         e.license === license &&
         e.terms_url === terms &&
         e.attribution.trim() !== "" &&
@@ -394,11 +496,18 @@ function verifyRights(rights: Rights, trackA: boolean): void {
       `Invalid field rights: ${id}`,
     );
   });
+  if (named) {
+    const e = rights.fields[rules.length];
+    require(e.id === "fda-unii-names" && e.fields.length === 1 && e.fields[0] === "names.json#*" &&
+      e.license === "Public Domain and CC0-1.0" && e.terms_url === "https://open.fda.gov/data/unii/" &&
+      e.attribution === "US FDA Global Substance Registration System." && e.redistribution && e.commercial_use,
+    "Invalid FDA UNII names rights");
+  }
   require(rights.exclusions.length === 1, "Missing rights exclusion");
   const x = rights.exclusions[0];
   require(
     x.id === "nber" &&
-      x.fields.join(",") === "raw_archive,derived_fields" &&
+      sameStrings(x.fields, ["raw_archive", "derived_fields"]) &&
       x.license === "NBER site terms" &&
       x.terms_url === "https://www.nber.org/terms-and-conditions" &&
       x.attribution.trim() !== "" &&
@@ -435,8 +544,7 @@ function verifyIdentity(row: Identity, line: number, kind: string): void {
     }
   }
   require(
-    row.normalized_names.join("\u0000") === names.join("\u0000") &&
-      row.active_moiety_unii.join("\u0000") === uniis.join("\u0000"),
+    sameStrings(row.normalized_names, names) && sameStrings(row.active_moiety_unii, uniis),
     `Identity components disagree with key: ${key}`,
   );
   require(
@@ -482,20 +590,18 @@ async function readMember(read: ReadFile, name: string, cap: number): Promise<Ui
  * Open and verify a pack. `pins` is the trusted allow-list of manifest SHA-256 values, obtained
  * independently of the pack bytes (the app ships it in pins.json).
  */
-export async function openPack(read: ReadFile, pins: readonly string[]): Promise<Pack> {
+async function openProjection(read: ReadFile, pins: readonly string[]) {
   const manifestBytes = await readMember(read, "manifest.json", MAX_MANIFEST);
   const manifestSha = await sha256(manifestBytes);
   require(pins.includes(manifestSha), "Trusted manifest SHA-256 mismatch");
   const manifestJson = parseJson(manifestBytes, "manifest.json");
-  refuseRevealFields(manifestJson, "manifest.json");
   manifestV(manifestJson, "manifest");
   const manifest = manifestJson as { schema_version: number; files: Record<string, { sha256: string; size_bytes: number }> };
   require(manifest.schema_version === 1, "Unsupported manifest version");
 
   const bytes = new Map<string, Uint8Array>();
   let total = manifestBytes.length;
-  for (const name of MEMBERS) {
-    const pin = manifest.files[name];
+  for (const [name, pin] of Object.entries(manifest.files)) {
     require(pin.size_bytes <= MAX_MEMBER && isDigest(pin.sha256), `Invalid file pin: ${name}`);
     total += pin.size_bytes;
     require(total <= MAX_TOTAL, "Pack exceeds size limit");
@@ -516,11 +622,20 @@ export async function openPack(read: ReadFile, pins: readonly string[]): Promise
   metadataV(metaJson, "pack");
   const metadata = metaJson as Metadata;
   const size = verifyMetadata(metadata);
-  const trackA = metadata.kind === "track_a";
   const rightsJson = json("rights.json");
   rightsV(rightsJson, "rights");
   const rights = rightsJson as Rights;
-  verifyRights(rights, trackA);
+  return { manifestSha: manifestSha, metadata, size, rights, bytes, json };
+}
+
+export async function openPack(read: ReadFile, pins: readonly string[]): Promise<Pack> {
+  const { manifestSha, metadata, size, rights, bytes, json } = await openProjection(read, pins);
+  require(metadata.kind !== "replay", "Use the historical replay reader");
+  const trackA = metadata.kind === "track_a";
+  const named = trackA && metadata.release_version === "1.1.0";
+  require(bytes.size === MEMBERS.length + Number(named) && MEMBERS.every((name) => bytes.has(name)) &&
+    bytes.has("names.json") === named, "Invalid forecast pack inventory");
+  verifyRights(rights, trackA, named);
   const idJson = json("identities.json");
   arr(identityV)(idJson, "identities");
   const identities = idJson as Identity[];
@@ -583,9 +698,13 @@ export async function openPack(read: ReadFile, pins: readonly string[]): Promise
     m3Ranks.push(m3.ranks);
   });
   require(cursor === lines.length, "Extra roster rows");
+  const names = named ? verifyNames(json("names.json"), identities, metadata.cutoff) : null;
+  const namesByUnii = new Map(names?.rows.map((row) => [row.unii, row]));
   return {
     manifestSha256: manifestSha,
-    metadata,
+    names,
+    namesByUnii,
+    metadata: { ...metadata, kind: metadata.kind },
     rights,
     identities,
     forecasts,
@@ -593,4 +712,165 @@ export async function openPack(read: ReadFile, pins: readonly string[]): Promise
     m3Ranks: m3Ranks as [Map<string, number>, Map<string, number>],
     index: new Map(identities.map((r, i) => [r.drug_id, i])),
   };
+}
+const NAME_SOURCE = "fda-unii-names";
+const nameCatalogV = obj({
+  source: sourceV,
+  archive_sha256: str,
+  rows: arr(obj({
+    unii: str,
+    preferred_name: str,
+    preferred_line: uint(0xffffffff),
+    synonyms: arr(obj({ name: str, line: uint(0xffffffff) })),
+  })),
+});
+const namesEncoder = new TextEncoder();
+const validName = (name: string) =>
+  name.length > 0 && namesEncoder.encode(name).length <= 2048 &&
+  !/^\p{White_Space}|\p{White_Space}$/u.test(name) && !/\p{Cc}/u.test(name);
+
+function compareNames(a: string, b: string): number {
+  const left = [...a];
+  const right = [...b];
+  for (let i = 0; i < Math.min(left.length, right.length); i++) {
+    const difference = left[i].codePointAt(0)! - right[i].codePointAt(0)!;
+    if (difference !== 0) return difference;
+  }
+  return left.length - right.length;
+}
+
+/** Match Rust's split_whitespace and Unicode lowercasing. */
+export const normalizeSearch = (text: string) => text.split(/\p{White_Space}+/u).filter(Boolean).join(" ").toLowerCase();
+
+function verifyNames(value: unknown, identities: Identity[], cutoff: string): NameCatalog {
+  nameCatalogV(value, "names");
+  const names = value as NameCatalog;
+  const source = names.source;
+  verifyDates(source);
+  require(names.archive_sha256 === "c63082f452eed6a172bc90a9a09ef54e298373edfca790c82237997b5edf874e" &&
+    source.source_id === NAME_SOURCE && source.member === "UNII_Names_4Aug2026.txt" &&
+    source.edition === "2026-08-04" && source.issuer === "US FDA / GSRS" &&
+    source.canonical_url === "https://precision.fda.gov/uniisearch/archive/latest/UNIIs.zip" &&
+    source.published_on === source.edition && source.evidence_through === source.edition && source.edition <= cutoff &&
+    source.sha256 === "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59",
+  "Unpinned FDA UNII names edition");
+  const expected = [...new Set(identities.flatMap((row) => row.active_moiety_unii))].sort();
+  require(names.rows.length === expected.length && names.rows.every((row, i) => row.unii === expected[i]),
+    "UNII names do not match the frozen identity components");
+  for (const row of names.rows) {
+    const preferred = normalizeSearch(row.preferred_name);
+    require(validName(row.preferred_name) && row.preferred_line >= 2 &&
+      row.synonyms.every((alias, i) => validName(alias.name) && alias.line >= 2 &&
+        normalizeSearch(alias.name) !== preferred &&
+        (i === 0 || compareNames(row.synonyms[i - 1].name, alias.name) < 0)),
+    `Invalid UNII name or source locator for ${row.unii}`);
+  }
+  return names;
+}
+
+export function displayName(pack: Pack, row: Identity): string {
+  if (!pack.names) return row.normalized_names.join(" + ") || row.drug_id;
+  return row.drug_id.split("|").map((part) => {
+    if (!part.startsWith("U:")) return part.replace(/^E:/, "");
+    const unii = part.slice(2);
+    return pack.namesByUnii.get(unii)?.preferred_name ?? unii;
+  }).join(" + ");
+}
+
+export function searchIdentities(pack: Pack, query: string): Identity[] {
+  const q = normalizeSearch(query);
+  if (!q) return [];
+  const hits: { row: Identity; grade: number }[] = [];
+  for (const row of pack.identities) {
+    const names = [row.drug_id, displayName(pack, row), ...row.active_moiety_unii, ...row.normalized_names];
+    for (const unii of row.active_moiety_unii) {
+      const record = pack.namesByUnii.get(unii);
+      if (record) names.push(record.preferred_name, ...record.synonyms.map((alias) => alias.name));
+    }
+    let grade = 3;
+    for (const name of names) {
+      const text = normalizeSearch(name);
+      if (text === q) {
+        grade = 0;
+        break;
+      }
+      if (text.startsWith(q)) grade = Math.min(grade, 1);
+      else if (text.includes(q)) grade = Math.min(grade, 2);
+    }
+    if (grade < 3) hits.push({ row, grade });
+  }
+  return hits.sort((a, b) => a.grade - b.grade || cmp(a.row.drug_id, b.row.drug_id)).map(({ row }) => row);
+}
+
+export async function openReplayPack(read: ReadFile, pins: readonly string[]): Promise<ReplayPack> {
+  const { manifestSha, metadata, rights, bytes, json } = await openProjection(read, pins);
+  require(metadata.kind === "replay" && bytes.size === REPLAY_MEMBERS.length &&
+    REPLAY_MEMBERS.every((name) => bytes.has(name)), "Invalid replay default inventory");
+  for (const [name, pin] of Object.entries(REPLAY_MEMBER_PINS)) {
+    require(await sha256(bytes.get(name)!) === pin, `Unpinned replay default member: ${name}`);
+  }
+  require(rights.fields.every((grant) => grant.redistribution && grant.commercial_use), "Replay contains unapproved rights");
+  const cases = json("replay.json");
+  arr(obj({
+    drug_id: str, display_name: str, listed_products: arr(str), listed_us_patent: str,
+    products_evidence: evidenceV, patent_evidence: evidenceV,
+  }))(cases, "replay");
+  return { manifestSha256: manifestSha, metadata, rights, cases: cases as ReplayCase[] };
+}
+
+const revealV = obj({
+  schema_version: uint(255),
+  default_manifest_sha256: str,
+  release_id: str,
+  drug_id: str,
+  horizon_months: uint(255),
+  classification: oneOf("miss", "catch", "false_alarm"),
+  first_final_anda_date: nullable(str),
+  development_rank: uint(65535),
+  development_queue_size: uint(65535),
+  sources: arr(obj({ source: sourceV, rights: rightsEntryV, evidence: evidenceV })),
+});
+
+/** Verify one explicitly requested reveal without modifying the default projection. */
+export async function revealReplay(
+  pack: ReplayPack, read: ReadFile, pin: string, drugId: string, months: number,
+): Promise<ReplayReveal> {
+  require(pack.metadata.kind === "replay", "This release has no historical reveal route");
+  require(pack.cases.some((row) => row.drug_id === drugId), "Unknown replay identity");
+  const horizon = pack.metadata.horizons[0];
+  require(months === horizon.months, "Unknown replay horizon");
+  const bytes = await readMember(read, `${drugId.slice(2)}.json`, MAX_MANIFEST);
+  require(isDigest(pin) && await sha256(bytes) === pin, "Reveal SHA-256 mismatch");
+  const value = parseJson(bytes, "historical reveal");
+  revealV(value, "historical reveal");
+  const reveal = value as ReplayReveal;
+  require(reveal.schema_version === 1 && reveal.default_manifest_sha256 === pack.manifestSha256 &&
+    reveal.release_id === pack.metadata.release_id && reveal.drug_id === drugId && reveal.horizon_months === months,
+  "Reveal belongs to another selection");
+  const event = reveal.first_final_anda_date;
+  const queued = reveal.development_rank <= reveal.development_queue_size;
+  require(queued || event !== null, "Unsupported replay stratum");
+  const classification = queued ? (event === null ? "false_alarm" : "catch") : "miss";
+  require(reveal.development_rank > 0 && reveal.development_queue_size === 108 &&
+    reveal.classification === classification && (event === null || (roundtripDay(event) !== null &&
+      event > pack.metadata.cutoff && event <= horizon.ends_on)) &&
+    reveal.sources.length === (event === null ? 1 : 2), "Invalid historical result scope");
+  const [outcome, letter] = reveal.sources;
+  require(outcome.source.source_id === "evp-development" && outcome.source.evidence_through >= horizon.ends_on &&
+    outcome.rights.license === "Apache-2.0" && outcome.evidence.claim_id === `evp/${drugId}/${months}`,
+  "Invalid development outcome source");
+  if (event !== null) {
+    require(letter.source.source_id === "fda-approval-letter" && letter.source.evidence_through === event &&
+      letter.source.issuer === "US FDA" && letter.rights.license === "US government public domain" &&
+      letter.evidence.claim_id === `letter/${drugId}/${months}`, "Invalid historical approval letter");
+  }
+  for (const { source, rights, evidence } of reveal.sources) {
+    verifyDates(source);
+    require(source.published_on > pack.metadata.cutoff && isDigest(source.sha256) &&
+      source.canonical_url?.startsWith("https://") === true && source.source_id === rights.id &&
+      source.source_id === evidence.source_id && rights.redistribution && rights.commercial_use &&
+      evidence.locator.split(/\p{White_Space}+/u).some(Boolean) && evidence.role === "observed" &&
+      evidence.verification === "hash_matched", "Invalid later evidence or rights");
+  }
+  return reveal;
 }

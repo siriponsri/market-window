@@ -161,4 +161,58 @@ fn full_track_a_pack_when_staged() {
     assert_eq!((summary.roster_size, summary.capacity), (651, 130));
     assert_eq!(summary.horizons[1].ends_on, "2028-11-27");
     assert_eq!(s.search("").hits.len(), QUEUE_PREVIEW);
+    assert_eq!(summary.release_version, "1.1.0");
+    assert!(s.pack().identities().iter().all(|row| {
+        let name = s.pack().display_name(&row.drug_id).unwrap();
+        !name.is_empty() && !name.starts_with("U:")
+    }));
+    let queries: Vec<(String, String)> =
+        serde_json::from_str(include_str!("../../../tests/name-cases.json")).unwrap();
+    for (query, expected) in queries {
+        assert_eq!(s.search(&query).hits[0].drug_id, expected, "{query}");
+    }
+}
+
+
+const HISTORY: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../data-pack/fixtures/historical-replay-v1");
+
+#[test]
+fn replay_commands_keep_all_defaults_closed_and_reveal_each_selection() {
+    let root = Path::new(HISTORY);
+    let replay = ReplaySession::open(root.join("default"), PINS).unwrap();
+    let list = replay.list();
+    assert_eq!(list.cases.len(), 3);
+    let listed = serde_json::to_string(&list).unwrap();
+    for (row, class) in list.cases.iter().zip(["miss", "false_alarm", "catch"]) {
+        let view = replay.case(row.drug_id).unwrap();
+        assert_eq!(view.citations.len(), 2);
+        assert!(view.citations.iter().all(|c| c.source["source_id"] == "orange-book-2013-08" && c.source.get("retrieved_on").is_none()));
+        let before = serde_json::to_string(&view).unwrap();
+        let revealed = serde_json::to_value(replay.reveal(root.join("reveals"), row.drug_id).unwrap()).unwrap();
+        assert_eq!(revealed["classification"], class);
+        for hidden in ["first_final_anda_date", "classification", "development_rank", "evp-development", "fda-approval-letter", "retrieved_on", "2016-01-01", "2026-11-29"] {
+            assert!(!before.contains(hidden));
+            assert!(!listed.contains(hidden));
+        }
+        assert_eq!(serde_json::to_string(&replay.case(row.drug_id).unwrap()).unwrap(), before);
+    }
+    assert!(replay.case("unknown").is_none());
+    assert!(replay.reveal(root.join("reveals"), "../unknown").is_err());
+    assert!(ReplaySession::open(FIXTURE, PINS).is_err());
+}
+
+#[test]
+fn replay_command_rejects_tampering_and_cross_case_reveal() {
+    let root = Path::new(HISTORY);
+    let dir = copy_fixture("replay-tamper");
+    let case_id = "U:A8910SQJ1U";
+    let other = fs::read(root.join("reveals/AZV954TZ9N.json")).unwrap();
+    fs::write(dir.join("A8910SQJ1U.json"), &other).unwrap();
+    let replay = ReplaySession::open(root.join("default"), PINS).unwrap();
+    assert!(replay.reveal(&dir, case_id).unwrap_err().to_string().contains("SHA-256 mismatch"));
+    let mut forged: serde_json::Value = serde_json::from_str(PINS).unwrap();
+    forged["reveals"][case_id] = sha256(&other).into();
+    let replay = ReplaySession::open(root.join("default"), &forged.to_string()).unwrap();
+    assert!(replay.reveal(&dir, case_id).unwrap_err().to_string().contains("another selection"));
+    fs::remove_dir_all(dir).unwrap();
 }

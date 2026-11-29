@@ -5,13 +5,16 @@ const PORT = 4179;
 
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: process.env.MW_E2E_BASE_ONLY === "1" ? "**/replay.spec.ts" : undefined,
   timeout: 30_000,
   fullyParallel: false,
   workers: 1,
+  outputDir: process.env.MW_E2E_OUTPUT_DIR ?? "test-results",
   reporter: [["list"]],
   use: { baseURL: `http://127.0.0.1:${PORT}`, headless: true, locale: "en-US" },
   webServer: {
     command: `npm run build && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
+    env: { MW_WEB_OUT_DIR: process.env.MW_WEB_OUT_DIR ?? "dist" },
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,

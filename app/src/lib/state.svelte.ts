@@ -2,7 +2,7 @@
 // write is wrapped because it can throw (private windows, blocked site data).
 import { translate, type Key } from "./i18n.ts";
 import type { Lang } from "./dates.ts";
-import type { Citation } from "./view.ts";
+import type { DrawerCite } from "./contract.ts";
 
 export type Theme = "light" | "dark";
 
@@ -21,10 +21,12 @@ function save(key: string, value: string): void {
   }
 }
 
-export const ui = $state<{ lang: Lang; theme: Theme; drawer: Citation | null }>({
+/** `drawerAsOf` is set for a historical replay default view: the drawer then hides any date after it. */
+export const ui = $state<{ lang: Lang; theme: Theme; drawer: DrawerCite | null; drawerAsOf: string | null }>({
   lang: "en",
   theme: "light",
   drawer: null,
+  drawerAsOf: null,
 });
 
 export function initUi(): void {
@@ -57,7 +59,9 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
-  | { name: "place"; place: "scout" | "fto" };
+  | { name: "place"; place: "scout" | "fto" }
+  | { name: "replay" }
+  | { name: "replayCase"; id: string };
 
 export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio"] as const;
 
@@ -74,6 +78,16 @@ export function parseHash(hash: string): Route {
     const module = (MODULES as readonly string[]).includes(parts[2] ?? "") ? parts[2] : "overview";
     return { name: "drug", id, module, target: new URLSearchParams(query).get("target") ?? "" };
   }
+  if (parts[0] === "replay") {
+    if (!parts[1]) return { name: "replay" };
+    let id = parts[1];
+    try {
+      id = decodeURIComponent(parts[1]);
+    } catch {
+      /* keep the raw segment */
+    }
+    return { name: "replayCase", id };
+  }
   if (parts[0] === "scout" || parts[0] === "fto") return { name: "place", place: parts[0] };
   return { name: "start" };
 }
@@ -81,6 +95,10 @@ export function parseHash(hash: string): Route {
 export function drugHash(id: string, module = "overview", target = ""): string {
   const base = `#/drug/${encodeURIComponent(id)}${module === "overview" ? "" : `/${module}`}`;
   return target ? `${base}?target=${target}` : base;
+}
+
+export function replayHash(id = ""): string {
+  return id ? `#/replay/${encodeURIComponent(id)}` : "#/replay";
 }
 
 export const route = $state<{ current: Route }>({ current: { name: "start" } });
@@ -100,13 +118,15 @@ export function setTarget(target: string): void {
 // ---- evidence drawer: Esc and Close return focus to the citation that opened it ----
 let lastFocus: HTMLElement | null = null;
 
-export function openCite(citation: Citation, opener: HTMLElement): void {
+export function openCite(citation: DrawerCite, opener: HTMLElement, asOf: string | null = null): void {
   lastFocus = opener;
+  ui.drawerAsOf = asOf;
   ui.drawer = citation;
 }
 
 export function closeCite(): void {
   ui.drawer = null;
+  ui.drawerAsOf = null;
   lastFocus?.focus();
   lastFocus = null;
 }

@@ -10,3 +10,6 @@ public/pack/
 src-tauri/resources/pack/
 src-tauri/gen/
 .tmp/
+
+/public/replay/
+/src-tauri/resources/replay/

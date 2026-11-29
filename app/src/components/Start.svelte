@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { Backend } from "../lib/backend.ts";
-  import type { PackSummary, SearchHit, SearchResult } from "../lib/view.ts";
+  import type { Backend, SearchHit, SearchResult } from "../lib/backend.ts";
+  import type { PackSummary } from "../lib/view.ts";
   import { SEARCH_LIMIT } from "../lib/view.ts";
-  import { drugLabel } from "../lib/label.ts";
-  import { drugHash, tr } from "../lib/state.svelte.ts";
+  import { nameOf } from "../lib/label.ts";
+  import { drugHash, replayHash, tr } from "../lib/state.svelte.ts";
 
   let { backend, summary }: { backend: Backend; summary: PackSummary } = $props();
 
@@ -48,6 +48,8 @@
   <p class="small" id="q-hint">{tr("searchHint")}</p>
 </div>
 
+<p class="promo small mt"><a href={replayHash()}>{tr("replayPromoLink")}</a>. {tr("replayPromo")}</p>
+
 <section class="results" aria-live="polite">
   {#if failure}
     <p class="field-msg" role="alert">{failure}</p>
@@ -72,7 +74,10 @@
             <tbody>
               {#each result.hits as hit (hit.drug_id)}
                 <tr>
-                  <td><a class="drug" lang="en" href={drugHash(hit.drug_id)}>{drugLabel(hit.normalized_names, hit.active_moiety_unii)}</a></td>
+                  <td>
+                    <a class="drug" lang="en" href={drugHash(hit.drug_id)}>{nameOf(hit)}</a>
+                    {#if hit.matched_alias}<span class="alias small" lang="en">{tr("matchedOn", { alias: hit.matched_alias })}</span>{/if}
+                  </td>
                   <td class="unii">{hit.active_moiety_unii.join(", ") || "-"}</td>
                   <td class="c-num">{hit.rank_24} / {summary.roster_size}</td>
                   <td>{budgetText(hit)}</td>
@@ -84,7 +89,9 @@
         <div class="cards panel-body">
           {#each result.hits as hit (hit.drug_id)}
             <a class="card" href={drugHash(hit.drug_id)}>
-              <b lang="en">{drugLabel(hit.normalized_names, hit.active_moiety_unii)}</b>
+              <b lang="en">{nameOf(hit)}</b>
+              {#if hit.matched_alias}<span lang="en">{tr("matchedOn", { alias: hit.matched_alias })}</span>{/if}
+              <span class="unii">UNII {hit.active_moiety_unii.join(", ") || "-"}</span>
               <span>{tr("colRank")}: {hit.rank_24} / {summary.roster_size}</span>
               <span>{budgetText(hit)}</span>
             </a>
