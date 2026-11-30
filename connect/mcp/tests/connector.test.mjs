@@ -1,0 +1,359 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { readFile, appendFile, readdir } from "node:fs/promises";
+import { registerHooks } from "node:module";
+import { join } from "node:path";
+import { createInterface } from "node:readline";
+import { test } from "node:test";
+import pins from "../../../app/pins.json" with { type: "json" };
+import { openPack, displayName } from "../../../app/src/lib/packReader.ts";
+import { FTO_NOTICE, M3_LABEL } from "../src/contract.ts";
+import { openPublic, readTool } from "../src/reader.ts";
+import { startHttp } from "../src/server.ts";
+import { repo, sentinels, stagePack } from "./stage.mjs";
+
+// Vite handles this existing app JSON import. The parity test leaves the app files untouched.
+const hooks = registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "../../pins.json" && context.parentURL?.endsWith("/app/src/lib/backend.ts")) {
+      return { ...next(specifier, context), importAttributes: { type: "json" } };
+    }
+    return next(specifier, context);
+  },
+});
+const { webBackend } = await import("../../../app/src/lib/backend.ts");
+hooks.deregister();
+
+const legacy = "2025-11-25";
+const addr = "http://127.0.0.1:5186/mcp";
+const baseArgs = { release_id: "fictional-replay", manifest_sha256: pins.packs["replay-v1"], horizon_months: 24 };
+const replayArgs = {
+  release_id: "replay-20140101", manifest_sha256: pins.packs["historical-replay-v1"], horizon_months: 24,
+};
+const drug = "FICTIONAL SAMPLE 1";
+const moxi = "U:U188XYD42P";
+const expectedNames = ["search_drugs", "get_queue", "get_dossier", "get_sources", "get_fto_checklist", "get_method_card"];
+const init = { protocolVersion: legacy, capabilities: {}, clientInfo: { name: "fixture-wire", version: "0.1.0" } };
+const packet = (id, method, params) => ({ jsonrpc: "2.0", id, method, params });
+
+function decoded(result) {
+  assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
+  assert.match(result.structuredContent.release.manifest_sha256, /^[a-f0-9]{64}$/);
+  assert.ok(result.structuredContent.release.release_id);
+  assert.equal(Boolean(result.isError), result.structuredContent.error !== null);
+  return result.structuredContent;
+}
+
+function assertPrivate(value) {
+  const bytes = JSON.stringify(value);
+  for (const secret of Object.values(sentinels)) assert.ok(!bytes.includes(secret));
+}
+
+const reader = (root, ...folders) => (member) => readFile(join(root, ...folders, member));
+let fixture;
+const stagedFixture = () => fixture ??= stagePack();
+
+async function assertAppParity(stage, calls, cases) {
+  const appRead = reader(stage, "pack");
+  const web = webBackend(appRead, reader(stage, "replay", "default"), () => {
+    throw new Error("Unexpected web reveal call");
+  });
+  const pack = await openPack(appRead, Object.values(pins.packs));
+  const summary = await web.summary();
+  const selected = { release_id: summary.release_id, manifest_sha256: summary.manifest_sha256 };
+  for (const [query, id] of cases) {
+    const search = await calls("search_drugs", { ...selected, horizon_months: 24, query });
+    const hits = await web.search(query);
+    assert.deepEqual(search.data, { rows: hits.hits.slice(0, 10), total: hits.total, next_offset: hits.hits.length > 10 ? 10 : null });
+    assert.ok(search.data.rows.some(({ drug_id }) => drug_id === id));
+
+    const expected = await web.dossier(id);
+    for (const months of [12, 24]) {
+      const args = { ...selected, horizon_months: months, drug_id: id };
+      const read = await calls("get_dossier", args);
+      const view = read.data;
+      assert.ok(view, read.error);
+      assert.deepEqual(view.drug, expected.drug);
+      assert.deepEqual(view.release, expected.release);
+      assert.equal(read.release.cutoff, expected.window.cutoff);
+      const target = expected.horizons.find((h) => h.months === months);
+      const { selection_weight, ...scores } = view.horizons[0].m3;
+      assert.deepEqual({ ...view.horizons[0], m3: { ...scores, inclusion_probability: selection_weight } }, target);
+      assert.equal(view.m3_label, M3_LABEL);
+      assert.deepEqual(view.window, { cutoff: expected.window.cutoff, last_supported: target.ends_on,
+        horizons: expected.window.horizons.filter((horizon) => horizon.months === months) });
+      const citations = expected.citations.filter(({ n }) =>
+        n !== expected.horizons.find((h) => h.months !== months).cite);
+      assert.deepEqual(view.citations, citations);
+      const page = await calls("get_sources", args);
+      assert.deepEqual(page.data, { rows: citations, total: citations.length, next_offset: null });
+      const exact = await calls("get_sources", { ...args, citation_number: target.cite });
+      assert.deepEqual(exact.data.rows, citations.filter(({ n }) => n === target.cite));
+      const fto = await calls("get_fto_checklist", args);
+      assert.equal(fto.data.page.rows[0].status, "verification_required");
+      assert.deepEqual(fto.data.page.rows[0].citations, [expected.citations[1]]);
+      assert.deepEqual(fto.data.page.rows[1].citations, []);
+    }
+  }
+  for (const [index, horizon] of summary.horizons.entries()) {
+    const args = { ...selected, horizon_months: horizon.months };
+    const queue = pack.queues[index];
+    const webQueue = queue.slots.map(({ drug_id, rank, inclusion_probability }) => ({
+      drug_id, rank, selection_weight: inclusion_probability,
+      display_name: displayName(pack, pack.identities[pack.index.get(drug_id)]),
+    }));
+    const collected = [];
+    let offset = 0;
+    do {
+      const result = await calls("get_queue", { ...args, limit: 25, offset });
+      const { page, capacity } = result.data;
+      assert.equal(capacity, queue.capacity);
+      assert.equal(page.total, webQueue.length);
+      assert.ok(page.rows.length <= 25);
+      assert.ok(page.next_offset === null || page.next_offset === offset + 25);
+      collected.push(...page.rows);
+      offset = page.next_offset;
+    } while (offset !== null);
+    assert.deepEqual(collected, webQueue);
+    const method = await calls("get_method_card", args);
+    assert.deepEqual(method.data.horizon, horizon);
+    assert.equal(method.data.endpoint, summary.endpoint);
+    assert.equal(method.data.roster_size, summary.roster_size);
+    assert.equal(method.data.capacity, queue.capacity);
+    assert.equal(method.data.evaluation_status, summary.kind === "track_a" ? "prospective_pending" : "synthetic_fixture");
+    assert.deepEqual(method.data.freeze, pack.metadata.freeze);
+    assert.deepEqual(method.data.m3_source, pack.metadata.sources.find(({ source_id }) => source_id === "m3"));
+  }
+  return web;
+}
+
+test("fictional pack parity across five drugs and both app horizons", async () => {
+  const stage = await stagedFixture();
+  const catalog = await openPublic(stage);
+  const call = (name, args) => decoded(readTool(catalog, name, args));
+  await assertAppParity(stage, call, [1, 2, 3, 4, 5].map((n) => {
+    const term = "FICTIONAL SAMPLE " + n;
+    return [term, term];
+  }));
+  assert.deepEqual(call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 }).data.rows,
+    call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 }).data.rows);
+  const full = call("search_drugs", { ...baseArgs, query: "fictional" }).data;
+  const first = call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 }).data;
+  const second = call("search_drugs", { ...baseArgs, query: "fictional", offset: first.next_offset }).data;
+  assert.deepEqual([...first.rows, ...second.rows], full.rows);
+});
+
+test("named Track A pack parity with fixed ingredients", { skip: !process.env.MW_G5_NAMED_PACK }, async () => {
+  const stage = await stagePack("track-a");
+  const catalog = await openPublic(stage);
+  assert.equal(catalog.base.release.manifest_sha256, pins.packs["track-a-v1-names"]);
+  const call = (name, args) => decoded(readTool(catalog, name, args));
+  await assertAppParity(stage, call, [
+    ["Ozempic", "U:53AXN4NNHX"], ["Xalkori", "U:53AH36668S"], ["RUXOLITINIB", "U:82S8X8XX8H"],
+  ]);
+});
+
+test("all historical defaults and negative requests preserve the blind view", async () => {
+  const stage = await stagedFixture();
+  const catalog = await openPublic(stage);
+  const web = webBackend(reader(stage, "pack"), reader(stage, "replay", "default"));
+  const call = (name, args) => decoded(readTool(catalog, name, args));
+  const results = [];
+  const fixture = await web.replayCases();
+  const secretValues = new Set(Object.values(pins.reveals));
+  // Use the separately staged, released reveal payloads as the negative-test oracle only.
+  for (const name of await readdir(join(stage, "replay", "reveals"))) {
+    const item = JSON.parse(await readFile(join(stage, "replay", "reveals", name), "utf8"));
+    if (item.first_final_anda_date) secretValues.add(item.first_final_anda_date);
+    for (const { source, evidence } of item.sources) {
+      secretValues.add(source.source_id);
+      secretValues.add(source.sha256);
+      secretValues.add(source.canonical_url);
+      secretValues.add(evidence.claim_id);
+      secretValues.add(evidence.locator);
+    }
+  }
+  for (const entry of fixture.cases) {
+    const args = { ...replayArgs, drug_id: entry.drug_id };
+    const expected = await web.replayCase(entry.drug_id);
+    const dossier = call("get_dossier", args);
+    const search = call("search_drugs", { ...replayArgs, query: entry.display_name });
+    const sources = call("get_sources", args);
+    const fto = call("get_fto_checklist", args);
+    const queue = call("get_queue", replayArgs);
+    const method = call("get_method_card", replayArgs);
+    assert.deepEqual(dossier.data, { kind: "replay", ...expected });
+    assert.deepEqual(search.data.rows, [entry]);
+    assert.deepEqual(sources.data.rows, expected.citations);
+    assert.equal(sources.data.total, 2);
+    assert.deepEqual(fto.data.page.rows.flatMap(({ citations }) => citations), expected.citations);
+    assert.equal(fto.disclaimer, FTO_NOTICE);
+    for (const absent of [queue, method]) assert.deepEqual(absent.data, { state: "not_available", reason: "replay_default" });
+    results.push(dossier, search, sources, fto, queue, method);
+  }
+  const hidden = call("get_sources", { ...replayArgs, drug_id: moxi, citation_number: 3 });
+  assert.equal(hidden.error, "UNKNOWN_CITATION");
+  results.push(hidden);
+  const forged = call("get_dossier", { ...replayArgs, drug_id: moxi, reveal: true });
+  assert.equal(forged.error, "INVALID_ARGUMENTS");
+  results.push(forged);
+  const laterSearch = call("search_drugs", { ...replayArgs, query: "fda-approval-letter" });
+  assert.deepEqual(laterSearch.data.rows, []);
+  results.push(laterSearch);
+  const bytes = JSON.stringify(results);
+  for (const secret of secretValues) assert.ok(!bytes.includes(secret), "A later evidence value appeared");
+  assert.doesNotMatch(bytes, /"(?:classification|outcome_status|outcome_count|first_final_anda_date|development_rank|development_queue_size|window_end|retrieved_on|reveal)"\s*:/);
+  assert.doesNotMatch(bytes, /"(?:miss|catch|false_alarm)"/);
+});
+
+test("closed arguments, exact release pins and supported horizons", async () => {
+  const catalog = await openPublic(await stagedFixture());
+  const read = (name, args) => decoded(readTool(catalog, name, args));
+  for (const args of [{ ...baseArgs, release_id: "unknown" }, { ...baseArgs, manifest_sha256: "0".repeat(64) }]) {
+    assert.equal(read("get_queue", args).error, "RELEASE_MISMATCH");
+  }
+  assert.equal(read("get_queue", { ...baseArgs, horizon_months: 36 }).error, "UNSUPPORTED_HORIZON");
+  assert.equal(read("get_method_card", { ...replayArgs, horizon_months: 12 }).error, "UNSUPPORTED_HORIZON");
+  assert.equal(read("get_queue", { ...baseArgs, limit: 26 }).error, "INVALID_ARGUMENTS");
+  assert.equal(read("get_queue", { ...baseArgs, offset: -1 }).error, "INVALID_ARGUMENTS");
+  assert.equal(read("get_dossier", { ...baseArgs, drug_id: "../../local-data/private.json" }).error, "UNKNOWN_DRUG");
+  assert.equal(read("get_sources", { ...baseArgs, horizon_months: 12, drug_id: drug, citation_number: 4 }).error, "UNKNOWN_CITATION");
+  const fto = read("get_fto_checklist", { ...baseArgs, drug_id: "unknown" });
+  assert.equal(fto.error, "UNKNOWN_DRUG");
+  assert.equal(fto.disclaimer, FTO_NOTICE);
+});
+
+test("bad pack bytes and unexpected members fail before opening the connector", async () => {
+  const stage = await stagePack();
+  await appendFile(join(stage, "pack", "queue-24.json"), "x");
+  await assert.rejects(openPublic(stage));
+  const extra = await stagePack();
+  await appendFile(join(extra, "replay", "default", sentinels.filename), sentinels.notes);
+  await assert.rejects(openPublic(extra), /Unexpected pack member/);
+  const unpinned = await stagePack();
+  await appendFile(join(unpinned, "pack", "names.json"), sentinels.notes);
+  await assert.rejects(openPublic(unpinned), /Unpinned pack member/);
+});
+
+test("stdio and loopback Streamable HTTP have identical tools, results and safe failures", { timeout: 60000 }, async (t) => {
+  const stage = await stagedFixture();
+  const http = await startHttp(await openPublic(stage));
+  t.after(() => {
+    http.closeAllConnections();
+    return new Promise((resolve) => http.close(resolve));
+  });
+  assert.equal(http.address().address, "127.0.0.1");
+  assert.equal(http.address().port, 5186);
+  const child = spawn(process.execPath, [join(repo, "connect/mcp/src/cli.ts"), "stdio", stage], {
+    windowsHide: true, stdio: ["pipe", "pipe", "pipe"],
+  });
+  const childClosed = once(child, "close");
+  const lines = createInterface({ input: child.stdout, crlfDelay: Infinity })[Symbol.asyncIterator]();
+  let stderr = "";
+  child.stderr.setEncoding("utf8").on("data", (part) => { stderr += part; });
+  t.after(async () => {
+    if (child.exitCode === null && child.signalCode === null) child.kill();
+    await childClosed;
+  });
+  const rpc = (value) => child.stdin.write(JSON.stringify(value) + "\n");
+  async function stdio(value) {
+    rpc(value);
+    const line = await lines.next();
+    assert.ok(!line.done, stderr);
+    return JSON.parse(line.value);
+  }
+  const post = (value, headers = {}) => fetch(addr, {
+    method: "POST", body: JSON.stringify(value),
+    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...headers },
+  });
+  async function httpResponse(value, headers = {}) {
+    const response = await post(value, headers);
+    assert.equal(response.status, 200);
+    const raw = await response.text();
+    if (response.headers.get("content-type")?.includes("text/event-stream")) {
+      return JSON.parse(raw.split(/\r?\n/u).find((line) => line.startsWith("data:")).slice(5));
+    }
+    return JSON.parse(raw);
+  }
+  const initializer = packet(1, "initialize", init);
+  const initialized = await stdio(initializer);
+  assert.equal(initialized.result.protocolVersion, legacy);
+  const httpInit = await httpResponse(initializer);
+  assert.deepEqual(httpInit, initialized);
+  const notification = { jsonrpc: "2.0", method: "notifications/initialized" };
+  rpc(notification);
+  const legacyHeaders = { "MCP-Protocol-Version": legacy };
+  const notified = await post(notification, legacyHeaders);
+  assert.equal(notified.status, 202);
+  await notified.text();
+
+  const listing = packet(2, "tools/list");
+  const definitions = await stdio(listing);
+  assert.deepEqual(await httpResponse(listing, legacyHeaders), definitions);
+  assert.deepEqual(definitions.result.tools.map(({ name }) => name), expectedNames);
+  assert.ok(definitions.result.tools.every(({ inputSchema, outputSchema }) =>
+    inputSchema.additionalProperties === false && outputSchema.additionalProperties === false));
+  assert.deepEqual(definitions.result._meta["org.market-window/releases"].map(({ release_id }) => release_id),
+    [baseArgs.release_id, replayArgs.release_id]);
+
+  let id = 2;
+  async function both(name, args) {
+    const request = packet(++id, "tools/call", { name, arguments: args });
+    const result = await stdio(request);
+    assert.deepEqual(await httpResponse(request, legacyHeaders), result);
+    assertPrivate(result);
+    return decoded(result.result);
+  }
+
+  for (const selection of [baseArgs, replayArgs]) {
+    const drugId = selection === baseArgs ? drug : moxi;
+    await both("search_drugs", { ...selection, query: drugId });
+    await both("get_queue", selection);
+    const record = await both("get_dossier", { ...selection, drug_id: drugId });
+    const source = await both("get_sources", { ...selection, drug_id: drugId, citation_number: 1 });
+    assert.deepEqual(source.data.rows, [record.data.citations[0]]);
+    await both("get_fto_checklist", { ...selection, drug_id: drugId });
+    await both("get_method_card", selection);
+  }
+  for (const secret of Object.values(sentinels)) {
+    assert.equal((await both("search_drugs", { ...baseArgs, query: secret })).data.total, 0);
+  }
+  assert.equal((await both("get_dossier", { ...baseArgs, drug_id: drug, ...sentinels })).error, "INVALID_ARGUMENTS");
+  assert.equal((await both("get_sources", { ...replayArgs, drug_id: moxi, citation_number: 3 })).error, "UNKNOWN_CITATION");
+
+  const modern = "2026-07-28";
+  const modernMeta = {
+    "io.modelcontextprotocol/protocolVersion": modern,
+    "io.modelcontextprotocol/clientInfo": init.clientInfo,
+    "io.modelcontextprotocol/clientCapabilities": {},
+  };
+  async function modernRequest(method, params = {}) {
+    return httpResponse(packet(++id, method, { ...params, _meta: modernMeta }), {
+      "MCP-Protocol-Version": modern, "Mcp-Method": method,
+      ...(params.name ? { "Mcp-Name": params.name } : {}),
+    });
+  }
+  const discovery = await modernRequest("server/discover");
+  assert.ok(discovery.result.supportedVersions.includes(modern));
+  assert.deepEqual((await modernRequest("tools/list")).result.tools, definitions.result.tools);
+  const modernCall = await modernRequest("tools/call", { name: "get_dossier", arguments: { ...replayArgs, drug_id: moxi } });
+  assert.deepEqual(decoded(modernCall.result), await both("get_dossier", { ...replayArgs, drug_id: moxi }));
+  const mismatch = await post(packet(++id, "tools/list", { _meta: modernMeta }), {
+    "MCP-Protocol-Version": modern, "Mcp-Method": "tools/call",
+  });
+  assert.equal(mismatch.status, 400);
+  await mismatch.text();
+
+  const refused = await post(listing, { Origin: "https://untrusted.invalid" });
+  assert.equal(refused.status, 403);
+  await refused.text();
+  assert.equal((await fetch(addr)).status, 405);
+  assert.equal((await fetch(addr.replace("/mcp", "/replay/reveals"))).status, 404);
+  const oversized = await post(packet(++id, "tools/list", { junk: "*".repeat(20_000) }));
+  assert.equal(oversized.status, 413);
+  await oversized.text();
+  assert.equal(stderr, "");
+  child.stdin.end();
+  assert.deepEqual(await childClosed, [0, null]);
+});

@@ -1,0 +1,32 @@
+{
+  "name": "Market Window",
+  "description": "Draft for delegating evidence preparation over a pinned public dossier.",
+  "version": "0.1.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://market-window.invalid/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "launch-scenario-assistant",
+      "name": "Launch Scenario Assistant",
+      "description": "Prepare the dated public evidence anchors for a launch scenario review.",
+      "tags": ["public-evidence", "launch-review"]
+    },
+    {
+      "id": "fto-prep",
+      "name": "FTO Prep",
+      "description": "Prepare the dated public evidence anchors for counsel review.",
+      "tags": ["public-evidence", "fto-preparation"]
+    }
+  ]
+}
