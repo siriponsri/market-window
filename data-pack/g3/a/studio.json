@@ -1,0 +1,80 @@
+{
+  "synthetic": true,
+  "drugId": "U:NDU3J18APO",
+  "scenarios": [
+    {
+      "id": "base",
+      "version": 1,
+      "kind": "base",
+      "currency": "THB",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-12-31",
+      "unit": "tablet",
+      "sellingMonths": 10,
+      "unitsPerMonth": 100,
+      "unitPrice": "100",
+      "unitVariableCost": "60",
+      "fixedCost": "5000",
+      "investment": "20000"
+    },
+    {
+      "id": "downside",
+      "version": 1,
+      "kind": "downside",
+      "currency": "THB",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-12-31",
+      "unit": "tablet",
+      "sellingMonths": 10,
+      "unitsPerMonth": 80,
+      "unitPrice": "88",
+      "unitVariableCost": "62",
+      "fixedCost": "5000",
+      "investment": "20000"
+    },
+    {
+      "id": "delayed",
+      "version": 1,
+      "kind": "delayed",
+      "currency": "THB",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-12-31",
+      "unit": "tablet",
+      "sellingMonths": 5,
+      "unitsPerMonth": 100,
+      "unitPrice": "100",
+      "unitVariableCost": "60",
+      "fixedCost": "5000",
+      "investment": "20000"
+    }
+  ],
+  "expected": {
+    "base": {
+      "synthetic": true,
+      "units": 1000,
+      "revenue": 100000,
+      "contribution": 40000,
+      "net_after_investment": 15000,
+      "simple_roi": 0.75,
+      "break_even_units": 625
+    },
+    "downside": {
+      "synthetic": true,
+      "units": 800,
+      "revenue": 70400,
+      "contribution": 20800,
+      "net_after_investment": -4200,
+      "simple_roi": -0.21,
+      "break_even_units": 962
+    },
+    "delayed": {
+      "synthetic": true,
+      "units": 500,
+      "revenue": 50000,
+      "contribution": 20000,
+      "net_after_investment": -5000,
+      "simple_roi": -0.25,
+      "break_even_units": 625
+    }
+  }
+}

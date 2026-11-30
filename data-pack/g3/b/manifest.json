@@ -1,7 +1,7 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "b",
-  "edition": "mw-g3-b/1",
+  "edition": "mw-g3-b/2",
   "asOf": "2026-11-30",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
@@ -17,16 +17,16 @@
   },
   "members": {
     "modules.json": {
-      "sha256": "476b670854e23626426a07d111565470617cb5bb469f41acfe8751dee9ea32e9",
-      "size_bytes": 31355
+      "sha256": "4a2c4bbe415234e5483dfb6e4af130a238ee9be34a2d3d400eb163db844bf6b0",
+      "size_bytes": 32545
     },
     "captured-observations.json": {
-      "sha256": "26dbfd975abecac42472de4007fdb44456705e82f4b4e87df10307c458902162",
-      "size_bytes": 80514
+      "sha256": "ba7a61f2f342ee7e63fa96be4127d57064a8b973a197ae1fc695811ce38834d3",
+      "size_bytes": 81458
     },
     "orange-book.json": {
-      "sha256": "3986ea0232e1bfdec35e8cbe81dd63410051b5706a3d9e03daa1a7b5c19b29ab",
-      "size_bytes": 311720
+      "sha256": "865f5c85f9d6f433d2f8c9f410cf0c40259073341b07af88408a1a0b796433a2",
+      "size_bytes": 301567
     }
   }
 }

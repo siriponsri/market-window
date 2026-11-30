@@ -1,0 +1,306 @@
+import {
+  FTO_DISCLAIMER, G3_VERSION, type ActionResult, type LaneAdapter, type LaneContext,
+  type LocalAction, type LocalRecords, type ModuleQuery, type ModuleView, type OpenTask,
+  type ProjectedRow, type SourceRef,
+} from "../index.ts";
+
+interface EvidenceRow extends ProjectedRow {
+  kind: string;
+  drugId: string;
+  territory: string;
+  availableFrom: string;
+  sourceIds: string[];
+}
+
+export type CoverageState = "CAPTURED-SCOPED" | "PENDING-EVENING" | "NOT_RUN" | "SOURCE-UNAVAILABLE";
+
+export interface LaneCSourceRef extends SourceRef {
+  license?: string | null;
+  termsUrl?: string | null;
+  coverageState?: CoverageState;
+}
+
+interface MemberCoverage {
+  asOf: string;
+  issuer: string;
+  coverageState: CoverageState;
+  termsUrl: string;
+}
+
+interface LaneCTask extends OpenTask {
+  labelKey?: string;
+}
+
+export interface LaneCView extends ModuleView {
+  sources: LaneCSourceRef[];
+  openTasks: LaneCTask[];
+  memberCoverage?: { "trials.json": MemberCoverage };
+}
+
+interface Evidence {
+  edition: string;
+  availableFrom?: string;
+  rows: EvidenceRow[];
+  sources: LaneCSourceRef[];
+  memberCoverage?: LaneCView["memberCoverage"];
+}
+
+interface ReviewRow extends EvidenceRow {
+  intendedAct: string;
+  route: string;
+  evidenceRoute: string | null;
+  form: string;
+  feature: string;
+  owner: string;
+  datedStatus: string;
+  statusDate: string;
+  originalClaimNumber: string | null;
+  originalClaimSpan: string | null;
+  parentClaimNumber: string | null;
+  parentAvailable: boolean;
+  synthetic: boolean;
+}
+
+interface Review {
+  revision: string;
+  owner: string;
+  verifiedBy?: string;
+  verifiedAt?: string;
+  lockedBy?: string;
+  lockedAt?: string;
+}
+
+const REVIEW_ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"];
+const SCIENCE_MEMBERS = ["scientific-fixture.json", "chembl.json", "trials.json"];
+
+function member(context: LaneContext, name: string): Evidence | undefined {
+  return context.members[name] as Evidence | undefined;
+}
+
+function snapshots(context: LaneContext, name: string): Evidence[] {
+  return (context.members[name] as { snapshots?: Evidence[] } | undefined)?.snapshots ?? [];
+}
+
+function asOf(context: LaneContext, name: string, cutoff: string): Evidence | undefined {
+  return snapshots(context, name).filter((item) => item.availableFrom! <= cutoff).at(-1);
+}
+
+function sourceProjection(rows: EvidenceRow[], sources: LaneCSourceRef[]): LaneCSourceRef[] {
+  const reachable = new Set(rows.flatMap((row) => row.sourceIds));
+  const byId = new Map(sources.filter((source) => reachable.has(source.sourceId))
+    .map((source) => [source.sourceId, source]));
+  return [...byId.values()];
+}
+
+function scope(row: ReviewRow) {
+  return [row.drugId, row.territory, row.intendedAct, row.route, row.form, row.feature];
+}
+
+function revision(row: ReviewRow, refs: SourceRef[]): string {
+  const dependency = sourceProjection([row], refs);
+  return JSON.stringify([
+    ...scope(row), row.originalClaimNumber, row.originalClaimSpan, row.parentClaimNumber,
+    row.parentAvailable, row.evidenceRoute, row.datedStatus, row.statusDate,
+    dependency.map((source) => [source.sourceId, source.edition, source.sha256, source.locator]),
+  ]);
+}
+
+function recordKey(row: ReviewRow, context: LaneContext): string {
+  return "g3c/fto/" + JSON.stringify([context.edition.baseDigest, row.id, ...scope(row)]);
+}
+
+function reviews(row: ReviewRow, context: LaneContext, storage?: LocalRecords): Review[] {
+  const value = storage?.get(recordKey(row, context));
+  return Array.isArray(value) ? value as Review[] : [];
+}
+
+function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, storage?: LocalRecords) {
+  const token = revision(row, evidence.sources);
+  const history = reviews(row, context, storage);
+  const current = history.find((entry) => entry.revision === token);
+  const hasPriorReview = history.some((entry) => entry.verifiedAt != null);
+  let reviewStatus = "unreviewed";
+  let reviewAction = "verify";
+  if (row.kind === "thaiReview") {
+    reviewStatus = "unresolved";
+    reviewAction = "lookup";
+  } else if (row.route !== row.evidenceRoute) {
+    reviewStatus = "rejected";
+    reviewAction = "seek-matching-evidence";
+  } else if (row.parentClaimNumber && !row.parentAvailable) {
+    reviewStatus = "parent-missing";
+    reviewAction = "lookup-parent";
+  } else if (current?.lockedAt) {
+    reviewStatus = "locked";
+    reviewAction = "none";
+  } else if (current?.verifiedAt) {
+    reviewStatus = "verified";
+    reviewAction = "lock";
+  } else if (hasPriorReview) {
+    reviewStatus = "reopened";
+  }
+  return {
+    ...row, owner: current?.owner ?? row.owner, revision: token, evidenceEdition: evidence.edition,
+    reviewStatus, reviewAction, disclaimer: FTO_DISCLAIMER,
+    verifiedBy: current?.verifiedBy ?? null, verifiedAt: current?.verifiedAt ?? null,
+    lockedBy: current?.lockedBy ?? null, lockedAt: current?.lockedAt ?? null,
+  };
+}
+
+function task(row: EvidenceRow): LaneCTask | undefined {
+  const owner = typeof row.owner === "string" ? row.owner : "Patent analyst";
+  const labels: Record<string, string> = {
+    "parent-missing": "Locate the original parent claim",
+    rejected: "Find evidence for the tablet presentation",
+    unresolved: "Verify Thai patent status with the national authority",
+    reopened: "Reverify the revised evidence",
+    unreviewed: "Review the claim evidence for this scope",
+    verified: "Lock the verified row for this scope",
+  };
+  const status = String(row.reviewStatus);
+  if (Object.hasOwn(labels, status)) {
+    return { id: "review/" + row.id, rowId: row.id, owner, label: labels[status], labelKey: "fto." + status };
+  }
+  if (row.kind === "thaiLookup") {
+    return { id: "lookup/" + row.id, rowId: row.id, owner, label: "Verify the Thai patent record" };
+  }
+}
+
+function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords): LaneCView {
+  const cutoff = query.cutoff < context.edition.asOf ? query.cutoff : context.edition.asOf;
+  const rows: EvidenceRow[] = [];
+  const sources: LaneCSourceRef[] = [];
+  const include = (evidence: Evidence | undefined, accepts = (_row: EvidenceRow) => true) => {
+    if (!evidence || (evidence.availableFrom && evidence.availableFrom > cutoff)) return;
+    rows.push(...evidence.rows.filter((row) => accepts(row) && row.availableFrom <= cutoff
+      && (query.drugId == null || row.drugId === query.drugId)
+      && (row.territory === query.territory || row.territory === "GLOBAL"
+        || (query.module === "scientific" && query.territory === "TH" && row.scientificReference === true)
+        || (query.module === "patent" && ["TH", "US"].includes(query.territory)
+          && ["usGrant", "thaiLookup", "listedConstraintRevision"].includes(row.kind))))
+      .map((row) => query.module === "fto"
+        ? reviewRow(row as ReviewRow, evidence, context, storage)
+        : { ...row, evidenceEdition: evidence.edition }));
+    sources.push(...evidence.sources);
+  };
+
+  if (query.module === "scientific") {
+    for (const name of SCIENCE_MEMBERS) include(member(context, name));
+    include(member(context, "orange-book.json"), (row) => row.scientificReference === true);
+  } else if (query.module === "patent") {
+    include(member(context, "patent.json"));
+    include(member(context, "orange-book.json"));
+    include(member(context, "patent-bq.json"));
+    include(asOf(context, "patent-editions.json", cutoff));
+  } else if (query.module === "fto") {
+    include(asOf(context, "fto-fixture.json", cutoff));
+  }
+
+  const openTasks = rows.flatMap((row) => {
+    const next = task(row);
+    return next ? [next] : [];
+  });
+  for (const row of rows.filter((entry) => entry.kind === "thaiLookup")) {
+    openTasks.push({ id: "registration/" + row.id, rowId: row.id, owner: "Regulatory affairs",
+      label: "Verify Thai registration with Thai FDA" });
+  }
+  if (query.module === "scientific" && rows.length) {
+    openTasks.push({ id: "technical-feasibility", owner: "R&D",
+      label: "Assess technical feasibility using local plant inputs" });
+  }
+
+  const trialCoverage = query.module === "scientific"
+    ? member(context, "scientific-fixture.json")?.memberCoverage?.["trials.json"]
+    : undefined;
+  return {
+    version: G3_VERSION, module: query.module,
+    status: rows.length ? (query.module === "fto" ? "available" : "partial") : "unavailable",
+    rows, units: query.module === "scientific" ? { assayValue: "per row assayUnit",
+      strength: "per presentation" } : {},
+    sources: sourceProjection(rows, sources), openTasks, edition: context.edition,
+    ...(trialCoverage && trialCoverage.asOf <= cutoff
+      ? { memberCoverage: { "trials.json": trialCoverage } } : {}),
+    ...(query.module === "fto" ? { disclaimer: FTO_DISCLAIMER } : {}),
+  };
+}
+
+function failure(code: string, field: string, rowId: string, message: string): ActionResult {
+  const error = { code, field, rowId, message, disclaimer: FTO_DISCLAIMER };
+  return { ok: false, errors: [error] };
+}
+
+function act(action: LocalAction, context: LaneContext, storage: LocalRecords): ActionResult {
+  const payload = action.payload as Record<string, unknown> | undefined;
+  const rowId = typeof payload?.rowId === "string" ? payload.rowId : "";
+  if (action.module !== "fto") {
+    return failure("unsupported_action", "module", rowId, "This action requires the FTO workspace.");
+  }
+  const evidence = asOf(context, "fto-fixture.json", context.edition.asOf);
+  const seed = evidence?.rows.find((item) => item.id === rowId) as ReviewRow | undefined;
+  if (!seed || !evidence) return failure("row_unavailable", "rowId", rowId, "Select an available FTO row.");
+  const row = reviewRow(seed, evidence, context, storage);
+  if (payload?.revision !== row.revision) {
+    return failure("stale_revision", "revision", rowId, "Refresh the row before applying this action.");
+  }
+  if (action.action === "exportReferral") {
+    const next = task(row);
+    if (!next) return failure("no_open_task", "rowId", rowId, "This row has no outstanding referral.");
+    return { ok: true, data: {
+      disclaimer: FTO_DISCLAIMER, edition: context.edition, evidenceEdition: evidence.edition,
+      rowId, drugId: row.drugId, territory: row.territory, intendedAct: row.intendedAct,
+      route: row.route, form: row.form, feature: row.feature, status: row.reviewStatus,
+      synthetic: row.synthetic, statusDate: row.statusDate, task: next,
+      sources: sourceProjection([row], evidence.sources),
+    } };
+  }
+  if (action.action === "remove") {
+    storage.remove(recordKey(seed, context));
+    return { ok: true, data: reviewRow(seed, evidence, context, storage) };
+  }
+
+  const role = typeof payload?.role === "string" ? payload.role : "";
+  if (!REVIEW_ROLES.includes(role)) {
+    return failure("invalid_role", "role", rowId, "Choose Patent analyst, Regulatory affairs or Counsel.");
+  }
+  const history = reviews(seed, context, storage);
+  const previous = history.find((entry) => entry.revision === row.revision);
+  const change: Review = previous ? { ...previous } : { revision: row.revision, owner: seed.owner };
+  if (row.reviewStatus === "locked") {
+    return failure("row_locked", "rowId", rowId, "The scoped revision is locked.");
+  }
+  if (action.action === "assign") {
+    change.owner = role;
+  } else if (action.action === "verify") {
+    if (!["unreviewed", "reopened"].includes(row.reviewStatus)) {
+      return failure("verification_blocked", "rowId", rowId, "Resolve the scope or dependency before verification.");
+    }
+    change.verifiedBy = role;
+    change.verifiedAt = context.edition.asOf;
+  } else if (action.action === "lock") {
+    if (row.reviewStatus !== "verified") {
+      return failure("verification_required", "rowId", rowId, "Verify this revision before locking it.");
+    }
+    change.lockedBy = role;
+    change.lockedAt = context.edition.asOf;
+  } else {
+    return failure("unsupported_action", "action", rowId, "Choose an FTO review action.");
+  }
+  storage.set(recordKey(seed, context), [...history.filter((entry) => entry !== previous), change]);
+  return { ok: true, data: reviewRow(seed, evidence, context, storage) };
+}
+
+export function diffPatentEditions(context: LaneContext, from: string, to: string) {
+  const editions = snapshots(context, "patent-editions.json");
+  const prior = editions.find((item) => item.edition === from);
+  const next = editions.find((item) => item.edition === to);
+  if (!prior || !next) return undefined;
+  const oldRows = new Map(prior.rows.map((row) => [row.id, row]));
+  const newRows = new Map(next.rows.map((row) => [row.id, row]));
+  return [...new Set([...oldRows.keys(), ...newRows.keys()])].flatMap((id) => {
+    const before = oldRows.get(id) ?? null;
+    const after = newRows.get(id) ?? null;
+    return JSON.stringify(before) === JSON.stringify(after) ? [] : [{ id, before, after }];
+  });
+}
+
+export const adapter = { readModule: read, runLocalAction: act } satisfies LaneAdapter;

@@ -3,7 +3,7 @@
   import type { PackSummary } from "../lib/view.ts";
   import { SEARCH_LIMIT } from "../lib/view.ts";
   import { nameOf } from "../lib/label.ts";
-  import { drugHash, replayHash, tr } from "../lib/state.svelte.ts";
+  import { drugHash, portfolioHash, replayHash, tr } from "../lib/state.svelte.ts";
 
   let { backend, summary }: { backend: Backend; summary: PackSummary } = $props();
 
@@ -49,6 +49,17 @@
 </div>
 
 <p class="promo small mt"><a href={replayHash()}>{tr("replayPromoLink")}</a>. {tr("replayPromo")}</p>
+
+<section class="panel own-list mt" aria-labelledby="tools-h">
+  <div class="panel-head"><h2 id="tools-h">{tr("startToolsTitle")}</h2></div>
+  <div class="panel-body own-body">
+    <p>{tr("startToolsBody")}</p>
+    <div class="own-actions">
+      <a class="btn" href={portfolioHash()}>{tr("startToolsImport")}</a>
+      <a class="btn btn-2" href="#/scout">{tr("startToolsScout")}</a>
+    </div>
+  </div>
+</section>
 
 <section class="results" aria-live="polite">
   {#if failure}
@@ -101,3 +112,9 @@
     {/if}
   {/if}
 </section>
+
+<style>
+  .own-list { max-width: 720px; margin-top: var(--s5); }
+  .own-body { display: grid; gap: var(--s3); }
+  .own-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+</style>

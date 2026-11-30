@@ -2,7 +2,7 @@
 // Usage: node scripts/stage-pack.mjs <pack-dir | fixture> [web|desktop|both]
 // The manifest must hash to a value in pins.json. Nothing is staged otherwise.
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,6 +49,33 @@ const revealFiles = Object.entries(trusted.reveals).map(([id, pin]) => {
   return name;
 });
 
+const g3Root = join(root, "../data-pack/g3");
+const g3Manifest = readFileSync(join(g3Root, "manifest.json"));
+const g3 = JSON.parse(g3Manifest);
+if (sha(g3Manifest) !== trusted.g3 || g3.version !== "mw-g3/1.0.0") {
+  throw new Error("Invalid G3 registrar");
+}
+const g3Files = ["manifest.json"];
+for (const [lane, pin] of Object.entries(g3.lanes)) {
+  if (!["a", "b", "c"].includes(lane)) throw new Error("Unknown G3 lane");
+  const name = lane + "/manifest.json";
+  const bytes = readFileSync(join(g3Root, name));
+  if (bytes.length !== pin.size_bytes || sha(bytes) !== pin.sha256) throw new Error("Invalid G3 lane manifest");
+  const descriptor = JSON.parse(bytes);
+  if (descriptor.version !== g3.version || descriptor.lane !== lane ||
+      descriptor.rights?.redistribution !== true || descriptor.rights?.commercialUse !== true) {
+    throw new Error("Unadmitted G3 sidecar");
+  }
+  g3Files.push(name);
+  for (const [file, pin] of Object.entries(descriptor.members)) {
+    if (!/^[a-z0-9][a-z0-9-]*\.json$/u.test(file) || file === "manifest.json") throw new Error("Invalid G3 member");
+    const name = lane + "/" + file;
+    const bytes = readFileSync(join(g3Root, name));
+    if (bytes.length !== pin.size_bytes || sha(bytes) !== pin.sha256) throw new Error("Invalid G3 member: " + name);
+    g3Files.push(name);
+  }
+}
+
 if (!["web", "desktop", "both"].includes(where)) throw new Error(`Unknown staging target ${where}`);
 const staged = process.env.MW_STAGE_DIR && resolve(process.env.MW_STAGE_DIR);
 const targets = [];
@@ -62,7 +89,32 @@ function stage(target, source, files) {
   return files.reduce((size, name) => size + statSync(join(target, name)).size, 0);
 }
 
+function stageSidecars(target) {
+  const editions = join(target, "g3");
+  const active = join(editions, trusted.g3);
+  mkdirSync(editions, { recursive: true });
+  if (existsSync(active)) {
+    for (const name of g3Files) {
+      if (!readFileSync(join(active, name)).equals(readFileSync(join(g3Root, name)))) {
+        throw new Error("Existing staged G3 edition differs from its pin: " + name);
+      }
+    }
+    return;
+  }
+  const next = mkdtempSync(join(editions, ".staging-"));
+  try {
+    for (const name of g3Files) {
+      mkdirSync(dirname(join(next, name)), { recursive: true });
+      cpSync(join(g3Root, name), join(next, name));
+    }
+    renameSync(next, active);
+  } finally {
+    if (existsSync(next) && dirname(next) === resolve(editions)) rmSync(next, { recursive: true });
+  }
+}
+
 for (const target of targets) {
+  stageSidecars(target);
   const packSize = stage(join(target, "pack"), dir, ["manifest.json", ...names]);
   const replaySize = stage(join(target, "replay/default"), replayDir, ["manifest.json", ...defaultFiles.map(([name]) => name)]);
   const revealSize = stage(join(target, "replay/reveals"), join(replay, "reveals"), revealFiles);

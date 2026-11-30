@@ -1,0 +1,85 @@
+{
+  "snapshots": [
+    {
+      "edition": "patent-fixture/1",
+      "availableFrom": "2026-11-29",
+      "rows": [
+        {
+          "id": "fictional-timeline",
+          "kind": "listedConstraintRevision",
+          "drugId": "U:U188XYD42P",
+          "territory": "US",
+          "availableFrom": "2026-11-29",
+          "listedDate": "2030-01-15",
+          "dateRole": "listed date",
+          "synthetic": true,
+          "sourceIds": [
+            "fictional-listing/2026-11-29"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "fictional-listing/2026-11-29",
+          "edition": "fictional-2026-11-29",
+          "sha256": "9e248f3c1edfc681eb77d6f5d90ee34f86b9f7b2b1629e029bee74913a45923c",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "patent-editions.json /2026-11-29/listedDate",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "edition": "patent-fixture/2",
+      "availableFrom": "2026-11-30",
+      "rows": [
+        {
+          "id": "fictional-timeline",
+          "kind": "listedConstraintRevision",
+          "drugId": "U:U188XYD42P",
+          "territory": "US",
+          "availableFrom": "2026-11-30",
+          "listedDate": "2030-03-15",
+          "dateRole": "listed date",
+          "synthetic": true,
+          "sourceIds": [
+            "fictional-listing/2026-11-30",
+            "fictional-listing/2026-11-29"
+          ],
+          "supersedes": {
+            "edition": "patent-fixture/1",
+            "listedDate": "2030-01-15",
+            "sourceId": "fictional-listing/2026-11-29"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "fictional-listing/2026-11-30",
+          "edition": "fictional-2026-11-30",
+          "sha256": "19874fe37f6cb471fac7b0c96dc6ad63bab084ef373180ff689099349e7b61f6",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "patent-editions.json /2026-11-30/listedDate",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        },
+        {
+          "sourceId": "fictional-listing/2026-11-29",
+          "edition": "fictional-2026-11-29",
+          "sha256": "9e248f3c1edfc681eb77d6f5d90ee34f86b9f7b2b1629e029bee74913a45923c",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "patent-editions.json /2026-11-29/listedDate",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        }
+      ]
+    }
+  ]
+}

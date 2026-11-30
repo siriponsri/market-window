@@ -1,0 +1,399 @@
+{
+  "disclaimer": "Decision support only. Qualified counsel determines freedom to operate.",
+  "snapshots": [
+    {
+      "edition": "fto-fixture/1",
+      "availableFrom": "2026-11-29",
+      "sources": [
+        {
+          "sourceId": "U188XYD42P/moxi-vigamox-order",
+          "edition": "2026-11-28",
+          "sha256": "2d887c6dd8ad391b5ea157a925977fefb853ceb3ac2bd319073604084d3235f9",
+          "locator": "PDF pp. 1–3, Vigamox scope and effective approval order",
+          "url": "https://www.thefdalawblog.com/wp-content/uploads/archives/docs/vigamox---order-8-2010.pdf",
+          "issuer": "US District Court, District of Delaware (filed copy)",
+          "retrievedAt": "2026-11-28T05:18:15+00:00",
+          "publicDate": "2010-08-05",
+          "license": null,
+          "termsUrl": null,
+          "coverageState": "CAPTURED-SCOPED"
+        },
+        {
+          "sourceId": "U188XYD42P/moxi-letter",
+          "edition": "2026-11-28",
+          "sha256": "29d55b9f74ad75cd05048411a41a91d421c083b19fb073c530914353e227c44e",
+          "locator": "PDF p. 1, ANDA 077437 and Avelox tablet reference product",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/077437Orig1s000ltr.pdf",
+          "issuer": "US FDA",
+          "retrievedAt": "2026-11-28T05:12:44+00:00",
+          "publicDate": "2014-02-18",
+          "license": "FDA structured facts",
+          "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+          "coverageState": "CAPTURED-SCOPED"
+        },
+        {
+          "sourceId": "U188XYD42P/dip-U-U188XYD42P",
+          "edition": "2026-11-28",
+          "sha256": "6c99b821a9ae11cf3b4e7a65da932d82dee6ea171e14ba352086b020374c1456",
+          "locator": "Development fragment /sources/id=dip-U-U188XYD42P. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "url": "https://patentsearch.ipthailand.go.th/",
+          "issuer": "Thailand Department of Intellectual Property",
+          "retrievedAt": "2026-11-28T05:04:39+00:00",
+          "publicDate": null,
+          "digestScope": "fragment; upstream digest unavailable",
+          "license": null,
+          "termsUrl": null,
+          "coverageState": "SOURCE-UNAVAILABLE"
+        },
+        {
+          "sourceId": "fictional-feature-a",
+          "edition": "fictional-2026-11-29",
+          "sha256": "c3cc07576f67a886af7dc6496c92bf779925f2d1be5c2901278f8f3e73e89ada",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "fto-fixture.json /2026-11-29/fictional-feature-a",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        },
+        {
+          "sourceId": "fictional-feature-b",
+          "edition": "fictional-2026-11-29",
+          "sha256": "98b09799ce4565f37fc8d3d2c7172f31ab96a5075f3596f4c985904867650572",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "fto-fixture.json /2026-11-29/fictional-feature-b",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        },
+        {
+          "sourceId": "fictional-parent-gap",
+          "edition": "fictional-2026-11-29",
+          "sha256": "0fbb52d1814c864ae4f11cf0a5486f0f0050c2db1a85e5cf985992148305821a",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "fto-fixture.json /2026-11-29/fictional-parent-gap",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        }
+      ],
+      "rows": [
+        {
+          "id": "fictional-feature-a",
+          "kind": "claimReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "evidenceRoute": "oral",
+          "form": "tablet",
+          "feature": "release coating",
+          "sourceIds": [
+            "fictional-feature-a"
+          ],
+          "parentAvailable": true,
+          "owner": "Patent analyst",
+          "synthetic": true,
+          "originalClaimNumber": "2",
+          "originalClaimSpan": "A tablet with a release coating.",
+          "parentClaimNumber": null,
+          "datedStatus": "original comparison entry",
+          "statusDate": "2026-11-29"
+        },
+        {
+          "id": "fictional-feature-b",
+          "kind": "claimReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "evidenceRoute": "oral",
+          "form": "tablet",
+          "feature": "tablet shape",
+          "sourceIds": [
+            "fictional-feature-b"
+          ],
+          "parentAvailable": true,
+          "owner": "Patent analyst",
+          "synthetic": true,
+          "originalClaimNumber": "1",
+          "originalClaimSpan": "A tablet having an oval shape.",
+          "parentClaimNumber": null,
+          "datedStatus": "original comparison entry",
+          "statusDate": "2026-11-29"
+        },
+        {
+          "id": "fictional-parent-gap",
+          "kind": "claimReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "evidenceRoute": "oral",
+          "form": "tablet",
+          "feature": "tablet core",
+          "sourceIds": [
+            "fictional-parent-gap"
+          ],
+          "parentAvailable": false,
+          "owner": "Patent analyst",
+          "synthetic": true,
+          "originalClaimNumber": "8",
+          "originalClaimSpan": "The tablet of claim 7 having a layered core.",
+          "parentClaimNumber": "7",
+          "datedStatus": "original comparison entry",
+          "statusDate": "2026-11-29"
+        },
+        {
+          "id": "ophthalmic-scope",
+          "kind": "scopeCheck",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "form": "tablet",
+          "evidenceRoute": "ophthalmic",
+          "feature": "Avelox tablet",
+          "sourceIds": [
+            "U188XYD42P/moxi-vigamox-order",
+            "U188XYD42P/moxi-letter"
+          ],
+          "statusDate": "2014-02-18",
+          "datedStatus": "application scope comparison",
+          "originalClaimNumber": null,
+          "originalClaimSpan": null,
+          "parentClaimNumber": null,
+          "parentAvailable": true,
+          "owner": "Patent analyst",
+          "synthetic": false
+        },
+        {
+          "id": "unresolved-thai",
+          "kind": "thaiReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "form": "tablet",
+          "evidenceRoute": null,
+          "feature": "Thai patent status",
+          "sourceIds": [
+            "U188XYD42P/dip-U-U188XYD42P"
+          ],
+          "owner": "Patent analyst",
+          "synthetic": false,
+          "statusDate": "2026-11-28",
+          "datedStatus": "unresolved",
+          "originalClaimNumber": null,
+          "originalClaimSpan": null,
+          "parentClaimNumber": null,
+          "parentAvailable": false
+        }
+      ]
+    },
+    {
+      "edition": "fto-fixture/2",
+      "availableFrom": "2026-11-30",
+      "sources": [
+        {
+          "sourceId": "U188XYD42P/moxi-vigamox-order",
+          "edition": "2026-11-28",
+          "sha256": "2d887c6dd8ad391b5ea157a925977fefb853ceb3ac2bd319073604084d3235f9",
+          "locator": "PDF pp. 1–3, Vigamox scope and effective approval order",
+          "url": "https://www.thefdalawblog.com/wp-content/uploads/archives/docs/vigamox---order-8-2010.pdf",
+          "issuer": "US District Court, District of Delaware (filed copy)",
+          "retrievedAt": "2026-11-28T05:18:15+00:00",
+          "publicDate": "2010-08-05",
+          "license": null,
+          "termsUrl": null,
+          "coverageState": "CAPTURED-SCOPED"
+        },
+        {
+          "sourceId": "U188XYD42P/moxi-letter",
+          "edition": "2026-11-28",
+          "sha256": "29d55b9f74ad75cd05048411a41a91d421c083b19fb073c530914353e227c44e",
+          "locator": "PDF p. 1, ANDA 077437 and Avelox tablet reference product",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/077437Orig1s000ltr.pdf",
+          "issuer": "US FDA",
+          "retrievedAt": "2026-11-28T05:12:44+00:00",
+          "publicDate": "2014-02-18",
+          "license": "FDA structured facts",
+          "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+          "coverageState": "CAPTURED-SCOPED"
+        },
+        {
+          "sourceId": "U188XYD42P/dip-U-U188XYD42P",
+          "edition": "2026-11-28",
+          "sha256": "6c99b821a9ae11cf3b4e7a65da932d82dee6ea171e14ba352086b020374c1456",
+          "locator": "Development fragment /sources/id=dip-U-U188XYD42P. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "url": "https://patentsearch.ipthailand.go.th/",
+          "issuer": "Thailand Department of Intellectual Property",
+          "retrievedAt": "2026-11-28T05:04:39+00:00",
+          "publicDate": null,
+          "digestScope": "fragment; upstream digest unavailable",
+          "license": null,
+          "termsUrl": null,
+          "coverageState": "SOURCE-UNAVAILABLE"
+        },
+        {
+          "sourceId": "fictional-feature-a",
+          "edition": "fictional-2026-11-30",
+          "sha256": "bcf72ab84128cf42b8b8183daf2ff081e55b22a7bdd1950ef08c1c84d1a6627c",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "fto-fixture.json /2026-11-30/fictional-feature-a",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        },
+        {
+          "sourceId": "fictional-feature-b",
+          "edition": "fictional-2026-11-29",
+          "sha256": "98b09799ce4565f37fc8d3d2c7172f31ab96a5075f3596f4c985904867650572",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "fto-fixture.json /2026-11-29/fictional-feature-b",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        },
+        {
+          "sourceId": "fictional-parent-gap",
+          "edition": "fictional-2026-11-29",
+          "sha256": "0fbb52d1814c864ae4f11cf0a5486f0f0050c2db1a85e5cf985992148305821a",
+          "digestScope": "canonical fictional fixture payload",
+          "locator": "fto-fixture.json /2026-11-29/fictional-parent-gap",
+          "synthetic": true,
+          "license": "Apache-2.0",
+          "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+          "coverageState": "NOT_RUN"
+        }
+      ],
+      "rows": [
+        {
+          "id": "fictional-feature-a",
+          "kind": "claimReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "evidenceRoute": "oral",
+          "form": "tablet",
+          "feature": "release coating",
+          "sourceIds": [
+            "fictional-feature-a"
+          ],
+          "parentAvailable": true,
+          "owner": "Patent analyst",
+          "synthetic": true,
+          "originalClaimNumber": "2",
+          "originalClaimSpan": "A tablet with a release coating.",
+          "parentClaimNumber": null,
+          "datedStatus": "superseding comparison entry",
+          "statusDate": "2026-11-30"
+        },
+        {
+          "id": "fictional-feature-b",
+          "kind": "claimReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "evidenceRoute": "oral",
+          "form": "tablet",
+          "feature": "tablet shape",
+          "sourceIds": [
+            "fictional-feature-b"
+          ],
+          "parentAvailable": true,
+          "owner": "Patent analyst",
+          "synthetic": true,
+          "originalClaimNumber": "1",
+          "originalClaimSpan": "A tablet having an oval shape.",
+          "parentClaimNumber": null,
+          "datedStatus": "original comparison entry",
+          "statusDate": "2026-11-29"
+        },
+        {
+          "id": "fictional-parent-gap",
+          "kind": "claimReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "evidenceRoute": "oral",
+          "form": "tablet",
+          "feature": "tablet core",
+          "sourceIds": [
+            "fictional-parent-gap"
+          ],
+          "parentAvailable": false,
+          "owner": "Patent analyst",
+          "synthetic": true,
+          "originalClaimNumber": "8",
+          "originalClaimSpan": "The tablet of claim 7 having a layered core.",
+          "parentClaimNumber": "7",
+          "datedStatus": "original comparison entry",
+          "statusDate": "2026-11-29"
+        },
+        {
+          "id": "ophthalmic-scope",
+          "kind": "scopeCheck",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "form": "tablet",
+          "evidenceRoute": "ophthalmic",
+          "feature": "Avelox tablet",
+          "sourceIds": [
+            "U188XYD42P/moxi-vigamox-order",
+            "U188XYD42P/moxi-letter"
+          ],
+          "statusDate": "2014-02-18",
+          "datedStatus": "application scope comparison",
+          "originalClaimNumber": null,
+          "originalClaimSpan": null,
+          "parentClaimNumber": null,
+          "parentAvailable": true,
+          "owner": "Patent analyst",
+          "synthetic": false
+        },
+        {
+          "id": "unresolved-thai",
+          "kind": "thaiReview",
+          "availableFrom": "2026-11-29",
+          "drugId": "U:U188XYD42P",
+          "territory": "TH",
+          "intendedAct": "manufacture",
+          "route": "oral",
+          "form": "tablet",
+          "evidenceRoute": null,
+          "feature": "Thai patent status",
+          "sourceIds": [
+            "U188XYD42P/dip-U-U188XYD42P"
+          ],
+          "owner": "Patent analyst",
+          "synthetic": false,
+          "statusDate": "2026-11-28",
+          "datedStatus": "unresolved",
+          "originalClaimNumber": null,
+          "originalClaimSpan": null,
+          "parentClaimNumber": null,
+          "parentAvailable": false
+        }
+      ]
+    }
+  ]
+}

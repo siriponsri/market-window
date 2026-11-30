@@ -21,8 +21,20 @@ fn run() -> Result<()> {
         println!("{json}");
         return Ok(());
     }
+    if let ("g3-calculate", [method, input]) = (command.as_str(), rest) {
+        println!("{}", mw_app_core::g3::calculate(method, &serde_json::from_str(input)?));
+        return Ok(());
+    }
     let session = Session::open(dir, &pins_from_json(&pins)?)?;
     let json = match (command.as_str(), rest) {
+        ("g3-base", [query]) => serde_json::to_string(&mw_app_core::g3::a::frozen_base(&session, &serde_json::from_str(query)?)?)?,
+        ("g3-read", [query]) => serde_json::to_string(&mw_app_core::g3::read_lane(
+            &session, &serde_json::from_str(query)?, &pins, std::env::var_os("MW_G3_DIR").as_deref().map(std::path::Path::new),
+            &mw_app_core::g3::LocalRecords::new(),
+        )?)?,
+        ("g3-sidecar", [query]) => serde_json::to_string(&mw_app_core::g3::sidecar_json(mw_app_core::g3::open_sidecar(
+            &session, &serde_json::from_str(query)?, &pins, std::env::var_os("MW_G3_DIR").as_deref().map(std::path::Path::new),
+        )?))?,
         ("summary", []) => serde_json::to_string(&session.summary())?,
         ("search", [query]) => serde_json::to_string(&session.search(query))?,
         ("dossier", [id]) => serde_json::to_string(&session.dossier(id))?,

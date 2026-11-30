@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "weights": {
+    "W": "0.50",
+    "T": "0.25",
+    "F": "0.25"
+  },
+  "examples": [
+    {
+      "synthetic": true,
+      "id": "confirmed-mismatch",
+      "drug_id": "U:NDU3J18APO",
+      "W": 0.8,
+      "T": 1,
+      "F": 0,
+      "expected_points": 65,
+      "award_row": "demo-award-a",
+      "scenario_company_id": "mw-demo-noralak"
+    },
+    {
+      "synthetic": true,
+      "id": "incomplete-search",
+      "drug_id": "U:NDU3J18APO",
+      "W": 0.8,
+      "T": null,
+      "F": 0,
+      "expected_bounds": [
+        40,
+        65
+      ],
+      "scenario_company_id": "mw-demo-noralak"
+    }
+  ],
+  "dossierCalibration": {
+    "drugId": "U:D26OSN9Q4R",
+    "horizon": 24,
+    "label": "Fictional preference assumptions",
+    "baseRelease": "track-a-20261127",
+    "cases": [
+      {
+        "id": "confirmed-mismatch",
+        "label": "Fictional case: confirmed procurement",
+        "T": 1,
+        "F": 0
+      },
+      {
+        "id": "incomplete-search",
+        "label": "Fictional case: incomplete procurement search",
+        "T": null,
+        "F": 0
+      }
+    ]
+  }
+}

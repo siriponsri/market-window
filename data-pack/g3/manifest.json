@@ -1,0 +1,17 @@
+{
+  "version": "mw-g3/1.0.0",
+  "lanes": {
+    "a": {
+      "sha256": "ecbc55567308b7bc383fe0b5970b55c44de4827d568b2fe06c621763ab512e88",
+      "size_bytes": 970
+    },
+    "b": {
+      "sha256": "420c7f8fc499295eb47937b5466946ff7df88724f3fba6d443a0b7690ab14df5",
+      "size_bytes": 1165
+    },
+    "c": {
+      "size_bytes": 1400,
+      "sha256": "cd209735c0223f618a9118c795a4796a28dd5ede95e6424291083f5ba76feefd"
+    }
+  }
+}

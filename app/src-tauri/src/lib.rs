@@ -78,9 +78,45 @@ fn reveal_replay_case(app: AppHandle, case_id: String) -> Result<ReplayRevealVie
         .map_err(|error| error.to_string())
 }
 
+#[tauri::command]
+fn g3_base(app: AppHandle, query: serde_json::Value) -> Result<serde_json::Value, String> {
+    mw_app_core::g3::a::frozen_base(session(&app)?, &query).map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+fn g3_sidecar(app: AppHandle, query: serde_json::Value) -> Result<serde_json::Value, String> {
+    if mw_app_core::g3::lane(&query["module"]) != Some("a") {
+        return Err("G3 sidecar payload is outside the calculation lane".into());
+    }
+    let dir = std::env::var_os("MW_G3_DIR").map(PathBuf::from);
+    mw_app_core::g3::open_sidecar(session(&app)?, &query, PINS, dir.as_deref())
+        .map(mw_app_core::g3::sidecar_json).map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+fn g3_calculate(method: String, input: serde_json::Value) -> serde_json::Value {
+    mw_app_core::g3::calculate(&method, &input)
+}
+
+#[tauri::command]
+fn g3_read(app: AppHandle, query: serde_json::Value, records: mw_app_core::g3::LocalRecords) -> Result<serde_json::Value, String> {
+    let dir = std::env::var_os("MW_G3_DIR").map(PathBuf::from);
+    mw_app_core::g3::read_lane(session(&app)?, &query, PINS, dir.as_deref(), &records)
+        .map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+fn g3_action(app: AppHandle, query: serde_json::Value, action: serde_json::Value,
+    mut records: mw_app_core::g3::LocalRecords) -> Result<serde_json::Value, String> {
+    let dir = std::env::var_os("MW_G3_DIR").map(PathBuf::from);
+    let result = mw_app_core::g3::run_local_action(session(&app)?, &query, &action, PINS, dir.as_deref(), &mut records)
+        .map_err(|error| error.to_string())?;
+    Ok(serde_json::json!({"result":result,"records":records}))
+}
+
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![pack_summary, search_drugs, get_dossier, list_replay_cases, open_replay_case, reveal_replay_case])
+        .invoke_handler(tauri::generate_handler![pack_summary, search_drugs, get_dossier, list_replay_cases, open_replay_case, reveal_replay_case, g3_base, g3_sidecar, g3_calculate, g3_read, g3_action])
         .run(tauri::generate_context!())
         .expect("run Market Window");
 }

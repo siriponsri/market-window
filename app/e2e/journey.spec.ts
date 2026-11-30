@@ -94,11 +94,12 @@ test("source drawer opens from a citation and Escape returns focus", async ({ pa
   await expect(cite).toBeFocused();
 });
 
-test("modules other than Overview say they are not built", async ({ page }) => {
+test("Market opens from the dossier and links back to the overview", async ({ page }) => {
   await page.goto("/#/drug/" + encodeURIComponent(FULL ? "AIR POLYMER TYPE A" : "FICTIONAL SAMPLE 1"));
   await page.getByRole("link", { name: "Market", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Market is not built yet");
-  await page.getByRole("link", { name: "Back to the overview" }).click();
+  await expect(page).toHaveURL(/\/market$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Market");
+  await page.getByRole("link", { name: "Back to the dossier" }).click();
   await expect(page.getByTestId("last-supported")).toBeVisible();
 });
 

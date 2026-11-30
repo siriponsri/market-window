@@ -1,0 +1,854 @@
+<script lang="ts">
+  import type { ProjectedRow } from "../../../lib/g3/index.ts";
+  import type { ViewProps } from "../a/ModuleHost.svelte";
+  import { formatDay } from "../../../lib/dates.ts";
+  import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+
+  let { model, lang, drugId }: ViewProps = $props();
+
+  const S = {
+    en: {
+      title: "Market",
+      lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. Nothing here is a revenue figure, and nothing after the last observation is estimated.",
+      answerTitle: "What the evidence covers",
+      answerMeta: "Observed rows only",
+      answerSentence: "Every value below was reported by its source for the period shown. Where a source did not report a period, the line breaks and the table says why.",
+      factTerritory: "Territory",
+      factMeasures: "Measures, each on its own scale",
+      factLast: "Last observation",
+      factEdition: "Evidence edition",
+      asOf: "as of",
+      separateTitle: "Separate measures",
+      separateBody: "Prescriptions, reimbursement, shortage notices, procurement awards and prevalence are different quantities with different units and denominators. They are never drawn on one axis, added together or converted into revenue. Procurement and prevalence figures are not sales.",
+      fixtureChip: "Fixture data (synthetic), not live coverage",
+      scopedChip: "Captured sample, full coverage not measured",
+      back: "Back to the dossier",
+      quarterlyTitle: "Quarterly series",
+      territory: "Territory",
+      measure: "Measure",
+      unit: "Unit",
+      channel: "Payer or channel",
+      period: "Period",
+      coverage: "Coverage",
+      lastObs: "Last observation",
+      series: "Series",
+      value: "Value",
+      state: "State",
+      source: "Source",
+      sourceFor: "Source for {what}",
+      seriesSources: "Sources for this panel",
+      range: "{a} to {b}",
+      keyTitle: "States used in this panel",
+      keyNote: "A line joins two points only when both quarters are reported and adjacent. The strip under the chart shows the state of every period for each series.",
+      noValue: "No value",
+      tableTitle: "Table equivalent",
+      chartLabel: "Chart of {measure} ({unit}) for {territory}.",
+      lanes: "Data state by period",
+      lastObsLine: "Last observation {p}",
+      axisUnit: "Unit: {u}",
+      covReported: "Reported",
+      covZero: "Reported zero",
+      covSuppressed: "Suppressed by the source",
+      covMissing: "Missing quarter",
+      covAfter: "After the last observation",
+      covUnavailable: "Source unavailable",
+      covUnknown: "State not recognised",
+      defReported: "A value the source reported for this period.",
+      defZero: "The source reported zero. This is a value, not a gap.",
+      defSuppressed: "The source withheld this value, usually for small numbers.",
+      defMissing: "The source has no row for this quarter.",
+      defAfter: "The period falls after the last observation, so nothing is known.",
+      defUnavailable: "The source could not be read for this period.",
+      singlesTitle: "Single-period measures",
+      singlesMeta: "One observation each, so no trend is drawn",
+      singlesShortage: "A shortage notice is a regulator listing. It is not a measure of sales or supply.",
+      singlesPrevalence: "Prevalence is a population rate. It is not demand or revenue.",
+      awardsTitle: "Procurement awards",
+      awardsMeta: "Awarded values, not sales",
+      awardsNote: "An award is counted once. A tender that covers several drugs stays at tender level and no share is assigned to this drug.",
+      colAward: "Award",
+      colOriginal: "Original name",
+      colLevel: "Level",
+      colAmount: "Amount",
+      colQty: "Quantity and pack",
+      colPrice: "Item price",
+      fy: "Fiscal year {y} (Buddhist Era)",
+      project: "Project",
+      contract: "Contract",
+      lot: "Lot",
+      levelItem: "Item level",
+      levelTender: "Tender level, not allocated",
+      tenderCovers: "Covers {n} drugs. No share is assigned to this drug.",
+      itemAmount: "Awarded value for this item",
+      tenderAmount: "Whole tender value",
+      qty: "Quantity {q}",
+      pack: "Pack {p}",
+      notStated: "Not stated",
+      pricePer: "{p} {c} per pack ({k})",
+      priceNone: "Not computed: needs quantity, pack and currency",
+      dup: "{n} duplicate row counted once",
+      dupMany: "{n} duplicate rows counted once",
+      tasksTitle: "Open tasks",
+      noTasks: "No open task for this view.",
+      basisTitle: "Edition and sources",
+      edition: "Edition",
+      sourceHead: "Source",
+      locatorHead: "Locator",
+      noSources: "No source is listed for this view.",
+      empty: "No market rows for this drug, territory and evidence date. Nothing is estimated.",
+      statusUnavailable: "This view is unavailable for this edition. Nothing is shown.",
+      statusIncompatible: "The installed edition is not compatible with the base pack, so the view stays closed.",
+      statusPartial: "Only part of the market evidence is available for this edition.",
+      noReader: "The Market reader is not installed in this build. Nothing is shown, so nothing here can be mistaken for a result.",
+      failed: "Market could not be read.",
+      loading: "Loading Market",
+      scroll: "Chart, scrolls sideways on narrow screens",
+      noRowSource: "No source",
+    },
+    th: {
+      title: "ตลาด",
+      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ไม่มีตัวเลขใดที่นี่เป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด",
+      answerTitle: "หลักฐานนี้ครอบคลุมอะไร",
+      answerMeta: "เฉพาะแถวที่สังเกตได้",
+      answerSentence: "ทุกค่าด้านล่างมาจากที่แหล่งข้อมูลรายงานไว้สำหรับช่วงเวลาที่แสดง หากแหล่งข้อมูลไม่ได้รายงานช่วงใด เส้นจะขาดและตารางจะบอกเหตุผล",
+      factTerritory: "พื้นที่",
+      factMeasures: "ตัวชี้วัด แต่ละตัวมีสเกลของตัวเอง",
+      factLast: "การสังเกตล่าสุด",
+      factEdition: "รุ่นหลักฐาน",
+      asOf: "ณ วันที่",
+      separateTitle: "ตัวชี้วัดแยกกัน",
+      separateBody: "จำนวนใบสั่งยา ยอดเบิกจ่ายคืน ประกาศภาวะขาดแคลน ผลการจัดซื้อจัดจ้าง และความชุกของโรค เป็นปริมาณคนละอย่าง มีหน่วยและตัวหารต่างกัน จึงไม่วาดบนแกนเดียวกัน ไม่รวมกัน และไม่แปลงเป็นรายได้ ตัวเลขการจัดซื้อและความชุกไม่ใช่ยอดขาย",
+      fixtureChip: "ข้อมูลตัวอย่างสมมติ ไม่ใช่ความครอบคลุมจริง",
+      scopedChip: "ตัวอย่างที่เก็บมา ยังไม่ได้วัดความครอบคลุมทั้งหมด",
+      back: "กลับไปแฟ้มข้อมูลยา",
+      quarterlyTitle: "อนุกรมรายไตรมาส",
+      territory: "พื้นที่",
+      measure: "ตัวชี้วัด",
+      unit: "หน่วย",
+      channel: "ผู้จ่ายหรือช่องทาง",
+      period: "ช่วงเวลา",
+      coverage: "ความครอบคลุม",
+      lastObs: "การสังเกตล่าสุด",
+      series: "อนุกรม",
+      value: "ค่า",
+      state: "สถานะ",
+      source: "แหล่งที่มา",
+      sourceFor: "แหล่งที่มาของ {what}",
+      seriesSources: "แหล่งที่มาของแผงนี้",
+      range: "{a} ถึง {b}",
+      keyTitle: "สถานะที่ใช้ในแผงนี้",
+      keyNote: "เส้นจะเชื่อมสองจุดก็ต่อเมื่อทั้งสองไตรมาสมีรายงานและอยู่ติดกัน แถบใต้แผนภูมิแสดงสถานะของทุกช่วงเวลาของแต่ละอนุกรม",
+      noValue: "ไม่มีค่า",
+      tableTitle: "ตารางที่เทียบเท่ากับแผนภูมิ",
+      chartLabel: "แผนภูมิ{measure} (หน่วย {unit}) ของ{territory}",
+      lanes: "สถานะข้อมูลตามช่วงเวลา",
+      lastObsLine: "สังเกตล่าสุด {p}",
+      axisUnit: "หน่วย: {u}",
+      covReported: "มีรายงาน",
+      covZero: "รายงานเป็นศูนย์",
+      covSuppressed: "แหล่งข้อมูลปิดบังค่า",
+      covMissing: "ไม่มีข้อมูลไตรมาสนี้",
+      covAfter: "หลังการสังเกตล่าสุด",
+      covUnavailable: "แหล่งข้อมูลใช้ไม่ได้",
+      covUnknown: "ไม่รู้จักสถานะนี้",
+      defReported: "ค่าที่แหล่งข้อมูลรายงานสำหรับช่วงเวลานี้",
+      defZero: "แหล่งข้อมูลรายงานว่าเป็นศูนย์ นี่คือค่า ไม่ใช่ช่องว่าง",
+      defSuppressed: "แหล่งข้อมูลไม่เปิดเผยค่านี้ มักเป็นเพราะจำนวนน้อย",
+      defMissing: "แหล่งข้อมูลไม่มีแถวสำหรับไตรมาสนี้",
+      defAfter: "ช่วงเวลานี้อยู่หลังการสังเกตล่าสุด จึงยังไม่ทราบค่า",
+      defUnavailable: "อ่านแหล่งข้อมูลสำหรับช่วงเวลานี้ไม่ได้",
+      singlesTitle: "ตัวชี้วัดช่วงเดียว",
+      singlesMeta: "แต่ละตัวมีหนึ่งค่า จึงไม่วาดแนวโน้ม",
+      singlesShortage: "ประกาศภาวะขาดแคลนคือรายการจากหน่วยงานกำกับดูแล ไม่ใช่ตัววัดยอดขายหรือปริมาณการจัดหา",
+      singlesPrevalence: "ความชุกคืออัตราในประชากร ไม่ใช่ความต้องการหรือรายได้",
+      awardsTitle: "ผลการจัดซื้อจัดจ้าง",
+      awardsMeta: "มูลค่าที่ได้รับรางวัล ไม่ใช่ยอดขาย",
+      awardsNote: "นับผลการจัดซื้อหนึ่งรายการเพียงครั้งเดียว การประกวดราคาที่รวมหลายรายการยาคงอยู่ที่ระดับการประกวดราคา และไม่แบ่งส่วนใดให้ยานี้",
+      colAward: "ผลการจัดซื้อ",
+      colOriginal: "ชื่อเดิม",
+      colLevel: "ระดับ",
+      colAmount: "จำนวนเงิน",
+      colQty: "จำนวนและขนาดบรรจุ",
+      colPrice: "ราคาต่อรายการ",
+      fy: "ปีงบประมาณ {y} (พ.ศ.)",
+      project: "โครงการ",
+      contract: "สัญญา",
+      lot: "ล็อต",
+      levelItem: "ระดับรายการ",
+      levelTender: "ระดับการประกวดราคา ไม่แบ่งส่วน",
+      tenderCovers: "ครอบคลุม {n} รายการยา ไม่แบ่งส่วนใดให้ยานี้",
+      itemAmount: "มูลค่าที่ได้รับรางวัลของรายการนี้",
+      tenderAmount: "มูลค่ารวมของการประกวดราคา",
+      qty: "จำนวน {q}",
+      pack: "ขนาดบรรจุ {p}",
+      notStated: "ไม่ระบุ",
+      pricePer: "{p} {c} ต่อบรรจุภัณฑ์ ({k})",
+      priceNone: "ยังไม่คำนวณ: ต้องมีจำนวน ขนาดบรรจุ และสกุลเงิน",
+      dup: "แถวซ้ำ {n} แถว นับเพียงครั้งเดียว",
+      dupMany: "แถวซ้ำ {n} แถว นับเพียงครั้งเดียว",
+      tasksTitle: "งานที่ยังเปิดอยู่",
+      noTasks: "ไม่มีงานที่เปิดอยู่สำหรับมุมมองนี้",
+      basisTitle: "รุ่นข้อมูลและแหล่งที่มา",
+      edition: "รุ่น",
+      sourceHead: "แหล่งที่มา",
+      locatorHead: "ตำแหน่งอ้างอิง",
+      noSources: "ไม่มีแหล่งที่มาที่ระบุสำหรับมุมมองนี้",
+      empty: "ไม่มีแถวตลาดสำหรับยา พื้นที่ และวันที่หลักฐานนี้ จึงไม่มีการประมาณค่า",
+      statusUnavailable: "มุมมองนี้ไม่พร้อมใช้งานสำหรับรุ่นข้อมูลนี้ จึงไม่แสดงข้อมูล",
+      statusIncompatible: "รุ่นข้อมูลที่ติดตั้งไม่เข้ากับชุดข้อมูลหลัก มุมมองนี้จึงปิดไว้",
+      statusPartial: "หลักฐานตลาดพร้อมใช้งานเพียงบางส่วนสำหรับรุ่นข้อมูลนี้",
+      noReader: "รุ่นนี้ยังไม่ได้ติดตั้งตัวอ่านข้อมูลตลาด จึงไม่แสดงข้อมูล และไม่มีสิ่งใดที่จะถูกเข้าใจผิดว่าเป็นผลลัพธ์",
+      failed: "ไม่สามารถอ่านข้อมูลตลาดได้",
+      loading: "กำลังโหลดข้อมูลตลาด",
+      scroll: "แผนภูมิ เลื่อนไปด้านข้างได้บนหน้าจอแคบ",
+      noRowSource: "ไม่มีแหล่งที่มา",
+    },
+  };
+  const t = $derived(S[lang]);
+  const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+
+  // Display names for codes the readers emit. Unknown codes are shown as they arrive.
+  const MEASURE: Record<string, { en: string; th: string }> = {
+    prescriptions: { en: "Prescriptions", th: "จำนวนใบสั่งยา" },
+    reimbursement: { en: "Reimbursement", th: "ยอดเบิกจ่ายคืน" },
+    shortage: { en: "Shortage notices", th: "ประกาศภาวะขาดแคลนยา" },
+    awards: { en: "Procurement awards", th: "ผลการจัดซื้อจัดจ้าง" },
+    prevalence: { en: "Prevalence", th: "ความชุก" },
+  };
+  const COUNTRY: Record<string, { en: string; th: string }> = {
+    US: { en: "United States", th: "สหรัฐอเมริกา" },
+    TH: { en: "Thailand", th: "ไทย" },
+    SG: { en: "Singapore", th: "สิงคโปร์" },
+    ALL: { en: "All territories", th: "ทุกพื้นที่" },
+  };
+  const CHANNEL: Record<string, { en: string; th: string }> = {
+    FFSU: { en: "Medicaid fee-for-service", th: "Medicaid แบบจ่ายตามบริการ" },
+    MCOU: { en: "Medicaid managed care", th: "Medicaid แบบบริหารจัดการโดยองค์กร" },
+    FDA: { en: "FDA shortage listing", th: "รายการขาดแคลนของ FDA" },
+    "public-procurement": { en: "Public procurement", th: "การจัดซื้อจัดจ้างภาครัฐ" },
+    population: { en: "Population estimate", th: "ค่าประมาณประชากร" },
+  };
+  const UNIT: Record<string, { en: string; th: string }> = {
+    prescriptions: { en: "prescriptions", th: "ใบสั่งยา" },
+    "package notices": { en: "package notices", th: "ประกาศระดับบรรจุภัณฑ์" },
+    "% of ages 20 to 79": { en: "% of ages 20 to 79", th: "% ของประชากรอายุ 20 ถึง 79 ปี" },
+  };
+  const pick = (map: Record<string, { en: string; th: string }>, key: string) => map[key]?.[lang] ?? key;
+  const measureName = (m: string) => pick(MEASURE, m);
+  const countryName = (c: string) => pick(COUNTRY, c);
+  const unitName = (u: string) => pick(UNIT, u);
+
+  const nf = $derived(new Intl.NumberFormat(lang === "th" ? "th-TH-u-nu-latn" : "en-US", { maximumFractionDigits: 2 }));
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  const day = (v: string) => formatDay(v, lang);
+  const thaiText = (v: string) => /[฀-๿]/.test(v);
+
+  const QUARTER = /^\d{4}-Q[1-4]$/;
+  type StateId = "reported" | "zero" | "suppressed" | "missing" | "after" | "unavailable" | "unknown";
+  const stateName = (s: StateId) => ({ reported: t.covReported, zero: t.covZero, suppressed: t.covSuppressed, missing: t.covMissing, after: t.covAfter, unavailable: t.covUnavailable, unknown: t.covUnknown })[s];
+  const stateDef = (s: StateId) => ({ reported: t.defReported, zero: t.defZero, suppressed: t.defSuppressed, missing: t.defMissing, after: t.defAfter, unavailable: t.defUnavailable, unknown: "" })[s];
+
+  interface Pt {
+    id: string;
+    country: string;
+    measure: string;
+    unit: string;
+    channel: string;
+    state: string;
+    ndc: string;
+    period: string;
+    value: number | null;
+    coverage: string;
+    last: string;
+    sources: RichSource[];
+    row: ProjectedRow;
+  }
+  function toPt(r: ProjectedRow): Pt {
+    return {
+      id: r.id,
+      country: str(r.country),
+      measure: str(r.measure),
+      unit: str(r.unit),
+      channel: str(r.channel),
+      state: str(r.state),
+      ndc: str(r.ndc),
+      period: str(r.period),
+      value: num(r.value),
+      coverage: str(r.coverage),
+      last: str(r.lastObservation),
+      sources: Array.isArray(r.sourceRefs) ? (r.sourceRefs as RichSource[]) : [],
+      row: r,
+    };
+  }
+  // Reported values and genuine zero plot. Every other state is a gap and plots nothing.
+  function stateOf(p: Pt): StateId {
+    switch (p.coverage) {
+      case "reported": return p.value === 0 ? "zero" : p.value !== null ? "reported" : "unknown";
+      case "suppressed": return "suppressed";
+      case "missing-quarter": return "missing";
+      case "after-observation": return "after";
+      case "unavailable":
+      case "source-unavailable": return "unavailable";
+      default: return "unknown";
+    }
+  }
+  const plotted = (s: StateId) => s === "reported" || s === "zero";
+
+  const view = $derived(model.status === "ready" ? model.view : null);
+  const pts = $derived((view?.rows ?? []).filter((r) => r.kind === undefined || r.kind === "market-point").map(toPt));
+  const isAward = (p: Pt) => p.measure === "awards";
+  // A series needs at least two periods before a trend is drawn. A lone quarter is shown as a single observation.
+  const periodsByMeasure = $derived.by(() => {
+    const m = new Map<string, Set<string>>();
+    for (const p of pts) if (!isAward(p) && QUARTER.test(p.period)) m.set(JSON.stringify([p.country, p.measure, p.unit]), (m.get(JSON.stringify([p.country, p.measure, p.unit])) ?? new Set()).add(p.period));
+    return m;
+  });
+  const trendable = (p: Pt) => QUARTER.test(p.period) && (periodsByMeasure.get(JSON.stringify([p.country, p.measure, p.unit]))?.size ?? 0) > 1;
+  const quarterly = $derived(pts.filter((p) => !isAward(p) && trendable(p)));
+  const singles = $derived(pts.filter((p) => !isAward(p) && !trendable(p)));
+  const awardRows = $derived(pts.filter(isAward));
+
+  interface Series { key: string; label: string; short: string; channel: string; pts: Pt[]; idx: number }
+  interface Panel { key: string; country: string; measure: string; unit: string; series: Series[]; periods: string[] }
+  const panels = $derived.by<Panel[]>(() => {
+    const map = new Map<string, Panel>();
+    for (const p of quarterly) {
+      const pk = JSON.stringify([p.country, p.measure, p.unit]);
+      let panel = map.get(pk);
+      if (!panel) map.set(pk, (panel = { key: pk, country: p.country, measure: p.measure, unit: p.unit, series: [], periods: [] }));
+      const sk = JSON.stringify([p.channel, p.state, p.ndc]);
+      let s = panel.series.find((x) => x.key === sk);
+      if (!s) {
+        const label = [p.channel, p.state, p.ndc ? `NDC ${p.ndc}` : ""].filter(Boolean).join(", ");
+        panel.series.push((s = { key: sk, label: label || p.measure, short: p.channel || label, channel: p.channel, pts: [], idx: panel.series.length }));
+      }
+      s.pts.push(p);
+      if (!panel.periods.includes(p.period)) panel.periods.push(p.period);
+    }
+    const out = [...map.values()];
+    for (const panel of out) {
+      panel.periods.sort();
+      for (const s of panel.series) s.pts.sort((a, b) => (a.period < b.period ? -1 : a.period > b.period ? 1 : 0));
+    }
+    return out;
+  });
+
+  // Chart geometry. Only positions are computed here: every number plotted is a value the reader sent.
+  const LEFT = 108, RIGHT = 24, TOP = 46, PLOT_H = 170, AXIS_H = 30, LANE_H = 28, MIN_W = 560;
+  function niceMax(m: number): number {
+    if (m <= 0) return 1;
+    const e = Math.pow(10, Math.floor(Math.log10(m)));
+    const f = m / e;
+    const step = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((x) => f <= x + 1e-9) ?? 10;
+    return step * e;
+  }
+  function geometry(p: Panel, avail: number) {
+    const n = p.periods.length;
+    const colW = Math.max(72, Math.floor((Math.max(MIN_W, avail) - LEFT - RIGHT) / Math.max(n, 1)));
+    const width = LEFT + RIGHT + colW * n;
+    const values = p.series.flatMap((s) => s.pts.filter((x) => plotted(stateOf(x)) && x.value !== null).map((x) => x.value as number));
+    const top = niceMax(values.length ? Math.max(...values) : 0);
+    const ticks = [0, 1, 2, 3, 4].map((i) => (top * i) / 4);
+    const xOf = (period: string) => LEFT + colW * (p.periods.indexOf(period) + 0.5);
+    const yOf = (v: number) => TOP + PLOT_H * (1 - v / top);
+    const series = p.series.map((s) => {
+      const byPeriod = new Map(s.pts.map((x) => [x.period, x]));
+      const cells = p.periods.map((period, i) => {
+        const pt = byPeriod.get(period) ?? null;
+        const st: StateId | null = pt ? stateOf(pt) : null;
+        return { period, i, pt, st, cx: xOf(period), cy: pt && st && plotted(st) && pt.value !== null ? yOf(pt.value) : null };
+      });
+      const segments: string[] = [];
+      let run: { cx: number; cy: number }[] = [];
+      const flush = () => {
+        if (run.length > 1) segments.push(run.map((c, j) => `${j ? "L" : "M"}${c.cx} ${c.cy}`).join(" "));
+        run = [];
+      };
+      for (const c of cells) {
+        if (c.cy !== null) run.push({ cx: c.cx, cy: c.cy });
+        else flush();
+      }
+      flush();
+      return { s, cells, segments };
+    });
+    const lasts = [...new Set(p.series.flatMap((s) => s.pts.map((x) => x.last)).filter(Boolean))];
+    const lastObs = lasts.length === 1 ? lasts[0] : "";
+    const afterIdx = lastObs ? p.periods.findIndex((x) => x > lastObs) : -1;
+    const height = TOP + PLOT_H + AXIS_H + p.series.length * LANE_H + 8;
+    const used = [...new Set(series.flatMap((x) => x.cells.map((c) => c.st).filter((v): v is StateId => v !== null)))];
+    return { colW, width, height, top, ticks, yOf, series, lastObs, afterX: afterIdx >= 0 ? LEFT + colW * afterIdx : null, used };
+  }
+  const ORDER: StateId[] = ["reported", "zero", "suppressed", "missing", "after", "unavailable", "unknown"];
+
+  const valueText = (p: Pt) => {
+    const st = stateOf(p);
+    return plotted(st) && p.value !== null ? `${nf.format(p.value)} ${unitName(p.unit)}` : t.noValue;
+  };
+  const chartLabel = (p: Panel) => {
+    const parts = p.series.map((s) => `${s.label}: ${s.pts.map((x) => `${x.period} ${plotted(stateOf(x)) && x.value !== null ? nf.format(x.value) : stateName(stateOf(x))}`).join(", ")}`);
+    return `${fill(t.chartLabel, { measure: measureName(p.measure), unit: unitName(p.unit), territory: countryName(p.country) })} ${parts.join(". ")}.`;
+  };
+  const coverageList = (s: Series) =>
+    ORDER.map((st) => ({ st, periods: s.pts.filter((x) => stateOf(x) === st).map((x) => x.period) })).filter((x) => x.periods.length);
+  const channelText = (c: string) => (c ? (CHANNEL[c] ? `${c}, ${CHANNEL[c][lang]}` : c) : "");
+  const periodRange = (p: Panel) => fill(t.range, { a: p.periods[0], b: p.periods[p.periods.length - 1] });
+
+  // Source drawer. Every row carries its own source references, and the drawer lists them with locator and rights.
+  let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
+  function dedupe(list: RichSource[]): RichSource[] {
+    const seen = new Set<string>();
+    return list.filter((s) => {
+      const k = JSON.stringify([s.sourceId, s.edition, s.sha256, s.locator]);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }
+  function openSource(event: Event, heading: string, entries: DrawerEntry[]) {
+    drawer = { heading, entries, trigger: event.currentTarget as HTMLElement };
+  }
+  const rowEntry = (p: Pt, label: string): DrawerEntry[] => [{ label, sources: dedupe(p.sources) }];
+
+  // Awards
+  interface Award {
+    p: Pt;
+    fiscalYear: number | null;
+    project: string;
+    contract: string;
+    lot: string;
+    date: string;
+    original: string;
+    ingredientCount: number | null;
+    allocation: string;
+    value: number | null;
+    tenderValue: number | null;
+    currency: string;
+    quantity: number | null;
+    pack: string;
+    itemPrice: string;
+    duplicates: number;
+  }
+  const awards = $derived<Award[]>(awardRows.map((p) => {
+    const r = p.row;
+    return {
+      p,
+      fiscalYear: num(r.fiscalYear),
+      project: str(r.project),
+      contract: str(r.contract),
+      lot: str(r.lot),
+      date: str(r.date) || p.period,
+      original: str(r.original),
+      ingredientCount: num(r.ingredientCount),
+      allocation: str(r.allocation),
+      value: p.value,
+      tenderValue: num(r.tenderValue),
+      currency: str(r.currency) || p.unit,
+      quantity: num(r.quantity),
+      pack: str(r.pack),
+      itemPrice: str(r.itemPrice),
+      duplicates: num(r.duplicateCount) ?? 0,
+    };
+  }));
+
+  // Facts at the top: lists of values the rows carry, with no counts or totals.
+  const territories = $derived([...new Set(pts.map((p) => p.country).filter(Boolean))]);
+  const measureLast = $derived.by(() => {
+    const map = new Map<string, string>();
+    for (const p of pts) if (p.last && !map.has(p.measure)) map.set(p.measure, p.last);
+    return [...map];
+  });
+  const measuresPresent = $derived([...new Set(pts.map((p) => p.measure).filter(Boolean))]);
+  const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || pts.some((p) => p.sources.some((s) => s.synthetic)));
+
+  $effect(() => {
+    document.title = `${t.title} | Market Window`;
+    return () => {
+      document.title = "Market Window";
+    };
+  });
+  let chartW = $state(0);
+  const uid = "g3b-m";
+</script>
+
+<h1>{t.title}</h1>
+<p class="lede mt">{t.lede}</p>
+{#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
+    <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
+  <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+
+{#if model.status === "loading"}
+  <div class="state" role="status"><h2>{t.loading}</h2></div>
+{:else if model.status === "unavailable"}
+  <div class="state" role="alert" data-testid="market-unavailable">
+    <p>{model.reason === "no-reader" ? t.noReader : `${t.failed} ${model.message}`}</p>
+  </div>
+{:else}
+  {#if view && view.status !== "available"}
+    <p class="notice" role="status">
+      <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
+      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
+    </p>
+  {/if}
+
+  {#if !view || view.status === "available" || view.status === "partial"}
+    <!-- Hidden defs, shared by every chart and key swatch. -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="{uid}-amber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="pa-bg" /><line x1="0" y1="0" x2="0" y2="6" class="pa-ln" stroke-width="2" /></pattern>
+        <pattern id="{uid}-grey" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" class="pg-bg" /><line x1="0" y1="0" x2="0" y2="6" class="pg-ln" stroke-width="1.5" /></pattern>
+        <pattern id="{uid}-dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" class="pg-bg" /><circle cx="2.5" cy="2.5" r="1" class="pd-dot" /></pattern>
+      </defs>
+    </svg>
+
+    {#if pts.length === 0}
+      <p class="empty panel mt" data-testid="market-empty">{t.empty}</p>
+    {:else}
+      <section class="panel answer" aria-labelledby="mk-ans-h">
+        <div class="panel-head"><h2 id="mk-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
+        <div class="panel-body">
+          <p>{t.answerSentence}</p>
+          <dl class="facts mt">
+            <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
+            <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
+            <div class="row"><dt>{t.factLast}</dt>
+              <dd class="plain"><ul class="plainlist">{#each measureLast as [m, l] (m)}<li>{measureName(m)}: <span lang="en">{l}</span></li>{/each}</ul></dd><dd class="who"></dd></div>
+            {#if view}<div class="row"><dt>{t.factEdition}</dt><dd class="plain"><span lang="en">{view.edition.id}</span>, {t.asOf} {day(view.edition.asOf)}</dd><dd class="who"></dd></div>{/if}
+          </dl>
+          <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span><b>{t.separateTitle}.</b> {t.separateBody}</span></p>
+        </div>
+      </section>
+
+      {#each panels as p (p.key)}
+        {@const g = geometry(p, chartW)}
+        {@const uidp = `${uid}-${panels.indexOf(p)}`}
+        <section class="panel mt5" aria-labelledby="{uidp}-h" data-testid="market-panel" data-measure={p.measure}>
+          <div class="panel-head">
+            <h2 id="{uidp}-h">{measureName(p.measure)}, {countryName(p.country)}</h2>
+            <span class="panel-meta">{t.quarterlyTitle}</span>
+          </div>
+          <div class="panel-body">
+            <dl class="meta2">
+              <div><dt>{t.territory}</dt><dd>{countryName(p.country)} (<span lang="en">{p.country}</span>)</dd></div>
+              <div><dt>{t.measure}</dt><dd>{measureName(p.measure)}</dd></div>
+              <div><dt>{t.unit}</dt><dd>{unitName(p.unit)}</dd></div>
+              <div><dt>{t.channel}</dt><dd><ul class="plainlist">{#each p.series as s (s.key)}<li><span lang="en">{s.label}</span>{#if CHANNEL[s.channel]}: {CHANNEL[s.channel][lang]}{/if}</li>{/each}</ul></dd></div>
+              <div><dt>{t.period}</dt><dd lang="en">{periodRange(p)}</dd></div>
+              <div><dt>{t.lastObs}</dt><dd lang="en">{g.lastObs || "-"}</dd></div>
+            </dl>
+
+            <ul class="keyrow" aria-label={t.keyTitle}>
+              {#each ORDER.filter((s) => g.used.includes(s)) as st (st)}
+                <li>{@render swatch(st)}<span><b>{stateName(st)}</b>{#if stateDef(st)}<span class="small block">{stateDef(st)}</span>{/if}</span></li>
+              {/each}
+            </ul>
+
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="chartwrap" bind:clientWidth={chartW} role="region" aria-label={t.scroll} tabindex="0">
+              <svg width={g.width} height={g.height} viewBox="0 0 {g.width} {g.height}" role="img" aria-label={chartLabel(p)} class="chart">
+                <text x="0" y="12" class="axt">{fill(t.axisUnit, { u: unitName(p.unit) })}</text>
+                {#each g.ticks as tv (tv)}
+                  <line x1={LEFT} x2={g.width - RIGHT} y1={g.yOf(tv)} y2={g.yOf(tv)} class={tv === 0 ? "base" : "grid"} />
+                  <text x={LEFT - 8} y={g.yOf(tv) + 4} text-anchor="end" class="axt">{nf.format(tv)}</text>
+                {/each}
+                {#if g.afterX !== null}
+                  <rect x={g.afterX} y={TOP} width={g.width - RIGHT - g.afterX} height={PLOT_H} fill="url(#{uid}-grey)" opacity=".55" />
+                  <line x1={g.afterX} x2={g.afterX} y1={TOP - 6} y2={TOP + PLOT_H} class="lastline" />
+                  <text x={g.afterX - 6} y={TOP - 24} text-anchor="end" class="axt strong">{fill(t.lastObsLine, { p: g.lastObs })}</text>
+                {/if}
+                {#each p.periods as period, i (period)}
+                  <text x={LEFT + g.colW * (i + 0.5)} y={TOP + PLOT_H + 20} text-anchor="middle" class="axt">{period}</text>
+                {/each}
+                {#each g.series as { s, cells, segments } (s.key)}
+                  {#each segments as d, k (k)}<path {d} class={s.idx === 0 ? "ln ln0" : s.idx === 1 ? "ln ln1" : "ln ln2"} />{/each}
+                  {#each cells as c (c.period)}
+                    {#if c.cy !== null && c.pt}
+                      {#if c.st === "zero"}
+                        <circle cx={c.cx} cy={c.cy} r="6" class="mk zero" />
+                      {:else if s.idx === 0}
+                        <circle cx={c.cx} cy={c.cy} r="5" class="mk m0" />
+                      {:else}
+                        <rect x={c.cx - 5} y={c.cy - 5} width="10" height="10" transform="rotate(45 {c.cx} {c.cy})" class="mk m1" />
+                      {/if}
+                      <text x={c.cx} y={c.cy - 11} text-anchor="middle" class="vl">{nf.format(c.pt.value ?? 0)}</text>
+                    {/if}
+                  {/each}
+                {/each}
+                {#each g.series as { s, cells }, li (s.key)}
+                  {@const ly = TOP + PLOT_H + AXIS_H + li * LANE_H}
+                  <text x={LEFT - 8} y={ly + 17} text-anchor="end" class="axt"><title>{s.label}</title>{s.short.length > 12 ? `${s.short.slice(0, 11)}…` : s.short}</text>
+                  {#each cells as c (c.period)}
+                    {@const cw = g.colW - 8}
+                    {@const cx0 = LEFT + g.colW * c.i + 4}
+                    {#if c.st === "suppressed"}
+                      <rect x={cx0} y={ly + 2} width={cw} height={LANE_H - 6} fill="url(#{uid}-amber)" class="lc amber"><title>{c.period}: {t.covSuppressed}</title></rect>
+                      <text x={cx0 + cw / 2} y={ly + 17} text-anchor="middle" class="gl amber">S</text>
+                    {:else if c.st === "missing"}
+                      <rect x={cx0} y={ly + 2} width={cw} height={LANE_H - 6} class="lc missing"><title>{c.period}: {t.covMissing}</title></rect>
+                      <text x={cx0 + cw / 2} y={ly + 17} text-anchor="middle" class="gl amber">?</text>
+                    {:else if c.st === "after"}
+                      <rect x={cx0} y={ly + 2} width={cw} height={LANE_H - 6} fill="url(#{uid}-grey)" class="lc grey"><title>{c.period}: {t.covAfter}</title></rect>
+                      <text x={cx0 + cw / 2} y={ly + 17} text-anchor="middle" class="gl">&rsaquo;</text>
+                    {:else if c.st === "unavailable"}
+                      <rect x={cx0} y={ly + 2} width={cw} height={LANE_H - 6} fill="url(#{uid}-dots)" class="lc grey"><title>{c.period}: {t.covUnavailable}</title></rect>
+                      <text x={cx0 + cw / 2} y={ly + 17} text-anchor="middle" class="gl">&times;</text>
+                    {:else if c.st === "reported"}
+                      <circle cx={cx0 + cw / 2} cy={ly + 13} r="4" class="mk m0"><title>{c.period}: {t.covReported}</title></circle>
+                    {:else if c.st === "zero"}
+                      <circle cx={cx0 + cw / 2} cy={ly + 13} r="5" class="mk zero"><title>{c.period}: {t.covZero}</title></circle>
+                    {:else if c.st === "unknown"}
+                      <rect x={cx0} y={ly + 2} width={cw} height={LANE_H - 6} class="lc missing"><title>{c.period}: {t.covUnknown}</title></rect>
+                      <text x={cx0 + cw / 2} y={ly + 17} text-anchor="middle" class="gl amber">?</text>
+                    {/if}
+                  {/each}
+                {/each}
+              </svg>
+            </div>
+            <p class="small">{t.keyNote}</p>
+
+            <details class="more" open>
+              <summary>{t.tableTitle}</summary>
+              <div class="twrap">
+                <table class="rows" data-testid="market-table">
+                  <caption class="sr-only">{measureName(p.measure)}, {countryName(p.country)}, {unitName(p.unit)}</caption>
+                  <thead><tr>
+                    <th scope="col">{t.series}</th><th scope="col">{t.period}</th><th scope="col">{t.value}</th><th scope="col">{t.state}</th><th scope="col">{t.lastObs}</th><th scope="col">{t.source}</th>
+                  </tr></thead>
+                  <tbody>
+                    {#each p.series as s (s.key)}
+                      {#each s.pts as x (x.id)}
+                        {@const st = stateOf(x)}
+                        <tr data-state={st}>
+                          <td data-label={t.series} lang="en">{s.label}</td>
+                          <td data-label={t.period} lang="en">{x.period}</td>
+                          <td data-label={t.value} class="c-num"><b>{valueText(x)}</b></td>
+                          <td data-label={t.state}>{@render stateTag(st)}</td>
+                          <td data-label={t.lastObs} lang="en">{x.last || "-"}</td>
+                          <td data-label={t.source}>
+                            {#if x.sources.length}
+                              <button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${s.label} ${x.period}` })} onclick={(e) => openSource(e, `${measureName(p.measure)}, ${s.label}, ${x.period}`, rowEntry(x, x.period))}>{t.source}</button>
+                            {:else}<span class="small">{t.noRowSource}</span>{/if}
+                          </td>
+                        </tr>
+                      {/each}
+                    {/each}
+                  </tbody>
+                </table>
+              </div>
+              <h3 class="cov">{t.coverage}</h3>
+              <ul class="covlist">
+                {#each p.series as s (s.key)}
+                  <li><b lang="en">{s.label}</b>
+                    <ul class="plainlist">{#each coverageList(s) as c (c.st)}<li>{stateName(c.st)}: <span lang="en">{c.periods.join(", ")}</span></li>{/each}</ul>
+                  </li>
+                {/each}
+              </ul>
+              <p class="mt"><button type="button" class="btn btn-2 btn-sm" onclick={(e) => openSource(e, `${measureName(p.measure)}, ${countryName(p.country)}`, p.series.map((s) => ({ label: s.label, sources: dedupe(s.pts.flatMap((x) => x.sources)) })))}>{t.seriesSources}</button></p>
+            </details>
+          </div>
+        </section>
+      {/each}
+
+      {#if singles.length}
+        <section class="panel mt5" aria-labelledby="mk-single-h">
+          <div class="panel-head"><h2 id="mk-single-h">{t.singlesTitle}</h2><span class="panel-meta">{t.singlesMeta}</span></div>
+          <div class="panel-body">
+            <dl class="facts" data-testid="market-singles">
+              {#each singles as x (x.id)}
+                {@const st = stateOf(x)}
+                <div class="row">
+                  <dt>{measureName(x.measure)}
+                    <small>{countryName(x.country)}, {CHANNEL[x.channel]?.[lang] ?? x.channel}, <span lang="en">{x.period}</span></small>
+                  </dt>
+                  <dd>{valueText(x)}<small>{t.lastObs}: <span lang="en">{x.last || "-"}</span></small></dd>
+                  <dd class="who">{@render stateTag(st)}
+                    {#if x.sources.length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${measureName(x.measure)} ${x.period}` })} onclick={(e) => openSource(e, `${measureName(x.measure)}, ${x.period}`, rowEntry(x, x.period))}>{t.source}</button>{/if}
+                  </dd>
+                </div>
+              {/each}
+            </dl>
+            {#if singles.some((x) => x.measure === "shortage")}<p class="small mt">{t.singlesShortage}</p>{/if}
+            {#if singles.some((x) => x.measure === "prevalence")}<p class="small">{t.singlesPrevalence}</p>{/if}
+          </div>
+        </section>
+      {/if}
+
+      {#if awards.length}
+        <section class="panel mt5" aria-labelledby="mk-aw-h">
+          <div class="panel-head"><h2 id="mk-aw-h">{t.awardsTitle}</h2><span class="panel-meta">{t.awardsMeta}</span></div>
+          <div class="panel-body">
+            <p class="small">{t.awardsNote}</p>
+            <div class="twrap">
+              <table class="rows" data-testid="market-awards">
+                <caption class="sr-only">{t.awardsTitle}</caption>
+                <thead><tr>
+                  <th scope="col">{t.colAward}</th><th scope="col">{t.colOriginal}</th><th scope="col">{t.colLevel}</th><th scope="col">{t.colAmount}</th><th scope="col">{t.colQty}</th><th scope="col">{t.colPrice}</th><th scope="col">{t.source}</th>
+                </tr></thead>
+                <tbody>
+                  {#each awards as a (a.p.id)}
+                    {@const tender = a.allocation === "tender"}
+                    <tr data-allocation={a.allocation}>
+                      <td data-label={t.colAward}>
+                        <b lang="en">{a.project}</b>
+                        <span class="small block"><span>{t.contract}</span> <span lang="en">{a.contract}</span>{#if a.lot}, <span>{t.lot}</span> <span lang="en">{a.lot}</span>{/if}</span>
+                        <span class="small block">{day(a.date)}</span>
+                        {#if a.fiscalYear !== null}<span class="small block">{fill(t.fy, { y: a.fiscalYear })}</span>{/if}
+                        {#if a.duplicates > 0}<span class="small block">{fill(a.duplicates > 1 ? t.dupMany : t.dup, { n: a.duplicates })}</span>{/if}
+                      </td>
+                      <td data-label={t.colOriginal}><span lang={thaiText(a.original) ? "th" : "en"}>{a.original || t.notStated}</span></td>
+                      <td data-label={t.colLevel}>
+                        {#if tender}
+                          <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.levelTender}</span>
+                          {#if a.ingredientCount !== null}<span class="small block">{fill(t.tenderCovers, { n: a.ingredientCount })}</span>{/if}
+                        {:else}
+                          <span class="tag st-ok"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{t.levelItem}</span>
+                        {/if}
+                      </td>
+                      <td data-label={t.colAmount} class="c-num">
+                        {#if tender}
+                          {#if a.tenderValue !== null}<b>{nf.format(a.tenderValue)} {a.currency}</b>{:else}<b>{t.noValue}</b>{/if}
+                          <span class="small block">{t.tenderAmount}</span>
+                        {:else}
+                          {#if a.value !== null}<b>{nf.format(a.value)} {a.currency}</b>{:else}<b>{t.noValue}</b>{/if}
+                          <span class="small block">{t.itemAmount}</span>
+                        {/if}
+                      </td>
+                      <td data-label={t.colQty}>
+                        {#if a.quantity !== null || a.pack}
+                          {#if a.quantity !== null}<span class="block">{fill(t.qty, { q: nf.format(a.quantity) })}</span>{/if}
+                          {#if a.pack}<span class="block">{fill(t.pack, { p: "" })}<span lang="en">{a.pack}</span></span>{/if}
+                        {:else}<span class="small">{t.notStated}</span>{/if}
+                      </td>
+                      <td data-label={t.colPrice}>
+                        {#if a.itemPrice && a.pack && a.currency && a.quantity !== null}
+                          <b>{fill(t.pricePer, { p: a.itemPrice, c: a.currency, k: a.pack })}</b>
+                        {:else}<span class="small">{t.priceNone}</span>{/if}
+                      </td>
+                      <td data-label={t.source}>
+                        {#if a.p.sources.length}
+                          <button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${a.project} ${a.contract}` })} onclick={(e) => openSource(e, `${a.project} ${a.contract}`, rowEntry(a.p, `${a.project} ${a.contract}`))}>{t.source}</button>
+                        {:else}<span class="small">{t.noRowSource}</span>{/if}
+                      </td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      {/if}
+    {/if}
+
+    <details class="more basis mt">
+      <summary>{t.basisTitle}</summary>
+      {#if view}
+        <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
+        <h3 class="cov">{t.tasksTitle}</h3>
+        {#if view.openTasks.length === 0}
+          <p class="small">{t.noTasks}</p>
+        {:else}
+          <ul class="plainlist">{#each view.openTasks as task (task.id)}<li lang="en">{task.label}{#if task.owner} ({task.owner}){/if}</li>{/each}</ul>
+        {/if}
+        {#if view.sources.length === 0}
+          <p class="small">{t.noSources}</p>
+        {:else}
+          <div class="twrap">
+            <table>
+              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
+              <tbody>
+                {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
+                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        {/if}
+      {/if}
+    </details>
+  {/if}
+{/if}
+
+{#snippet swatch(st: StateId)}
+  <svg class="sw" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">
+    {#if st === "reported"}<circle cx="13" cy="10" r="5" class="mk m0" />
+    {:else if st === "zero"}<circle cx="13" cy="10" r="6" class="mk zero" />
+    {:else if st === "suppressed"}<rect x="1" y="2" width="24" height="16" fill="url(#{uid}-amber)" class="lc amber" /><text x="13" y="15" text-anchor="middle" class="gl amber">S</text>
+    {:else if st === "missing" || st === "unknown"}<rect x="1" y="2" width="24" height="16" class="lc missing" /><text x="13" y="15" text-anchor="middle" class="gl amber">?</text>
+    {:else if st === "after"}<rect x="1" y="2" width="24" height="16" fill="url(#{uid}-grey)" class="lc grey" /><text x="13" y="15" text-anchor="middle" class="gl">&rsaquo;</text>
+    {:else}<rect x="1" y="2" width="24" height="16" fill="url(#{uid}-dots)" class="lc grey" /><text x="13" y="15" text-anchor="middle" class="gl">&times;</text>{/if}
+  </svg>
+{/snippet}
+
+{#snippet stateTag(st: StateId)}
+  {#if st === "reported" || st === "zero"}
+    <span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{stateName(st)}</span>
+  {:else if st === "suppressed" || st === "missing" || st === "unknown"}
+    <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{stateName(st)}</span>
+  {:else}
+    <span class="tag st-none"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{stateName(st)}</span>
+  {/if}
+{/snippet}
+
+<SourceDrawer open={drawer !== null} {lang} heading={drawer?.heading ?? ""} entries={drawer?.entries ?? []} trigger={drawer?.trigger ?? null} onclose={() => (drawer = null)} />
+
+<style>
+  .twrap { overflow-x: auto; }
+  .cite { white-space: nowrap; }
+  .block { display: block; }
+  .mt5 { margin-top: var(--s5); }
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .answer { margin-top: var(--s5); }
+  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); }
+  .meta2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3) var(--s4); font-size: var(--t-sm); margin-bottom: var(--s4); }
+  .meta2 dt { font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
+  .meta2 dd { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s2) var(--s4); margin-bottom: var(--s3); font-size: var(--t-sm); }
+  .keyrow li { display: flex; gap: var(--s2); align-items: flex-start; }
+  .sw { flex: none; margin-top: 2px; }
+  .chartwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); padding: var(--s2) 0; }
+  .chartwrap:focus-visible { outline-offset: 0; }
+  .chart { display: block; font-family: inherit; }
+  .axt { font-size: 13px; fill: var(--muted); font-weight: 600; font-family: inherit; }
+  .axt.strong { fill: var(--ink-2); }
+  .vl { font-size: 13px; fill: var(--head); font-weight: 700; font-family: inherit; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .base { stroke: var(--ctl); stroke-width: 1.5; }
+  .lastline { stroke: var(--ctl); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .ln0 { stroke: var(--bar); }
+  .ln1 { stroke: var(--bar-2); }
+  .ln2 { stroke: var(--bar); stroke-dasharray: 6 4; }
+  .mk { stroke: var(--bar); stroke-width: 2; }
+  .m0 { fill: var(--bar); }
+  .m1 { fill: var(--bar-2); stroke: var(--head); }
+  .zero { fill: var(--surface); stroke: var(--bar); stroke-width: 2.5; }
+  .lc { stroke-width: 1; }
+  .lc.amber { stroke: var(--amber-line); }
+  .lc.grey { stroke: var(--ctl); }
+  .lc.missing { fill: var(--surface); stroke: var(--amber-line); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .gl { font-size: 15px; font-weight: 700; fill: var(--ink-2); font-family: inherit; }
+  .gl.amber { fill: var(--amber); }
+  .pa-bg { fill: var(--amber-bg); }
+  .pa-ln { stroke: var(--amber-line); }
+  .pg-bg { fill: var(--neutral-bg); }
+  .pg-ln { stroke: var(--ctl); }
+  .pd-dot { fill: var(--ctl); }
+  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
+  .covlist { display: grid; gap: var(--s2); margin-top: var(--s2); font-size: var(--t-sm); }
+  .plainlist li { padding: 1px 0; overflow-wrap: anywhere; }
+  .st-ok { background: var(--green-bg); color: var(--green); }
+  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
+  .st-none { background: var(--neutral-bg); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ctl); }
+  .rows td { min-width: 0; }
+  .basis code { font-size: var(--t-xs); }
+
+  @media (max-width: 640px) {
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
+    .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+    .rows td { border: 0; padding: 4px var(--s4); }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows td.c-num { text-align: left; }
+  }
+</style>

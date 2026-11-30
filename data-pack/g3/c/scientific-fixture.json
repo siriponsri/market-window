@@ -1,0 +1,179 @@
+{
+  "edition": "scientific-fixture/1",
+  "coverage": "fictional acceptance fixture",
+  "rows": [
+    {
+      "id": "demo-assay-base",
+      "kind": "assay",
+      "moiety": "moxifloxacin",
+      "identity": "moxifloxacin (base)",
+      "moleculeId": "fictional-base",
+      "parentMoleculeId": null,
+      "target": "DNA gyrase",
+      "targetId": "fictional-gyrase",
+      "assayId": "fictional-assay-1",
+      "standardType": "IC50",
+      "assayUnit": "nM",
+      "assayValue": null,
+      "relation": null,
+      "presentationId": null,
+      "route": null,
+      "strength": null,
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-11-30",
+      "synthetic": true,
+      "sourceIds": [
+        "demo-assay-base"
+      ]
+    },
+    {
+      "id": "demo-assay-salt",
+      "kind": "assay",
+      "moiety": "moxifloxacin",
+      "identity": "moxifloxacin hydrochloride",
+      "moleculeId": "fictional-salt",
+      "parentMoleculeId": "fictional-base",
+      "target": "DNA gyrase",
+      "targetId": "fictional-gyrase",
+      "assayId": "fictional-assay-2",
+      "standardType": "IC50",
+      "assayUnit": "nM",
+      "assayValue": null,
+      "relation": null,
+      "presentationId": null,
+      "route": null,
+      "strength": null,
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-11-30",
+      "synthetic": true,
+      "sourceIds": [
+        "demo-assay-salt"
+      ]
+    },
+    {
+      "id": "demo-tablet",
+      "kind": "presentation",
+      "moiety": "moxifloxacin",
+      "identity": "moxifloxacin hydrochloride",
+      "moleculeId": "fictional-salt",
+      "form": "tablet",
+      "route": "oral",
+      "strength": "400 mg (base equivalent)",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-11-30",
+      "synthetic": true,
+      "sourceIds": [
+        "demo-tablet"
+      ]
+    },
+    {
+      "id": "demo-eye-drops",
+      "kind": "presentation",
+      "moiety": "moxifloxacin",
+      "identity": "moxifloxacin hydrochloride",
+      "moleculeId": "fictional-salt",
+      "form": "solution",
+      "route": "ophthalmic",
+      "strength": "0.5% (base equivalent)",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-11-30",
+      "synthetic": true,
+      "sourceIds": [
+        "demo-eye-drops"
+      ]
+    },
+    {
+      "id": "demo-trial",
+      "kind": "trial",
+      "trialId": "fictional-trial-1",
+      "moiety": "moxifloxacin",
+      "identity": "moxifloxacin hydrochloride",
+      "moleculeId": "fictional-salt",
+      "presentationId": "demo-tablet",
+      "form": "tablet",
+      "route": "oral",
+      "strength": "400 mg (base equivalent)",
+      "design": "Randomized parallel assignment",
+      "population": "Adults",
+      "endpoint": "Time to predefined clinical response",
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-11-30",
+      "synthetic": true,
+      "sourceIds": [
+        "demo-trial"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "demo-assay-base",
+      "edition": "fictional-2026-11-30",
+      "sha256": "17e953847d6cae11b1b39b8d05bce73e172d1802e53c5425ba4f2c18cc6796ce",
+      "digestScope": "canonical fictional fixture payload",
+      "locator": "scientific-fixture.json /rows/id=demo-assay-base",
+      "synthetic": true,
+      "license": "Apache-2.0",
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "coverageState": "NOT_RUN"
+    },
+    {
+      "sourceId": "demo-assay-salt",
+      "edition": "fictional-2026-11-30",
+      "sha256": "86a6f869c83b44152e066455e3fab22024a2506dc9ad35d1cd54c4294e1cf189",
+      "digestScope": "canonical fictional fixture payload",
+      "locator": "scientific-fixture.json /rows/id=demo-assay-salt",
+      "synthetic": true,
+      "license": "Apache-2.0",
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "coverageState": "NOT_RUN"
+    },
+    {
+      "sourceId": "demo-tablet",
+      "edition": "fictional-2026-11-30",
+      "sha256": "140b4192706cc6c4806277d93b223a6f53a536004fef4d433c000963e2f6ee5b",
+      "digestScope": "canonical fictional fixture payload",
+      "locator": "scientific-fixture.json /rows/id=demo-tablet",
+      "synthetic": true,
+      "license": "Apache-2.0",
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "coverageState": "NOT_RUN"
+    },
+    {
+      "sourceId": "demo-eye-drops",
+      "edition": "fictional-2026-11-30",
+      "sha256": "4344577aae7ad2b962b50a07715a85ca3c905cb908a6f591a560efffd78130f6",
+      "digestScope": "canonical fictional fixture payload",
+      "locator": "scientific-fixture.json /rows/id=demo-eye-drops",
+      "synthetic": true,
+      "license": "Apache-2.0",
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "coverageState": "NOT_RUN"
+    },
+    {
+      "sourceId": "demo-trial",
+      "edition": "fictional-2026-11-30",
+      "sha256": "5843f397e9fb13d14a4d8e8d861488d8a06090737b39bb7ce877a8a5741af4c5",
+      "digestScope": "canonical fictional fixture payload",
+      "locator": "scientific-fixture.json /rows/id=demo-trial",
+      "synthetic": true,
+      "license": "Apache-2.0",
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "coverageState": "NOT_RUN"
+    }
+  ],
+  "memberCoverage": {
+    "trials.json": {
+      "asOf": "2026-11-30",
+      "issuer": "National Library of Medicine, ClinicalTrials.gov",
+      "coverageState": "PENDING-EVENING",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions"
+    }
+  }
+}

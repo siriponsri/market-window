@@ -14,6 +14,8 @@ def test_reproducible_fixture_member_and_pins():
     for name, pin in manifest["members"].items():
         file = HERE / name
         assert pin == {"sha256": digest(file), "size_bytes": file.stat().st_size}
+        assert b"\r" not in file.read_bytes()
+    assert b"\r" not in (HERE / "manifest.json").read_bytes()
     stored = json.loads((HERE / "modules.json").read_bytes())
     assert [entry for entry in stored["entries"] if entry["sources"][0].get("synthetic")] == list(
         fixture_entries(fixture())
@@ -126,3 +128,18 @@ def test_capture_stops_at_limit_and_preserves_previous_snapshot(tmp_path, monkey
     assert (tmp_path / "probe.raw").read_bytes() == b"earlier"
     assert (tmp_path / "probe.partial.raw").read_bytes() == b"0123"
     assert json.loads((tmp_path / "probe.json").read_bytes())["status"] == "captured"
+
+
+def test_outage_fixture_and_pending_catalogue_have_local_provenance():
+    entries = list(fixture_entries(fixture()))
+    outage = next(item for item in entries if item["row"]["id"] == "fixture:cms:unavailable")
+    assert outage["row"]["coverage"] == "source-unavailable" and outage["row"]["value"] is None
+    assert outage["availableOn"] == "2026-06-30"
+    assert outage["sources"][0]["coverageState"] == "SOURCE-UNAVAILABLE"
+    assert outage["sources"][0]["sha256"] == digest(HERE / "fixture-input.json")
+    live = json.loads((HERE / "captured-observations.json").read_bytes())["entries"]
+    assert {item["sources"][0]["coverageState"] for item in live} == {"CAPTURED-SCOPED"}
+    hsa = next(item for item in live if item["module"] == "regulatory")
+    status = hsa["sources"][1]
+    assert status["coverageState"] == "PENDING-EVENING" and "capturedAt" not in status
+    assert status["sha256"] == digest(HERE / "source-coverage.json")

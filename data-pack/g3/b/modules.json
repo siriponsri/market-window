@@ -23,8 +23,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/0"
         }
       ],
@@ -52,8 +53,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/1"
         }
       ],
@@ -81,8 +83,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -110,8 +113,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/2"
         }
       ],
@@ -139,8 +143,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -168,8 +173,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/0"
         }
       ],
@@ -197,8 +203,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/1"
         }
       ],
@@ -226,8 +233,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -255,8 +263,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/2"
         }
       ],
@@ -284,8 +293,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -313,8 +323,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -342,8 +353,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -371,8 +383,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -400,8 +413,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/3"
         }
       ],
@@ -429,8 +443,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -458,8 +473,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -487,8 +503,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -516,8 +533,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
         }
       ],
@@ -545,8 +563,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms/3"
         }
       ],
@@ -574,9 +593,40 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/cms"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "module": "market",
+      "drugId": "FICTIONAL SAMPLE 1",
+      "availableOn": "2026-06-30",
+      "row": {
+        "id": "fixture:cms:unavailable",
+        "kind": "market-point",
+        "country": "US",
+        "channel": "FFSU",
+        "measure": "prescriptions",
+        "unit": "prescriptions",
+        "state": "AK",
+        "ndc": "SYNTHETIC",
+        "period": "2026-Q2",
+        "lastObservation": "2025-Q4",
+        "coverage": "source-unavailable",
+        "value": null
+      },
+      "sources": [
+        {
+          "sourceId": "g3b-fictional",
+          "edition": "g3b-fictional/1",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
+          "synthetic": true,
+          "coverageState": "SOURCE-UNAVAILABLE",
+          "locator": "/market/unavailableSource"
         }
       ],
       "tasks": []
@@ -616,8 +666,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/awards/0"
         }
       ],
@@ -658,8 +709,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/awards/2"
         }
       ],
@@ -685,8 +737,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/shortage"
         }
       ],
@@ -712,8 +765,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/market/prevalence"
         }
       ],
@@ -738,8 +792,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/presentations/0"
         }
       ],
@@ -764,8 +819,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/presentations/1"
         }
       ],
@@ -791,8 +847,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/roles/0, /competitor/roles/1"
         }
       ],
@@ -817,8 +874,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/roles/2, /competitor/roles/3"
         }
       ],
@@ -843,8 +901,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/roles/4"
         }
       ],
@@ -869,8 +928,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/roles/5"
         }
       ],
@@ -895,8 +955,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/roles/6"
         }
       ],
@@ -921,8 +982,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/roles/7"
         }
       ],
@@ -944,8 +1006,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/competitor/aliases/0"
         }
       ],
@@ -979,8 +1042,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/regulatory/0"
         }
       ],
@@ -1007,8 +1071,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/regulatory/1"
         }
       ],
@@ -1035,8 +1100,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/regulatory/2"
         }
       ],
@@ -1070,8 +1136,9 @@
         {
           "sourceId": "g3b-fictional",
           "edition": "g3b-fictional/1",
-          "sha256": "53c196b33c965d3b6b461e934089ceeda2f4e021483a5de24b3c89a637fb4883",
+          "sha256": "a23927d4381a1633bd100047325e540cb520e86f158b0607eb8a3060a13180f9",
           "synthetic": true,
+          "coverageState": "NOT_RUN",
           "locator": "/regulatory/3"
         }
       ],

@@ -23,12 +23,13 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def entry(section, record, locator, *, drug=FIXTURE_ID, available=FIXTURE_DATE, source=None, task=None):
+def entry(section, record, locator, *, drug=FIXTURE_ID, available=FIXTURE_DATE, source=None, task=None, coverage_state="NOT_RUN"):
     ref = source or {
         "sourceId": "g3b-fictional",
         "edition": "g3b-fictional/1",
         "sha256": digest(HERE / "fixture-input.json"),
         "synthetic": True,
+        "coverageState": coverage_state,
     }
     return {"module": section, "drugId": drug, "availableOn": available,
             "row": record, "sources": [dict(ref, locator=locator)], "tasks": [task] if task else []}
@@ -149,6 +150,13 @@ def fixture_entries(fixture):
     for point, record in cms_series(market["cms"], "2025-Q1", "2026-Q1"):
         locator = "/market/cms" if record is None else f"/market/cms/{market['cms'].index(record)}"
         yield entry("market", dict(point, state="AK", ndc="SYNTHETIC"), locator)
+    outage = market["unavailableSource"]
+    unavailable = {"id": "fixture:cms:unavailable", "kind": "market-point", "country": "US",
+                   "channel": "FFSU", "measure": "prescriptions", "unit": "prescriptions",
+                   "state": "AK", "ndc": "SYNTHETIC", "period": outage["period"],
+                   "lastObservation": outage["lastObservation"], "coverage": "source-unavailable", "value": None}
+    yield entry("market", unavailable, "/market/unavailableSource",
+                available=outage["availableOn"], coverage_state="SOURCE-UNAVAILABLE")
     for row, index in resolve_awards(market["awards"]):
         yield entry("market", row, f"/market/awards/{index}")
     for measure, country, channel, period, unit in (
@@ -178,7 +186,7 @@ def build():
     write_json(HERE / "modules.json", {"schema": "mw-g3b/1", "entries": entries})
     filenames = ["modules.json", "captured-observations.json", "orange-book.json"]
     packs = load(ROOT / "app/pins.json")["packs"]
-    manifest = {"version": VERSION, "lane": "b", "edition": "mw-g3-b/1", "asOf": AS_OF,
+    manifest = {"version": VERSION, "lane": "b", "edition": "mw-g3-b/2", "asOf": AS_OF,
                 "compatibleBaseDigests": [packs[key] for key in ("track-a-v1", "track-a-v1-names", "replay-v1")],
                 "rights": {"redistribution": True, "commercialUse": True,
                            "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0",

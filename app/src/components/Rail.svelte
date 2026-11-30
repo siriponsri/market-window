@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { drugHash, tr } from "../lib/state.svelte.ts";
+  import { drugHash, portfolioHash, tr } from "../lib/state.svelte.ts";
   import type { Key } from "../lib/i18n.ts";
 
   let { id, module, target }: { id: string; module: string; target: string } = $props();
@@ -29,5 +29,7 @@
         <a href={drugHash(id, item.key, target)} aria-current={module === item.key ? "page" : undefined}>{tr(item.label)}</a>
       {/each}
     {/each}
+    <hr />
+    <a href={portfolioHash()}>{tr("navPortfolio")}</a>
   </nav>
 </aside>

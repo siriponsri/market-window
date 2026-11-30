@@ -98,3 +98,5 @@ export interface ReplayApi {
 
 /** A citation the evidence drawer can show. */
 export type DrawerCite = Citation | ReplayCitation;
+
+export type { G3Api, ModuleQuery, ModuleView, LocalAction, ActionResult } from "./g3/index.ts";

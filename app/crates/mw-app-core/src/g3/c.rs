@@ -1,0 +1,482 @@
+//! Lane C scientific and patent projections and deterministic local FTO review.
+use super::{LaneContext, LocalRecords, VERSION};
+use serde_json::{Value, json};
+use std::collections::{BTreeMap, HashSet};
+
+const DISCLAIMER: &str = "Decision support only. Qualified counsel determines freedom to operate.";
+const ROLES: [&str; 3] = ["Patent analyst", "Regulatory affairs", "Counsel"];
+
+fn text<'a>(value: &'a Value, field: &str) -> &'a str {
+    value[field].as_str().unwrap_or_default()
+}
+
+fn list<'a>(value: &'a Value, field: &str) -> &'a [Value] {
+    value[field].as_array().map_or(&[], Vec::as_slice)
+}
+
+fn snapshot<'a>(members: &'a BTreeMap<String, Value>, file: &str, cutoff: &str) -> Option<&'a Value> {
+    list(members.get(file).unwrap_or(&Value::Null), "snapshots")
+        .iter()
+        .rev()
+        .find(|edition| text(edition, "availableFrom") <= cutoff)
+}
+
+fn source_projection(rows: &[Value], sources: &[Value]) -> Vec<Value> {
+    let reachable: HashSet<_> = rows
+        .iter()
+        .flat_map(|row| list(row, "sourceIds"))
+        .filter_map(Value::as_str)
+        .collect();
+    let mut projected: Vec<Value> = Vec::new();
+    for source in sources {
+        let id = text(source, "sourceId");
+        if reachable.contains(id) {
+            if let Some(prior) = projected.iter_mut().find(|row| text(row, "sourceId") == id) {
+                *prior = source.clone();
+            } else {
+                projected.push(source.clone());
+            }
+        }
+    }
+    projected
+}
+
+fn scope(row: &Value) -> Vec<Value> {
+    ["drugId", "territory", "intendedAct", "route", "form", "feature"]
+        .iter()
+        .map(|key| row[key].clone())
+        .collect()
+}
+
+fn record_key(row: &Value, edition: &Value) -> String {
+    let mut key = vec![edition["baseDigest"].clone(), row["id"].clone()];
+    key.extend(scope(row));
+    format!("g3c/fto/{}", json!(key))
+}
+
+fn revision(row: &Value, evidence: &Value) -> String {
+    let mut key = scope(row);
+    key.extend(
+        ["originalClaimNumber", "originalClaimSpan", "parentClaimNumber", "parentAvailable",
+         "evidenceRoute", "datedStatus", "statusDate"]
+            .iter()
+            .map(|field| row[field].clone()),
+    );
+    let dependency: Vec<_> = source_projection(std::slice::from_ref(row), list(evidence, "sources"))
+        .iter()
+        .map(|source| json!([source["sourceId"], source["edition"], source["sha256"], source["locator"]]))
+        .collect();
+    key.push(json!(dependency));
+    json!(key).to_string()
+}
+
+fn review_row(row: &Value, evidence: &Value, history: &[Value]) -> Value {
+    let token = revision(row, evidence);
+    let current = history.iter().find(|entry| entry["revision"] == token);
+    let prior_review = history.iter().any(|entry| entry["verifiedAt"].is_string());
+    let (status, action) = if row["kind"] == "thaiReview" {
+        ("unresolved", "lookup")
+    } else if row["route"] != row["evidenceRoute"] {
+        ("rejected", "seek-matching-evidence")
+    } else if row["parentClaimNumber"].is_string() && row["parentAvailable"] != true {
+        ("parent-missing", "lookup-parent")
+    } else if current.is_some_and(|entry| entry["lockedAt"].is_string()) {
+        ("locked", "none")
+    } else if current.is_some_and(|entry| entry["verifiedAt"].is_string()) {
+        ("verified", "lock")
+    } else if prior_review {
+        ("reopened", "verify")
+    } else {
+        ("unreviewed", "verify")
+    };
+    let mut projected = row.clone();
+    projected["owner"] = current.map_or_else(|| row["owner"].clone(), |entry| entry["owner"].clone());
+    projected["revision"] = json!(token);
+    projected["reviewStatus"] = json!(status);
+    projected["reviewAction"] = json!(action);
+    projected["evidenceEdition"] = evidence["edition"].clone();
+    projected["disclaimer"] = json!(DISCLAIMER);
+    for field in ["verifiedBy", "verifiedAt", "lockedBy", "lockedAt"] {
+        projected[field] = current.map_or(Value::Null, |entry| entry[field].clone());
+    }
+    projected
+}
+
+fn task(row: &Value) -> Option<Value> {
+    let row_id = text(row, "id");
+    let status = text(row, "reviewStatus");
+    let label = match status {
+        "parent-missing" => "Locate the original parent claim",
+        "rejected" => "Find evidence for the tablet presentation",
+        "unresolved" => "Verify Thai patent status with the national authority",
+        "reopened" => "Reverify the revised evidence",
+        "unreviewed" => "Review the claim evidence for this scope",
+        "verified" => "Lock the verified row for this scope",
+        _ if row["kind"] == "thaiLookup" => {
+            return Some(json!({"id": format!("lookup/{row_id}"), "rowId": row_id,
+                "owner": "Patent analyst", "label": "Verify the Thai patent record"}));
+        }
+        _ => return None,
+    };
+    Some(json!({"id": format!("review/{row_id}"), "rowId": row_id,
+        "owner": row["owner"], "label": label, "labelKey": format!("fto.{status}")}))
+}
+
+fn matches(row: &Value, query: &Value, cutoff: &str) -> bool {
+    let territory = text(query, "territory");
+    let kind = text(row, "kind");
+    text(row, "availableFrom") <= cutoff
+        && (query["drugId"].is_null() || query["drugId"] == row["drugId"])
+        && (row["territory"] == territory || row["territory"] == "GLOBAL"
+            || (query["module"] == "scientific" && territory == "TH" && row["scientificReference"] == true)
+            || (query["module"] == "patent" && ["TH", "US"].contains(&territory)
+                && ["usGrant", "thaiLookup", "listedConstraintRevision"].contains(&kind)))
+}
+
+fn read(
+    query: &Value,
+    edition: &Value,
+    members: &BTreeMap<String, Value>,
+    history: impl Fn(&str) -> Option<Value>,
+) -> Value {
+    let cutoff = text(query, "cutoff").min(text(edition, "asOf"));
+    let module = text(query, "module");
+    let mut rows = Vec::new();
+    let mut sources = Vec::new();
+    let mut include = |evidence: &Value, accepts: fn(&Value) -> bool| {
+        if text(evidence, "availableFrom") > cutoff {
+            return;
+        }
+        for row in list(evidence, "rows").iter().filter(|row| accepts(row) && matches(row, query, cutoff)) {
+            let projected = if module == "fto" {
+                let saved = history(&record_key(row, edition)).unwrap_or_default();
+                let saved = saved.as_array().map_or(&[][..], Vec::as_slice);
+                review_row(row, evidence, saved)
+            } else {
+                let mut projected = row.clone();
+                projected["evidenceEdition"] = evidence["edition"].clone();
+                projected
+            };
+            rows.push(projected);
+        }
+        sources.extend_from_slice(list(evidence, "sources"));
+    };
+    match module {
+        "scientific" => {
+            for name in ["scientific-fixture.json", "chembl.json", "trials.json"] {
+                include(members.get(name).unwrap_or(&Value::Null), |_| true);
+            }
+            include(members.get("orange-book.json").unwrap_or(&Value::Null), |row| {
+                row["scientificReference"] == true
+            });
+        }
+        "patent" => {
+            for name in ["patent.json", "orange-book.json", "patent-bq.json"] {
+                include(members.get(name).unwrap_or(&Value::Null), |_| true);
+            }
+            if let Some(evidence) = snapshot(members, "patent-editions.json", cutoff) {
+                include(evidence, |_| true);
+            }
+        }
+        "fto" => {
+            if let Some(evidence) = snapshot(members, "fto-fixture.json", cutoff) {
+                include(evidence, |_| true);
+            }
+        }
+        _ => (),
+    }
+    let mut tasks: Vec<_> = rows.iter().filter_map(task).collect();
+    for row in rows.iter().filter(|row| row["kind"] == "thaiLookup") {
+        tasks.push(json!({"id": format!("registration/{}", text(row, "id")),
+            "rowId": row["id"], "owner": "Regulatory affairs",
+            "label": "Verify Thai registration with Thai FDA"}));
+    }
+    let units = if module == "scientific" {
+        if !rows.is_empty() {
+            tasks.push(json!({"id": "technical-feasibility", "owner": "R&D",
+                "label": "Assess technical feasibility using local plant inputs"}));
+        }
+        json!({"assayValue": "per row assayUnit", "strength": "per presentation"})
+    } else {
+        json!({})
+    };
+    let status = if rows.is_empty() { "unavailable" } else if module == "fto" {
+        "available"
+    } else {
+        "partial"
+    };
+    let mut view = json!({"version": VERSION, "module": module, "status": status, "rows": rows,
+         "sources": source_projection(&rows, &sources), "units": units, "openTasks": tasks, "edition": edition});
+    if module == "fto" {
+        view["disclaimer"] = json!(DISCLAIMER);
+    } else if module == "scientific" {
+        if let Some(fixture) = members.get("scientific-fixture.json") {
+            let coverage = &fixture["memberCoverage"]["trials.json"];
+            if coverage["asOf"].as_str().is_some_and(|date| date <= cutoff) {
+                view["memberCoverage"] = json!({"trials.json": coverage});
+            }
+        }
+    }
+    view
+}
+
+fn failure(code: &str, field: &str, row_id: &str, message: &str) -> Value {
+    json!({"ok": false, "errors": [
+        {"code": code, "field": field, "rowId": row_id, "message": message, "disclaimer": DISCLAIMER}
+    ]})
+}
+
+fn success(data: Value) -> Value {
+    json!({"ok": true, "data": data})
+}
+
+enum ReviewWrite {
+    Set(String, Value),
+    Remove(String),
+}
+
+fn act(
+    action: &Value,
+    edition: &Value,
+    members: &BTreeMap<String, Value>,
+    history: impl Fn(&str) -> Option<Value>,
+) -> (Value, Option<ReviewWrite>) {
+    let payload = &action["payload"];
+    let row_id = text(payload, "rowId");
+    let error = |code, field, message| (failure(code, field, row_id, message), None);
+    if action["module"] != "fto" {
+        return error("unsupported_action", "module", "This action requires the FTO workspace.");
+    }
+    let evidence = snapshot(members, "fto-fixture.json", text(edition, "asOf")).unwrap_or(&Value::Null);
+    let Some(seed) = list(evidence, "rows").iter().find(|item| item["id"] == row_id) else {
+        return error("row_unavailable", "rowId", "Select an available FTO row.");
+    };
+    let key = record_key(seed, edition);
+    let saved = history(&key).unwrap_or_default();
+    let mut log = saved.as_array().cloned().unwrap_or_default();
+    let row = review_row(seed, evidence, &log);
+    if payload["revision"] != row["revision"] {
+        return error("stale_revision", "revision", "Refresh the row before applying this action.");
+    }
+
+    let name = text(action, "action");
+    if name == "exportReferral" {
+        let Some(next) = task(&row) else {
+            return error("no_open_task", "rowId", "This row has no outstanding referral.");
+        };
+        let sources = source_projection(std::slice::from_ref(&row), list(evidence, "sources"));
+        return (success(json!({
+            "disclaimer": DISCLAIMER, "edition": edition, "evidenceEdition": evidence["edition"],
+            "rowId": row_id, "drugId": row["drugId"], "territory": row["territory"],
+            "intendedAct": row["intendedAct"], "route": row["route"], "form": row["form"],
+            "feature": row["feature"], "status": row["reviewStatus"], "synthetic": row["synthetic"],
+            "statusDate": row["statusDate"], "task": next, "sources": sources,
+        })), None);
+    }
+    if name == "remove" {
+        return (success(review_row(seed, evidence, &[])), Some(ReviewWrite::Remove(key)));
+    }
+    let role = text(payload, "role");
+    if !ROLES.contains(&role) {
+        return error("invalid_role", "role", "Choose Patent analyst, Regulatory affairs or Counsel.");
+    }
+    let status = text(&row, "reviewStatus");
+    if status == "locked" {
+        return error("row_locked", "rowId", "The scoped revision is locked.");
+    }
+    let previous = log.iter().position(|entry| entry["revision"] == row["revision"]);
+    let mut change = previous.map_or_else(
+        || json!({"revision": row["revision"], "owner": seed["owner"]}),
+        |index| log.remove(index),
+    );
+    match name {
+        "assign" => change["owner"] = json!(role),
+        "verify" if ["unreviewed", "reopened"].contains(&status) => {
+            change["verifiedBy"] = json!(role);
+            change["verifiedAt"] = edition["asOf"].clone();
+        }
+        "verify" => return error("verification_blocked", "rowId", "Resolve the scope or dependency before verification."),
+        "lock" if status == "verified" => {
+            change["lockedBy"] = json!(role);
+            change["lockedAt"] = edition["asOf"].clone();
+        }
+        "lock" => return error("verification_required", "rowId", "Verify this revision before locking it."),
+        _ => return error("unsupported_action", "action", "Choose an FTO review action."),
+    }
+    log.push(change);
+    (success(review_row(seed, evidence, &log)), Some(ReviewWrite::Set(key, json!(log))))
+}
+
+pub fn read_module(query: &Value, context: &LaneContext) -> Value {
+    read(query, &context.edition, &context.members, |_| None)
+}
+
+pub fn read_module_with_records(query: &Value, context: &LaneContext, records: &LocalRecords) -> Value {
+    read(query, &context.edition, &context.members, |key| records.get(key).cloned())
+}
+
+pub fn run_local_action(action: &Value, context: &LaneContext, records: &mut LocalRecords) -> Value {
+    let (result, write) = act(action, &context.edition, &context.members, |key| records.get(key).cloned());
+    match write {
+        Some(ReviewWrite::Set(key, history)) => { records.insert(key, history); }
+        Some(ReviewWrite::Remove(key)) => { records.remove(&key); }
+        None => (),
+    }
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn context(as_of: &str) -> LaneContext {
+        let mut members = BTreeMap::new();
+        for (file, json) in [
+            ("patent.json", include_str!("../../../../../data-pack/g3/c/patent.json")),
+            ("patent-editions.json", include_str!("../../../../../data-pack/g3/c/patent-editions.json")),
+            ("fto-fixture.json", include_str!("../../../../../data-pack/g3/c/fto-fixture.json")),
+            ("scientific-fixture.json", include_str!("../../../../../data-pack/g3/c/scientific-fixture.json")),
+        ] {
+            members.insert(file.into(), serde_json::from_str(json).unwrap());
+        }
+        LaneContext { edition: json!({"id":"mw-g3-c/1","baseDigest":"base","asOf":as_of}), members }
+    }
+
+    fn query(module: &str, cutoff: &str, territory: &str) -> Value {
+        json!({"module":module,"cutoff":cutoff,"territory":territory,"release":"track-a-20261127","horizon":24})
+    }
+
+    fn find<'a>(view: &'a Value, id: &str) -> &'a Value {
+        list(view, "rows").iter().find(|item| item["id"] == id).unwrap()
+    }
+
+    fn action(name: &str, row: &Value, role: &str) -> Value {
+        json!({"module":"fto","action":name,"payload":{"rowId":row["id"],"revision":row["revision"],
+            "role":role,"privateNote":"PRIVATE_TEST_SENTINEL"}})
+    }
+
+    #[test]
+    fn patent_replay_keeps_seventeen_leads_six_unresolved_cases_and_old_date() {
+        let context = context("2026-11-30");
+        let latest = read_module(&query("patent", "2026-11-30", "US"), &context);
+        let leads: Vec<_> = list(&latest, "rows").iter().filter(|row| row["kind"] == "usGrant").collect();
+        let gaps: Vec<_> = list(&latest, "rows").iter().filter(|row| row["kind"] == "thaiLookup").collect();
+        assert_eq!(leads.len(), 17);
+        assert_eq!(gaps.len(), 6);
+        for lead in leads {
+            let gap = find(&latest, text(&lead["family"], "thaiLookupId"));
+            assert_eq!(gap["patentStatus"], "unresolved");
+            assert_eq!(gap["registrationStatus"], "unresolved");
+            assert!(gap["publicationNumber"].is_null());
+        }
+        assert_eq!(find(&latest, "fictional-timeline")["listedDate"], "2030-03-15");
+        let earlier = read_module(&query("patent", "2026-11-29", "US"), &context);
+        assert_eq!(find(&earlier, "fictional-timeline")["listedDate"], "2030-01-15");
+        let historic = read_module(&query("patent", "2026-11-27", "US"), &context);
+        assert!(list(&historic, "rows").is_empty() && list(&historic, "sources").is_empty());
+    }
+
+    #[test]
+    fn scientific_keeps_identity_route_strength_and_reports_no_results() {
+        let view = read_module(&query("scientific", "2026-11-30", "TH"), &context("2026-11-30"));
+        assert_eq!(find(&view, "demo-assay-base")["moleculeId"], "fictional-base");
+        assert_eq!(find(&view, "demo-assay-salt")["parentMoleculeId"], "fictional-base");
+        assert_eq!(find(&view, "demo-assay-salt")["assayUnit"], "nM");
+        assert_eq!(find(&view, "demo-tablet")["route"], "oral");
+        assert_eq!(find(&view, "demo-eye-drops")["route"], "ophthalmic");
+        let trial = find(&view, "demo-trial");
+        assert_eq!(trial["strength"], "400 mg (base equivalent)");
+        assert_eq!(trial["hasResults"], false);
+        assert!(trial["efficacyEstimate"].is_null());
+        assert_eq!(view["openTasks"][0]["owner"], "R&D");
+        assert_eq!(view["memberCoverage"]["trials.json"]["coverageState"], "PENDING-EVENING");
+    }
+
+    #[test]
+    fn fto_rejects_wrong_route_retains_both_sources_and_exports_the_assigned_task() {
+        let context = context("2026-11-30");
+        let view = read_module(&query("fto", "2026-11-30", "TH"), &context);
+        let mut records = LocalRecords::new();
+        let mismatch = find(&view, "ophthalmic-scope");
+        assert_eq!(view["disclaimer"], DISCLAIMER);
+        assert_eq!(mismatch["reviewStatus"], "rejected");
+        assert_eq!(source_projection(std::slice::from_ref(mismatch), list(&view, "sources")).len(), 2);
+        let verify = run_local_action(&action("verify", mismatch, "Counsel"), &context, &mut records);
+        assert_eq!(verify["errors"][0]["code"], "verification_blocked");
+        assert_eq!(find(&view, "fictional-parent-gap")["reviewAction"], "lookup-parent");
+        let thai = find(&view, "unresolved-thai");
+        let assign = run_local_action(&action("assign", thai, "Counsel"), &context, &mut records);
+        assert_eq!(assign["ok"], true);
+        let export = run_local_action(&action("exportReferral", thai, ""), &context, &mut records);
+        assert_eq!(export["data"]["task"]["owner"], "Counsel");
+        assert_eq!(export["data"]["task"]["id"], "review/unresolved-thai");
+        assert_eq!(export["data"]["task"]["labelKey"], "fto.unresolved");
+        assert_eq!(export["data"]["sources"][0]["coverageState"], "SOURCE-UNAVAILABLE");
+        assert_eq!(export["data"]["status"], "unresolved");
+        assert!(!export.to_string().contains("PRIVATE_TEST_SENTINEL"));
+        assert!(export["data"].get("originalClaimSpan").is_none());
+    }
+
+    #[test]
+    fn fto_reopens_one_dependency_and_preserves_old_scoped_lock() {
+        let original = context("2026-11-29");
+        let latest = context("2026-11-30");
+        let original_query = query("fto", "2026-11-29", "TH");
+        let original_view = read_module(&original_query, &original);
+        let mut records = LocalRecords::new();
+        for id in ["fictional-feature-a", "fictional-feature-b"] {
+            let row = find(&original_view, id);
+            let lock = action("lock", row, "Counsel");
+            assert_eq!(run_local_action(&lock, &original, &mut records)["errors"][0]["code"], "verification_required");
+            assert_eq!(run_local_action(&action("verify", row, "Counsel"), &original, &mut records)["ok"], true);
+            assert_eq!(run_local_action(&lock, &original, &mut records)["data"]["reviewStatus"], "locked");
+        }
+        let later = read_module_with_records(&query("fto", "2026-11-30", "TH"), &latest, &records);
+        assert_eq!(find(&later, "fictional-feature-a")["reviewStatus"], "reopened");
+        assert_eq!(find(&later, "fictional-feature-b")["reviewStatus"], "locked");
+        let historic = read_module_with_records(&original_query, &latest, &records);
+        assert_eq!(find(&historic, "fictional-feature-a")["reviewStatus"], "locked");
+        let old = action("verify", find(&original_view, "fictional-feature-a"), "Counsel");
+        assert_eq!(run_local_action(&old, &latest, &mut records)["errors"][0]["code"], "stale_revision");
+    }
+
+    #[test]
+    #[ignore = "requires the named Track A pack and the registered C manifest"]
+    fn registered_native_command_uses_the_projected_review_scope() {
+        use crate::{Session, g3, pins_from_json};
+
+        let external_pins = std::env::var_os("MW_G3C_TEST_PINS").map(|path| {
+            std::fs::read_to_string(path).expect("read the isolated test pins")
+        });
+        let pins = external_pins.as_deref().unwrap_or(include_str!("../../../../pins.json"));
+        let stage = std::env::var_os("MW_G3C_TEST_DIR").map(std::path::PathBuf::from);
+        let dir = std::env::var("MW_FULL_PACK_DIR").expect("set the path to the named Track A pack");
+        let session = Session::open(&dir, &pins_from_json(pins).unwrap()).unwrap();
+        let mut records = LocalRecords::new();
+
+        let mut original = query("fto", "2026-11-27", "TH");
+        original["drugId"] = json!("U:U188XYD42P");
+        original["evidenceCutoff"] = json!("2026-11-29");
+        let view = g3::read_lane(&session, &original, pins, stage.as_deref(), &records).unwrap();
+        for id in ["fictional-feature-a", "fictional-feature-b"] {
+            let row = find(&view, id);
+            for name in ["verify", "lock"] {
+                let input = action(name, row, "Counsel");
+                let result = g3::run_local_action(&session, &original, &input, pins, stage.as_deref(), &mut records).unwrap();
+                assert_eq!(result["ok"], true);
+            }
+        }
+        original.as_object_mut().unwrap().remove("evidenceCutoff");
+        let current = g3::read_lane(&session, &original, pins, stage.as_deref(), &records).unwrap();
+        assert_eq!(find(&current, "fictional-feature-a")["reviewStatus"], "reopened");
+        assert_eq!(find(&current, "fictional-feature-b")["reviewStatus"], "locked");
+        let mut scientific = query("scientific", "2026-11-27", "TH");
+        scientific["drugId"] = json!("U:U188XYD42P");
+        let view = g3::read_lane(&session, &scientific, pins, stage.as_deref(), &records).unwrap();
+        assert_eq!(view["edition"]["id"], "mw-g3-c/3");
+        assert_eq!(list(&view, "rows").iter().filter(|row| row["kind"] == "assay"
+            && row["synthetic"] == false).count(), 190);
+        assert_eq!(list(&view, "rows").iter().filter(|row| row["scientificReference"] == true).count(), 2);
+    }
+
+}

@@ -36,7 +36,7 @@ def ref(name, edition, metadata):
     issuer, terms, license_name = TERMS[name]
     return {"sourceId": name, "edition": edition, "sha256": metadata["sha256"],
             "url": metadata["url"], "issuer": issuer, "license": license_name,
-            "termsUrl": terms, "capturedAt": metadata["capturedAt"]}
+            "termsUrl": terms, "capturedAt": metadata["capturedAt"], "coverageState": "CAPTURED-SCOPED"}
 
 
 def decimal(value):
@@ -139,7 +139,17 @@ def hsa():
         row = {key: presentation[key] for key in ("id", "country", "authority", "form", "route", "strength", "registrationDate")}
         row.update(status="registered", kind="registration", edition=source["edition"], registrationStatus="registered",
                    beWaiverStatus=None, nationalAdoptionStatus=None)
-        yield entry("regulatory", row, locator, drug=drug, available=available, source=source)
+        registration = entry("regulatory", row, locator, drug=drug, available=available, source=source)
+        # This reference describes the outstanding catalogue scope in the local coverage ledger.
+        ledger = HERE / "source-coverage.json"
+        coverage = load(ledger)
+        status = coverage["sources"][0]
+        registration["sources"].append({
+            "sourceId": status["sourceId"], "edition": coverage["edition"],
+            "sha256": digest(ledger), "locator": "/sources/0", "issuer": "Market Window",
+            "coverageState": status["coverageState"],
+        })
+        yield registration
 
 
 if __name__ == "__main__":

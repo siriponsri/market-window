@@ -67,3 +67,30 @@ Use [orange-book.json](../../data-pack/g3/b/orange-book.json), schema `mw-orange
 ## Next action
 
 Register the pinned lane B sidecar and resolve the cross-country and current-fixture query scope before running the production-route tests.
+
+## Round 2
+
+Implemented the B-UI reader contract against the offline snapshot. Verified from the working tree after planner commit `8972bd9` and the byte-exact checkout change `7243b24`. The lane edition is now `mw-g3-b/2`. Both runners use the original `mw-g3/1.0.0` shared interface.
+
+| UI field | Observed behavior |
+| --- | --- |
+| `view.counts` | Competitor returns `presentations`, `holder`, `manufacturer`, `sponsor`, `applicant` and `recorded-assignee`. The all-territory fixture returns 2, 1, 2, 1, 1 and 1 respectively. Counts use projected rows only and preserve country and role boundaries. Sponsor counts distinct leads with trial IDs. |
+| `sourceRefs[].coverageState` and `sources[].coverageState` | `CAPTURED-SCOPED` for observed responses, `PENDING-EVENING` for the local HSA catalogue coverage record, `NOT_RUN` for fixture-only evidence, and `SOURCE-UNAVAILABLE` for the simulated unavailability of the source. The coverage record has its own issuer and digest, with no publisher capture timestamp. |
+| `sourceRefs[].license`, `termsUrl`, `issuer`, `capturedAt` | Included when known on the source reference and preserved by the regulatory preview. |
+| Market `coverage: "source-unavailable"` | `fixture:cms:unavailable` has `value: null`, period 2026 Q2 and evidence date 2026-06-30. Both readers suppress it before that date. |
+
+Alias confirmation is deferred. The shared action handler must bind a confirmation to the active competitor query, including dossier, territory, effective cutoff and verified edition. The native read path must also receive stored lane B decisions before a confirmation can be projected consistently. B-UI can continue showing the reviewer task.
+
+Regenerated lane B members from frozen captures and fixtures. Live acquisition remains **PENDING-EVENING**. Pin the 1,165 B lane manifest at SHA-256 `420c7f8fc499295eb47937b5466946ff7df88724f3fba6d443a0b7690ab14df5`. All shipped members use LF. Member SHA-256 values are `4a2c4bbe415234e5483dfb6e4af130a238ee9be34a2d3d400eb163db844bf6b0` for `modules.json`, `ba7a61f2f342ee7e63fa96be4127d57064a8b973a197ae1fc695811ce38834d3` for `captured-observations.json`, and `865f5c85f9d6f433d2f8c9f410cf0c40259073341b07af88408a1a0b796433a2` for `orange-book.json`. The Orange Book LF file matches the committed payload. The exact CRLF input cited by C remains in ignored `local-data/g3b/orange-book-r1-crlf.json`. Removing carriage returns from those legacy line endings reproduces the LF bytes exactly. The pinned observations member includes the coverage provenance reference. The authoring record is `data-pack/g3/b/source-coverage.json`.
+
+| Verification | Result |
+| --- | --- |
+| `py -3.12 -B -m pytest -q -p no:cacheprovider data-pack/g3/b` | PASS, 14 tests, exit 0. |
+| `npm test -- tests/g3/b` | PASS, 5 tests, exit 0. |
+| `cargo test --locked -p mw-app-core --lib g3::b::tests` in the assigned scratch target | PASS, 4 tests, exit 0. |
+| `cargo build --locked -p mw-app-core --bin mw-app-json` in the assigned scratch target | PASS, exit 0. |
+| `node tests/g3/b/parity.mjs CORE_BINARY SCRATCH_DIR` | PASS, 6 complete fixture projections equal between the TypeScript reader and Rust CLI, exit 0. Uses scratch-only B registrar and pins. |
+| `npm run check` | PASS, zero errors and warnings, exit 0. |
+| `node scripts/stage-pack.mjs fixture web` and `npx --no-install playwright test --config e2e/g3/b/playwright.g3b.config.ts` in the scratch app snapshot with `MW_E2E_G3B=1` | PASS, 3 production-route tests in headless Chromium on port 5182, exit 0. Checked the Market unavailable-source row, Competitor counts, and Regulatory keyboard source drawer, Thai table, axe and 390 px overflow. The first staging attempt lacked the scratch copy of `public/_headers` and exited 1. The first test run passed two routes and exited 1 because the Regulatory test expected a dialog. The drawer opened as a complementary landmark and the corrected selector passed all three routes. |
+
+Integration next action for A-BE. Adopt the final B lane pin in the shared registrar. B-UI can localize `SOURCE-UNAVAILABLE` in the source drawer's coverage label map. No live acquisition or Tauri WebView launch was performed in Round 2.

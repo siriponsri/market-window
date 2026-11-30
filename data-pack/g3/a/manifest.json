@@ -1,0 +1,32 @@
+{
+  "version": "mw-g3/1.0.0",
+  "lane": "a",
+  "edition": "mw-g3-a-fixture/1",
+  "asOf": "2026-11-30",
+  "compatibleBaseDigests": [
+    "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
+    "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
+    "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7"
+  ],
+  "rights": {
+    "redistribution": true,
+    "commercialUse": true,
+    "license": "Apache-2.0",
+    "attribution": "Market Window Thai synthetic fixtures",
+    "synthetic": true
+  },
+  "members": {
+    "portfolio.json": {
+      "sha256": "d1ce0c98a45ded4e9e2b893079ba94ecf64eec97ec1931f7bb31ab694e84fa41",
+      "size_bytes": 6973
+    },
+    "scout.json": {
+      "sha256": "ce54915fb68f5f0029f9bbc182ae04e6f13ae31a6a69b13e3ad86865d68ca186",
+      "size_bytes": 1167
+    },
+    "studio.json": {
+      "sha256": "5df752b5d4a21f922975ee2f95e4a51be31aa1a8b80ee2bd9a5087225e242655",
+      "size_bytes": 1831
+    }
+  }
+}

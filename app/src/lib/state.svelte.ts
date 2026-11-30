@@ -55,15 +55,20 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
   return translate(ui.lang, key, vars);
 }
 
-// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/scout  #/fto ----
+// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/scout  #/fto  #/portfolio ----
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
   | { name: "place"; place: "scout" | "fto" }
+  | { name: "portfolio" }
   | { name: "replay" }
   | { name: "replayCase"; id: string };
 
 export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio"] as const;
+
+/** Frozen G3 module slugs. A view for a slug lives in components/g3/{a,b,c}/ in a file named after it. */
+export const G3_SLUGS = ["market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "portfolio"] as const;
+export type G3Slug = (typeof G3_SLUGS)[number];
 
 export function parseHash(hash: string): Route {
   const [path, query = ""] = hash.replace(/^#/, "").split("?");
@@ -88,6 +93,7 @@ export function parseHash(hash: string): Route {
     }
     return { name: "replayCase", id };
   }
+  if (parts[0] === "portfolio") return { name: "portfolio" };
   if (parts[0] === "scout" || parts[0] === "fto") return { name: "place", place: parts[0] };
   return { name: "start" };
 }
@@ -95,6 +101,10 @@ export function parseHash(hash: string): Route {
 export function drugHash(id: string, module = "overview", target = ""): string {
   const base = `#/drug/${encodeURIComponent(id)}${module === "overview" ? "" : `/${module}`}`;
   return target ? `${base}?target=${target}` : base;
+}
+
+export function portfolioHash(): string {
+  return "#/portfolio";
 }
 
 export function replayHash(id = ""): string {

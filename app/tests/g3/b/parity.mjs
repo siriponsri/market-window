@@ -1,0 +1,62 @@
+import { deepStrictEqual } from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { adapter } from "../../../src/lib/g3/b/index.ts";
+import { baseEdition, openSidecar } from "../../../src/lib/g3/a/registry.ts";
+import { openPack } from "../../../src/lib/packReader.ts";
+
+const [binaryPath, scratchPath] = process.argv.slice(2);
+if (!binaryPath || !scratchPath) throw new Error("Usage: node tests/g3/b/parity.mjs CORE_BINARY SCRATCH_DIR");
+
+const root = fileURLToPath(new URL("../../../../", import.meta.url));
+const packDir = join(root, "data-pack/fixtures/replay-v1/default");
+const laneDir = join(root, "data-pack/g3/b");
+const scratch = resolve(scratchPath);
+const g3Dir = join(scratch, "g3");
+const pinsPath = join(scratch, "pins.json");
+const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+const readAt = dir => async (name, max) => {
+  const input = readFileSync(join(dir, name));
+  if (input.length > max) throw new Error("Fixture exceeds its read allowance");
+  return input;
+};
+
+mkdirSync(join(g3Dir, "b"), { recursive: true });
+const descriptor = readFileSync(join(laneDir, "manifest.json"));
+for (const name of ["manifest.json", ...Object.keys(JSON.parse(descriptor).members)]) {
+  copyFileSync(join(laneDir, name), join(g3Dir, "b", name));
+}
+const rootManifest = JSON.stringify({
+  version: "mw-g3/1.0.0", lanes: { b: { sha256: digest(descriptor), size_bytes: descriptor.length } },
+});
+writeFileSync(join(g3Dir, "manifest.json"), rootManifest);
+const pins = JSON.parse(readFileSync(join(root, "app/pins.json"), "utf-8"));
+pins.g3 = digest(rootManifest);
+writeFileSync(pinsPath, JSON.stringify(pins));
+
+const pack = await openPack(readAt(packDir), Object.values(pins.packs));
+const installed = baseEdition(pack);
+const base = {
+  drugId: "FICTIONAL SAMPLE 1", territory: "ALL", release: pack.metadata.release_id,
+  cutoff: pack.metadata.cutoff, horizon: 24, evidenceCutoff: "2026-11-30",
+};
+for (const patch of [
+  { module: "market" },
+  { module: "market", evidenceCutoff: "2026-06-29" },
+  { module: "competitor" },
+  { module: "competitor", territory: "US" },
+  { module: "regulatory" },
+  { module: "regulatory", territory: "SG" },
+]) {
+  const query = { ...base, ...patch };
+  const context = await openSidecar(readAt(g3Dir), pins.g3, "b", installed, query.evidenceCutoff);
+  const web = await adapter.readModule({ ...query, cutoff: query.evidenceCutoff }, context);
+  const native = JSON.parse(execFileSync(resolve(binaryPath),
+    [packDir, pinsPath, "g3-read", JSON.stringify(query)],
+    { encoding: "utf-8", env: { ...process.env, MW_G3_DIR: g3Dir } }));
+  deepStrictEqual(web, native);
+  console.log(`PASS ${query.module} ${query.territory} ${query.evidenceCutoff}`);
+}

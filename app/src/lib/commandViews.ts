@@ -136,3 +136,5 @@ export function buildReplayReveal(pack: ReplayPack, reveal: ReplayReveal): Repla
     citations: reveal.sources.map(({ evidence, source, rights }, i) => replayCitation(i + 3, evidence, source, rights)),
   };
 }
+
+export { frozenBase as buildG3Base } from "./g3/a/registry.ts";

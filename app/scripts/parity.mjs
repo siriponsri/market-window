@@ -8,6 +8,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deepStrictEqual } from "node:assert";
 import { openPack, openReplayPack, revealReplay } from "../src/lib/packReader.ts";
+import { baseEdition, frozenBase, openSidecar } from "../src/lib/g3/a/registry.ts";
+import { calculateStudio, preference } from "../src/lib/g3/a/calculate.ts";
 import { summarize } from "../src/lib/view.ts";
 import { buildNamedDossier, buildReplayCase, buildReplayReveal, listReplayCases, searchNamedDrugs } from "../src/lib/commandViews.ts";
 
@@ -73,6 +75,34 @@ const cases = [
       buildReplayReveal(replay, await revealReplay(replay, readReveal, trusted.reveals[id], id, replay.metadata.horizons[0].months))]],
   ]),
 ];
+
+const g3Root = resolve(process.env.MW_G3_DIR ?? join(root, "../data-pack/g3"));
+const g3Query = { module: "scout", territory: "TH", release: pack.metadata.release_id, cutoff: pack.metadata.cutoff, horizon: 24 };
+for (const horizon of [12, 24]) {
+  const query = { ...g3Query, horizon };
+  cases.push(["G3 complete frozen roster " + horizon, () => [rust("g3-base", JSON.stringify(query)), frozenBase(pack, query)]]);
+}
+cases.push(["G3 verified lane A", async () => [
+  rust("g3-sidecar", JSON.stringify(g3Query)),
+  await openSidecar(readAt(g3Root), trusted.g3, "a", baseEdition(pack), g3Query.cutoff),
+]]);
+const studio = JSON.parse(readFileSync(join(g3Root, "a/studio.json"), "utf-8"));
+const [base] = studio.scenarios;
+for (const input of [...studio.scenarios,
+  { ...base, id: "missing-units", unitsPerMonth: null },
+  { ...base, id: "zero-investment", investment: "0" },
+  { ...base, id: "unreachable", unitPrice: "60" },
+  { ...base, id: "mixed-currency", currencies: { fixedCost: "USD" } },
+  { ...base, id: "dated-conversion", currencies: { fixedCost: "USD" },
+    conversion: { from: "USD", rate: "0.333333", date: "2027-01-01", appliesTo: ["fixedCost"] } },
+]) cases.push(["G3 Studio " + input.id, () => [rust("g3-calculate", "studio", JSON.stringify(input)), calculateStudio(input)]]);
+const scout = JSON.parse(readFileSync(join(g3Root, "a/scout.json"), "utf-8"));
+for (const row of [...scout.examples, { id: "singleton", W: null, T: 1, F: 0 }]) {
+  const input = { midrank: row.W === null ? null : { numerator: row.W * 10, denominator: 10 },
+    weights: scout.weights, T: row.T, F: row.F, rowId: row.id };
+  cases.push(["G3 Scout " + row.id, () => [rust("g3-calculate", "preference", JSON.stringify(input)),
+    preference(input.midrank, input.weights, input.T, input.F, input.rowId)]]);
+}
 
 let failed = 0;
 console.log(`Pack ${pack.metadata.release_id} ${pack.metadata.release_version}, manifest ${pack.manifestSha256}`);

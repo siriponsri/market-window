@@ -1,0 +1,13 @@
+{
+  "edition": "mw-g3-b-coverage/1",
+  "asOf": "2026-11-30",
+  "sources": [
+    {
+      "sourceId": "hsa-catalogue-coverage",
+      "publisher": "Singapore Health Sciences Authority",
+      "scope": "Full registered therapeutic products catalogue",
+      "coverageState": "PENDING-EVENING",
+      "reason": "The planner deferred full catalogue acquisition after the exact-ingredient sample."
+    }
+  ]
+}

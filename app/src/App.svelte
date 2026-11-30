@@ -10,7 +10,8 @@
   import Dossier from "./components/Dossier.svelte";
   import Replay from "./components/Replay.svelte";
   import ReplayCase from "./components/ReplayCase.svelte";
-  import NotBuilt from "./components/NotBuilt.svelte";
+  import ModuleHost from "./components/g3/a/ModuleHost.svelte";
+  import type { G3Slug } from "./lib/state.svelte.ts";
   import Drawer from "./components/Drawer.svelte";
 
   const backend: Backend = createBackend();
@@ -35,9 +36,6 @@
   });
 
   const inDossier = $derived(route.current.name === "drug");
-  const placeName = $derived(
-    route.current.name === "place" ? (route.current.place === "scout" ? tr("navScout") : tr("navFto")) : "",
-  );
 </script>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -73,16 +71,12 @@
       <Replay {backend} />
     {:else if route.current.name === "replayCase"}
       <ReplayCase {backend} id={route.current.id} />
+    {:else if route.current.name === "portfolio"}
+      <ModuleHost slug="portfolio" {backend} summary={pack.summary} />
     {:else if route.current.name === "place"}
-      <NotBuilt name={placeName} back="#/" backLabel={tr("backToSearch")} />
+      <ModuleHost slug={route.current.place} {backend} summary={pack.summary} />
     {:else if route.current.module !== "overview"}
-      <NotBuilt
-        name={tr(
-          ({ market: "modMarket", scout: "modScout", competitor: "modCompetitor", scientific: "modScientific", regulatory: "modRegulatory", patent: "modPatent", fto: "modFto", studio: "modStudio" } as const)[route.current.module as "market"],
-        )}
-        back={`#/drug/${encodeURIComponent(route.current.id)}${route.current.target ? `?target=${route.current.target}` : ""}`}
-        backLabel={tr("backToOverview")}
-      />
+      <ModuleHost slug={route.current.module as G3Slug} drugId={route.current.id} target={route.current.target} {backend} summary={pack.summary} />
     {:else}
       <Dossier {backend} id={route.current.id} target={route.current.target} />
     {/if}

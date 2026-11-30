@@ -1,0 +1,220 @@
+{
+  "synthetic": true,
+  "companies": [
+    {
+      "synthetic": true,
+      "id": "mw-demo-silaveyun",
+      "name_th": "ศิลาเวยุน เจเนอริกส์ (สมมติ)",
+      "name_en": "Silaveyun Generics (fictional)",
+      "province_th": "ปทุมธานี",
+      "province_en": "Pathum Thani",
+      "forms": [
+        "film-coated tablet"
+      ],
+      "gmp_status": "fictional_scope_current",
+      "gmp_framework": "Thai FDA GMP aligned with PIC/S",
+      "line_capacity_units_per_year": 9000000,
+      "capacity_unit": "tablet",
+      "channel": "public-hospital tender",
+      "gpo_context": "Independent bidder. GPO is an institutional supply context.",
+      "portfolio": [
+        "mw-demo-edoxaban",
+        "mw-demo-edoxaban-30"
+      ]
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-krailun",
+      "name_th": "ไกรลุน เวธารา ฟาร์มา (สมมติ)",
+      "name_en": "Krailun Vethara Pharma (fictional)",
+      "province_th": "สมุทรปราการ",
+      "province_en": "Samut Prakan",
+      "forms": [
+        "tablet",
+        "film-coated tablet"
+      ],
+      "gmp_status": "fictional_scope_current",
+      "gmp_framework": "Thai FDA GMP aligned with PIC/S",
+      "line_capacity_units_per_year": 18000000,
+      "capacity_unit": "tablet",
+      "channel": "hospital tenders and pharmacy wholesalers",
+      "gpo_context": "Independent maker with a hypothetical hospital-channel distribution agreement.",
+      "portfolio": [
+        "mw-demo-norfloxacin",
+        "mw-demo-alogliptin"
+      ]
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-noralak",
+      "name_th": "นอรลักษ์ พรูเมธ ฟาร์มา (สมมติ)",
+      "name_en": "Noralak Phrumet Pharma (fictional)",
+      "province_th": "พระนครศรีอยุธยา",
+      "province_en": "Phra Nakhon Si Ayutthaya",
+      "forms": [
+        "hard capsule"
+      ],
+      "gmp_status": "fictional_scope_extension_pending",
+      "gmp_framework": "Thai FDA GMP aligned with PIC/S",
+      "line_capacity_units_per_year": 480000,
+      "capacity_unit": "capsule",
+      "channel": "specialist hospital tender",
+      "gpo_context": "Potential future institutional buyer context, pending dossier review.",
+      "portfolio": [
+        "mw-demo-lenvatinib",
+        "mw-demo-lenvatinib-4"
+      ]
+    }
+  ],
+  "presentations": [
+    {
+      "synthetic": true,
+      "id": "mw-demo-edoxaban",
+      "company_id": "mw-demo-silaveyun",
+      "drug_id": "U:NDU3J18APO",
+      "ingredient": "Edoxaban",
+      "form": "film-coated tablet",
+      "route": "oral",
+      "strength_mg": 60,
+      "pack_units": 28,
+      "quantity_unit": "tablet",
+      "territory": "TH",
+      "currency": "THB",
+      "sales_period": "2025",
+      "local_units_sold": 168000,
+      "net_price_thb_per_unit": 64,
+      "variable_cost_thb_per_unit": 34,
+      "net_sales_thb": 10752000,
+      "maturity": "fictional_local_sales",
+      "calibration_id": "edoxaban-hospital"
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-edoxaban-30",
+      "company_id": "mw-demo-silaveyun",
+      "drug_id": "U:NDU3J18APO",
+      "ingredient": "Edoxaban",
+      "form": "film-coated tablet",
+      "route": "oral",
+      "strength_mg": 30,
+      "pack_units": 28,
+      "quantity_unit": "tablet",
+      "territory": "TH",
+      "currency": "THB",
+      "sales_period": "2025",
+      "local_units_sold": 84000,
+      "net_price_thb_per_unit": 44,
+      "variable_cost_thb_per_unit": 25,
+      "net_sales_thb": 3696000,
+      "maturity": "fictional_local_sales",
+      "calibration_id": "edoxaban-strength-extrapolation"
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-norfloxacin",
+      "company_id": "mw-demo-krailun",
+      "drug_id": "U:N0F8P22L1P",
+      "ingredient": "Norfloxacin",
+      "form": "tablet",
+      "route": "oral",
+      "strength_mg": 100,
+      "pack_units": 100,
+      "quantity_unit": "tablet",
+      "territory": "TH",
+      "currency": "THB",
+      "sales_period": "2025",
+      "local_units_sold": 2400000,
+      "net_price_thb_per_unit": 0.52,
+      "variable_cost_thb_per_unit": 0.31,
+      "net_sales_thb": 1248000,
+      "maturity": "fictional_local_sales",
+      "calibration_id": "norfloxacin-official-reference"
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-alogliptin",
+      "company_id": "mw-demo-krailun",
+      "drug_id": "U:JHC049LO86",
+      "ingredient": "Alogliptin",
+      "form": "film-coated tablet",
+      "route": "oral",
+      "strength_mg": 25,
+      "pack_units": 28,
+      "quantity_unit": "tablet",
+      "territory": "TH",
+      "currency": "THB",
+      "sales_period": "2025",
+      "local_units_sold": 0,
+      "net_price_thb_per_unit": 18,
+      "variable_cost_thb_per_unit": 11,
+      "net_sales_thb": 0,
+      "maturity": "fictional_development_candidate",
+      "calibration_id": "alogliptin-combo-comparator"
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-lenvatinib",
+      "company_id": "mw-demo-noralak",
+      "drug_id": "U:EE083865G2",
+      "ingredient": "Lenvatinib",
+      "form": "hard capsule",
+      "route": "oral",
+      "strength_mg": 10,
+      "pack_units": 60,
+      "quantity_unit": "capsule",
+      "territory": "TH",
+      "currency": "THB",
+      "sales_period": "2025",
+      "local_units_sold": 0,
+      "net_price_thb_per_unit": 920,
+      "variable_cost_thb_per_unit": 570,
+      "net_sales_thb": 0,
+      "maturity": "fictional_development_candidate",
+      "calibration_id": "lenvatinib-cgd"
+    },
+    {
+      "synthetic": true,
+      "id": "mw-demo-lenvatinib-4",
+      "company_id": "mw-demo-noralak",
+      "drug_id": "U:EE083865G2",
+      "ingredient": "Lenvatinib",
+      "form": "hard capsule",
+      "route": "oral",
+      "strength_mg": 4,
+      "pack_units": 60,
+      "quantity_unit": "capsule",
+      "territory": "TH",
+      "currency": "THB",
+      "sales_period": "2025",
+      "local_units_sold": 0,
+      "net_price_thb_per_unit": 480,
+      "variable_cost_thb_per_unit": 310,
+      "net_sales_thb": 0,
+      "maturity": "fictional_development_candidate",
+      "calibration_id": "lenvatinib-cgd"
+    }
+  ],
+  "brandAliases": [
+    {
+      "name": "MW-demo ambiguous brand KORAVYU",
+      "drugIds": [
+        "U:NDU3J18APO",
+        "U:JHC049LO86"
+      ]
+    }
+  ],
+  "example": {
+    "action": "import",
+    "module": "portfolio",
+    "payload": {
+      "id": "fictional-th-import",
+      "csv": "drug_id,ingredient,brand,form,route,strength,note\nU:NDU3J18APO,Edoxaban,,film-coated tablet,oral,60 mg,\"ตัวอย่าง, สมมติ\"\nU:NDU3J18APO,Edoxaban,,film-coated tablet,oral,60 mg,\"ตัวอย่าง, สมมติ\"\n,,MW-demo ambiguous brand KORAVYU,,,,\n,MW-demo unmatched active,,,,,\n"
+    }
+  },
+  "expected": [
+    "known",
+    "duplicate",
+    "ambiguous",
+    "unmatched"
+  ]
+}

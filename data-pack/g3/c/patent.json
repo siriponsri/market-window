@@ -1,0 +1,2424 @@
+{
+  "edition": "evp-dev-2026-11-28",
+  "availableFrom": "2026-11-28",
+  "coverage": "pinned-development-replay",
+  "inputs": [
+    {
+      "file": "U%3A82VFR53I78.json",
+      "bytes": 57161,
+      "sha256": "371b321c8e833cf288a7f601d8462ee9c10cf37173bb5cb99c8136a1b2df61a7"
+    },
+    {
+      "file": "U%3AA8910SQJ1U.json",
+      "bytes": 15734,
+      "sha256": "81d231177073ce3c46a031b56c42e20b37161ed2f481e9b1b4b71251f6c5a5e6"
+    },
+    {
+      "file": "U%3AAZV954TZ9N.json",
+      "bytes": 50984,
+      "sha256": "ad78d1d649d15ef01812c58145e2f3afe020ea56b582dd20e7951d84c0ea7ffb"
+    },
+    {
+      "file": "U%3AOCY3U280Y3.json",
+      "bytes": 27046,
+      "sha256": "be10c36f100b241a43712aab55742e4eeacb6330b6728bbffa3d8123376b8df2"
+    },
+    {
+      "file": "U%3AQXS94885MZ.json",
+      "bytes": 57685,
+      "sha256": "9852fa252b3d323e434d045e818bf23528dc05f13ba12a7ff4f99e271637a21d"
+    },
+    {
+      "file": "U%3AU188XYD42P.json",
+      "bytes": 36993,
+      "sha256": "6c99b821a9ae11cf3b4e7a65da932d82dee6ea171e14ba352086b020374c1456"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "82VFR53I78/family-5006528",
+      "edition": "2026-11-28",
+      "sha256": "2cceef7fe4f2d25f4af3e7d27ec7357fb4317b9b8c8d4917384f41e47e60df62",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US5006528A/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:06+00:00",
+      "publicDate": "1991-04-09",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "82VFR53I78/ob-5006528",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 4635, patent.txt data row 4636, patent.txt data row 4637, patent.txt data row 4638, patent.txt data row 4639, patent.txt data row 4640, patent.txt data row 5513, patent.txt data row 5530, patent.txt data row 5531, patent.txt data row 5532, patent.txt data row 5533, patent.txt data row 5924, patent.txt data row 7991, patent.txt data row 7997, patent.txt data row 10040, patent.txt data row 10041, patent.txt data row 10042, patent.txt data row 10043, patent.txt data row 10044, patent.txt data row 10045, patent.txt data row 10257, patent.txt data row 10259, patent.txt data row 10260, patent.txt data row 10261, patent.txt data row 10262, patent.txt data row 10316",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "82VFR53I78/family-6977257",
+      "edition": "2026-11-28",
+      "sha256": "cba109754561dfd5b5a93cb11c50ffa47290c04e5dc757a013d495624cc8170a",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US6977257B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:23+00:00",
+      "publicDate": "2005-12-20",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "82VFR53I78/ob-6977257",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 5514, patent.txt data row 10256",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "82VFR53I78/wipo-U-82VFR53I78",
+      "edition": "2026-11-28",
+      "sha256": "cff7e81d66ef58094b19f07cbc61789711114f9cb0c55c04b903d6738ed589dd",
+      "locator": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+      "url": "https://patentscope.wipo.int/search/en/search.jsf",
+      "issuer": "WIPO",
+      "retrievedAt": "2026-11-28T05:04:35+00:00",
+      "publicDate": null,
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "82VFR53I78/asean-U-82VFR53I78",
+      "edition": "2026-11-28",
+      "sha256": "371b321c8e833cf288a7f601d8462ee9c10cf37173bb5cb99c8136a1b2df61a7",
+      "locator": "Development fragment /sources/id=asean-U-82VFR53I78. blocked: HTTP 403 on robots.txt. Case search not submitted.",
+      "url": "https://ip-register.aseanip.org/",
+      "issuer": "ASEAN IP Register",
+      "retrievedAt": "2026-11-28T05:04:38+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "82VFR53I78/dip-U-82VFR53I78",
+      "edition": "2026-11-28",
+      "sha256": "371b321c8e833cf288a7f601d8462ee9c10cf37173bb5cb99c8136a1b2df61a7",
+      "locator": "Development fragment /sources/id=dip-U-82VFR53I78. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+      "url": "https://patentsearch.ipthailand.go.th/",
+      "issuer": "Thailand Department of Intellectual Property",
+      "retrievedAt": "2026-11-28T05:04:39+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "82VFR53I78/ndi-U-82VFR53I78",
+      "edition": "2026-11-28",
+      "sha256": "371b321c8e833cf288a7f601d8462ee9c10cf37173bb5cb99c8136a1b2df61a7",
+      "locator": "Development fragment /sources/id=ndi-U-82VFR53I78. blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+      "url": "https://ndi.fda.moph.go.th/drug_info",
+      "issuer": "Thai FDA NDI",
+      "retrievedAt": "2026-11-28T05:04:53+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "A8910SQJ1U/family-6017927",
+      "edition": "2026-11-28",
+      "sha256": "df5bba418d70d8b8d045a5dd2de987b770def9e044055c8f45519311b6db0fec",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US6017927A/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:15+00:00",
+      "publicDate": "2000-01-25",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "A8910SQJ1U/ob-6017927",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 4920, patent.txt data row 4921",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "A8910SQJ1U/wipo-U-A8910SQJ1U",
+      "edition": "2026-11-28",
+      "sha256": "cff7e81d66ef58094b19f07cbc61789711114f9cb0c55c04b903d6738ed589dd",
+      "locator": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+      "url": "https://patentscope.wipo.int/search/en/search.jsf",
+      "issuer": "WIPO",
+      "retrievedAt": "2026-11-28T05:04:35+00:00",
+      "publicDate": null,
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "A8910SQJ1U/asean-U-A8910SQJ1U",
+      "edition": "2026-11-28",
+      "sha256": "81d231177073ce3c46a031b56c42e20b37161ed2f481e9b1b4b71251f6c5a5e6",
+      "locator": "Development fragment /sources/id=asean-U-A8910SQJ1U. blocked: HTTP 403 on robots.txt. Case search not submitted.",
+      "url": "https://ip-register.aseanip.org/",
+      "issuer": "ASEAN IP Register",
+      "retrievedAt": "2026-11-28T05:04:38+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "A8910SQJ1U/dip-U-A8910SQJ1U",
+      "edition": "2026-11-28",
+      "sha256": "81d231177073ce3c46a031b56c42e20b37161ed2f481e9b1b4b71251f6c5a5e6",
+      "locator": "Development fragment /sources/id=dip-U-A8910SQJ1U. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+      "url": "https://patentsearch.ipthailand.go.th/",
+      "issuer": "Thailand Department of Intellectual Property",
+      "retrievedAt": "2026-11-28T05:04:39+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "A8910SQJ1U/ndi-U-A8910SQJ1U",
+      "edition": "2026-11-28",
+      "sha256": "81d231177073ce3c46a031b56c42e20b37161ed2f481e9b1b4b71251f6c5a5e6",
+      "locator": "Development fragment /sources/id=ndi-U-A8910SQJ1U. blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+      "url": "https://ndi.fda.moph.go.th/drug_info",
+      "issuer": "Thai FDA NDI",
+      "retrievedAt": "2026-11-28T05:04:53+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "AZV954TZ9N/family-7011815",
+      "edition": "2026-11-28",
+      "sha256": "8ac6ecdc981385e95485b1161d187368ef51b4027b74739357f97ee69ac33a41",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7011815B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:25+00:00",
+      "publicDate": "2006-03-14",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "AZV954TZ9N/ob-7011815",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 5497, patent.txt data row 5503",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "AZV954TZ9N/wipo-U-AZV954TZ9N",
+      "edition": "2026-11-28",
+      "sha256": "cff7e81d66ef58094b19f07cbc61789711114f9cb0c55c04b903d6738ed589dd",
+      "locator": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+      "url": "https://patentscope.wipo.int/search/en/search.jsf",
+      "issuer": "WIPO",
+      "retrievedAt": "2026-11-28T05:04:35+00:00",
+      "publicDate": null,
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "AZV954TZ9N/asean-U-AZV954TZ9N",
+      "edition": "2026-11-28",
+      "sha256": "ad78d1d649d15ef01812c58145e2f3afe020ea56b582dd20e7951d84c0ea7ffb",
+      "locator": "Development fragment /sources/id=asean-U-AZV954TZ9N. blocked: HTTP 403 on robots.txt. Case search not submitted.",
+      "url": "https://ip-register.aseanip.org/",
+      "issuer": "ASEAN IP Register",
+      "retrievedAt": "2026-11-28T05:04:38+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "AZV954TZ9N/dip-U-AZV954TZ9N",
+      "edition": "2026-11-28",
+      "sha256": "ad78d1d649d15ef01812c58145e2f3afe020ea56b582dd20e7951d84c0ea7ffb",
+      "locator": "Development fragment /sources/id=dip-U-AZV954TZ9N. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+      "url": "https://patentsearch.ipthailand.go.th/",
+      "issuer": "Thailand Department of Intellectual Property",
+      "retrievedAt": "2026-11-28T05:04:39+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "AZV954TZ9N/ndi-U-AZV954TZ9N",
+      "edition": "2026-11-28",
+      "sha256": "ad78d1d649d15ef01812c58145e2f3afe020ea56b582dd20e7951d84c0ea7ffb",
+      "locator": "Development fragment /sources/id=ndi-U-AZV954TZ9N. blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+      "url": "https://ndi.fda.moph.go.th/drug_info",
+      "issuer": "Thai FDA NDI",
+      "retrievedAt": "2026-11-28T05:04:53+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "OCY3U280Y3/family-5214052",
+      "edition": "2026-11-28",
+      "sha256": "551b13fa68b3fe21d06ddc72fb309eb0ea63cf9e6ad2e159b60c3cb71bf8acce",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US5214052A/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:08+00:00",
+      "publicDate": "1993-05-25",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "OCY3U280Y3/ob-5214052",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 1390",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "OCY3U280Y3/family-7589106",
+      "edition": "2026-11-28",
+      "sha256": "d8b5ea47bb0b8a2cc7e3336a9cb8b5c43c92dd3f25c02d2c64f6cf5148164901",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7589106B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:31+00:00",
+      "publicDate": "2009-09-15",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "OCY3U280Y3/ob-7589106",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 7062",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "OCY3U280Y3/family-7687516",
+      "edition": "2026-11-28",
+      "sha256": "af0899ed61dcf8bee763e9c9ba076e3f89a2ca821c947820d127324fb2ee6dda",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7687516B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:36+00:00",
+      "publicDate": "2010-03-30",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "OCY3U280Y3/ob-7687516",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 7063",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "OCY3U280Y3/wipo-U-OCY3U280Y3",
+      "edition": "2026-11-28",
+      "sha256": "cff7e81d66ef58094b19f07cbc61789711114f9cb0c55c04b903d6738ed589dd",
+      "locator": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+      "url": "https://patentscope.wipo.int/search/en/search.jsf",
+      "issuer": "WIPO",
+      "retrievedAt": "2026-11-28T05:04:35+00:00",
+      "publicDate": null,
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "OCY3U280Y3/asean-U-OCY3U280Y3",
+      "edition": "2026-11-28",
+      "sha256": "be10c36f100b241a43712aab55742e4eeacb6330b6728bbffa3d8123376b8df2",
+      "locator": "Development fragment /sources/id=asean-U-OCY3U280Y3. blocked: HTTP 403 on robots.txt. Case search not submitted.",
+      "url": "https://ip-register.aseanip.org/",
+      "issuer": "ASEAN IP Register",
+      "retrievedAt": "2026-11-28T05:04:38+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "OCY3U280Y3/dip-U-OCY3U280Y3",
+      "edition": "2026-11-28",
+      "sha256": "be10c36f100b241a43712aab55742e4eeacb6330b6728bbffa3d8123376b8df2",
+      "locator": "Development fragment /sources/id=dip-U-OCY3U280Y3. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+      "url": "https://patentsearch.ipthailand.go.th/",
+      "issuer": "Thailand Department of Intellectual Property",
+      "retrievedAt": "2026-11-28T05:04:39+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "OCY3U280Y3/ndi-U-OCY3U280Y3",
+      "edition": "2026-11-28",
+      "sha256": "be10c36f100b241a43712aab55742e4eeacb6330b6728bbffa3d8123376b8df2",
+      "locator": "Development fragment /sources/id=ndi-U-OCY3U280Y3. blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+      "url": "https://ndi.fda.moph.go.th/drug_info",
+      "issuer": "Thai FDA NDI",
+      "retrievedAt": "2026-11-28T05:04:53+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-5688819",
+      "edition": "2026-11-28",
+      "sha256": "46f4eb2589fc61956bfb016b724af92b9967afd50ebe1a31dd4e9db683cd6bd9",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US5688819A/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:12+00:00",
+      "publicDate": "1997-11-18",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-5688819",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 3909, patent.txt data row 6161",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-alt-6403649",
+      "edition": "2026-11-28",
+      "sha256": "cced36fec956cd3b4e8768199f47c9f705ff85879da64f79c534f7ee5e157c87",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US6403649B1/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:19+00:00",
+      "publicDate": "2002-06-11",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-6403649",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 3910, patent.txt data row 6162, patent.txt data row 6822",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-7351404",
+      "edition": "2026-11-28",
+      "sha256": "c4a5d7b79df5da075aab70fa16b7132929b1ac12dd2c790d1d2784445f28f76a",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7351404B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:27+00:00",
+      "publicDate": "2008-04-01",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-7351404",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 6816",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-7388029",
+      "edition": "2026-11-28",
+      "sha256": "ecd918367bc8347f54643841db80b118f1debbc6a2934d03da7cfdfaaacbe27e",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7388029B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:29+00:00",
+      "publicDate": "2008-06-17",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-7388029",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 6817",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-7851504",
+      "edition": "2026-11-28",
+      "sha256": "0e224a85619ed19186f5359dd6f857122d67af71f9670acb7490406884f67f5b",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7851504B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:38+00:00",
+      "publicDate": "2010-12-14",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-7851504",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 6168",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-8017655",
+      "edition": "2026-11-28",
+      "sha256": "c589a7a59e9d3520dff7c48c5beb5e7fa9f8736486c4bd1198bb44ed30517e45",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US8017655B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:40+00:00",
+      "publicDate": "2011-09-13",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-8017655",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 3911, patent.txt data row 6167, patent.txt data row 6823",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/family-8038988",
+      "edition": "2026-11-28",
+      "sha256": "7edf167c5989af8dc84226d2b3e95108c129d6827772b0ac1464a2e113909786",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US8038988B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:42+00:00",
+      "publicDate": "2011-10-18",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/ob-8038988",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 6818",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "QXS94885MZ/wipo-U-QXS94885MZ",
+      "edition": "2026-11-28",
+      "sha256": "cff7e81d66ef58094b19f07cbc61789711114f9cb0c55c04b903d6738ed589dd",
+      "locator": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+      "url": "https://patentscope.wipo.int/search/en/search.jsf",
+      "issuer": "WIPO",
+      "retrievedAt": "2026-11-28T05:04:35+00:00",
+      "publicDate": null,
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "QXS94885MZ/asean-U-QXS94885MZ",
+      "edition": "2026-11-28",
+      "sha256": "9852fa252b3d323e434d045e818bf23528dc05f13ba12a7ff4f99e271637a21d",
+      "locator": "Development fragment /sources/id=asean-U-QXS94885MZ. blocked: HTTP 403 on robots.txt. Case search not submitted.",
+      "url": "https://ip-register.aseanip.org/",
+      "issuer": "ASEAN IP Register",
+      "retrievedAt": "2026-11-28T05:04:38+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "QXS94885MZ/dip-U-QXS94885MZ",
+      "edition": "2026-11-28",
+      "sha256": "9852fa252b3d323e434d045e818bf23528dc05f13ba12a7ff4f99e271637a21d",
+      "locator": "Development fragment /sources/id=dip-U-QXS94885MZ. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+      "url": "https://patentsearch.ipthailand.go.th/",
+      "issuer": "Thailand Department of Intellectual Property",
+      "retrievedAt": "2026-11-28T05:04:39+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "QXS94885MZ/ndi-U-QXS94885MZ",
+      "edition": "2026-11-28",
+      "sha256": "9852fa252b3d323e434d045e818bf23528dc05f13ba12a7ff4f99e271637a21d",
+      "locator": "Development fragment /sources/id=ndi-U-QXS94885MZ. blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+      "url": "https://ndi.fda.moph.go.th/drug_info",
+      "issuer": "Thai FDA NDI",
+      "retrievedAt": "2026-11-28T05:04:53+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "U188XYD42P/family-5607942",
+      "edition": "2026-11-28",
+      "sha256": "e10267aa268ae237ff8889525aa46438c53b278ab1c3b2e5bca2e1f6c9f19692",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US5607942A/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:10+00:00",
+      "publicDate": "1997-03-04",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/ob-5607942",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 3203, patent.txt data row 3912, patent.txt data row 5173, patent.txt data row 7049, patent.txt data row 10211, patent.txt data row 10446",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/family-6716830",
+      "edition": "2026-11-28",
+      "sha256": "bde69e2751919d3b9502f93b3970e4bfa673735c014d30232d614944519a2715",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US6716830B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:21+00:00",
+      "publicDate": "2004-04-06",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/ob-6716830",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 5175, patent.txt data row 7051, patent.txt data row 10210, patent.txt data row 10445",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/family-7671070",
+      "edition": "2026-11-28",
+      "sha256": "1f72084fe0c2a321846aa1f285cd9d0bcdf65a531aaf1cfbcfbe0eb8febc9cbd",
+      "locator": "Applications Claiming Priority; Country Status (WO and ASEAN rows)",
+      "url": "https://patents.google.com/patent/US7671070B2/en",
+      "issuer": "Google Patents / US patent publication and family index",
+      "retrievedAt": "2026-11-28T05:11:34+00:00",
+      "publicDate": "2010-03-02",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/ob-7671070",
+      "edition": "2013-08-30",
+      "sha256": "ef3480d71564c919864dad734464306880b34355d09aa16675aaf86786f34c6e",
+      "locator": "patent.txt data row 5174, patent.txt data row 7050, patent.txt data row 10209, patent.txt data row 10444",
+      "url": "https://web.archive.org/web/20130906105914id_/http://www.fda.gov/downloads/Drugs/InformationOnDrugs/UCM163762.zip",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-27T10:56:19.032077+00:00",
+      "publicDate": "2013-09-06",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/wipo-U-U188XYD42P",
+      "edition": "2026-11-28",
+      "sha256": "cff7e81d66ef58094b19f07cbc61789711114f9cb0c55c04b903d6738ed589dd",
+      "locator": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+      "url": "https://patentscope.wipo.int/search/en/search.jsf",
+      "issuer": "WIPO",
+      "retrievedAt": "2026-11-28T05:04:35+00:00",
+      "publicDate": null,
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "U188XYD42P/asean-U-U188XYD42P",
+      "edition": "2026-11-28",
+      "sha256": "6c99b821a9ae11cf3b4e7a65da932d82dee6ea171e14ba352086b020374c1456",
+      "locator": "Development fragment /sources/id=asean-U-U188XYD42P. blocked: HTTP 403 on robots.txt. Case search not submitted.",
+      "url": "https://ip-register.aseanip.org/",
+      "issuer": "ASEAN IP Register",
+      "retrievedAt": "2026-11-28T05:04:38+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "U188XYD42P/dip-U-U188XYD42P",
+      "edition": "2026-11-28",
+      "sha256": "6c99b821a9ae11cf3b4e7a65da932d82dee6ea171e14ba352086b020374c1456",
+      "locator": "Development fragment /sources/id=dip-U-U188XYD42P. blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+      "url": "https://patentsearch.ipthailand.go.th/",
+      "issuer": "Thailand Department of Intellectual Property",
+      "retrievedAt": "2026-11-28T05:04:39+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "U188XYD42P/ndi-U-U188XYD42P",
+      "edition": "2026-11-28",
+      "sha256": "6c99b821a9ae11cf3b4e7a65da932d82dee6ea171e14ba352086b020374c1456",
+      "locator": "Development fragment /sources/id=ndi-U-U188XYD42P. blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+      "url": "https://ndi.fda.moph.go.th/drug_info",
+      "issuer": "Thai FDA NDI",
+      "retrievedAt": "2026-11-28T05:04:53+00:00",
+      "publicDate": null,
+      "digestScope": "fragment; upstream digest unavailable",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "SOURCE-UNAVAILABLE"
+    },
+    {
+      "sourceId": "U188XYD42P/moxi-vigamox-order",
+      "edition": "2026-11-28",
+      "sha256": "2d887c6dd8ad391b5ea157a925977fefb853ceb3ac2bd319073604084d3235f9",
+      "locator": "PDF pp. 1–3, Vigamox scope and effective approval order",
+      "url": "https://www.thefdalawblog.com/wp-content/uploads/archives/docs/vigamox---order-8-2010.pdf",
+      "issuer": "US District Court, District of Delaware (filed copy)",
+      "retrievedAt": "2026-11-28T05:18:15+00:00",
+      "publicDate": "2010-08-05",
+      "license": null,
+      "termsUrl": null,
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "U188XYD42P/moxi-letter",
+      "edition": "2026-11-28",
+      "sha256": "29d55b9f74ad75cd05048411a41a91d421c083b19fb073c530914353e227c44e",
+      "locator": "PDF p. 1, ANDA 077437 and Avelox tablet reference product",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/077437Orig1s000ltr.pdf",
+      "issuer": "US FDA",
+      "retrievedAt": "2026-11-28T05:12:44+00:00",
+      "publicDate": "2014-02-18",
+      "license": "FDA structured facts",
+      "termsUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "coverageState": "CAPTURED-SCOPED"
+    }
+  ],
+  "rows": [
+    {
+      "id": "grant-US5006528A",
+      "kind": "usGrant",
+      "drugId": "U:82VFR53I78",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US5006528A",
+      "kindCode": "A",
+      "grantDate": "1991-04-09",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "82VFR53I78/family-5006528",
+        "familyId": null,
+        "priorityLinks": [
+          "JP63-276953",
+          "JP27695388"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-82VFR53I78"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "006",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "005",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "004",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "003",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "002",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021713",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "005",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "004",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "003",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "002",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-761",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021866",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2014-10-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-763",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "202971",
+          "productNumber": "002",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-543",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "202971",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-543",
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "006",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "005",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "004",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "003",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "002",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021436",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021713",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "005",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "004",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "003",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021729",
+          "productNumber": "002",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021866",
+          "productNumber": "001",
+          "listedPatentNumber": "5006528*PED",
+          "listedDate": "2015-04-20",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-5006528"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "82VFR53I78/family-5006528",
+        "82VFR53I78/ob-5006528"
+      ]
+    },
+    {
+      "id": "grant-US6977257B2",
+      "kind": "usGrant",
+      "drugId": "U:82VFR53I78",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US6977257B2",
+      "kindCode": "B2",
+      "grantDate": "2005-12-20",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "82VFR53I78/family-6977257",
+        "familyId": null,
+        "priorityLinks": [
+          "US28671801P",
+          "US10/131,304 US6977257B2"
+        ],
+        "woPublications": [
+          "WO2002085366A1"
+        ],
+        "otherIndexedMembers": [
+          "MY129350A"
+        ],
+        "thaiLookupId": "thai-82VFR53I78"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021713",
+          "productNumber": "001",
+          "listedPatentNumber": "6977257",
+          "listedDate": "2022-04-24",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-6977257"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021713",
+          "productNumber": "001",
+          "listedPatentNumber": "6977257*PED",
+          "listedDate": "2022-10-24",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "82VFR53I78/ob-6977257"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "82VFR53I78/family-6977257",
+        "82VFR53I78/ob-6977257"
+      ]
+    },
+    {
+      "id": "thai-82VFR53I78",
+      "kind": "thaiLookup",
+      "drugId": "U:82VFR53I78",
+      "territory": "TH",
+      "availableFrom": "2026-11-28",
+      "publicationNumber": null,
+      "patentStatus": "unresolved",
+      "registrationStatus": "unresolved",
+      "coverage": "pinned-development-index-and-blocked-registry-probes",
+      "searchScope": {
+        "wipo": {
+          "issuer": "WIPO",
+          "query": "JP27695388, JP63-276953, US10/131,304 US6977257B2 ( en ), US28671801P, WO2002085366A1",
+          "disposition": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+          "sourceId": "82VFR53I78/wipo-U-82VFR53I78"
+        },
+        "asean": {
+          "issuer": "ASEAN IP Register",
+          "query": "JP27695388, JP63-276953, US10/131,304 US6977257B2 ( en ), US28671801P, WO2002085366A1",
+          "disposition": "blocked: HTTP 403 on robots.txt. Case search not submitted.",
+          "sourceId": "82VFR53I78/asean-U-82VFR53I78"
+        },
+        "dip": {
+          "issuer": "Thailand Department of Intellectual Property",
+          "query": "JP27695388, JP63-276953, US10/131,304 US6977257B2 ( en ), US28671801P, WO2002085366A1",
+          "disposition": "blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "sourceId": "82VFR53I78/dip-U-82VFR53I78"
+        },
+        "ndi": {
+          "issuer": "Thai FDA NDI",
+          "query": "ARIPIPRAZOLE",
+          "disposition": "blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+          "sourceId": "82VFR53I78/ndi-U-82VFR53I78"
+        }
+      },
+      "sourceIds": [
+        "82VFR53I78/wipo-U-82VFR53I78",
+        "82VFR53I78/asean-U-82VFR53I78",
+        "82VFR53I78/dip-U-82VFR53I78",
+        "82VFR53I78/ndi-U-82VFR53I78"
+      ]
+    },
+    {
+      "id": "grant-US6017927A",
+      "kind": "usGrant",
+      "drugId": "U:A8910SQJ1U",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US6017927A",
+      "kindCode": "A",
+      "grantDate": "2000-01-25",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "A8910SQJ1U/family-6017927",
+        "familyId": null,
+        "priorityLinks": [
+          "JP6-327045",
+          "JP32704594",
+          "PCT/JP1995/002713 WO1996020194A1"
+        ],
+        "woPublications": [
+          "WO1996020194A1"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-A8910SQJ1U"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021518",
+          "productNumber": "002",
+          "listedPatentNumber": "6017927",
+          "listedDate": "2018-11-19",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "A8910SQJ1U/ob-6017927"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021518",
+          "productNumber": "001",
+          "listedPatentNumber": "6017927",
+          "listedDate": "2018-11-19",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "A8910SQJ1U/ob-6017927"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "A8910SQJ1U/family-6017927",
+        "A8910SQJ1U/ob-6017927"
+      ]
+    },
+    {
+      "id": "thai-A8910SQJ1U",
+      "kind": "thaiLookup",
+      "drugId": "U:A8910SQJ1U",
+      "territory": "TH",
+      "availableFrom": "2026-11-28",
+      "publicationNumber": null,
+      "patentStatus": "unresolved",
+      "registrationStatus": "unresolved",
+      "coverage": "pinned-development-index-and-blocked-registry-probes",
+      "searchScope": {
+        "wipo": {
+          "issuer": "WIPO",
+          "query": "JP32704594, JP6-327045, PCT/JP1995/002713 WO1996020194A1 ( en ), WO1996020194A1",
+          "disposition": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+          "sourceId": "A8910SQJ1U/wipo-U-A8910SQJ1U"
+        },
+        "asean": {
+          "issuer": "ASEAN IP Register",
+          "query": "JP32704594, JP6-327045, PCT/JP1995/002713 WO1996020194A1 ( en ), WO1996020194A1",
+          "disposition": "blocked: HTTP 403 on robots.txt. Case search not submitted.",
+          "sourceId": "A8910SQJ1U/asean-U-A8910SQJ1U"
+        },
+        "dip": {
+          "issuer": "Thailand Department of Intellectual Property",
+          "query": "JP32704594, JP6-327045, PCT/JP1995/002713 WO1996020194A1 ( en ), WO1996020194A1",
+          "disposition": "blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "sourceId": "A8910SQJ1U/dip-U-A8910SQJ1U"
+        },
+        "ndi": {
+          "issuer": "Thai FDA NDI",
+          "query": "SOLIFENACIN SUCCINATE",
+          "disposition": "blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+          "sourceId": "A8910SQJ1U/ndi-U-A8910SQJ1U"
+        }
+      },
+      "sourceIds": [
+        "A8910SQJ1U/wipo-U-A8910SQJ1U",
+        "A8910SQJ1U/asean-U-A8910SQJ1U",
+        "A8910SQJ1U/dip-U-A8910SQJ1U",
+        "A8910SQJ1U/ndi-U-A8910SQJ1U"
+      ]
+    },
+    {
+      "id": "grant-US7011815B2",
+      "kind": "usGrant",
+      "drugId": "U:AZV954TZ9N",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7011815B2",
+      "kindCode": "B2",
+      "grantDate": "2006-03-14",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "AZV954TZ9N/family-7011815",
+        "familyId": null,
+        "priorityLinks": [
+          "US38231795A",
+          "PCT/US1996/000164 WO1996023526A2",
+          "US87536597A",
+          "US10/034,522 US6676929B2",
+          "US10/354,723 US7011815B2"
+        ],
+        "woPublications": [
+          "WO1996023526A2"
+        ],
+        "otherIndexedMembers": [
+          "MY128089A"
+        ],
+        "thaiLookupId": "thai-AZV954TZ9N"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021711",
+          "productNumber": "002",
+          "listedPatentNumber": "7011815",
+          "listedDate": "2015-02-01",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1112",
+          "sourceIds": [
+            "AZV954TZ9N/ob-7011815"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021711",
+          "productNumber": "001",
+          "listedPatentNumber": "7011815",
+          "listedDate": "2015-02-01",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1112",
+          "sourceIds": [
+            "AZV954TZ9N/ob-7011815"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "AZV954TZ9N/family-7011815",
+        "AZV954TZ9N/ob-7011815"
+      ]
+    },
+    {
+      "id": "thai-AZV954TZ9N",
+      "kind": "thaiLookup",
+      "drugId": "U:AZV954TZ9N",
+      "territory": "TH",
+      "availableFrom": "2026-11-28",
+      "publicationNumber": null,
+      "patentStatus": "unresolved",
+      "registrationStatus": "unresolved",
+      "coverage": "pinned-development-index-and-blocked-registry-probes",
+      "searchScope": {
+        "wipo": {
+          "issuer": "WIPO",
+          "query": "PCT/US1996/000164 WO1996023526A2 ( en ), US10/034,522 US6676929B2 ( en ), US10/354,723 US7011815B2 ( en ), US38231795A, US87536597A, WO1996023526A2",
+          "disposition": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+          "sourceId": "AZV954TZ9N/wipo-U-AZV954TZ9N"
+        },
+        "asean": {
+          "issuer": "ASEAN IP Register",
+          "query": "PCT/US1996/000164 WO1996023526A2 ( en ), US10/034,522 US6676929B2 ( en ), US10/354,723 US7011815B2 ( en ), US38231795A, US87536597A, WO1996023526A2",
+          "disposition": "blocked: HTTP 403 on robots.txt. Case search not submitted.",
+          "sourceId": "AZV954TZ9N/asean-U-AZV954TZ9N"
+        },
+        "dip": {
+          "issuer": "Thailand Department of Intellectual Property",
+          "query": "PCT/US1996/000164 WO1996023526A2 ( en ), US10/034,522 US6676929B2 ( en ), US10/354,723 US7011815B2 ( en ), US38231795A, US87536597A, WO1996023526A2",
+          "disposition": "blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "sourceId": "AZV954TZ9N/dip-U-AZV954TZ9N"
+        },
+        "ndi": {
+          "issuer": "Thai FDA NDI",
+          "query": "GADOBENATE DIMEGLUMINE, GADOBUTROL, GADOFOSVESET TRISODIUM, GADOTERATE MEGLUMINE, GADOVERSETAMIDE, GADOXETATE DISODIUM",
+          "disposition": "blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+          "sourceId": "AZV954TZ9N/ndi-U-AZV954TZ9N"
+        }
+      },
+      "sourceIds": [
+        "AZV954TZ9N/wipo-U-AZV954TZ9N",
+        "AZV954TZ9N/asean-U-AZV954TZ9N",
+        "AZV954TZ9N/dip-U-AZV954TZ9N",
+        "AZV954TZ9N/ndi-U-AZV954TZ9N"
+      ]
+    },
+    {
+      "id": "grant-US5214052A",
+      "kind": "usGrant",
+      "drugId": "U:OCY3U280Y3",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US5214052A",
+      "kindCode": "A",
+      "grantDate": "1993-05-25",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "OCY3U280Y3/family-5214052",
+        "familyId": null,
+        "priorityLinks": [
+          "JP62-188484",
+          "JP62188484A JPS6431727A",
+          "US22315288A",
+          "US57704290A",
+          "US07/851,248 US5214052A"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-OCY3U280Y3"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "020883",
+          "productNumber": "001",
+          "listedPatentNumber": "5214052",
+          "listedDate": "2014-06-30",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "OCY3U280Y3/ob-5214052"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "OCY3U280Y3/family-5214052",
+        "OCY3U280Y3/ob-5214052"
+      ]
+    },
+    {
+      "id": "grant-US7589106B2",
+      "kind": "usGrant",
+      "drugId": "U:OCY3U280Y3",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7589106B2",
+      "kindCode": "B2",
+      "grantDate": "2009-09-15",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "OCY3U280Y3/family-7589106",
+        "familyId": null,
+        "priorityLinks": [
+          "US84755606P",
+          "US85072506P",
+          "US11/904,067 US7589106B2"
+        ],
+        "woPublications": [
+          "WO2008039473A2"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-OCY3U280Y3"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022434",
+          "productNumber": "001",
+          "listedPatentNumber": "7589106",
+          "listedDate": "2027-09-26",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1163",
+          "sourceIds": [
+            "OCY3U280Y3/ob-7589106"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "OCY3U280Y3/family-7589106",
+        "OCY3U280Y3/ob-7589106"
+      ]
+    },
+    {
+      "id": "grant-US7687516B2",
+      "kind": "usGrant",
+      "drugId": "U:OCY3U280Y3",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7687516B2",
+      "kindCode": "B2",
+      "grantDate": "2010-03-30",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "OCY3U280Y3/family-7687516",
+        "familyId": null,
+        "priorityLinks": [
+          "US84755606P",
+          "US85072506P",
+          "US11/904,067 US7589106B2",
+          "PCT/US2007/020725 WO2008039473A2",
+          "US11/973,485 US7687516B2"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-OCY3U280Y3"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022434",
+          "productNumber": "001",
+          "listedPatentNumber": "7687516",
+          "listedDate": "2027-09-26",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1164",
+          "sourceIds": [
+            "OCY3U280Y3/ob-7687516"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "OCY3U280Y3/family-7687516",
+        "OCY3U280Y3/ob-7687516"
+      ]
+    },
+    {
+      "id": "thai-OCY3U280Y3",
+      "kind": "thaiLookup",
+      "drugId": "U:OCY3U280Y3",
+      "territory": "TH",
+      "availableFrom": "2026-11-28",
+      "publicationNumber": null,
+      "patentStatus": "unresolved",
+      "registrationStatus": "unresolved",
+      "coverage": "pinned-development-index-and-blocked-registry-probes",
+      "searchScope": {
+        "wipo": {
+          "issuer": "WIPO",
+          "query": "JP62-188484, JP62188484A JPS6431727A ( en ), PCT/US2007/020725 WO2008039473A2 ( en ), US07/851,248 US5214052A ( en ), US11/904,067 US7589106B2 ( en ), US11/973,485 US7687516B2 ( en ), US22315288A, US57704290A, US84755606P, US85072506P, WO2008039473A2",
+          "disposition": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+          "sourceId": "OCY3U280Y3/wipo-U-OCY3U280Y3"
+        },
+        "asean": {
+          "issuer": "ASEAN IP Register",
+          "query": "JP62-188484, JP62188484A JPS6431727A ( en ), PCT/US2007/020725 WO2008039473A2 ( en ), US07/851,248 US5214052A ( en ), US11/904,067 US7589106B2 ( en ), US11/973,485 US7687516B2 ( en ), US22315288A, US57704290A, US84755606P, US85072506P, WO2008039473A2",
+          "disposition": "blocked: HTTP 403 on robots.txt. Case search not submitted.",
+          "sourceId": "OCY3U280Y3/asean-U-OCY3U280Y3"
+        },
+        "dip": {
+          "issuer": "Thailand Department of Intellectual Property",
+          "query": "JP62-188484, JP62188484A JPS6431727A ( en ), PCT/US2007/020725 WO2008039473A2 ( en ), US07/851,248 US5214052A ( en ), US11/904,067 US7589106B2 ( en ), US11/973,485 US7687516B2 ( en ), US22315288A, US57704290A, US84755606P, US85072506P, WO2008039473A2",
+          "disposition": "blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "sourceId": "OCY3U280Y3/dip-U-OCY3U280Y3"
+        },
+        "ndi": {
+          "issuer": "Thai FDA NDI",
+          "query": "ARGATROBAN",
+          "disposition": "blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+          "sourceId": "OCY3U280Y3/ndi-U-OCY3U280Y3"
+        }
+      },
+      "sourceIds": [
+        "OCY3U280Y3/wipo-U-OCY3U280Y3",
+        "OCY3U280Y3/asean-U-OCY3U280Y3",
+        "OCY3U280Y3/dip-U-OCY3U280Y3",
+        "OCY3U280Y3/ndi-U-OCY3U280Y3"
+      ]
+    },
+    {
+      "id": "grant-US5688819A",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US5688819A",
+      "kindCode": "A",
+      "grantDate": "1997-11-18",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-5688819",
+        "familyId": null,
+        "priorityLinks": [
+          "US07/948,056 US5352708A",
+          "US15424493A",
+          "US08/371,339 US5607978A",
+          "US08/605,567 US5688819A"
+        ],
+        "woPublications": [
+          "WO1997030710A1"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021275",
+          "productNumber": "001",
+          "listedPatentNumber": "5688819",
+          "listedDate": "2014-08-19",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-446",
+          "sourceIds": [
+            "QXS94885MZ/ob-5688819"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022184",
+          "productNumber": "001",
+          "listedPatentNumber": "5688819",
+          "listedDate": "2014-08-19",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1081",
+          "sourceIds": [
+            "QXS94885MZ/ob-5688819"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-5688819",
+        "QXS94885MZ/ob-5688819"
+      ]
+    },
+    {
+      "id": "grant-US6403649B1",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US6403649B1",
+      "kindCode": "B1",
+      "grantDate": "2002-06-11",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-alt-6403649",
+        "familyId": null,
+        "priorityLinks": [
+          "US07/948,056 US5352708A",
+          "US15424493A",
+          "US08/371,339 US5607978A",
+          "US08/605,567 US5688819A",
+          "US87693797A",
+          "US09/519,834 US6403649B1"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021275",
+          "productNumber": "001",
+          "listedPatentNumber": "6403649",
+          "listedDate": "2012-09-21",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-446",
+          "sourceIds": [
+            "QXS94885MZ/ob-6403649"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022184",
+          "productNumber": "001",
+          "listedPatentNumber": "6403649",
+          "listedDate": "2012-09-21",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1081",
+          "sourceIds": [
+            "QXS94885MZ/ob-6403649"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022369",
+          "productNumber": "001",
+          "listedPatentNumber": "6403649",
+          "listedDate": "2012-09-21",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "QXS94885MZ/ob-6403649"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-alt-6403649",
+        "QXS94885MZ/ob-6403649"
+      ]
+    },
+    {
+      "id": "grant-US7351404B2",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7351404B2",
+      "kindCode": "B2",
+      "grantDate": "2008-04-01",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-7351404",
+        "familyId": null,
+        "priorityLinks": [
+          "US35442502P",
+          "US10/345,788 US7351404B2"
+        ],
+        "woPublications": [
+          "WO2003066008A1"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022369",
+          "productNumber": "001",
+          "listedPatentNumber": "7351404",
+          "listedDate": "2024-05-25",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-939",
+          "sourceIds": [
+            "QXS94885MZ/ob-7351404"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-7351404",
+        "QXS94885MZ/ob-7351404"
+      ]
+    },
+    {
+      "id": "grant-US7388029B2",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7388029B2",
+      "kindCode": "B2",
+      "grantDate": "2008-06-17",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-7388029",
+        "familyId": null,
+        "priorityLinks": [
+          "US19364500P",
+          "US09/774,557 US20020172693A1",
+          "US11/138,097 US7388029B2"
+        ],
+        "woPublications": [
+          "WO2001074315A2"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022369",
+          "productNumber": "001",
+          "listedPatentNumber": "7388029",
+          "listedDate": "2022-01-21",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-938",
+          "sourceIds": [
+            "QXS94885MZ/ob-7388029"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-7388029",
+        "QXS94885MZ/ob-7388029"
+      ]
+    },
+    {
+      "id": "grant-US7851504B2",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7851504B2",
+      "kindCode": "B2",
+      "grantDate": "2010-12-14",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-7851504",
+        "familyId": null,
+        "priorityLinks": [
+          "US11/083,261 US7851504B2"
+        ],
+        "woPublications": [
+          "WO2006101839A2"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022184",
+          "productNumber": "001",
+          "listedPatentNumber": "7851504",
+          "listedDate": "2027-06-13",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "QXS94885MZ/ob-7851504"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-7851504",
+        "QXS94885MZ/ob-7851504"
+      ]
+    },
+    {
+      "id": "grant-US8017655B2",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US8017655B2",
+      "kindCode": "B2",
+      "grantDate": "2011-09-13",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-8017655",
+        "familyId": null,
+        "priorityLinks": [
+          "US07/948,056 US5352708A",
+          "US15424493A",
+          "US08/371,339 US5607978A",
+          "US08/605,567 US5688819A",
+          "US87693797A",
+          "US10/282,726 US20030114528A1",
+          "US12/339,494 US8017655B2"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021275",
+          "productNumber": "001",
+          "listedPatentNumber": "8017655",
+          "listedDate": "2012-11-27",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "QXS94885MZ/ob-8017655"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022184",
+          "productNumber": "001",
+          "listedPatentNumber": "8017655",
+          "listedDate": "2012-11-27",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "QXS94885MZ/ob-8017655"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022369",
+          "productNumber": "001",
+          "listedPatentNumber": "8017655",
+          "listedDate": "2012-11-27",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "QXS94885MZ/ob-8017655"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-8017655",
+        "QXS94885MZ/ob-8017655"
+      ]
+    },
+    {
+      "id": "grant-US8038988B2",
+      "kind": "usGrant",
+      "drugId": "U:QXS94885MZ",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US8038988B2",
+      "kindCode": "B2",
+      "grantDate": "2011-10-18",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "QXS94885MZ/family-8038988",
+        "familyId": null,
+        "priorityLinks": [
+          "US35442502P",
+          "US10/345,788 US7351404B2",
+          "US11/805,122 US8101161B2",
+          "US11/943,714 US8038988B2"
+        ],
+        "woPublications": [
+          "WO2003066008A1"
+        ],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-QXS94885MZ"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022369",
+          "productNumber": "001",
+          "listedPatentNumber": "8038988",
+          "listedDate": "2023-08-25",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-1208",
+          "sourceIds": [
+            "QXS94885MZ/ob-8038988"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "QXS94885MZ/family-8038988",
+        "QXS94885MZ/ob-8038988"
+      ]
+    },
+    {
+      "id": "thai-QXS94885MZ",
+      "kind": "thaiLookup",
+      "drugId": "U:QXS94885MZ",
+      "territory": "TH",
+      "availableFrom": "2026-11-28",
+      "publicationNumber": null,
+      "patentStatus": "unresolved",
+      "registrationStatus": "unresolved",
+      "coverage": "pinned-development-index-and-blocked-registry-probes",
+      "searchScope": {
+        "wipo": {
+          "issuer": "WIPO",
+          "query": "US07/948,056 US5352708A ( en ), US08/371,339 US5607978A ( en ), US08/605,567 US5688819A ( en ), US09/519,834 US6403649B1 ( en ), US09/774,557 US20020172693A1 ( en ), US10/282,726 US20030114528A1 ( en ), US10/345,788 US7351404B2 ( en ), US11/083,261 US7851504B2 ( en ), US11/138,097 US7388029B2 ( en ), US11/805,122 US8101161B2 ( en ), US11/943,714 US8038988B2 ( en ), US12/339,494 US8017655B2 ( en ), US15424493A, US19364500P, US35442502P, US87693797A, WO1997030710A1, WO2001074315A2, WO2003066008A1, WO2006101839A2",
+          "disposition": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+          "sourceId": "QXS94885MZ/wipo-U-QXS94885MZ"
+        },
+        "asean": {
+          "issuer": "ASEAN IP Register",
+          "query": "US07/948,056 US5352708A ( en ), US08/371,339 US5607978A ( en ), US08/605,567 US5688819A ( en ), US09/519,834 US6403649B1 ( en ), US09/774,557 US20020172693A1 ( en ), US10/282,726 US20030114528A1 ( en ), US10/345,788 US7351404B2 ( en ), US11/083,261 US7851504B2 ( en ), US11/138,097 US7388029B2 ( en ), US11/805,122 US8101161B2 ( en ), US11/943,714 US8038988B2 ( en ), US12/339,494 US8017655B2 ( en ), US15424493A, US19364500P, US35442502P, US87693797A, WO1997030710A1, WO2001074315A2, WO2003066008A1, WO2006101839A2",
+          "disposition": "blocked: HTTP 403 on robots.txt. Case search not submitted.",
+          "sourceId": "QXS94885MZ/asean-U-QXS94885MZ"
+        },
+        "dip": {
+          "issuer": "Thailand Department of Intellectual Property",
+          "query": "US07/948,056 US5352708A ( en ), US08/371,339 US5607978A ( en ), US08/605,567 US5688819A ( en ), US09/519,834 US6403649B1 ( en ), US09/774,557 US20020172693A1 ( en ), US10/282,726 US20030114528A1 ( en ), US10/345,788 US7351404B2 ( en ), US11/083,261 US7851504B2 ( en ), US11/138,097 US7388029B2 ( en ), US11/805,122 US8101161B2 ( en ), US11/943,714 US8038988B2 ( en ), US12/339,494 US8017655B2 ( en ), US15424493A, US19364500P, US35442502P, US87693797A, WO1997030710A1, WO2001074315A2, WO2003066008A1, WO2006101839A2",
+          "disposition": "blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "sourceId": "QXS94885MZ/dip-U-QXS94885MZ"
+        },
+        "ndi": {
+          "issuer": "Thai FDA NDI",
+          "query": "BIMATOPROST",
+          "disposition": "blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+          "sourceId": "QXS94885MZ/ndi-U-QXS94885MZ"
+        }
+      },
+      "sourceIds": [
+        "QXS94885MZ/wipo-U-QXS94885MZ",
+        "QXS94885MZ/asean-U-QXS94885MZ",
+        "QXS94885MZ/dip-U-QXS94885MZ",
+        "QXS94885MZ/ndi-U-QXS94885MZ"
+      ]
+    },
+    {
+      "id": "grant-US5607942A",
+      "kind": "usGrant",
+      "drugId": "U:U188XYD42P",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US5607942A",
+      "kindCode": "A",
+      "grantDate": "1997-03-04",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "U188XYD42P/family-5607942",
+        "familyId": null,
+        "priorityLinks": [
+          "DE3824072",
+          "DE3824072.6",
+          "DE3906365A DE3906365A1",
+          "DE3906365.8",
+          "US07/375,434 US4990517A",
+          "US07/580,906 US5059597A",
+          "US07/737,631 US5416096A",
+          "US08/406,448 US5607942A"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-U188XYD42P"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021085",
+          "productNumber": "001",
+          "listedPatentNumber": "5607942",
+          "listedDate": "2014-03-04",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-298",
+          "sourceIds": [
+            "U188XYD42P/ob-5607942"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021277",
+          "productNumber": "001",
+          "listedPatentNumber": "5607942",
+          "listedDate": "2014-03-04",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-298",
+          "sourceIds": [
+            "U188XYD42P/ob-5607942"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021598",
+          "productNumber": "001",
+          "listedPatentNumber": "5607942",
+          "listedDate": "2014-03-04",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-709",
+          "sourceIds": [
+            "U188XYD42P/ob-5607942"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022428",
+          "productNumber": "001",
+          "listedPatentNumber": "5607942",
+          "listedDate": "2014-03-04",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-709",
+          "sourceIds": [
+            "U188XYD42P/ob-5607942"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021598",
+          "productNumber": "001",
+          "listedPatentNumber": "5607942*PED",
+          "listedDate": "2014-09-04",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-5607942"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022428",
+          "productNumber": "001",
+          "listedPatentNumber": "5607942*PED",
+          "listedDate": "2014-09-04",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-5607942"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "U188XYD42P/family-5607942",
+        "U188XYD42P/ob-5607942"
+      ]
+    },
+    {
+      "id": "grant-US6716830B2",
+      "kind": "usGrant",
+      "drugId": "U:U188XYD42P",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US6716830B2",
+      "kindCode": "B2",
+      "grantDate": "2004-04-06",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "U188XYD42P/family-6716830",
+        "familyId": null,
+        "priorityLinks": [
+          "US10250698P",
+          "US10250498P",
+          "US64679700A",
+          "US10/200,868 US6716830B2"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-U188XYD42P"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021598",
+          "productNumber": "001",
+          "listedPatentNumber": "6716830",
+          "listedDate": "2019-09-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-6716830"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022428",
+          "productNumber": "001",
+          "listedPatentNumber": "6716830",
+          "listedDate": "2019-09-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-6716830"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021598",
+          "productNumber": "001",
+          "listedPatentNumber": "6716830*PED",
+          "listedDate": "2020-03-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-6716830"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022428",
+          "productNumber": "001",
+          "listedPatentNumber": "6716830*PED",
+          "listedDate": "2020-03-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-6716830"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "U188XYD42P/family-6716830",
+        "U188XYD42P/ob-6716830"
+      ]
+    },
+    {
+      "id": "grant-US7671070B2",
+      "kind": "usGrant",
+      "drugId": "U:U188XYD42P",
+      "availableFrom": "2026-11-28",
+      "territory": "US",
+      "publicationNumber": "US7671070B2",
+      "kindCode": "B2",
+      "grantDate": "2010-03-02",
+      "recordedAssignee": null,
+      "family": {
+        "leadId": "U188XYD42P/family-7671070",
+        "familyId": null,
+        "priorityLinks": [
+          "US10250698P",
+          "US10250498P",
+          "PCT/US1999/022622 WO2000018386A2",
+          "US64679700A",
+          "US10/200,868 US6716830B2",
+          "US10/715,055 US7671070B2"
+        ],
+        "woPublications": [],
+        "otherIndexedMembers": [],
+        "thaiLookupId": "thai-U188XYD42P"
+      },
+      "listedConstraints": [
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021598",
+          "productNumber": "001",
+          "listedPatentNumber": "7671070",
+          "listedDate": "2019-09-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-709",
+          "sourceIds": [
+            "U188XYD42P/ob-7671070"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022428",
+          "productNumber": "001",
+          "listedPatentNumber": "7671070",
+          "listedDate": "2019-09-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": "U-709",
+          "sourceIds": [
+            "U188XYD42P/ob-7671070"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "021598",
+          "productNumber": "001",
+          "listedPatentNumber": "7671070*PED",
+          "listedDate": "2020-03-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-7671070"
+          ]
+        },
+        {
+          "applicationType": "NDA",
+          "applicationNumber": "022428",
+          "productNumber": "001",
+          "listedPatentNumber": "7671070*PED",
+          "listedDate": "2020-03-29",
+          "drugSubstanceFlag": null,
+          "drugProductFlag": null,
+          "useCode": null,
+          "sourceIds": [
+            "U188XYD42P/ob-7671070"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "U188XYD42P/family-7671070",
+        "U188XYD42P/ob-7671070"
+      ]
+    },
+    {
+      "id": "thai-U188XYD42P",
+      "kind": "thaiLookup",
+      "drugId": "U:U188XYD42P",
+      "territory": "TH",
+      "availableFrom": "2026-11-28",
+      "publicationNumber": null,
+      "patentStatus": "unresolved",
+      "registrationStatus": "unresolved",
+      "coverage": "pinned-development-index-and-blocked-registry-probes",
+      "searchScope": {
+        "wipo": {
+          "issuer": "WIPO",
+          "query": "DE3824072, DE3824072.6, DE3906365.8, DE3906365A DE3906365A1 ( en ), PCT/US1999/022622 WO2000018386A2 ( en ), US07/375,434 US4990517A ( en ), US07/580,906 US5059597A ( en ), US07/737,631 US5416096A ( en ), US08/406,448 US5607942A ( en ), US10/200,868 US6716830B2 ( en ), US10/715,055 US7671070B2 ( en ), US10250498P, US10250698P, US64679700A",
+          "disposition": "blocked: PATENTSCOPE terms section 2.1 prohibits automated queries. Case search not submitted.",
+          "sourceId": "U188XYD42P/wipo-U-U188XYD42P"
+        },
+        "asean": {
+          "issuer": "ASEAN IP Register",
+          "query": "DE3824072, DE3824072.6, DE3906365.8, DE3906365A DE3906365A1 ( en ), PCT/US1999/022622 WO2000018386A2 ( en ), US07/375,434 US4990517A ( en ), US07/580,906 US5059597A ( en ), US07/737,631 US5416096A ( en ), US08/406,448 US5607942A ( en ), US10/200,868 US6716830B2 ( en ), US10/715,055 US7671070B2 ( en ), US10250498P, US10250698P, US64679700A",
+          "disposition": "blocked: HTTP 403 on robots.txt. Case search not submitted.",
+          "sourceId": "U188XYD42P/asean-U-U188XYD42P"
+        },
+        "dip": {
+          "issuer": "Thailand Department of Intellectual Property",
+          "query": "DE3824072, DE3824072.6, DE3906365.8, DE3906365A DE3906365A1 ( en ), PCT/US1999/022622 WO2000018386A2 ( en ), US07/375,434 US4990517A ( en ), US07/580,906 US5059597A ( en ), US07/737,631 US5416096A ( en ), US08/406,448 US5607942A ( en ), US10/200,868 US6716830B2 ( en ), US10/715,055 US7671070B2 ( en ), US10250498P, US10250698P, US64679700A",
+          "disposition": "blocked: HTTP 403 on robots.txt and public endpoint. Case search not submitted.",
+          "sourceId": "U188XYD42P/dip-U-U188XYD42P"
+        },
+        "ndi": {
+          "issuer": "Thai FDA NDI",
+          "query": "MOXIFLOXACIN HYDROCHLORIDE",
+          "disposition": "blocked: Connection failed on robots.txt and public endpoint timed out. Case search not submitted.",
+          "sourceId": "U188XYD42P/ndi-U-U188XYD42P"
+        }
+      },
+      "sourceIds": [
+        "U188XYD42P/wipo-U-U188XYD42P",
+        "U188XYD42P/asean-U-U188XYD42P",
+        "U188XYD42P/dip-U-U188XYD42P",
+        "U188XYD42P/ndi-U-U188XYD42P"
+      ]
+    }
+  ]
+}

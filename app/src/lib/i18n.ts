@@ -315,6 +315,20 @@ export const STRINGS = {
   replayCiteLabel: { en: "Source {n}", th: "แหล่งข้อมูล {n}" },
   printHidden: { en: "Historical replay as of {date}. Outcome not revealed.", th: "เล่นซ้ำย้อนหลัง ณ วันที่ {date} ยังไม่เปิดผล" },
   printRevealed: { en: "This page contains a revealed historical outcome. Historical replay as of {date}.", th: "หน้านี้มีผลย้อนหลังที่เปิดแล้ว เล่นซ้ำย้อนหลัง ณ วันที่ {date}" },
+  navPortfolio: { en: "Portfolio", th: "พอร์ตโฟลิโอ" },
+  g3MissingTitle: { en: "The {name} view is not part of this build", th: "ยังไม่มีมุมมอง {name} ในรุ่นนี้" },
+  g3MissingBody: {
+    en: "This view is registered under a fixed address but its component has not been assembled into this build yet. Nothing is shown here, so nothing on this page can be mistaken for a finding.",
+    th: "มุมมองนี้ลงทะเบียนไว้ที่ที่อยู่คงที่แล้ว แต่ยังไม่ได้ประกอบเข้ากับรุ่นนี้ จึงไม่แสดงข้อมูลใดๆ และไม่มีสิ่งใดในหน้านี้ที่จะถูกเข้าใจผิดว่าเป็นผลการวิเคราะห์",
+  },
+  g3MissingSlug: { en: "View address:", th: "ที่อยู่ของมุมมอง:" },
+  startToolsTitle: { en: "Work with your own list", th: "ทำงานกับรายการของคุณเอง" },
+  startToolsBody: {
+    en: "Import a candidate list from a local CSV file, or screen candidates against the released ranking. Imports stay on this computer.",
+    th: "นำเข้ารายการผลิตภัณฑ์จากไฟล์ CSV ในเครื่อง หรือคัดเลือกผลิตภัณฑ์เทียบกับอันดับที่เผยแพร่แล้ว ข้อมูลนำเข้าอยู่ในเครื่องนี้เท่านั้น",
+  },
+  startToolsImport: { en: "Import a portfolio", th: "นำเข้าพอร์ตโฟลิโอ" },
+  startToolsScout: { en: "Open Product Scout", th: "เปิดคัดเลือกผลิตภัณฑ์" },
   unknownDrug: { en: "This drug is not in the pack.", th: "ไม่มียานี้ในชุดข้อมูล" },
 } satisfies Record<string, Entry>;
 

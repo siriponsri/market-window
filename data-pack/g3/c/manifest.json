@@ -1,0 +1,43 @@
+{
+  "version": "mw-g3/1.0.0",
+  "lane": "c",
+  "edition": "mw-g3-c/3",
+  "asOf": "2026-11-30",
+  "compatibleBaseDigests": [
+    "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
+    "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
+    "5fc86cbb59b3ad3c310ab31bba8e516ddffbba7f1756ef7"
+  ],
+  "rights": {
+    "redistribution": true,
+    "commercialUse": true,
+    "license": "mixed; see RIGHTS.md",
+    "attribution": "Market Window, FDA, Google Patents, source-specific notices"
+  },
+  "members": {
+    "patent.json": {
+      "sha256": "5be34785b545652f85fa7c702de850132e883bceb90d50f3cea41f23e4c9d410",
+      "size_bytes": 90864
+    },
+    "patent-editions.json": {
+      "sha256": "5d97ac4493d4837d1fd813398f8ef471fbf5f57e582e571a074da281a93c92c5",
+      "size_bytes": 2839
+    },
+    "fto-fixture.json": {
+      "sha256": "088913e4187dc96636ed8cb69159fd382d27393b5a8f1d72dac14da6b2c4415c",
+      "size_bytes": 15292
+    },
+    "scientific-fixture.json": {
+      "sha256": "f9514a3ea2e298cea44af1229c309112ff3f68680eae40c4e7a0b4bc685802cb",
+      "size_bytes": 5656
+    },
+    "chembl.json": {
+      "sha256": "229fec9cfc3f170779410d2a28bca8d53be191864b54a519d03eaaf1b8442bf0",
+      "size_bytes": 279905
+    },
+    "orange-book.json": {
+      "sha256": "d240d9cff7601b0380fa48584282a8133ea79b2018181fa61873c0eae6204bc0",
+      "size_bytes": 961454
+    }
+  }
+}

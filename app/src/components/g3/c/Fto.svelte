@@ -1,0 +1,722 @@
+<script lang="ts">
+  import type { ProjectedRow } from "../../../lib/g3/index.ts";
+  import type { ViewProps } from "../a/ModuleHost.svelte";
+  import { formatDay } from "../../../lib/dates.ts";
+  import ExtLink from "../../ExtLink.svelte";
+  import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+
+  let { model, lang, drugId, onaction }: ViewProps = $props();
+
+  const DISCLAIMER = { en: "Decision support only. Qualified counsel determines freedom to operate.", th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)" };
+
+  const S = {
+    en: {
+      title: "FTO Workspace",
+      lede: "A review table for scarce freedom-to-operate evaluators. Each row is one product feature for one intended act and territory, with the original claim text, its parent and a dated status. A person assigns, verifies and locks each row. The page never states a conclusion.",
+      answerTitle: "Review state",
+      answerMeta: "Counts of listed rows",
+      answerSentence: "A row is verified for its own scope and then locked to that revision. When a source changes, only the rows that depend on it reopen. Other rows keep their review.",
+      fixtureChip: "Fixture rows present (synthetic spans are labelled)",
+      back: "Back to the dossier",
+      factRows: "Rows in the table",
+      factRowsSub: "one row per feature and scope",
+      factDone: "Verified or locked",
+      factDoneSub: "for the scope and revision shown",
+      factOpen: "Waiting on a lookup or evidence",
+      factOpenSub: "parent, matching evidence or national record",
+      factReopen: "Reopened by a changed source",
+      factReopenSub: "needs a new verification",
+      reopenTitle: "Rows reopened by a changed source",
+      reopenBody: "These rows depend on a source that changed after they were reviewed. Each needs a new verification. The other {n} rows are not affected by this change.",
+      referralShortcut: "Export the unresolved Thai referral",
+      tableTitle: "Review table",
+      tableMeta: "Columns: act and territory, feature, original claim, parent, dated status, reviewer, review action",
+      tableRegion: "{what}. Scroll sideways to read every column.",
+      colAct: "Intended act and territory",
+      colFeature: "Feature",
+      colClaim: "Original claim number and span",
+      colParent: "Parent",
+      colStatus: "Dated status",
+      colReviewer: "Reviewer",
+      colAction: "Review action",
+      act_manufacture: "Manufacture",
+      actionLabel: "Act",
+      territory: "Territory",
+      form: "Form",
+      route: "Route",
+      claim: "Claim",
+      claimNone: "Not a claim row. This is a comparison of scope.",
+      claimNoneThai: "Not a claim row. This is a national record lookup.",
+      origLang: "Original text, English",
+      fictionalSpan: "Fictional span",
+      noParent: "No parent claim",
+      parentNeeded: "Parent lookup needed",
+      parentNeededSub: "The text of claim {n} is not in the evidence, so this row cannot be verified.",
+      parentOk: "Claim {n}, text available",
+      notApplicable: "Not applicable",
+      statusUnreviewed: "Unreviewed",
+      statusVerified: "Verified for this scope",
+      statusLocked: "Locked",
+      statusReopened: "Reopened, source changed",
+      statusRejected: "Rejected as support",
+      statusParent: "Parent lookup needed",
+      statusUnresolved: "Unresolved, for counsel",
+      statusOther: "Status as recorded",
+      dsOriginal: "original comparison entry",
+      dsSuperseding: "superseding comparison entry",
+      dsScope: "application scope comparison",
+      dsUnresolved: "unresolved",
+      edition: "Evidence edition",
+      dated: "Dated",
+      assigned: "Assigned to",
+      verifiedBy: "Verified by {who}, {d}",
+      lockedBy: "Locked by {who}, {d}",
+      notVerified: "Not verified",
+      role: "Role for this row",
+      roleAnalyst: "Patent analyst",
+      roleRegulatory: "Regulatory affairs",
+      roleCounsel: "Counsel",
+      next: "Next step",
+      nextVerify: "Verify against the original span",
+      nextLock: "Lock the verified row",
+      nextParent: "Look up the parent claim",
+      nextEvidence: "Find evidence for the intended presentation",
+      nextThai: "Look up the Thai record with the national authority",
+      nextNone: "None",
+      assign: "Assign",
+      verify: "Verify",
+      lock: "Lock",
+      exportReferral: "Export referral",
+      working: "Working",
+      reasonVerifyLocked: "Locked to this revision. No further action.",
+      reasonVerified: "Already verified for this scope.",
+      reasonRejected: "Cannot verify: the evidence is for another presentation.",
+      reasonParent: "Cannot verify: the parent claim text is missing.",
+      reasonUnresolved: "Cannot verify: the national record is unresolved.",
+      reasonLock: "Lock is disabled until this revision is verified.",
+      reasonNoReferral: "No outstanding referral on this row.",
+      reasonLocked: "Locked to this revision.",
+      done_verify: "Verified for this scope: {what}",
+      done_lock: "Locked: {what}",
+      done_assign: "Assigned: {what}",
+      rejTitle: "Rejected as tablet support",
+      rejBody: "The intended presentation is {form}, {route}. The evidence concerns the {ev} route, so it does not support this feature. Both sources stay attached.",
+      rejSources: "Both sources",
+      pub: "Published",
+      refTitle: "Referral preview",
+      refMeta: "Local preview, nothing is sent",
+      refUnresolved: "Unresolved task",
+      refOwner: "Owner",
+      refScope: "Scope",
+      refStatus: "Status",
+      refEdition: "Edition",
+      refEvidence: "Evidence edition",
+      refSources: "Sources",
+      refSynthetic: "Contains a fictional fixture row",
+      refClose: "Close preview",
+      refCopy: "Copy as text",
+      refCopied: "Copied",
+      refCopyFailed: "Copy was blocked by the browser. Select the text instead.",
+      source: "Source",
+      sourceFor: "Source for {what}",
+      noRowSource: "No source",
+      tasksTitle: "Open tasks",
+      noTasks: "No open task for this view.",
+      basisTitle: "Edition and sources",
+      asOf: "as of",
+      sourceHead: "Source",
+      locatorHead: "Locator",
+      noSources: "No source is listed for this view.",
+      empty: "No FTO review rows for this scope and evidence date. Nothing is estimated.",
+      statusUnavailable: "This view is unavailable for this edition. Nothing is shown.",
+      statusIncompatible: "The installed edition is not compatible with the base pack, so the view stays closed.",
+      statusPartial: "Only part of the FTO review evidence is available for this edition.",
+      noReader: "The FTO reader is not installed in this build. Nothing is shown, so nothing here can be mistaken for a result.",
+      failed: "FTO Workspace could not be read.",
+      loading: "Loading FTO Workspace",
+      errorFor: "Could not apply the action",
+    },
+    th: {
+      title: "พื้นที่ทำงาน FTO",
+      lede: "ตารางตรวจสอบสำหรับผู้ประเมินเสรีภาพในการดำเนินการ (FTO) ที่มีจำกัด แต่ละแถวคือคุณลักษณะผลิตภัณฑ์หนึ่งอย่างสำหรับการกระทำและดินแดนที่ตั้งใจไว้ พร้อมข้อความข้อถือสิทธิเดิม ข้อถือสิทธิแม่ และสถานะที่ระบุวันที่ ผู้ตรวจมอบหมาย ยืนยัน และล็อกทีละแถว หน้านี้ไม่ระบุข้อสรุปใด",
+      answerTitle: "สถานะการตรวจ",
+      answerMeta: "จำนวนแถวที่แสดง",
+      answerSentence: "แถวหนึ่งได้รับการยืนยันภายในขอบเขตของตนเอง แล้วล็อกไว้กับฉบับนั้น เมื่อแหล่งข้อมูลเปลี่ยน จะเปิดซ้ำเฉพาะแถวที่พึ่งพาแหล่งนั้น แถวอื่นยังคงผลการตรวจเดิม",
+      fixtureChip: "มีแถวตัวอย่างสมมติ (ข้อความสมมติมีป้ายกำกับ)",
+      back: "กลับไปแฟ้มข้อมูลยา",
+      factRows: "แถวในตาราง",
+      factRowsSub: "หนึ่งแถวต่อหนึ่งคุณลักษณะและขอบเขต",
+      factDone: "ยืนยันแล้วหรือล็อกแล้ว",
+      factDoneSub: "ตามขอบเขตและฉบับที่แสดง",
+      factOpen: "รอการค้นหาหรือหลักฐาน",
+      factOpenSub: "ข้อถือสิทธิแม่ หลักฐานที่ตรงกัน หรือระเบียนของชาติ",
+      factReopen: "เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
+      factReopenSub: "ต้องยืนยันใหม่",
+      reopenTitle: "แถวที่เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
+      reopenBody: "แถวเหล่านี้พึ่งพาแหล่งข้อมูลที่เปลี่ยนหลังจากตรวจแล้ว แต่ละแถวต้องยืนยันใหม่ อีก {n} แถวไม่ได้รับผลกระทบจากการเปลี่ยนนี้",
+      referralShortcut: "ส่งออกใบส่งต่อเรื่องไทยที่ยังไม่ได้ข้อสรุป",
+      tableTitle: "ตารางตรวจสอบ",
+      tableMeta: "คอลัมน์: การกระทำและดินแดน คุณลักษณะ ข้อถือสิทธิเดิม ข้อถือสิทธิแม่ สถานะตามวันที่ ผู้ตรวจ การดำเนินการตรวจ",
+      tableRegion: "{what} เลื่อนไปทางข้างเพื่ออ่านทุกคอลัมน์",
+      colAct: "การกระทำที่ตั้งใจและดินแดน",
+      colFeature: "คุณลักษณะ",
+      colClaim: "เลขข้อถือสิทธิเดิมและข้อความ",
+      colParent: "ข้อถือสิทธิแม่",
+      colStatus: "สถานะตามวันที่",
+      colReviewer: "ผู้ตรวจ",
+      colAction: "การดำเนินการตรวจ",
+      act_manufacture: "ผลิต",
+      actionLabel: "การกระทำ",
+      territory: "ดินแดน",
+      form: "รูปแบบยา",
+      route: "ทางให้ยา",
+      claim: "ข้อถือสิทธิ",
+      claimNone: "ไม่ใช่แถวข้อถือสิทธิ เป็นการเทียบขอบเขต",
+      claimNoneThai: "ไม่ใช่แถวข้อถือสิทธิ เป็นการค้นระเบียนของชาติ",
+      origLang: "ข้อความเดิม ภาษาอังกฤษ",
+      fictionalSpan: "ข้อความสมมติ",
+      noParent: "ไม่มีข้อถือสิทธิแม่",
+      parentNeeded: "ต้องค้นข้อถือสิทธิแม่",
+      parentNeededSub: "ไม่มีข้อความของข้อถือสิทธิที่ {n} ในหลักฐาน จึงยืนยันแถวนี้ไม่ได้",
+      parentOk: "ข้อถือสิทธิที่ {n} มีข้อความแล้ว",
+      notApplicable: "ไม่เกี่ยวข้อง",
+      statusUnreviewed: "ยังไม่ได้ตรวจ",
+      statusVerified: "ยืนยันแล้วตามขอบเขตนี้",
+      statusLocked: "ล็อกแล้ว",
+      statusReopened: "เปิดซ้ำ แหล่งข้อมูลเปลี่ยน",
+      statusRejected: "ไม่รับเป็นหลักฐานสนับสนุน",
+      statusParent: "ต้องค้นข้อถือสิทธิแม่",
+      statusUnresolved: "ยังไม่ได้ข้อสรุป ส่งที่ปรึกษากฎหมาย",
+      statusOther: "สถานะตามที่บันทึก",
+      dsOriginal: "รายการเปรียบเทียบเดิม",
+      dsSuperseding: "รายการเปรียบเทียบที่แทนที่",
+      dsScope: "การเปรียบเทียบขอบเขตใบสมัคร",
+      dsUnresolved: "ยังไม่ได้ข้อสรุป",
+      edition: "รุ่นหลักฐาน",
+      dated: "ลงวันที่",
+      assigned: "มอบหมายให้",
+      verifiedBy: "ยืนยันโดย {who} เมื่อ {d}",
+      lockedBy: "ล็อกโดย {who} เมื่อ {d}",
+      notVerified: "ยังไม่ได้ยืนยัน",
+      role: "บทบาทสำหรับแถวนี้",
+      roleAnalyst: "นักวิเคราะห์สิทธิบัตร",
+      roleRegulatory: "งานกำกับดูแลด้านทะเบียน",
+      roleCounsel: "ที่ปรึกษากฎหมาย",
+      next: "ขั้นตอนถัดไป",
+      nextVerify: "ยืนยันเทียบกับข้อความเดิม",
+      nextLock: "ล็อกแถวที่ยืนยันแล้ว",
+      nextParent: "ค้นข้อถือสิทธิแม่",
+      nextEvidence: "หาหลักฐานสำหรับรูปแบบผลิตภัณฑ์ที่ตั้งใจไว้",
+      nextThai: "ค้นระเบียนของไทยกับหน่วยงานของชาติ",
+      nextNone: "ไม่มี",
+      assign: "มอบหมาย",
+      verify: "ยืนยัน",
+      lock: "ล็อก",
+      exportReferral: "ส่งออกใบส่งต่อ",
+      working: "กำลังดำเนินการ",
+      reasonVerifyLocked: "ล็อกไว้กับฉบับนี้แล้ว ไม่มีการดำเนินการเพิ่ม",
+      reasonVerified: "ยืนยันตามขอบเขตนี้แล้ว",
+      reasonRejected: "ยืนยันไม่ได้: หลักฐานเป็นของรูปแบบผลิตภัณฑ์อื่น",
+      reasonParent: "ยืนยันไม่ได้: ไม่มีข้อความของข้อถือสิทธิแม่",
+      reasonUnresolved: "ยืนยันไม่ได้: ระเบียนของชาติยังไม่ได้ข้อสรุป",
+      reasonLock: "ปุ่มล็อกใช้ไม่ได้จนกว่าจะยืนยันฉบับนี้",
+      reasonNoReferral: "แถวนี้ไม่มีงานส่งต่อที่ค้างอยู่",
+      reasonLocked: "ล็อกไว้กับฉบับนี้แล้ว",
+      done_verify: "ยืนยันตามขอบเขตนี้แล้ว: {what}",
+      done_lock: "ล็อกแล้ว: {what}",
+      done_assign: "มอบหมายแล้ว: {what}",
+      rejTitle: "ไม่รับเป็นหลักฐานสนับสนุนยาเม็ด",
+      rejBody: "รูปแบบผลิตภัณฑ์ที่ตั้งใจไว้คือ {form} {route} แต่หลักฐานเกี่ยวกับ{ev} จึงไม่สนับสนุนคุณลักษณะนี้ แนบแหล่งข้อมูลไว้ทั้งสองแหล่ง",
+      rejSources: "ทั้งสองแหล่ง",
+      pub: "เผยแพร่เมื่อ",
+      refTitle: "ตัวอย่างใบส่งต่อ",
+      refMeta: "ตัวอย่างในเครื่อง ไม่มีการส่งออกไปที่ใด",
+      refUnresolved: "งานที่ยังไม่ได้ข้อสรุป",
+      refOwner: "ผู้รับผิดชอบ",
+      refScope: "ขอบเขต",
+      refStatus: "สถานะ",
+      refEdition: "รุ่นข้อมูล",
+      refEvidence: "รุ่นหลักฐาน",
+      refSources: "แหล่งที่มา",
+      refSynthetic: "มีแถวตัวอย่างสมมติ",
+      refClose: "ปิดตัวอย่าง",
+      refCopy: "คัดลอกเป็นข้อความ",
+      refCopied: "คัดลอกแล้ว",
+      refCopyFailed: "เบราว์เซอร์ไม่อนุญาตให้คัดลอก โปรดเลือกข้อความด้วยตนเอง",
+      source: "แหล่งที่มา",
+      sourceFor: "แหล่งที่มาของ {what}",
+      noRowSource: "ไม่มีแหล่งที่มา",
+      tasksTitle: "งานที่ยังเปิดอยู่",
+      noTasks: "ไม่มีงานที่เปิดอยู่สำหรับมุมมองนี้",
+      basisTitle: "รุ่นข้อมูลและแหล่งที่มา",
+      asOf: "ณ วันที่",
+      sourceHead: "แหล่งที่มา",
+      locatorHead: "ตำแหน่งอ้างอิง",
+      noSources: "ไม่มีแหล่งที่มาที่ระบุสำหรับมุมมองนี้",
+      empty: "ไม่มีแถวตรวจ FTO สำหรับขอบเขตและวันที่หลักฐานนี้ จึงไม่มีการประมาณค่า",
+      statusUnavailable: "มุมมองนี้ไม่พร้อมใช้งานสำหรับรุ่นข้อมูลนี้ จึงไม่แสดงข้อมูล",
+      statusIncompatible: "รุ่นข้อมูลที่ติดตั้งไม่เข้ากับชุดข้อมูลหลัก มุมมองนี้จึงปิดไว้",
+      statusPartial: "หลักฐานสำหรับตรวจ FTO พร้อมใช้งานเพียงบางส่วนสำหรับรุ่นข้อมูลนี้",
+      noReader: "รุ่นนี้ยังไม่ได้ติดตั้งตัวอ่านข้อมูล FTO จึงไม่แสดงข้อมูล และไม่มีสิ่งใดที่จะถูกเข้าใจผิดว่าเป็นผลลัพธ์",
+      failed: "ไม่สามารถอ่านพื้นที่ทำงาน FTO ได้",
+      loading: "กำลังโหลดพื้นที่ทำงาน FTO",
+      errorFor: "ดำเนินการไม่สำเร็จ",
+    },
+  };
+  const t = $derived(S[lang]);
+  const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  const nonEmpty = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v : null);
+  const day = (v: string) => (/^\d{4}-\d{2}-\d{2}/.test(v) ? formatDay(v.slice(0, 10), lang) : v);
+  const arr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+
+  const WORD: Record<string, { en: string; th: string }> = {
+    tablet: { en: "tablet", th: "ยาเม็ด" },
+    solution: { en: "solution", th: "สารละลาย" },
+    oral: { en: "oral", th: "ทางปาก" },
+    ophthalmic: { en: "ophthalmic", th: "ทางตา" },
+    TH: { en: "Thailand", th: "ไทย" },
+    US: { en: "United States", th: "สหรัฐอเมริกา" },
+  };
+  const word = (v: string) => WORD[v]?.[lang] ?? v;
+  const ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"] as const;
+  const roleName = (r: string) => (r === "Patent analyst" ? t.roleAnalyst : r === "Regulatory affairs" ? t.roleRegulatory : r === "Counsel" ? t.roleCounsel : r);
+  const TASK_TH: Record<string, string> = {
+    "Locate the original parent claim": "ค้นหาข้อถือสิทธิแม่ฉบับเดิม",
+    "Find evidence for the tablet presentation": "หาหลักฐานสำหรับผลิตภัณฑ์รูปแบบยาเม็ด",
+    "Verify Thai patent status with the national authority": "ตรวจสถานะสิทธิบัตรในไทยกับหน่วยงานของชาติ",
+    "Reverify the revised evidence": "ยืนยันหลักฐานที่แก้ไขใหม่อีกครั้ง",
+    "Review the claim evidence for this scope": "ตรวจหลักฐานข้อถือสิทธิสำหรับขอบเขตนี้",
+    "Lock the verified row for this scope": "ล็อกแถวที่ยืนยันแล้วสำหรับขอบเขตนี้",
+  };
+  const taskText = (label: string) => (lang === "th" ? TASK_TH[label] ?? label : label);
+  const dsText = (v: string) => ({ "original comparison entry": t.dsOriginal, "superseding comparison entry": t.dsSuperseding, "application scope comparison": t.dsScope, unresolved: t.dsUnresolved } as Record<string, string>)[v] ?? v;
+
+  const view = $derived(model.status === "ready" ? model.view : null);
+  const allSources = $derived((view?.sources ?? []) as RichSource[]);
+  const rows = $derived<ProjectedRow[]>(view?.rows ?? []);
+  const statusOf = (r: ProjectedRow) => str(r.reviewStatus);
+  const taskOf = (r: ProjectedRow) => view?.openTasks.find((x) => x.rowId === r.id);
+
+  const doneCount = $derived(rows.filter((r) => ["verified", "locked"].includes(statusOf(r))).length);
+  const openCount = $derived(rows.filter((r) => ["rejected", "parent-missing", "unresolved"].includes(statusOf(r))).length);
+  const reopened = $derived(rows.filter((r) => statusOf(r) === "reopened"));
+  const thaiRow = $derived(rows.find((r) => r.kind === "thaiReview" && statusOf(r) === "unresolved"));
+  const syntheticSeen = $derived(rows.some((r) => r.synthetic === true));
+
+  type Tone = "ok" | "navy" | "gap" | "plain" | "outline";
+  function statusTag(r: ProjectedRow): { text: string; tone: Tone } {
+    switch (statusOf(r)) {
+      case "verified": return { text: t.statusVerified, tone: "ok" };
+      case "locked": return { text: t.statusLocked, tone: "navy" };
+      case "reopened": return { text: t.statusReopened, tone: "gap" };
+      case "rejected": return { text: t.statusRejected, tone: "gap" };
+      case "parent-missing": return { text: t.statusParent, tone: "gap" };
+      case "unresolved": return { text: t.statusUnresolved, tone: "outline" };
+      case "unreviewed": return { text: t.statusUnreviewed, tone: "plain" };
+      default: return { text: statusOf(r) || t.statusOther, tone: "plain" };
+    }
+  }
+  const nextText = (r: ProjectedRow) => {
+    switch (str(r.reviewAction)) {
+      case "verify": return t.nextVerify;
+      case "lock": return t.nextLock;
+      case "lookup-parent": return t.nextParent;
+      case "seek-matching-evidence": return t.nextEvidence;
+      case "lookup": return t.nextThai;
+      case "none": return t.nextNone;
+      default: return str(r.reviewAction) || t.nextNone;
+    }
+  };
+
+  // Why a control is off. The reader enforces the same rules, so the UI shows the reason instead of sending a doomed request.
+  const canVerify = (r: ProjectedRow) => ["unreviewed", "reopened"].includes(statusOf(r));
+  const canLock = (r: ProjectedRow) => statusOf(r) === "verified";
+  const canExport = (r: ProjectedRow) => taskOf(r) !== undefined;
+  function verifyReason(r: ProjectedRow): string | null {
+    switch (statusOf(r)) {
+      case "locked": return t.reasonVerifyLocked;
+      case "verified": return t.reasonVerified;
+      case "rejected": return t.reasonRejected;
+      case "parent-missing": return t.reasonParent;
+      case "unresolved": return t.reasonUnresolved;
+      default: return null;
+    }
+  }
+  const lockReason = (r: ProjectedRow) => (canLock(r) ? null : statusOf(r) === "locked" ? verifyReason(r) : canVerify(r) ? t.reasonLock : verifyReason(r));
+
+  let roles = $state<Record<string, string>>({});
+  const roleOf = (r: ProjectedRow) => roles[r.id] ?? (ROLES as readonly string[]).find((x) => x === str(r.owner)) ?? ROLES[0];
+  let busy = $state<string | null>(null);
+  let errors = $state<Record<string, string>>({});
+  let live = $state("");
+
+  type Act = "assign" | "verify" | "lock";
+  async function run(r: ProjectedRow, name: Act) {
+    busy = `${r.id}:${name}`;
+    const copy = { ...errors };
+    delete copy[r.id];
+    errors = copy;
+    try {
+      const res = await onaction({ action: name, module: "fto", payload: { rowId: r.id, revision: str(r.revision), role: roleOf(r) } });
+      if (res.ok) {
+        live = fill(t[`done_${name}` as const], { what: str(r.feature) });
+      } else {
+        errors = { ...errors, [r.id]: res.errors.map((e) => e.message).join(" ") };
+      }
+    } catch (error) {
+      errors = { ...errors, [r.id]: error instanceof Error ? error.message : String(error) };
+    } finally {
+      busy = null;
+    }
+  }
+
+  interface Referral { rowId: string; feature: string; data: Record<string, unknown>; trigger: HTMLElement | null }
+  let referral = $state<Referral | null>(null);
+  let referralHead: HTMLElement | undefined = $state();
+  let copied = $state("");
+  async function exportRow(r: ProjectedRow, trigger: HTMLElement | null) {
+    busy = `${r.id}:export`;
+    const copy = { ...errors };
+    delete copy[r.id];
+    errors = copy;
+    try {
+      const res = await onaction({ action: "exportReferral", module: "fto", payload: { rowId: r.id, revision: str(r.revision) } });
+      if (res.ok) {
+        referral = { rowId: r.id, feature: str(r.feature), data: (res.data ?? {}) as Record<string, unknown>, trigger };
+        copied = "";
+        queueMicrotask(() => referralHead?.focus());
+      } else {
+        errors = { ...errors, [r.id]: res.errors.map((e) => e.message).join(" ") };
+      }
+    } catch (error) {
+      errors = { ...errors, [r.id]: error instanceof Error ? error.message : String(error) };
+    } finally {
+      busy = null;
+    }
+  }
+  function closeReferral() {
+    const back = referral?.trigger ?? null;
+    referral = null;
+    queueMicrotask(() => back?.isConnected && back.focus());
+  }
+  const refTask = $derived((referral?.data.task ?? {}) as { label?: string; owner?: string });
+  const refSources = $derived(Array.isArray(referral?.data.sources) ? (referral!.data.sources as RichSource[]) : []);
+  const refText = $derived.by(() => {
+    if (!referral) return "";
+    const d = referral.data;
+    return [
+      DISCLAIMER[lang],
+      `${t.refScope}: ${str(d.drugId)}, ${word(str(d.territory))}, ${str(d.intendedAct)}, ${str(d.route)} ${str(d.form)}, ${str(d.feature)}`,
+      `${t.refStatus}: ${str(d.status)}, ${day(str(d.statusDate))}`,
+      `${t.refUnresolved}: ${taskText(str(refTask.label))}`,
+      `${t.refOwner}: ${roleName(str(refTask.owner))}`,
+    ].join("\n");
+  });
+  async function copyReferral() {
+    try {
+      await navigator.clipboard.writeText(refText);
+      copied = t.refCopied;
+    } catch {
+      copied = t.refCopyFailed;
+    }
+  }
+
+  let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
+  function openSource(event: Event, r: ProjectedRow) {
+    const entries = arr(r.sourceIds).map((id) => ({ label: id, sources: sourcesFor([id], allSources) }));
+    drawer = { heading: `${str(r.feature)}, ${str(r.evidenceEdition)}`, entries, trigger: event.currentTarget as HTMLElement };
+  }
+  const rowSources = (r: ProjectedRow) => sourcesFor(r.sourceIds, allSources);
+  const isRejected = (r: ProjectedRow) => statusOf(r) === "rejected" || (r.kind === "scopeCheck" && nonEmpty(r.evidenceRoute) !== null && r.evidenceRoute !== r.route);
+  const emphasis = (r: ProjectedRow) => (reopened.some((x) => x.id === r.id) ? "reopened" : "");
+
+  $effect(() => {
+    document.title = `${t.title} | Market Window`;
+    return () => {
+      document.title = "Market Window";
+    };
+  });
+</script>
+
+<h1>{t.title}</h1>
+<p class="lede mt">{t.lede}</p>
+<p class="legal-note mt" data-testid="fto-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{DISCLAIMER[lang]}</span></p>
+{#if drugId || (view && syntheticSeen)}
+  <p class="chips">
+    {#if drugId}<span class="chip" lang="en">{drugId}</span>{/if}
+    {#if view && syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
+  </p>
+{/if}
+{#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+
+{#if model.status === "loading"}
+  <div class="state" role="status"><h2>{t.loading}</h2></div>
+{:else if model.status === "unavailable"}
+  <div class="state" role="alert" data-testid="fto-unavailable">
+    <p>{model.reason === "no-reader" ? t.noReader : `${t.failed} ${model.message}`}</p>
+  </div>
+{:else}
+  {#if view && view.status !== "available"}
+    <p class="notice" role="status">
+      <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
+      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
+    </p>
+  {/if}
+
+  {#if view && (view.status === "available" || view.status === "partial")}
+    {#if rows.length === 0}
+      <p class="empty panel mt" data-testid="fto-empty">{t.empty}</p>
+    {:else}
+      <section class="panel answer" aria-labelledby="fto-ans-h">
+        <div class="panel-head"><h2 id="fto-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
+        <div class="panel-body">
+          <p>{t.answerSentence}</p>
+          <dl class="fb" data-testid="fto-facts">
+            <div><dt>{t.factRows}<span class="sub">{t.factRowsSub}</span></dt><dd class="fig">{rows.length}</dd></div>
+            <div><dt>{t.factDone}<span class="sub">{t.factDoneSub}</span></dt><dd class="fig">{doneCount}</dd></div>
+            <div><dt>{t.factOpen}<span class="sub">{t.factOpenSub}</span></dt><dd class="fig">{openCount}</dd></div>
+            <div><dt>{t.factReopen}<span class="sub">{t.factReopenSub}</span></dt><dd class="fig" data-testid="fact-reopened">{reopened.length}</dd></div>
+          </dl>
+          {#if thaiRow && canExport(thaiRow)}
+            <p class="mt"><button type="button" class="btn btn-2" onclick={(e) => exportRow(thaiRow, e.currentTarget as HTMLElement)} disabled={busy !== null} data-testid="export-thai">{t.referralShortcut}</button></p>
+          {/if}
+        </div>
+      </section>
+
+      {#if reopened.length}
+        <section class="reopen mt" aria-labelledby="fto-re-h" data-testid="reopened-strip">
+          <h2 id="fto-re-h"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.reopenTitle}</h2>
+          <p>{fill(t.reopenBody, { n: rows.length - reopened.length })}</p>
+          <ul class="plainlist">{#each reopened as r (r.id)}<li><b lang="en">{str(r.feature)}</b>, <span class="small">{t.edition}: <span lang="en">{str(r.evidenceEdition)}</span></span></li>{/each}</ul>
+        </section>
+      {/if}
+
+      <p class="sr-only" role="status" aria-live="polite" data-testid="fto-live">{live}</p>
+
+      <section class="panel mt5" aria-labelledby="fto-tab-h">
+        <div class="panel-head"><h2 id="fto-tab-h">{t.tableTitle}</h2><span class="panel-meta">{t.tableMeta}</span></div>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.tableTitle })}>
+          <table class="rows ftotab" data-testid="fto-table">
+            <caption class="sr-only">{t.tableTitle}</caption>
+            <thead><tr>
+              <th scope="col">{t.colAct}</th><th scope="col">{t.colFeature}</th><th scope="col">{t.colClaim}</th><th scope="col">{t.colParent}</th>
+              <th scope="col">{t.colStatus}</th><th scope="col">{t.colReviewer}</th><th scope="col">{t.colAction}</th>
+            </tr></thead>
+            <tbody>
+              {#each rows as r (r.id)}
+                {@const st = statusTag(r)}
+                {@const need = str(r.parentClaimNumber)}
+                {@const vr = verifyReason(r)}
+                {@const lr = lockReason(r)}
+                {@const srcs = rowSources(r)}
+                <tr data-row={r.id} data-status={statusOf(r)} class={emphasis(r)}>
+                  <td data-label={t.colAct}>
+                    <b>{str(r.intendedAct) === "manufacture" ? t.act_manufacture : str(r.intendedAct)}</b>
+                    <span class="small block">{t.territory}: {word(str(r.territory))}</span>
+                    {#if drugId === "" && str(r.drugId)}<span class="small block hash" lang="en">{str(r.drugId)}</span>{/if}
+                  </td>
+                  <td data-label={t.colFeature}>
+                    <span lang="en">{str(r.feature)}</span>
+                    <span class="small block">{t.form}: {word(str(r.form))}, {t.route}: {word(str(r.route))}</span>
+                  </td>
+                  <td data-label={t.colClaim} class="claimcell">
+                    {#if nonEmpty(r.originalClaimNumber)}
+                      <b>{t.claim} <span lang="en">{str(r.originalClaimNumber)}</span></b>
+                      {#if nonEmpty(r.originalClaimSpan)}
+                        <blockquote class="quote" lang="en">{str(r.originalClaimSpan)}</blockquote>
+                        <span class="small block">{t.origLang}{#if r.synthetic === true}. <span class="tag st-neutral">{t.fictionalSpan}</span>{/if}</span>
+                      {/if}
+                    {:else}
+                      <span class="small">{r.kind === "thaiReview" ? t.claimNoneThai : t.claimNone}</span>
+                    {/if}
+                  </td>
+                  <td data-label={t.colParent}>
+                    {#if need && r.parentAvailable !== true}
+                      <span class="tag st-gap" data-testid="parent-needed"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.parentNeeded}</span>
+                      <span class="small block">{fill(t.parentNeededSub, { n: need })}</span>
+                    {:else if need}
+                      {fill(t.parentOk, { n: need })}
+                    {:else if nonEmpty(r.originalClaimNumber)}
+                      {t.noParent}
+                    {:else}
+                      <span class="small">{t.notApplicable}</span>
+                    {/if}
+                  </td>
+                  <td data-label={t.colStatus}>
+                    <span class="tag st-{st.tone}" data-testid="row-status">{#if st.tone === "ok"}<svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{:else if st.tone === "gap"}<svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{:else if st.tone === "navy"}<svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{/if}{st.text}</span>
+                    <span class="small block">{dsText(str(r.datedStatus))}, {t.dated} {str(r.statusDate) ? day(str(r.statusDate)) : "-"}</span>
+                    <span class="small block">{t.edition}: <span lang="en">{str(r.evidenceEdition)}</span></span>
+                  </td>
+                  <td data-label={t.colReviewer}>
+                    <span class="small block">{t.assigned}</span>
+                    <b>{roleName(str(r.owner))}</b>
+                    <span class="small block">{nonEmpty(r.verifiedBy) ? fill(t.verifiedBy, { who: roleName(str(r.verifiedBy)), d: day(str(r.verifiedAt)) }) : t.notVerified}</span>
+                    {#if nonEmpty(r.lockedBy)}<span class="small block">{fill(t.lockedBy, { who: roleName(str(r.lockedBy)), d: day(str(r.lockedAt)) })}</span>{/if}
+                  </td>
+                  <td data-label={t.colAction} class="actcell">
+                    <span class="small block"><b>{t.next}:</b> {nextText(r)}</span>
+                    <label class="rolepick"><span class="sr-only">{t.role}: {str(r.feature)}</span>
+                      <select value={roleOf(r)} onchange={(e) => (roles[r.id] = e.currentTarget.value)} disabled={busy !== null} aria-label={`${t.role}: ${str(r.feature)}`}>
+                        {#each ROLES as role (role)}<option value={role}>{roleName(role)}</option>{/each}
+                      </select>
+                    </label>
+                    <span class="btns">
+                      <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || statusOf(r) === "locked"} onclick={() => run(r, "assign")} data-act="assign">{t.assign}</button>
+                      <button type="button" class="btn btn-sm" disabled={busy !== null || !canVerify(r)} aria-describedby={vr ? `vr-${r.id}` : undefined} onclick={() => run(r, "verify")} data-act="verify">{t.verify}</button>
+                      <button type="button" class="btn btn-sm" disabled={busy !== null || !canLock(r)} aria-describedby={lr ? `lr-${r.id}` : undefined} onclick={() => run(r, "lock")} data-act="lock">{t.lock}</button>
+                      <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || !canExport(r)} aria-describedby={!canExport(r) ? `er-${r.id}` : undefined} onclick={(e) => exportRow(r, e.currentTarget as HTMLElement)} data-act="export">{t.exportReferral}</button>
+                    </span>
+                    {#if vr && !canVerify(r)}<span class="small block why" id="vr-{r.id}" data-testid="verify-reason">{vr}</span>{/if}
+                    {#if lr && lr !== vr}<span class="small block why" id="lr-{r.id}" data-testid="lock-reason">{lr}</span>{:else if lr}<span class="sr-only" id="lr-{r.id}">{lr}</span>{/if}
+                    {#if !canExport(r)}<span class="small block why" id="er-{r.id}">{t.reasonNoReferral}</span>{/if}
+                    {#if errors[r.id]}<span class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.errorFor}: {errors[r.id]}</span>{/if}
+                    {#if srcs.length}
+                      <button type="button" class="cite" aria-label={fill(t.sourceFor, { what: str(r.feature) })} onclick={(e) => openSource(e, r)}>{t.source}</button>
+                    {:else}<span class="small">{t.noRowSource}</span>{/if}
+                  </td>
+                </tr>
+                {#if isRejected(r)}
+                  <tr class="detail" data-detail={r.id}>
+                    <td colspan="7">
+                      <div class="rej" data-testid="rejection">
+                        <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.rejTitle}</h3>
+                        <p>{fill(t.rejBody, { form: word(str(r.form)), route: word(str(r.route)), ev: word(str(r.evidenceRoute)) })}</p>
+                        <p class="small">{t.rejSources}</p>
+                        <div class="srcs">
+                          {#each srcs as s (s.sourceId)}
+                            <article class="srccard">
+                              <b lang="en">{s.issuer ?? s.sourceId}</b>
+                              {#if s.publicDate}<span class="small">{t.pub} {day(s.publicDate)}</span>{/if}
+                              <span class="small" lang="en">{s.locator}</span>
+                              {#if s.url}<ExtLink href={s.url}>{s.url.replace(/^https:\/\//, "")}</ExtLink>{/if}
+                            </article>
+                          {/each}
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                {/if}
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {#if referral}
+        <section class="panel mt5 referral" aria-labelledby="fto-ref-h" data-testid="referral-preview">
+          <div class="panel-head"><h2 id="fto-ref-h" tabindex="-1" bind:this={referralHead}>{t.refTitle}</h2><span class="panel-meta">{t.refMeta}</span></div>
+          <div class="panel-body">
+            <p class="legal-note"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{str(referral.data.disclaimer) && lang === "en" ? str(referral.data.disclaimer) : DISCLAIMER[lang]}</span></p>
+            <p class="sep mt" data-testid="referral-task"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
+              <span><b>{t.refUnresolved}:</b> {taskText(str(refTask.label))}<br /><b>{t.refOwner}:</b> {roleName(str(refTask.owner))}</span></p>
+            <dl class="kv mt">
+              <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(referral.data.drugId)}</span>, {word(str(referral.data.territory))}, {str(referral.data.intendedAct) === "manufacture" ? t.act_manufacture : str(referral.data.intendedAct)}, {word(str(referral.data.form))}, {word(str(referral.data.route))}, <span lang="en">{str(referral.data.feature)}</span></dd>
+              <dt>{t.refStatus}</dt><dd>{str(referral.data.status)}, {str(referral.data.statusDate) ? day(str(referral.data.statusDate)) : "-"}</dd>
+              <dt>{t.refEvidence}</dt><dd lang="en">{str(referral.data.evidenceEdition)}</dd>
+              {#if referral.data.synthetic === true}<dt></dt><dd><span class="tag st-neutral">{t.refSynthetic}</span></dd>{/if}
+              <dt>{t.refSources}</dt>
+              <dd>{#if refSources.length}<ul class="plainlist">{#each refSources as s (s.sourceId)}<li lang="en">{s.sourceId}, {s.locator.length > 90 ? s.locator.slice(0, 90) + "..." : s.locator}</li>{/each}</ul>{:else}-{/if}</dd>
+            </dl>
+            <p class="mt btns">
+              <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
+              <button type="button" class="btn btn-sm" onclick={closeReferral}>{t.refClose}</button>
+              <span class="small" role="status" aria-live="polite">{copied}</span>
+            </p>
+          </div>
+        </section>
+      {/if}
+    {/if}
+
+    <details class="more basis mt">
+      <summary>{t.basisTitle}</summary>
+      <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
+      <h3 class="cov">{t.tasksTitle}</h3>
+      {#if view.openTasks.length === 0}
+        <p class="small">{t.noTasks}</p>
+      {:else}
+        <ul class="plainlist">{#each view.openTasks as tk (tk.id)}<li>{taskText(tk.label)}{#if tk.owner} (<span lang="en">{tk.owner}</span>){/if}</li>{/each}</ul>
+      {/if}
+      {#if allSources.length === 0}
+        <p class="small">{t.noSources}</p>
+      {:else}
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.basisTitle })}>
+          <table>
+            <caption class="sr-only">{t.basisTitle}</caption>
+            <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
+            <tbody>
+              {#each allSources as s (s.sourceId + s.locator + s.sha256)}
+                <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {/if}
+    </details>
+  {/if}
+{/if}
+
+<SourceDrawer open={drawer !== null} {lang} heading={drawer?.heading ?? ""} entries={drawer?.entries ?? []} trigger={drawer?.trigger ?? null} onclose={() => (drawer = null)} />
+
+<style>
+  .twrap { overflow-x: auto; }
+  .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .block { display: block; }
+  .mt5 { margin-top: var(--s5); }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .legal-note, .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); font-weight: 600; }
+  .legal-note .icon, .sep .icon { flex: none; margin-top: 3px; }
+  .answer { margin-top: var(--s5); }
+  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
+  .st-plain { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
+  .st-neutral { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
+  .st-ok { background: var(--green-bg); color: var(--green); }
+  .st-navy { background: var(--accent-fill); color: var(--on-accent); }
+  .st-outline { background: var(--surface); color: var(--head); box-shadow: inset 0 0 0 1.5px var(--ctl); }
+  .plainlist li { padding: 2px 0; overflow-wrap: anywhere; }
+  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
+  .basis code { font-size: var(--t-xs); }
+  .cite { white-space: nowrap; }
+
+  .fb { margin-top: var(--s4); border-top: 2px solid var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
+  .fb > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-sm); min-width: 0; overflow-wrap: anywhere; }
+  .fb .sub { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
+  .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+
+  .reopen { padding: var(--s3) var(--s4); border: 1.5px solid var(--amber-line); border-radius: var(--r-panel); background: var(--amber-bg); color: var(--ink); display: grid; gap: var(--s2); }
+  .reopen h2 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
+
+  .ftotab { min-width: 980px; }
+  .ftotab td { min-width: 0; }
+  .claimcell { min-width: 200px; }
+  .actcell { min-width: 230px; display: table-cell; }
+  .quote { margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-sm); color: var(--ink); }
+  .rolepick { display: block; margin: 6px 0; }
+  .rolepick select { width: 100%; min-height: 32px; font-size: var(--t-xs); }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .why { color: var(--amber); font-weight: 600; margin-top: 4px; }
+  tr.reopened td { background: var(--amber-bg); }
+  .detail td { padding: 0 var(--s4) var(--s3); border-bottom: 1px solid var(--line); }
+  .rej { display: grid; gap: var(--s2); padding: var(--s3); border: 1.5px dashed var(--amber-line); border-radius: var(--r-control); background: var(--surface); }
+  .rej h3 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-sm); color: var(--amber); }
+  .srcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
+  .srccard { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: anywhere; }
+  .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-sm); }
+  .kv dt { color: var(--muted); font-size: var(--t-xs); font-weight: 600; padding-top: 2px; }
+  .kv dd { overflow-wrap: anywhere; min-width: 0; }
+
+  @media (max-width: 760px) { .fb { grid-template-columns: minmax(0, 1fr); } .kv { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .ftotab { min-width: 0; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
+    .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+    .rows td { border: 0; padding: 4px var(--s4); }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .detail td::before { content: none; }
+    .actcell { display: block; }
+  }
+</style>
