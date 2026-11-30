@@ -2,7 +2,8 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import SourceDrawer, { isChembl, isOrangeBook, sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+  import ExtLink from "../../ExtLink.svelte";
+  import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
   let { model, lang, drugId }: ViewProps = $props();
 
@@ -16,7 +17,16 @@
       boundary: "Technical feasibility is an R&D task that needs the plant's own inputs. This page gives no verdict on it.",
       fixtureChip: "Fixture rows present (synthetic), not live coverage",
       officialChip: "Captured from the official release, scoped sample",
-      trialChip: "Registry trials: PENDING-EVENING, none captured in this edition",
+      trialChip: "ClinicalTrials.gov member coverage: {state}",
+      covCaptured: "Captured, scoped sample",
+      covPending: "Pending, not yet captured",
+      covNotRun: "Not run (fixture only)",
+      covUnavailable: "Source unavailable, no value shown",
+      covNone: "Not reported",
+      dsLicense: "Licence",
+      memberTitle: "Registry member coverage",
+      memberLine: "{issuer}: {state}, as of {d}.",
+      memberTerms: "Source terms",
       back: "Back to the dossier",
       factIdentities: "Molecule identities",
       factIdentitiesSub: "separate records, salt and base counted apart",
@@ -139,7 +149,16 @@
       boundary: "ความเป็นไปได้ทางเทคนิคเป็นงานของฝ่ายวิจัยและพัฒนา ซึ่งต้องใช้ข้อมูลของโรงงานเอง หน้านี้ไม่ได้ให้ข้อสรุปเรื่องนี้",
       fixtureChip: "มีแถวตัวอย่างสมมติ ไม่ใช่ความครอบคลุมจริง",
       officialChip: "เก็บจากรุ่นทางการ เฉพาะขอบเขตตัวอย่าง",
-      trialChip: "การทดลองในทะเบียน: PENDING-EVENING ยังไม่เก็บข้อมูลในรุ่นนี้",
+      trialChip: "ความครอบคลุมของ ClinicalTrials.gov: {state}",
+      covCaptured: "เก็บข้อมูลแล้ว เฉพาะขอบเขตตัวอย่าง",
+      covPending: "รอดำเนินการ ยังไม่ได้เก็บข้อมูล",
+      covNotRun: "ยังไม่ได้รัน (เฉพาะข้อมูลตัวอย่าง)",
+      covUnavailable: "แหล่งข้อมูลไม่พร้อมใช้งาน ไม่แสดงค่า",
+      covNone: "ไม่ได้รายงาน",
+      dsLicense: "ใบอนุญาต",
+      memberTitle: "ความครอบคลุมของทะเบียนการทดลอง",
+      memberLine: "{issuer}: {state} ณ วันที่ {d}",
+      memberTerms: "เงื่อนไขของแหล่งข้อมูล",
       back: "กลับไปแฟ้มข้อมูลยา",
       factIdentities: "เอกลักษณ์โมเลกุล",
       factIdentitiesSub: "ระเบียนแยกกัน นับเกลือและเบสแยกกัน",
@@ -364,17 +383,28 @@
   const rdText = $derived(feasibility ? taskText(feasibility.id, feasibility.label) : t.rdFallback);
 
   const syntheticSeen = $derived(rows.some((r) => r.synthetic === true) || allSources.some((s) => s.synthetic));
-  const officialSeen = $derived(allSources.some((s) => !s.synthetic && (isChembl(s) || isOrangeBook(s))));
-  const trialCaptured = $derived(trials.some((x) => x.synthetic !== true));
+  // Coverage and licence come from the reader's source projection. Nothing is derived from a source ID.
+  const covText = (state?: string | null) => {
+    const up = (state ?? "").toUpperCase().replace(/_/g, "-");
+    if (!state) return t.covNone;
+    if (up === "CAPTURED-SCOPED") return t.covCaptured;
+    if (up === "PENDING-EVENING") return t.covPending;
+    if (up === "NOT-RUN") return t.covNotRun;
+    if (up === "SOURCE-UNAVAILABLE" || up === "UNAVAILABLE") return t.covUnavailable;
+    return state;
+  };
+  const officialSeen = $derived(allSources.some((s) => !s.synthetic && (s.coverageState ?? "").toUpperCase() === "CAPTURED-SCOPED"));
+  const sharealike = $derived(allSources.some((s) => /CC BY-SA/i.test(s.license ?? "")));
+  const trialMember = $derived((view as unknown as { memberCoverage?: Record<string, { asOf: string; issuer: string; coverageState: string; termsUrl: string }> } | null)?.memberCoverage?.["trials.json"] ?? null);
 
   // Source groups for the basis panel (one line per issuer and edition, never one per activity).
-  const covOf = (s: RichSource) => (s.coverageState ? s.coverageState : s.synthetic ? t.covFixture : isChembl(s) || isOrangeBook(s) ? t.covOfficial : t.covReplay);
+  const covOf = (s: RichSource) => covText(s.coverageState);
   const groups = $derived.by(() => {
-    const map = new Map<string, { issuer: string; edition: string; count: number; coverage: string }>();
+    const map = new Map<string, { issuer: string; edition: string; count: number; coverage: string; license: string; terms: string }>();
     for (const s of allSources) {
       const issuer = s.issuer ?? (s.synthetic ? "Market Window" : "");
-      const key = `${issuer}|${s.edition}|${s.synthetic === true}`;
-      const g = map.get(key) ?? { issuer, edition: s.edition, count: 0, coverage: covOf(s) };
+      const key = `${issuer}|${s.edition}|${s.synthetic === true}|${s.license ?? ""}|${s.coverageState ?? ""}`;
+      const g = map.get(key) ?? { issuer, edition: s.edition, count: 0, coverage: covOf(s), license: s.license ?? "", terms: s.termsUrl ?? "" };
       g.count += 1;
       map.set(key, g);
     }
@@ -403,7 +433,7 @@
     {#if view}
       {#if syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
       {#if officialSeen}<span class="chip">{t.officialChip}</span>{/if}
-      {#if !trialCaptured}<span class="chip chip-gap">{t.trialChip}</span>{/if}
+      {#if trialMember}<span class="chip" class:chip-gap={trialMember.coverageState !== "CAPTURED-SCOPED"} data-testid="trial-coverage">{fill(t.trialChip, { state: covText(trialMember.coverageState) })}</span>{/if}
     {/if}
   </p>
   <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
@@ -478,7 +508,7 @@
               </div>
             </div>
           {/each}
-          {#if officialSeen}<p class="small" data-testid="chembl-notice">{t.chemblNotice}</p>{/if}
+          {#if sharealike}<p class="small" data-testid="chembl-notice">{t.chemblNotice}</p>{/if}
         </div>
       </section>
 
@@ -641,6 +671,11 @@
       {:else}
         <ul class="plainlist">{#each view.openTasks as tk (tk.id)}<li>{taskText(tk.id, tk.label)}{#if tk.owner} (<span lang="en">{tk.owner}</span>){/if}</li>{/each}</ul>
       {/if}
+      {#if trialMember}
+        <h3 class="cov">{t.memberTitle}</h3>
+        <p class="small" data-testid="trial-member-line">{fill(t.memberLine, { issuer: trialMember.issuer, state: covText(trialMember.coverageState), d: trialMember.asOf })}
+          {#if trialMember.termsUrl}<ExtLink href={trialMember.termsUrl}>{t.memberTerms}</ExtLink>{/if}</p>
+      {/if}
       {#if groups.length === 0}
         <p class="small">{t.noSources}</p>
       {:else}
@@ -648,10 +683,10 @@
         <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.basisTitle })}>
           <table>
             <caption class="sr-only">{t.basisTitle}</caption>
-            <thead><tr><th scope="col">{t.dsIssuer}</th><th scope="col">{t.dsEdition}</th><th scope="col">{t.dsCount}</th><th scope="col">{t.dsCoverage}</th></tr></thead>
+            <thead><tr><th scope="col">{t.dsIssuer}</th><th scope="col">{t.dsEdition}</th><th scope="col">{t.dsCount}</th><th scope="col">{t.dsLicense}</th><th scope="col">{t.dsCoverage}</th></tr></thead>
             <tbody>
               {#each groups as g (g.issuer + g.edition + g.coverage)}
-                <tr><td lang="en">{g.issuer || t.notRecorded}</td><td lang="en">{g.edition}</td><td class="c-num">{g.count}</td><td>{g.coverage}</td></tr>
+                <tr><td lang="en">{g.issuer || t.notRecorded}</td><td lang="en">{g.edition}</td><td class="c-num">{g.count}</td><td>{#if g.license}<span lang="en">{g.license}</span>{:else}{t.covNone}{/if}{#if g.terms} (<ExtLink href={g.terms}>{t.memberTerms}</ExtLink>){/if}</td><td>{g.coverage}</td></tr>
               {/each}
             </tbody>
           </table>

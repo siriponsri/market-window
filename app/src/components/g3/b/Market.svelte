@@ -3,6 +3,7 @@
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+  import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId }: ViewProps = $props();
 
@@ -94,6 +95,8 @@
       edition: "Edition",
       sourceHead: "Source",
       locatorHead: "Locator",
+      coverageHead: "Coverage state",
+      coverageNone: "Not reported",
       noSources: "No source is listed for this view.",
       empty: "No market rows for this drug, territory and evidence date. Nothing is estimated.",
       statusUnavailable: "This view is unavailable for this edition. Nothing is shown.",
@@ -192,6 +195,8 @@
       edition: "รุ่น",
       sourceHead: "แหล่งที่มา",
       locatorHead: "ตำแหน่งอ้างอิง",
+      coverageHead: "สถานะความครอบคลุม",
+      coverageNone: "ไม่ได้รายงาน",
       noSources: "ไม่มีแหล่งที่มาที่ระบุสำหรับมุมมองนี้",
       empty: "ไม่มีแถวตลาดสำหรับยา พื้นที่ และวันที่หลักฐานนี้ จึงไม่มีการประมาณค่า",
       statusUnavailable: "มุมมองนี้ไม่พร้อมใช้งานสำหรับรุ่นข้อมูลนี้ จึงไม่แสดงข้อมูล",
@@ -206,6 +211,7 @@
   };
   const t = $derived(S[lang]);
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+  const region = (what: string) => (lang === "th" ? `ตาราง: ${what} เลื่อนไปด้านข้างได้` : `Table: ${what}. Scrolls sideways.`);
 
   // Display names for codes the readers emit. Unknown codes are shown as they arrive.
   const MEASURE: Record<string, { en: string; th: string }> = {
@@ -477,6 +483,8 @@
     <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
   <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
 
+{#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
+
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
 {:else if model.status === "unavailable"}
@@ -608,7 +616,8 @@
 
             <details class="more" open>
               <summary>{t.tableTitle}</summary>
-              <div class="twrap">
+              <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+              <div class="twrap" tabindex="0" role="region" aria-label={region(`${measureName(p.measure)}, ${countryName(p.country)}, ${unitName(p.unit)}`)}>
                 <table class="rows" data-testid="market-table">
                   <caption class="sr-only">{measureName(p.measure)}, {countryName(p.country)}, {unitName(p.unit)}</caption>
                   <thead><tr>
@@ -678,7 +687,8 @@
           <div class="panel-head"><h2 id="mk-aw-h">{t.awardsTitle}</h2><span class="panel-meta">{t.awardsMeta}</span></div>
           <div class="panel-body">
             <p class="small">{t.awardsNote}</p>
-            <div class="twrap">
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={region(t.awardsTitle)}>
               <table class="rows" data-testid="market-awards">
                 <caption class="sr-only">{t.awardsTitle}</caption>
                 <thead><tr>
@@ -752,12 +762,13 @@
         {#if view.sources.length === 0}
           <p class="small">{t.noSources}</p>
         {:else}
-          <div class="twrap">
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="twrap" tabindex="0" role="region" aria-label={region(t.basisTitle)}>
             <table>
-              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
+              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -793,6 +804,7 @@
 
 <style>
   .twrap { overflow-x: auto; }
+  .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .cite { white-space: nowrap; }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }

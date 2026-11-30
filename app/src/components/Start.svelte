@@ -58,6 +58,7 @@
       <a class="btn" href={portfolioHash()}>{tr("startToolsImport")}</a>
       <a class="btn btn-2" href="#/scout">{tr("startToolsScout")}</a>
     </div>
+    <p class="small"><a href="#/patent">{tr("startToolsPatent")}</a></p>
   </div>
 </section>
 

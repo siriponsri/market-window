@@ -5,7 +5,7 @@
   import ExtLink from "../../ExtLink.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
-  let { model, lang, drugId, onaction }: ViewProps = $props();
+  let { model, lang, drugId, onaction, onscope, evidenceCutoff }: ViewProps = $props();
 
   const DISCLAIMER = { en: "Decision support only. Qualified counsel determines freedom to operate.", th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)" };
 
@@ -29,6 +29,15 @@
       reopenTitle: "Rows reopened by a changed source",
       reopenBody: "These rows depend on a source that changed after they were reviewed. Each needs a new verification. The other {n} rows are not affected by this change.",
       referralShortcut: "Export the unresolved Thai referral",
+      scopeTitle: "Evidence date",
+      scopeHelp: "Show the review as the evidence stood on an earlier date. When you return to the current evidence, rows whose source changed since then reopen.",
+      scopeLabel: "Show the review as of",
+      scopeHint: "Format yyyy-mm-dd",
+      scopeApply: "Show this date",
+      scopeReset: "Back to current evidence",
+      scopeCurrent: "Showing the current evidence, as of {d}.",
+      scopeEarlier: "Showing an earlier snapshot, as of {d}. Assign, verify and lock are off while an earlier date is shown.",
+      scopeInvalid: "Enter a date as yyyy-mm-dd.",
       tableTitle: "Review table",
       tableMeta: "Columns: act and territory, feature, original claim, parent, dated status, reviewer, review action",
       tableRegion: "{what}. Scroll sideways to read every column.",
@@ -155,6 +164,15 @@
       reopenTitle: "แถวที่เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
       reopenBody: "แถวเหล่านี้พึ่งพาแหล่งข้อมูลที่เปลี่ยนหลังจากตรวจแล้ว แต่ละแถวต้องยืนยันใหม่ อีก {n} แถวไม่ได้รับผลกระทบจากการเปลี่ยนนี้",
       referralShortcut: "ส่งออกใบส่งต่อเรื่องไทยที่ยังไม่ได้ข้อสรุป",
+      scopeTitle: "วันที่ของหลักฐาน",
+      scopeHelp: "ดูการตรวจตามหลักฐานที่มีอยู่ ณ วันที่ก่อนหน้า เมื่อกลับมาที่หลักฐานปัจจุบัน แถวที่แหล่งข้อมูลเปลี่ยนไปนับจากวันนั้นจะเปิดซ้ำ",
+      scopeLabel: "ดูการตรวจ ณ วันที่",
+      scopeHint: "รูปแบบ yyyy-mm-dd",
+      scopeApply: "แสดงวันที่นี้",
+      scopeReset: "กลับไปหลักฐานปัจจุบัน",
+      scopeCurrent: "กำลังแสดงหลักฐานปัจจุบัน ณ วันที่ {d}",
+      scopeEarlier: "กำลังแสดงภาพรวมก่อนหน้า ณ วันที่ {d} การมอบหมาย ยืนยัน และล็อกถูกปิดไว้ขณะดูวันที่ก่อนหน้า",
+      scopeInvalid: "กรอกวันที่ในรูปแบบ yyyy-mm-dd",
       tableTitle: "ตารางตรวจสอบ",
       tableMeta: "คอลัมน์: การกระทำและดินแดน คุณลักษณะ ข้อถือสิทธิเดิม ข้อถือสิทธิแม่ สถานะตามวันที่ ผู้ตรวจ การดำเนินการตรวจ",
       tableRegion: "{what} เลื่อนไปทางข้างเพื่ออ่านทุกคอลัมน์",
@@ -289,10 +307,53 @@
     "Review the claim evidence for this scope": "ตรวจหลักฐานข้อถือสิทธิสำหรับขอบเขตนี้",
     "Lock the verified row for this scope": "ล็อกแถวที่ยืนยันแล้วสำหรับขอบเขตนี้",
   };
-  const taskText = (label: string) => (lang === "th" ? TASK_TH[label] ?? label : label);
+  const KEY_TEXT: Record<string, { en: string; th: string }> = {
+    "fto.unreviewed": { en: "Review the claim evidence for this scope", th: "ตรวจหลักฐานข้อถือสิทธิสำหรับขอบเขตนี้" },
+    "fto.verified": { en: "Lock the verified row for this scope", th: "ล็อกแถวที่ยืนยันแล้วสำหรับขอบเขตนี้" },
+    "fto.reopened": { en: "Reverify the revised evidence", th: "ยืนยันหลักฐานที่แก้ไขใหม่อีกครั้ง" },
+    "fto.parent-missing": { en: "Locate the original parent claim", th: "ค้นหาข้อถือสิทธิแม่ฉบับเดิม" },
+    "fto.rejected": { en: "Find evidence for the tablet presentation", th: "หาหลักฐานสำหรับผลิตภัณฑ์รูปแบบยาเม็ด" },
+    "fto.unresolved": { en: "Verify Thai patent status with the national authority", th: "ตรวจสถานะสิทธิบัตรในไทยกับหน่วยงานของชาติ" },
+  };
+  // The reader's language-independent key wins. The older English-label lookup is only a fallback for a reader that sends no key.
+  const taskText = (label: string, key?: string | null) =>
+    (key && KEY_TEXT[key]?.[lang]) || (lang === "th" ? TASK_TH[label] ?? label : label);
+  const taskKey = (tk: unknown) => (tk && typeof tk === "object" && "labelKey" in tk && typeof (tk as { labelKey?: unknown }).labelKey === "string" ? (tk as { labelKey: string }).labelKey : null);
   const dsText = (v: string) => ({ "original comparison entry": t.dsOriginal, "superseding comparison entry": t.dsSuperseding, "application scope comparison": t.dsScope, unresolved: t.dsUnresolved } as Record<string, string>)[v] ?? v;
 
   const view = $derived(model.status === "ready" ? model.view : null);
+
+  // Evidence date: the host re-reads at another sidecar evidence date. Review actions stay off for an earlier snapshot.
+  let dateInput = $state("");
+  let applied = $state("");
+  let dateError = $state("");
+  const earlier = $derived(applied !== "");
+  function applyDate() {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateInput) || Number.isNaN(Date.parse(dateInput))) {
+      dateError = t.scopeInvalid;
+      return;
+    }
+    dateError = "";
+    applied = dateInput;
+    onscope?.({ evidenceCutoff: dateInput });
+  }
+  // The host drops the date when the drug changes, so drop the local copy too.
+  let lastDrug: string | null = null;
+  $effect(() => {
+    const now = drugId;
+    if (lastDrug !== null && now !== lastDrug) {
+      applied = "";
+      dateInput = "";
+      dateError = "";
+    }
+    lastDrug = now;
+  });
+  function resetDate() {
+    dateError = "";
+    dateInput = "";
+    applied = "";
+    onscope?.({});
+  }
   const allSources = $derived((view?.sources ?? []) as RichSource[]);
   const rows = $derived<ProjectedRow[]>(view?.rows ?? []);
   const statusOf = (r: ProjectedRow) => str(r.reviewStatus);
@@ -343,7 +404,9 @@
       default: return null;
     }
   }
-  const lockReason = (r: ProjectedRow) => (canLock(r) ? null : statusOf(r) === "locked" ? verifyReason(r) : canVerify(r) ? t.reasonLock : verifyReason(r));
+  // A locked row already shows its reason once under Verify, so Lock has no second copy of it.
+  const lockReason = (r: ProjectedRow) => (canLock(r) || statusOf(r) === "locked" ? null : canVerify(r) ? t.reasonLock : verifyReason(r));
+  const lockDescribedBy = (r: ProjectedRow, lr: string | null, vr: string | null) => (lr ? `lr-${r.id}` : statusOf(r) === "locked" && vr ? `vr-${r.id}` : undefined);
 
   let roles = $state<Record<string, string>>({});
   const roleOf = (r: ProjectedRow) => roles[r.id] ?? (ROLES as readonly string[]).find((x) => x === str(r.owner)) ?? ROLES[0];
@@ -400,7 +463,7 @@
     referral = null;
     queueMicrotask(() => back?.isConnected && back.focus());
   }
-  const refTask = $derived((referral?.data.task ?? {}) as { label?: string; owner?: string });
+  const refTask = $derived((referral?.data.task ?? {}) as { label?: string; owner?: string; labelKey?: string });
   const refSources = $derived(Array.isArray(referral?.data.sources) ? (referral!.data.sources as RichSource[]) : []);
   const refText = $derived.by(() => {
     if (!referral) return "";
@@ -409,7 +472,7 @@
       DISCLAIMER[lang],
       `${t.refScope}: ${str(d.drugId)}, ${word(str(d.territory))}, ${str(d.intendedAct)}, ${str(d.route)} ${str(d.form)}, ${str(d.feature)}`,
       `${t.refStatus}: ${str(d.status)}, ${day(str(d.statusDate))}`,
-      `${t.refUnresolved}: ${taskText(str(refTask.label))}`,
+      `${t.refUnresolved}: ${taskText(str(refTask.label), refTask.labelKey)}`,
       `${t.refOwner}: ${roleName(str(refTask.owner))}`,
     ].join("\n");
   });
@@ -449,6 +512,26 @@
   </p>
 {/if}
 {#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+
+{#if onscope}
+  <section class="panel scope mt" aria-labelledby="fto-scope-h" data-testid="fto-scope">
+    <div class="panel-head"><h2 id="fto-scope-h">{t.scopeTitle}</h2></div>
+    <div class="panel-body">
+      <p class="small">{t.scopeHelp}</p>
+      <form class="scoperow mt" onsubmit={(e) => { e.preventDefault(); applyDate(); }}>
+        <label for="fto-scope-date">{t.scopeLabel}</label>
+        <input id="fto-scope-date" type="text" inputmode="numeric" autocomplete="off" placeholder="2026-11-29" bind:value={dateInput} aria-describedby="fto-scope-hint fto-scope-err" aria-invalid={dateError ? "true" : undefined} />
+        <button type="submit" class="btn btn-2 btn-sm" data-testid="fto-scope-apply">{t.scopeApply}</button>
+        <button type="button" class="btn btn-sm" onclick={resetDate} disabled={!earlier} data-testid="fto-scope-reset">{t.scopeReset}</button>
+      </form>
+      <p class="small" id="fto-scope-hint">{t.scopeHint}</p>
+      <p class="field-msg" id="fto-scope-err" role="alert">{dateError}</p>
+      <p class="small mt" role="status" aria-live="polite" data-testid="fto-scope-state">
+        {#if earlier}{fill(t.scopeEarlier, { d: day(applied) })}{:else if evidenceCutoff}{fill(t.scopeCurrent, { d: day(evidenceCutoff) })}{/if}
+      </p>
+    </div>
+  </section>
+{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -558,18 +641,18 @@
                   <td data-label={t.colAction} class="actcell">
                     <span class="small block"><b>{t.next}:</b> {nextText(r)}</span>
                     <label class="rolepick"><span class="sr-only">{t.role}: {str(r.feature)}</span>
-                      <select value={roleOf(r)} onchange={(e) => (roles[r.id] = e.currentTarget.value)} disabled={busy !== null} aria-label={`${t.role}: ${str(r.feature)}`}>
+                      <select value={roleOf(r)} onchange={(e) => (roles[r.id] = e.currentTarget.value)} disabled={busy !== null || earlier} aria-label={`${t.role}: ${str(r.feature)}`}>
                         {#each ROLES as role (role)}<option value={role}>{roleName(role)}</option>{/each}
                       </select>
                     </label>
                     <span class="btns">
-                      <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || statusOf(r) === "locked"} onclick={() => run(r, "assign")} data-act="assign">{t.assign}</button>
-                      <button type="button" class="btn btn-sm" disabled={busy !== null || !canVerify(r)} aria-describedby={vr ? `vr-${r.id}` : undefined} onclick={() => run(r, "verify")} data-act="verify">{t.verify}</button>
-                      <button type="button" class="btn btn-sm" disabled={busy !== null || !canLock(r)} aria-describedby={lr ? `lr-${r.id}` : undefined} onclick={() => run(r, "lock")} data-act="lock">{t.lock}</button>
+                      <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || statusOf(r) === "locked"} onclick={() => run(r, "assign")} data-act="assign">{t.assign}</button>
+                      <button type="button" class="btn btn-sm" disabled={busy !== null || earlier || !canVerify(r)} aria-describedby={vr ? `vr-${r.id}` : undefined} onclick={() => run(r, "verify")} data-act="verify">{t.verify}</button>
+                      <button type="button" class="btn btn-sm" disabled={busy !== null || earlier || !canLock(r)} aria-describedby={lockDescribedBy(r, lr, vr)} onclick={() => run(r, "lock")} data-act="lock">{t.lock}</button>
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || !canExport(r)} aria-describedby={!canExport(r) ? `er-${r.id}` : undefined} onclick={(e) => exportRow(r, e.currentTarget as HTMLElement)} data-act="export">{t.exportReferral}</button>
                     </span>
                     {#if vr && !canVerify(r)}<span class="small block why" id="vr-{r.id}" data-testid="verify-reason">{vr}</span>{/if}
-                    {#if lr && lr !== vr}<span class="small block why" id="lr-{r.id}" data-testid="lock-reason">{lr}</span>{:else if lr}<span class="sr-only" id="lr-{r.id}">{lr}</span>{/if}
+                    {#if lr}<span class="small block why" id="lr-{r.id}" data-testid="lock-reason">{lr}</span>{/if}
                     {#if !canExport(r)}<span class="small block why" id="er-{r.id}">{t.reasonNoReferral}</span>{/if}
                     {#if errors[r.id]}<span class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.errorFor}: {errors[r.id]}</span>{/if}
                     {#if srcs.length}
@@ -610,7 +693,7 @@
           <div class="panel-body">
             <p class="legal-note"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{str(referral.data.disclaimer) && lang === "en" ? str(referral.data.disclaimer) : DISCLAIMER[lang]}</span></p>
             <p class="sep mt" data-testid="referral-task"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-              <span><b>{t.refUnresolved}:</b> {taskText(str(refTask.label))}<br /><b>{t.refOwner}:</b> {roleName(str(refTask.owner))}</span></p>
+              <span><b>{t.refUnresolved}:</b> {taskText(str(refTask.label), refTask.labelKey)}<br /><b>{t.refOwner}:</b> {roleName(str(refTask.owner))}</span></p>
             <dl class="kv mt">
               <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(referral.data.drugId)}</span>, {word(str(referral.data.territory))}, {str(referral.data.intendedAct) === "manufacture" ? t.act_manufacture : str(referral.data.intendedAct)}, {word(str(referral.data.form))}, {word(str(referral.data.route))}, <span lang="en">{str(referral.data.feature)}</span></dd>
               <dt>{t.refStatus}</dt><dd>{str(referral.data.status)}, {str(referral.data.statusDate) ? day(str(referral.data.statusDate)) : "-"}</dd>
@@ -636,7 +719,7 @@
       {#if view.openTasks.length === 0}
         <p class="small">{t.noTasks}</p>
       {:else}
-        <ul class="plainlist">{#each view.openTasks as tk (tk.id)}<li>{taskText(tk.label)}{#if tk.owner} (<span lang="en">{tk.owner}</span>){/if}</li>{/each}</ul>
+        <ul class="plainlist">{#each view.openTasks as tk (tk.id)}<li>{taskText(tk.label, taskKey(tk))}{#if tk.owner} (<span lang="en">{tk.owner}</span>){/if}</li>{/each}</ul>
       {/if}
       {#if allSources.length === 0}
         <p class="small">{t.noSources}</p>
@@ -686,6 +769,9 @@
   .fb .sub { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
   .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
 
+  .scoperow { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .scoperow label { font-weight: 700; font-size: var(--t-sm); }
+  .scoperow input { min-width: 0; width: 12ch; }
   .reopen { padding: var(--s3) var(--s4); border: 1.5px solid var(--amber-line); border-radius: var(--r-panel); background: var(--amber-bg); color: var(--ink); display: grid; gap: var(--s2); }
   .reopen h2 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
 

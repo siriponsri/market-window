@@ -3,6 +3,7 @@
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+  import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId }: ViewProps = $props();
 
@@ -24,6 +25,7 @@
       otherRoles: "Also recorded, counted separately",
       cApplicant: "Applicants",
       cAssignee: "Recorded assignees",
+      countsFromRows: "This reader sent no counts. Each figure is the number of rows listed below, not a separate statistic.",
       fixtureChip: "Fixture data (synthetic), not live coverage",
       scopedChip: "Captured sample, full coverage not measured",
       back: "Back to the dossier",
@@ -69,7 +71,7 @@
       needsConfirm: "Needs confirmation",
       reviewer: "Reviewer task",
       reviewerOwner: "Owner: reviewer",
-      noActionYet: "Confirming an alias is not available in this build.",
+      noActionYet: "Alias confirmation is deferred in this build. The proposal stays unapplied and both names stay separate.",
       noAlias: "No name match is waiting for review.",
       emptyPres: "No presentation is recorded for this scope.",
       emptyRoles: "No company role is recorded for this scope.",
@@ -78,6 +80,8 @@
       asOf: "as of",
       sourceHead: "Source",
       locatorHead: "Locator",
+      coverageHead: "Coverage state",
+      coverageNone: "Not reported",
       noSources: "No source is listed for this view.",
       sourceFor: "Source for {what}",
       noRowSource: "No source",
@@ -106,6 +110,7 @@
       otherRoles: "ที่บันทึกไว้เช่นกัน นับแยกต่างหาก",
       cApplicant: "ผู้ยื่นคำขอ",
       cAssignee: "ผู้รับโอนที่บันทึกไว้",
+      countsFromRows: "ตัวอ่านข้อมูลนี้ไม่ได้ส่งจำนวนมา แต่ละตัวเลขคือจำนวนแถวที่แสดงด้านล่าง ไม่ใช่สถิติแยกต่างหาก",
       fixtureChip: "ข้อมูลตัวอย่างสมมติ ไม่ใช่ความครอบคลุมจริง",
       scopedChip: "ตัวอย่างที่เก็บมา ยังไม่ได้วัดความครอบคลุมทั้งหมด",
       back: "กลับไปแฟ้มข้อมูลยา",
@@ -151,7 +156,7 @@
       needsConfirm: "ต้องยืนยัน",
       reviewer: "งานของผู้ตรวจสอบ",
       reviewerOwner: "ผู้รับผิดชอบ: ผู้ตรวจสอบ",
-      noActionYet: "รุ่นนี้ยังยืนยันชื่อเรียกอื่นไม่ได้",
+      noActionYet: "การยืนยันชื่อเรียกอื่นถูกเลื่อนไปในรุ่นนี้ ข้อเสนอจึงยังไม่ถูกนำไปใช้ และทั้งสองชื่อยังแยกกัน",
       noAlias: "ไม่มีชื่อที่รอการตรวจสอบ",
       emptyPres: "ไม่มีรูปแบบผลิตภัณฑ์ที่บันทึกไว้สำหรับขอบเขตนี้",
       emptyRoles: "ไม่มีบทบาทของบริษัทที่บันทึกไว้สำหรับขอบเขตนี้",
@@ -160,6 +165,8 @@
       asOf: "ณ วันที่",
       sourceHead: "แหล่งที่มา",
       locatorHead: "ตำแหน่งอ้างอิง",
+      coverageHead: "สถานะความครอบคลุม",
+      coverageNone: "ไม่ได้รายงาน",
       noSources: "ไม่มีแหล่งที่มาที่ระบุสำหรับมุมมองนี้",
       sourceFor: "แหล่งที่มาของ {what}",
       noRowSource: "ไม่มีแหล่งที่มา",
@@ -174,6 +181,7 @@
   };
   const t = $derived(S[lang]);
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+  const region = (what: string) => (lang === "th" ? `ตาราง: ${what} เลื่อนไปด้านข้างได้` : `Table: ${what}. Scrolls sideways.`);
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const day = (v: string) => formatDay(v, lang);
   const thaiText = (v: string) => /[฀-๿]/.test(v);
@@ -216,7 +224,7 @@
   const roleKey = (r: Role) => (r.kind === "pipeline-lead" ? "sponsor" : r.role);
   const sortedRoles = $derived([...roles].sort((a, b) => ROLE_ORDER.indexOf(roleKey(a)) - ROLE_ORDER.indexOf(roleKey(b))));
 
-  // Counts come from the reader when it sends them (view.counts). Until then the figure is the number of rows listed under that role.
+  // The reader computes the counts (view.counts). Only a reader that sends none gets the listed-row figure, and then the page says so.
   const supplied = $derived((view as unknown as { counts?: Record<string, number> } | null)?.counts ?? null);
   const listed = (key: string) => roles.filter((r) => roleKey(r) === key && (key === "sponsor" ? r.kind === "pipeline-lead" : r.kind === "company-role")).length;
   const count = (key: string) => supplied?.[key] ?? (key === "presentations" ? pres.length : listed(key));
@@ -247,6 +255,8 @@
     <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
   <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
 
+{#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
+
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
 {:else if model.status === "unavailable"}
@@ -276,6 +286,7 @@
             <div class="row"><dt>{t.cLead}<small>{t.cLeadSub}</small></dt><dd data-testid="count-lead">{count("sponsor")}</dd><dd class="who"></dd></div>
           </dl>
           <p class="small mt">{t.otherRoles}: {t.cApplicant} <b data-testid="count-applicant">{count("applicant")}</b>, {t.cAssignee} <b data-testid="count-assignee">{count("recorded-assignee")}</b></p>
+          {#if !supplied}<p class="small mt" data-testid="counts-from-rows">{t.countsFromRows}</p>{/if}
         </div>
       </section>
 
@@ -284,7 +295,8 @@
         {#if pres.length === 0}
           <p class="empty">{t.emptyPres}</p>
         {:else}
-          <div class="twrap">
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="twrap" tabindex="0" role="region" aria-label={region(t.presTitle)}>
             <table class="rows" data-testid="competitor-presentations">
               <caption class="sr-only">{t.presTitle}</caption>
               <thead><tr><th scope="col">{t.colStrength}</th><th scope="col">{t.colFormRoute}</th><th scope="col">{t.colAuthority}</th><th scope="col">{t.colReg}</th><th scope="col">{t.colLaunch}</th><th scope="col">{t.colSource}</th></tr></thead>
@@ -319,7 +331,8 @@
         {#if roles.length === 0}
           <p class="empty">{t.emptyRoles}</p>
         {:else}
-          <div class="twrap">
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="twrap" tabindex="0" role="region" aria-label={region(t.rolesTitle)}>
             <table class="rows" data-testid="competitor-roles">
               <caption class="sr-only">{t.rolesTitle}</caption>
               <thead><tr><th scope="col">{t.colRole}</th><th scope="col">{t.colName}</th><th scope="col">{t.colCountry}</th><th scope="col">{t.colPres}</th><th scope="col">{t.colTrial}</th><th scope="col">{t.colSource}</th></tr></thead>
@@ -357,7 +370,8 @@
           {#if aliases.length === 0}
             <p class="mt">{t.noAlias}</p>
           {:else}
-            <div class="twrap">
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={region(t.aliasTitle)}>
               <table class="rows" data-testid="competitor-aliases">
                 <caption class="sr-only">{t.aliasTitle}</caption>
                 <thead><tr><th scope="col">{t.colAsWritten}</th><th scope="col">{t.colProposed}</th><th scope="col">{t.colStatus}</th><th scope="col">{t.colSource}</th></tr></thead>
@@ -393,12 +407,13 @@
         {#if view.sources.length === 0}
           <p class="small">{t.noSources}</p>
         {:else}
-          <div class="twrap">
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="twrap" tabindex="0" role="region" aria-label={region(t.basisTitle)}>
             <table>
-              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
+              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -413,6 +428,7 @@
 
 <style>
   .twrap { overflow-x: auto; }
+  .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .cite { white-space: nowrap; }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }

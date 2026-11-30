@@ -2,8 +2,10 @@
   import type { OpenTask, ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+  import { formatDay } from "../../../lib/dates.ts";
+  import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
-  let { model, lang, drugId }: ViewProps = $props();
+  let { model, lang, drugId, onaction, territory, evidenceCutoff, release }: ViewProps = $props();
 
   const S = {
     en: {
@@ -61,6 +63,25 @@
       asOf: "as of",
       sourceHead: "Source",
       locatorHead: "Locator",
+      coverageHead: "Coverage state",
+      coverageNone: "Not reported",
+      refTitle: "Referral preview",
+      refMeta: "Nothing is sent from this page",
+      refHelp: "Preview what a referral to a regulatory reviewer would contain for this scope. The preview is a local text and is not sent anywhere.",
+      refButton: "Preview referral export",
+      refBlocked: "The referral preview needs the evidence date and the edition, which this read did not report.",
+      refScope: "Scope",
+      refCutoff: "Evidence date",
+      refEdition: "Edition",
+      refRows: "Rows included",
+      refTasks: "Open tasks",
+      refSources: "Sources",
+      refNone: "None",
+      refCopy: "Copy as text",
+      refCopied: "Copied",
+      refCopyFailed: "Copy was blocked by the browser. Select the text instead.",
+      refClose: "Close preview",
+      refDisclaimer: "Decision support only. Qualified counsel determines freedom to operate.",
       noSources: "No source is listed for this view.",
       sourceFor: "Source for {what}",
       noRowSource: "No source",
@@ -127,6 +148,25 @@
       asOf: "ณ วันที่",
       sourceHead: "แหล่งที่มา",
       locatorHead: "ตำแหน่งอ้างอิง",
+      coverageHead: "สถานะความครอบคลุม",
+      coverageNone: "ไม่ได้รายงาน",
+      refTitle: "ตัวอย่างการส่งต่อ",
+      refMeta: "ไม่มีการส่งข้อมูลออกจากหน้านี้",
+      refHelp: "ดูตัวอย่างว่าการส่งต่อไปยังผู้ตรวจด้านกฎระเบียบจะมีเนื้อหาอะไรสำหรับขอบเขตนี้ ตัวอย่างเป็นข้อความในเครื่องและไม่ได้ส่งไปที่ใด",
+      refButton: "ดูตัวอย่างการส่งต่อ",
+      refBlocked: "ตัวอย่างการส่งต่อต้องใช้วันที่หลักฐานและรุ่นข้อมูล ซึ่งการอ่านครั้งนี้ไม่ได้รายงานมา",
+      refScope: "ขอบเขต",
+      refCutoff: "วันที่หลักฐาน",
+      refEdition: "รุ่นข้อมูล",
+      refRows: "แถวที่รวมอยู่",
+      refTasks: "งานที่ยังเปิดอยู่",
+      refSources: "แหล่งข้อมูล",
+      refNone: "ไม่มี",
+      refCopy: "คัดลอกเป็นข้อความ",
+      refCopied: "คัดลอกแล้ว",
+      refCopyFailed: "เบราว์เซอร์บล็อกการคัดลอก ให้เลือกข้อความเองแทน",
+      refClose: "ปิดตัวอย่าง",
+      refDisclaimer: "เป็นเพียงข้อมูลสนับสนุนการตัดสินใจ ที่ปรึกษาทางกฎหมายที่มีคุณสมบัติเป็นผู้กำหนดเสรีภาพในการดำเนินการ",
       noSources: "ไม่มีแหล่งที่มาที่ระบุสำหรับมุมมองนี้",
       sourceFor: "แหล่งที่มาของ {what}",
       noRowSource: "ไม่มีแหล่งที่มา",
@@ -141,6 +181,8 @@
   };
   const t = $derived(S[lang]);
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+  const region = (what: string) => (lang === "th" ? `ตาราง: ${what} เลื่อนไปด้านข้างได้` : `Table: ${what}. Scrolls sideways.`);
+  const day = (v: string) => formatDay(v, lang);
   const str = (v: unknown) => (typeof v === "string" ? v : "");
 
   const COUNTRY: Record<string, { en: string; th: string }> = {
@@ -214,6 +256,67 @@
   }
   const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || regs.some((r) => r.sources.some((s) => s.synthetic)));
 
+  // Referral preview: the host passes the verified territory, evidence date and edition. Nothing here is sent anywhere.
+  interface RefRow { id?: string; country?: string; authority?: string; kind?: string; status?: string; edition?: string }
+  interface Referral { data: Record<string, unknown>; rows: RefRow[]; tasks: OpenTask[]; sources: RichSource[]; trigger: HTMLElement | null }
+  let referral = $state<Referral | null>(null);
+  let referralHead: HTMLElement | undefined = $state();
+  let refBusy = $state(false);
+  let refError = $state("");
+  let copied = $state("");
+  const canPreview = $derived(Boolean(drugId && territory && evidenceCutoff && release));
+  async function previewReferral(event: Event) {
+    const trigger = event.currentTarget as HTMLElement;
+    if (!drugId || !evidenceCutoff || !release || !territory) return;
+    refBusy = true;
+    refError = "";
+    try {
+      const res = await onaction({ action: "exportReferral", module: "regulatory", payload: { drugId, territory, cutoff: evidenceCutoff, release } });
+      if (res.ok) {
+        const d = (res.data ?? {}) as Record<string, unknown>;
+        referral = {
+          data: d, trigger,
+          rows: Array.isArray(d.rows) ? (d.rows as RefRow[]) : [],
+          tasks: Array.isArray(d.openTasks) ? (d.openTasks as OpenTask[]) : [],
+          sources: Array.isArray(d.sources) ? (d.sources as RichSource[]) : [],
+        };
+        copied = "";
+        queueMicrotask(() => referralHead?.focus());
+      } else {
+        refError = res.errors.map((e) => e.message).join(" ");
+      }
+    } catch (error) {
+      refError = error instanceof Error ? error.message : String(error);
+    } finally {
+      refBusy = false;
+    }
+  }
+  function closeReferral() {
+    const back = referral?.trigger ?? null;
+    referral = null;
+    queueMicrotask(() => back?.isConnected && back.focus());
+  }
+  const refText = $derived.by(() => {
+    if (!referral) return "";
+    const d = referral.data;
+    return [
+      t.refDisclaimer,
+      `${t.refScope}: ${str(drugId)}, ${territory ?? ""}`,
+      `${t.refCutoff}: ${str(d.cutoff)}`,
+      `${t.refEdition}: ${str((d.edition as { id?: unknown } | undefined)?.id)}`,
+      ...referral.rows.map((r) => `${countryName(str(r.country))}, ${str(r.authority)}, ${kindName(str(r.kind))}, ${str(r.status)}, ${str(r.edition)}`),
+      ...referral.tasks.map((x) => `${t.refTasks}: ${x.label}`),
+    ].join("\n");
+  });
+  async function copyReferral() {
+    try {
+      await navigator.clipboard.writeText(refText);
+      copied = t.refCopied;
+    } catch {
+      copied = t.refCopyFailed;
+    }
+  }
+
   $effect(() => {
     document.title = `${t.title} | Market Window`;
     return () => {
@@ -227,6 +330,8 @@
 {#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
     <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
   <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+
+{#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -285,7 +390,8 @@
 
       <section class="panel mt5" aria-labelledby="rg-tab-h">
         <div class="panel-head"><h2 id="rg-tab-h">{t.tableTitle}</h2><span class="panel-meta">{t.tableMeta}</span></div>
-        <div class="twrap">
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div class="twrap" tabindex="0" role="region" aria-label={region(t.tableTitle)}>
           <table class="rows" data-testid="regulatory-table">
             <caption class="sr-only">{t.tableTitle}</caption>
             <thead><tr><th scope="col">{t.colJur}</th><th scope="col">{t.colDoc}</th><th scope="col">{t.colStatus}</th><th scope="col">{t.colForm}</th><th scope="col">{t.colReview}</th><th scope="col">{t.colSource}</th></tr></thead>
@@ -334,6 +440,39 @@
           </table>
         </div>
       </section>
+      <section class="panel mt5" aria-labelledby="rg-ref-h" data-testid="referral-section">
+        <div class="panel-head"><h2 id="rg-ref-h" tabindex="-1" bind:this={referralHead}>{t.refTitle}</h2><span class="panel-meta">{t.refMeta}</span></div>
+        <div class="panel-body">
+          <p class="legal-note"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.refDisclaimer}</span></p>
+          <p class="small mt">{t.refHelp}</p>
+          {#if canPreview}
+            <p class="mt btns"><button type="button" class="btn btn-2" onclick={previewReferral} disabled={refBusy} data-testid="export-referral">{t.refButton}</button></p>
+          {:else}
+            <p class="small mt" data-testid="referral-blocked">{t.refBlocked}</p>
+          {/if}
+          {#if refError}<p class="field-msg mt" role="alert">{refError}</p>{/if}
+          {#if referral}
+            <div class="refbox mt" data-testid="referral-preview">
+              <dl class="kv">
+                <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(drugId)}</span>, {territory ? (territory === "ALL" ? "ALL" : countryName(territory)) : ""}</dd>
+                <dt>{t.refCutoff}</dt><dd>{str(referral.data.cutoff) ? day(str(referral.data.cutoff)) : "-"}</dd>
+                <dt>{t.refEdition}</dt><dd lang="en">{str((referral.data.edition as { id?: unknown } | undefined)?.id) || "-"}</dd>
+                <dt>{t.refRows}</dt>
+                <dd>{#if referral.rows.length}<ul class="plainlist">{#each referral.rows as r, i (i)}<li>{countryName(str(r.country))}, <span lang="en">{str(r.authority)}</span>, {kindName(str(r.kind))}, {str(r.status)}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                <dt>{t.refTasks}</dt>
+                <dd>{#if referral.tasks.length}<ul class="plainlist">{#each referral.tasks as x (x.id)}<li lang="en">{x.label}{#if x.owner} ({x.owner}){/if}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                <dt>{t.refSources}</dt>
+                <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li lang="en">{s.sourceId}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+              </dl>
+              <p class="mt btns">
+                <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
+                <button type="button" class="btn btn-sm" onclick={closeReferral}>{t.refClose}</button>
+                <span class="small" role="status" aria-live="polite">{copied}</span>
+              </p>
+            </div>
+          {/if}
+        </div>
+      </section>
     {/if}
 
     <details class="more basis mt">
@@ -349,12 +488,13 @@
         {#if view.sources.length === 0}
           <p class="small">{t.noSources}</p>
         {:else}
-          <div class="twrap">
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="twrap" tabindex="0" role="region" aria-label={region(t.basisTitle)}>
             <table>
-              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
+              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -381,7 +521,16 @@
 
 <style>
   .twrap { overflow-x: auto; }
+  .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .cite { white-space: nowrap; }
+  .legal-note { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); font-weight: 600; }
+  .legal-note .icon { flex: none; margin-top: 3px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .refbox { border-top: 1px solid var(--line); padding-top: var(--s3); }
+  .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-sm); }
+  .kv dt { color: var(--muted); font-size: var(--t-xs); font-weight: 600; padding-top: 2px; }
+  .kv dd { overflow-wrap: anywhere; min-width: 0; }
+  @media (max-width: 560px) { .kv { grid-template-columns: minmax(0, 1fr); } }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }
   .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }

@@ -13,13 +13,20 @@
     drugId: string;
     target: string;
     onaction: ActionCallback;
+    /** view-props 1.1.0: the territory requested, and the verified scope of the loaded view. */
+    territory?: string;
+    evidenceCutoff?: string;
+    release?: string;
+    /** Ask the host to re-read at another sidecar evidence date. Omit the date for the current evidence. */
+    onscope?: (next: { evidenceCutoff?: string }) => void;
   }
 </script>
 
 <script lang="ts">
   import type { Component } from "svelte";
   import type { Backend } from "../../../lib/backend.ts";
-  import type { G3Api } from "../../../lib/g3/index.ts";
+  import type { G3Api, ModuleQuery, ModuleViewScope } from "../../../lib/g3/index.ts";
+  import { defaultModuleTerritory, moduleViewScope } from "../../../lib/g3/a/registry.ts";
   import type { PackSummary } from "../../../lib/view.ts";
   import { G3_SLUGS, tr, ui, type G3Slug } from "../../../lib/state.svelte.ts";
   import type { Key } from "../../../lib/i18n.ts";
@@ -49,6 +56,8 @@
   const api = $derived((backend as Backend & { g3?: G3Api }).g3);
 
   let model = $state<ViewModel>({ status: "loading" });
+  let evidenceCutoff = $state<string | undefined>(undefined);
+  let query = $state<ModuleQuery | null>(null);
   let readSeq = 0;
   async function read() {
     const mine = ++readSeq;
@@ -58,25 +67,45 @@
     }
     model = { status: "loading" };
     try {
-      const view = await api.readModule({
+      const asked: ModuleQuery = {
         drugId: drugId || undefined,
         module: slug,
-        territory: "TH",
+        territory: defaultModuleTerritory(slug),
         release: summary.release_id,
         cutoff: summary.cutoff,
+        ...(evidenceCutoff ? { evidenceCutoff } : {}),
         horizon: 24,
-      });
-      if (mine === readSeq) model = { status: "ready", view };
+      };
+      const view = await api.readModule(asked);
+      if (mine === readSeq) {
+        query = asked;
+        model = { status: "ready", view };
+      }
     } catch (error) {
       if (mine === readSeq) model = { status: "unavailable", reason: "failed", message: error instanceof Error ? error.message : String(error) };
     }
   }
 
+  // A new view or drug starts from the current evidence again.
+  let scopeKey = "";
   $effect(() => {
-    void slug;
-    void drugId;
+    const key = slug + "|" + drugId;
+    if (key !== scopeKey) {
+      scopeKey = key;
+      evidenceCutoff = undefined;
+    }
+    void evidenceCutoff;
     void read();
   });
+
+  const onscope = (next: { evidenceCutoff?: string }) => {
+    evidenceCutoff = next.evidenceCutoff || undefined;
+  };
+
+  // The verified scope comes from the resolved request and the loaded view, never from the page.
+  const scope = $derived<ModuleViewScope>(
+    query && model.status === "ready" ? moduleViewScope(summary.kind, query, model.view) : { territory: defaultModuleTerritory(slug) },
+  );
 
   const onaction: ActionCallback = async (action) => {
     if (!api) return { ok: false, errors: [{ code: "no-reader", field: "", rowId: "", message: "No G3 reader is installed." }] };
@@ -126,5 +155,5 @@
   <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{loaded.message}</code></p></div>
 {:else}
   {@const View = loaded.view}
-  <View {model} lang={ui.lang} {drugId} {target} {onaction} />
+  <View {model} lang={ui.lang} {drugId} {target} {onaction} {onscope} territory={scope.territory} evidenceCutoff={scope.evidenceCutoff} release={scope.release} />
 {/if}

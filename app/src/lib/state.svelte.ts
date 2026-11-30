@@ -55,11 +55,11 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
   return translate(ui.lang, key, vars);
 }
 
-// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/scout  #/fto  #/portfolio ----
+// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/scout  #/fto  #/patent  #/portfolio ----
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
-  | { name: "place"; place: "scout" | "fto" }
+  | { name: "place"; place: "scout" | "fto" | "patent" }
   | { name: "portfolio" }
   | { name: "replay" }
   | { name: "replayCase"; id: string };
@@ -94,7 +94,7 @@ export function parseHash(hash: string): Route {
     return { name: "replayCase", id };
   }
   if (parts[0] === "portfolio") return { name: "portfolio" };
-  if (parts[0] === "scout" || parts[0] === "fto") return { name: "place", place: parts[0] };
+  if (parts[0] === "scout" || parts[0] === "fto" || parts[0] === "patent") return { name: "place", place: parts[0] };
   return { name: "start" };
 }
 

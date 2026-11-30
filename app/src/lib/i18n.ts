@@ -329,6 +329,7 @@ export const STRINGS = {
   },
   startToolsImport: { en: "Import a portfolio", th: "นำเข้าพอร์ตโฟลิโอ" },
   startToolsScout: { en: "Open Product Scout", th: "เปิดคัดเลือกผลิตภัณฑ์" },
+  startToolsPatent: { en: "Patent replay across cases", th: "เล่นซ้ำสิทธิบัตรข้ามหลายกรณี" },
   unknownDrug: { en: "This drug is not in the pack.", th: "ไม่มียานี้ในชุดข้อมูล" },
 } satisfies Record<string, Entry>;
 
