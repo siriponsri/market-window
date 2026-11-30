@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("$latin_regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("$latin_bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("$thai_regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("$thai_bold");
+  font-weight: 700;
+}
+@page {
+  size: A4;
+  margin: 21mm 21mm 20mm 24mm;
+  @bottom-left { font: 9pt "Source Sans 3", "Noto Sans Thai"; color: #444c54; }
+  @bottom-right { font: 9pt "Source Sans 3", "Noto Sans Thai"; color: #444c54; }
+}
+html { font: 11pt / 1.46 "Source Sans 3", "Noto Sans Thai", sans-serif; color: #191c20; }
+html:lang(th) { font-size: 12pt; line-height: 1.55; }
+body { margin: 0; }
+.masthead { color: #20394f; font-weight: 700; border-bottom: 0.5pt solid #89929a; padding-bottom: 5pt; }
+h1, h2 { color: #20394f; break-after: avoid; }
+h1 { font-size: 25pt; line-height: 1.28; margin: 0 0 10pt; }
+h2 { font-size: 15pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+.control { color: #444c54; font-size: 9.5pt; margin-bottom: 12pt; }
+table { border-collapse: collapse; width: 100%; margin: 5pt 0 9pt; font-size: 10.5pt; }
+th, td { padding: 3pt 6pt; border-bottom: 0.4pt solid #89929a; text-align: left; vertical-align: top; }
+th { background: #edf0f2; font-weight: 700; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+.portfolio td:first-child, .portfolio td:nth-child(3) { text-align: right; }
+.portfolio td:nth-child(2) { width: 41%; overflow-wrap: anywhere; }
+figure { margin: 8pt 0; break-inside: avoid; }
+figure img { display: block; width: 78mm; height: 6mm; }
+figcaption, .source { font-size: 9.5pt; }
+.source { overflow-wrap: anywhere; break-inside: avoid; }
+a { color: #0b5cad; }

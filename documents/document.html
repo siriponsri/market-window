@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<title>$title</title>
+<meta name="author" content="Market Window">
+<meta name="dcterms.created" content="$timestamp">
+<meta name="dcterms.modified" content="$timestamp">
+<style>
+$stylesheet
+@page { @bottom-left { content: "$id / $revision" }
+        @bottom-right { content: "$page" counter(page) "$of" counter(pages) } }
+</style>
+</head>
+<body class="$kind">
+<main>
+<p class="masthead" lang="en">Market Window</p>
+<h1>$heading</h1>
+<p class="control">$control</p>
+$body
+</main>
+</body>
+</html>
