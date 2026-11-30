@@ -18,7 +18,7 @@ Decision support only. Qualified counsel determines freedom to operate.
 Run from the Market Window root. The first command reads the six named predecessor development fragments and checks the EVP receipt and file hashes.
 
 ```powershell
-py -3.12 -B data-pack/g3/c/build_replay.py C:/Users/User/Desktop/myProject/_worktrees/ptp-loe-bench
+py -3.12 -B data-pack/g3/c/build_replay.py <ptp-loe-bench worktree>
 py -3.12 -B data-pack/g3/c/build_fixtures.py
 ```
 

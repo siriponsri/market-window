@@ -51,15 +51,15 @@ No `tables.get`, dry run or live execution for this card. **0 live jobs, 0 bille
 
 | Command | Result |
 | --- | --- |
-| `rtk proxy py -3.12 -B data-pack/g3/c/build_replay.py C:/Users/User/Desktop/myProject/_worktrees/ptp-loe-bench` | PASS, exit 0. First attempt exited 1 while selecting the listing source instead of the explicit family reference. Corrected and reran. |
+| `rtk proxy py -3.12 -B data-pack/g3/c/build_replay.py <ptp-loe-bench worktree>` | PASS, exit 0. First attempt exited 1 while selecting the listing source instead of the explicit family reference. Corrected and reran. |
 | `rtk proxy py -3.12 -B data-pack/g3/c/import_orange_book.py data-pack/g3/b/orange-book.json --sha256 3986ea0232e1bfdec35e8cbe81dd63410051b5706a3d9e03daa1a7b5c19b29ab` | PASS, 736 rows, exit 0. |
 | `rtk proxy py -3.12 -B data-pack/g3/c/extract_chembl37.py <owner-provided local mirror>` | PASS, 192 rows, database removed, exit 0. |
 | `rtk proxy py -3.12 -B data-pack/g3/c/build_fixtures.py --revision 2` | PASS, exit 0. |
 | `rtk proxy ../_scratch/mw-provider-venv/Scripts/python.exe -B -m unittest discover -s data-pack/g3/c -p test_adapters.py -v` | PASS, 8/8, exit 0. |
 | From `app`, `rtk proxy npm.cmd test -- tests/g3/c/lane.test.ts` | PASS, 9/9 on revision 2 input, exit 0. Initial run exited 1 with a TypeScript parse error. Corrected and reran. |
-| From `app`, `rtk proxy C:/Users/User/.cargo/bin/cargo.exe test --locked -p mw-app-core g3::c::tests` with the assigned `CARGO_TARGET_DIR` | PASS, four tests, one explicit integration test ignored, exit 0. Initial build exited 101 during a concurrent registrar cutover. A-BE corrected the shared dispatch. |
+| From `app`, `rtk proxy cargo test --locked -p mw-app-core g3::c::tests` with the assigned `CARGO_TARGET_DIR` | PASS, four tests, one explicit integration test ignored, exit 0. Initial build exited 101 during a concurrent registrar cutover. A-BE corrected the shared dispatch. |
 | From `app`, `rtk proxy npm.cmd run check` | PASS, zero errors and warnings, exit 0. |
-| From `app`, `rtk proxy C:/Users/User/.cargo/bin/cargo.exe test --locked -p mw-app-core g3::c::tests::registered_native_command_uses_the_projected_review_scope -- --ignored` | PASS, 1/1, exit 0, with the verified Track A base and a scratch-only registry pin for lane C revision 2. |
+| From `app`, `rtk proxy cargo test --locked -p mw-app-core g3::c::tests::registered_native_command_uses_the_projected_review_scope -- --ignored` | PASS, 1/1, exit 0, with the verified Track A base and a scratch-only registry pin for lane C revision 2. |
 | From `app`, Playwright `test --config e2e/g3/c/playwright.config.ts --list` | PASS, two tests discovered, exit 0. Browser route and accessibility execution **NOT_RUN** while the shared revision 2 pin and FTO view are pending. |
 
 The registered web reader passed 10/10 and the registered Rust action test passed 1/1 with the named full Track A pack on lane C revision 1. Both exited 0. The revision 2 native command path exercised the actual ChEMBL and FDA observations, scoped FTO actions and the earlier evidence date using the isolated registry. The revision 2 shared embedded registration and production web read remain **NOT_RUN** until A-BE switches the pins.
