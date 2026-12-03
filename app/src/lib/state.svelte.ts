@@ -3,8 +3,12 @@
 import { translate, type Key } from "./i18n.ts";
 import type { Lang } from "./dates.ts";
 import type { DrawerCite } from "./contract.ts";
+import type { Field, Trace } from "./research/index.ts";
 
 export type Theme = "light" | "dark";
+
+/** What the research evidence drawer shows: one field and its source and receipt trace. */
+export type ResearchDrawer = { fieldId: string; label: Field["label"]; trace: Trace | null };
 
 function load(key: string): string | null {
   try {
@@ -22,11 +26,15 @@ function save(key: string, value: string): void {
 }
 
 /** `drawerAsOf` is set for a historical replay default view: the drawer then hides any date after it. */
-export const ui = $state<{ lang: Lang; theme: Theme; drawer: DrawerCite | null; drawerAsOf: string | null }>({
+export const ui = $state<{
+  lang: Lang; theme: Theme; drawer: DrawerCite | null; drawerAsOf: string | null;
+  researchDrawer: ResearchDrawer | null;
+}>({
   lang: "en",
   theme: "light",
   drawer: null,
   drawerAsOf: null,
+  researchDrawer: null,
 });
 
 export function initUi(): void {
@@ -55,7 +63,7 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
   return translate(ui.lang, key, vars);
 }
 
-// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/scout  #/fto  #/patent  #/portfolio ----
+// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio ----
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
@@ -64,7 +72,7 @@ export type Route =
   | { name: "replay" }
   | { name: "replayCase"; id: string };
 
-export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio"] as const;
+export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "research"] as const;
 
 /** Frozen G3 module slugs. A view for a slug lives in components/g3/{a,b,c}/ in a file named after it. */
 export const G3_SLUGS = ["market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "portfolio"] as const;
@@ -139,4 +147,19 @@ export function closeCite(): void {
   ui.drawerAsOf = null;
   lastFocus?.focus();
   lastFocus = null;
+}
+
+// ---- research evidence drawer: same contract as the evidence drawer, with a source and a receipt ----
+let lastResearchFocus: HTMLElement | null = null;
+
+export function openResearchTrace(target: ResearchDrawer, opener: HTMLElement): void {
+  lastResearchFocus = opener;
+  ui.researchDrawer = target;
+}
+
+export function closeResearchTrace(): void {
+  if (ui.researchDrawer === null) return;
+  ui.researchDrawer = null;
+  lastResearchFocus?.focus();
+  lastResearchFocus = null;
 }

@@ -13,6 +13,7 @@
   import ModuleHost from "./components/g3/a/ModuleHost.svelte";
   import type { G3Slug } from "./lib/state.svelte.ts";
   import Drawer from "./components/Drawer.svelte";
+  import Research from "./components/research/Research.svelte";
 
   const backend: Backend = createBackend();
 
@@ -75,6 +76,8 @@
       <ModuleHost slug="portfolio" {backend} summary={pack.summary} />
     {:else if route.current.name === "place"}
       <ModuleHost slug={route.current.place} {backend} summary={pack.summary} />
+    {:else if route.current.module === "research"}
+      <Research {backend} summary={pack.summary} id={route.current.id} />
     {:else if route.current.module !== "overview"}
       <ModuleHost slug={route.current.module as G3Slug} drugId={route.current.id} target={route.current.target} {backend} summary={pack.summary} />
     {:else}

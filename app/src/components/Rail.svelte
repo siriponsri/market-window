@@ -5,7 +5,7 @@
   let { id, module, target }: { id: string; module: string; target: string } = $props();
 
   const groups: { key: string; label: Key }[][] = [
-    [{ key: "overview", label: "modOverview" }],
+    [{ key: "overview", label: "modOverview" }, { key: "research", label: "modResearch" }],
     [
       { key: "market", label: "modMarket" },
       { key: "scout", label: "modScout" },

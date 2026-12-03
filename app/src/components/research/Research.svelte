@@ -1,0 +1,212 @@
+<script lang="ts">
+  import { onDestroy, untrack } from "svelte";
+  import type { Backend } from "../../lib/backend.ts";
+  import type { PackSummary } from "../../lib/view.ts";
+  import { formatDay } from "../../lib/dates.ts";
+  import { drugHash, tr, ui, closeResearchTrace } from "../../lib/state.svelte.ts";
+  import type { Key } from "../../lib/i18n.ts";
+  import type { Pane, ResearchApi } from "../../lib/research/index.ts";
+  import { actionsOf, NO_EDITION, paneView, traceNumber, type Action, type View } from "./model.ts";
+  import { checkedPane, loadFixture, type FixtureKind } from "./fixtures.ts";
+  import { groupTitle, questionText } from "./labels.ts";
+  import TraceDrawer from "./TraceDrawer.svelte";
+  import TrustSummary from "./TrustSummary.svelte";
+  import EvidenceCard from "./EvidenceCard.svelte";
+  import AuditTable from "./AuditTable.svelte";
+  import ScopeFacts from "./ScopeFacts.svelte";
+  import CiteButton from "./CiteButton.svelte";
+
+  // Dossier research route (#/drug/<id>/research). It reads through Backend.research and shows the
+  // answer as returned, including an absent or unreadable edition. The fictional examples appear under
+  // a visible FIXTURE notice in two cases only: no reader is wired, or the hash asks for them
+  // explicitly (?fixture=current or ?fixture=stale) for review and tests before an edition is staged.
+  let { backend, summary, id }: { backend: Backend; summary: PackSummary; id: string } = $props();
+
+  type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; pane: Pane; fixture: boolean };
+  let loaded = $state<Load>({ status: "loading" });
+  let seq = 0;
+
+  const requested = new URLSearchParams(location.hash.split("?")[1] ?? "").get("fixture");
+  let fixtureKind = $state<FixtureKind>(requested === "stale" ? "stale" : "current");
+  const fixtureForced = requested === "current" || requested === "stale";
+
+  const view = $derived<View | null>(loaded.status === "ready" ? paneView(loaded.pane) : null);
+  const actions = $derived<Action[]>(view ? actionsOf(view.groups) : []);
+
+  async function load() {
+    const mine = ++seq;
+    loaded = { status: "loading" };
+    closeResearchTrace();
+    // Tolerates a build in which MW-RP-BE has not added the reader yet.
+    const reader = (backend as Backend & { research?: ResearchApi }).research;
+    try {
+      if (reader && !fixtureForced) {
+        // No locally selected spec exists yet (MW-RP-SPEC), so the request asks for general evidence.
+        const pane = await reader.read({ baseDigest: summary.manifest_sha256, asOf: summary.cutoff, binding: null });
+        if (mine === seq) loaded = { status: "ready", pane: checkedPane(pane) ?? NO_EDITION, fixture: false };
+      } else {
+        const file = await loadFixture(fixtureKind);
+        if (mine === seq) loaded = { status: "ready", pane: checkedPane(file.pane) ?? NO_EDITION, fixture: true };
+      }
+    } catch (error) {
+      if (mine === seq) loaded = { status: "error", message: error instanceof Error ? error.message : String(error) };
+    }
+  }
+
+  // Only the fixture choice and the inputs re-run the read. The load itself is untracked, so
+  // opening a drawer (which reads the drawer state) never triggers a second read that would close it.
+  $effect(() => {
+    void fixtureKind;
+    untrack(() => void load());
+  });
+
+  $effect(() => {
+    document.title = `${tr("modResearch")} | Market Window`;
+    return () => {
+      document.title = "Market Window";
+    };
+  });
+
+  // Leaving the route closes any open research drawer without moving focus.
+  onDestroy(() => {
+    ui.researchDrawer = null;
+  });
+
+  const STATE_KEY: Record<Pane["state"], Key> = {
+    available: "rpStateAvailable", partial: "rpStatePartial", unavailable: "rpStateUnavailable", incompatible: "rpStateIncompatible",
+  };
+
+  // A missing header field names its owner, or says that none is recorded.
+  function shown(header: NonNullable<View["header"]>, key: "presentation" | "jurisdiction" | "channel"): string {
+    const value = header[key];
+    if (value) return value;
+    const owner = header.missingOwners?.[key];
+    return owner ? tr("rpMissingOwner", { owner }) : tr("rpMissingNoOwner");
+  }
+  const number = (pane: Pane, traceId: string) => traceNumber(pane, traceId);
+</script>
+
+{#if loaded.status === "loading"}
+  <div class="state" role="status"><h2>{tr("loading")}</h2></div>
+{:else if loaded.status === "error"}
+  <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a></nav>
+  <h1>{tr("rpTitle")}</h1>
+  <div class="state" role="alert"><h2>{tr("rpReadErrorTitle")}</h2><p><code>{loaded.message}</code></p><button type="button" class="btn" onclick={load}>{tr("retry")}</button></div>
+{:else}
+  {@const pane = loaded.pane}
+  <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a><span aria-hidden="true">/</span><span>{tr("modResearch")}</span></nav>
+  <h1>{tr("rpTitle")}</h1>
+  <p class="lede rp-lede">{tr("rpLede")}</p>
+  <p class="meta">
+    <span>{tr("dEdition")} <b>{pane.edition ?? tr("metaNone")}</b></span>
+    <span>{tr("rpMetaAsOf", { date: formatDay(summary.cutoff, ui.lang) })}</span>
+    <span>{tr("rpMetaState")} <b>{tr(STATE_KEY[pane.state])}</b></span>
+  </p>
+
+  {#if loaded.fixture}
+    <p class="asof rp-notice" role="note" data-testid="rp-fixture">
+      <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
+      <span>{tr("rpFixtureNotice")}</span>
+    </p>
+    <div class="chips rp-noprint" role="group" aria-label={tr("rpFixtureNotice")}>
+      <button type="button" class="btn btn-2 btn-sm" aria-pressed={fixtureKind === "current"} onclick={() => (fixtureKind = "current")}>{tr("rpFixtureCurrent")}</button>
+      <button type="button" class="btn btn-2 btn-sm" aria-pressed={fixtureKind === "stale"} onclick={() => (fixtureKind = "stale")}>{tr("rpFixtureStale")}</button>
+    </div>
+  {/if}
+
+  {#if view?.stale}
+    <p class="asof rp-notice" role="note" data-testid="rp-stale">
+      <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
+      <span><b>{tr("rpStaleTitle")}</b> {tr("rpStaleBody")}</span>
+    </p>
+  {/if}
+
+  {#if pane.state === "unavailable" || pane.state === "incompatible"}
+    <div class="state" role="status">
+      <h2>{tr(pane.state === "unavailable" ? "rpUnavailableTitle" : "rpIncompatibleTitle")}</h2>
+      <p>{tr(pane.state === "unavailable" ? "rpUnavailableBody" : "rpIncompatibleBody")}</p>
+    </div>
+  {:else if !view || view.items.length === 0}
+    <div class="state" role="status"><h2>{tr("rpEmpty")}</h2></div>
+  {:else}
+    {@const current = view}
+    <div class="grid-2">
+      <div class="stack">
+        <TrustSummary groups={current.groups} {pane} />
+        {#if current.header}
+        <section class="panel rp-panel" aria-labelledby="rp-hdr-h">
+          <div class="panel-head">
+            <h2 id="rp-hdr-h">{tr("rpHeaderTitle")}</h2>
+            <span class="panel-meta">{tr("rpCutoff")} {formatDay(current.header.cutoff, ui.lang)}</span>
+          </div>
+          <div class="panel-body">
+            <dl class="facts" data-testid="rp-header">
+              <div class="row">
+                <dt>{tr("rpCase")}</dt>
+                <dd><span lang="en">{current.header.binding.caseId}</span><small><span lang="en">{tr("rpSpec")}: {current.header.binding.specId} {current.header.binding.version}</span></small></dd>
+              </div>
+              <div class="row"><dt>{tr("rpPresentation")}</dt><dd class="plain">{shown(current.header, "presentation")}</dd></div>
+              <div class="row"><dt>{tr("rpJurisdiction")}</dt><dd class="plain">{shown(current.header, "jurisdiction")}</dd></div>
+              <div class="row"><dt>{tr("rpChannel")}</dt><dd class="plain">{shown(current.header, "channel")}</dd></div>
+            </dl>
+            <details class="more">
+              <summary>{tr("rpIdentity")}</summary>
+              <dl class="rp-identity">
+                <dt>{tr("rpSpecSha")}</dt><dd class="hash">{current.header.binding.specSha256}</dd>
+                <dt>{tr("rpPacketSha")}</dt><dd class="hash">{current.header.binding.packetSha256}</dd>
+              </dl>
+            </details>
+          </div>
+        </section>
+        {/if}
+        {#each current.groups as group, i (i)}
+          <section class="panel rp-panel" aria-labelledby="rp-g{i}">
+            <div class="panel-head">
+              <h2 id="rp-g{i}">{groupTitle(group.scope, group.kind)}</h2>
+              {#if group.scope?.eventPeriod}<span class="panel-meta">{group.scope.eventPeriod}</span>{/if}
+            </div>
+            <div class="panel-body">
+              <ScopeFacts scope={group.scope} />
+              <div class="rp-group">
+                {#each group.items as item (item.field.id)}
+                  <EvidenceCard {item} number={number(pane, item.field.traceId)} />
+                {/each}
+              </div>
+            </div>
+          </section>
+        {/each}
+      </div>
+      <div class="stack">
+        <section class="panel" aria-labelledby="rp-act-h">
+          <div class="panel-head"><h2 id="rp-act-h">{tr("actionsTitle")}</h2><span class="panel-meta">{tr("rpActionsMeta")}</span></div>
+          {#if actions.length === 0}
+            <p class="empty">{tr("rpActionsEmpty")}</p>
+          {:else}
+            <ul class="rp-actions">
+              {#each actions as action (action.item?.field.id ?? action.kind)}
+                <li>
+                  <b>{questionText(action)}</b>
+                  {#if action.item}
+                    {#if action.owner}<span class="small">{tr("rpOwner", { owner: action.owner })}</span>{:else}<span class="small">{tr("rpOwnerNone")}</span>{/if}
+                    <CiteButton fieldId={action.item.field.id} label={action.item.field.label} trace={action.item.trace} number={number(pane, action.item.field.traceId)} />
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          {/if}
+        </section>
+      </div>
+    </div>
+    <section class="panel rp-panel rp-audit-panel" aria-labelledby="rp-audit-h">
+      <div class="panel-head">
+        <h2 id="rp-audit-h">{tr("rpAuditTitle")}</h2>
+        <span class="panel-meta">{tr("rpAuditMeta")}</span>
+      </div>
+      <div class="panel-body">
+        <AuditTable items={current.items} number={(traceId) => number(pane, traceId)} />
+      </div>
+    </section>
+  {/if}
+{/if}
+
+<TraceDrawer />

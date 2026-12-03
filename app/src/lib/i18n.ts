@@ -331,6 +331,155 @@ export const STRINGS = {
   startToolsScout: { en: "Open Product Scout", th: "เปิดคัดเลือกผลิตภัณฑ์" },
   startToolsPatent: { en: "Patent replay across cases", th: "เล่นซ้ำสิทธิบัตรข้ามหลายกรณี" },
   unknownDrug: { en: "This drug is not in the pack.", th: "ไม่มียานี้ในชุดข้อมูล" },
+
+  // research evidence pane (mw-research/1.0.0)
+  modResearch: { en: "Research evidence", th: "หลักฐานงานวิจัย" },
+  rpTitle: { en: "Research evidence for this dossier", th: "หลักฐานงานวิจัยของแฟ้มข้อมูลนี้" },
+  rpLede: {
+    en: "Reviewed research records with their scope, limits and source trace. General studies stay general, even when opened from a dossier.",
+    th: "บันทึกงานวิจัยที่ตรวจแล้ว พร้อมขอบเขต ข้อจำกัด และแหล่งที่มา งานวิจัยทั่วไปยังเป็นงานทั่วไป แม้เปิดจากแฟ้มข้อมูลยา",
+  },
+  rpMetaAsOf: { en: "Evidence as of {date}", th: "หลักฐาน ณ วันที่ {date}" },
+  rpMetaState: { en: "Edition state", th: "สถานะฉบับ" },
+  rpStateAvailable: { en: "Available", th: "พร้อมใช้" },
+  rpStatePartial: { en: "Partly available", th: "พร้อมใช้บางส่วน" },
+  rpStateUnavailable: { en: "Not available", th: "ไม่พร้อมใช้" },
+  rpStateIncompatible: { en: "Not readable", th: "อ่านไม่ได้" },
+  rpFixtureNotice: {
+    en: "Fixture data. Every value on this page is fictional and is not a research result.",
+    th: "ข้อมูลทดสอบ ค่าทุกค่าในหน้านี้เป็นข้อมูลสมมติ ไม่ใช่ผลงานวิจัย",
+  },
+  rpFixtureCurrent: { en: "Show the current example", th: "ดูตัวอย่างปัจจุบัน" },
+  rpFixtureStale: { en: "Show the stale binding example", th: "ดูตัวอย่างที่ข้อมูลกรณีไม่ตรง" },
+  rpStaleTitle: { en: "Case evidence is withheld", th: "งดแสดงหลักฐานของกรณี" },
+  rpStaleBody: {
+    en: "The case no longer matches the sealed spec or packet. Values for this case are withheld and the current case header is cleared. General research is still shown.",
+    th: "ข้อมูลกรณีไม่ตรงกับสเปกหรือชุดหลักฐานที่ปิดผนึกไว้ จึงงดแสดงค่าของกรณีนี้และล้างส่วนหัวของกรณีปัจจุบัน งานวิจัยทั่วไปยังแสดงตามปกติ",
+  },
+  rpUnavailableTitle: { en: "Research evidence is not available in this build", th: "รุ่นนี้ยังไม่มีหลักฐานงานวิจัย" },
+  rpUnavailableBody: { en: "No research edition is installed, so no values are shown.", th: "ไม่มีฉบับหลักฐานงานวิจัยติดตั้งอยู่ จึงไม่แสดงค่าใด" },
+  rpIncompatibleTitle: { en: "The research edition could not be read", th: "อ่านฉบับหลักฐานงานวิจัยไม่ได้" },
+  rpIncompatibleBody: {
+    en: "Its bytes do not match what this build expects, so no values are shown.",
+    th: "ข้อมูลไม่ตรงกับที่รุ่นนี้ล็อกไว้ จึงไม่แสดงค่าใด",
+  },
+  rpReadErrorTitle: { en: "Research evidence could not be loaded", th: "โหลดหลักฐานงานวิจัยไม่สำเร็จ" },
+  rpEmpty: { en: "This edition lists no evidence fields.", th: "ฉบับนี้ไม่มีรายการหลักฐาน" },
+
+  // trust summary
+  rpSummaryTitle: { en: "What this evidence covers", th: "หลักฐานนี้ครอบคลุมอะไร" },
+  rpSummaryMeta: { en: "Scope, main limitation and next question for each group", th: "ขอบเขต ข้อจำกัดหลัก และคำถามถัดไปของแต่ละกลุ่ม" },
+  rpScopeLabel: { en: "Evidence scope", th: "ขอบเขตหลักฐาน" },
+  rpLimitation: { en: "Main limitation", th: "ข้อจำกัดหลัก" },
+  rpNextQuestion: { en: "Next question", th: "คำถามถัดไป" },
+  rpNoQuestion: { en: "No open question is recorded for this group.", th: "กลุ่มนี้ไม่มีคำถามที่ยังค้างอยู่" },
+  rpNoLimitation: { en: "No limitation is recorded for this group.", th: "กลุ่มนี้ไม่มีข้อจำกัดที่บันทึกไว้" },
+  rpReviewQuestion: { en: "Open review: {text}", th: "เรื่องรอตรวจ: {text}" },
+  rpBlockerQuestion: { en: "What is needed before {item} can be shown?", th: "ต้องมีอะไรก่อนจึงจะแสดง {item} ได้" },
+
+  // scope terms
+  rpEndpoint: { en: "Endpoint", th: "จุดสิ้นสุดที่วัด" },
+  rpGeography: { en: "Geography", th: "พื้นที่" },
+  rpPresentation: { en: "Presentation", th: "รูปแบบยา" },
+  rpExposure: { en: "Exposure", th: "การเปิดใช้ข้อมูล" },
+  rpEventPeriod: { en: "Event period", th: "ช่วงเหตุการณ์" },
+  rpAvailableOn: { en: "Available on", th: "พร้อมใช้เมื่อ" },
+  rpCutoff: { en: "Evidence cutoff", th: "วันตัดหลักฐาน" },
+  rpRetrievedOn: { en: "Retrieved on", th: "ดึงเมื่อ" },
+  rpSnapshotOn: { en: "Snapshot {date}", th: "สำเนาเมื่อ {date}" },
+  rpSnapshotDate: { en: "Snapshot date", th: "วันที่เก็บสำเนา" },
+
+  // current case header
+  rpHeaderTitle: { en: "Current case and spec", th: "กรณีและสเปกปัจจุบัน" },
+  rpHeaderMeta: { en: "As sealed in this edition", th: "ตามที่ปิดผนึกไว้ในฉบับนี้" },
+  rpCase: { en: "Case", th: "กรณี" },
+  rpSpec: { en: "Spec ID and version", th: "รหัสสเปกและเวอร์ชัน" },
+  rpJurisdiction: { en: "Jurisdiction", th: "เขตอำนาจ" },
+  rpChannel: { en: "Channel", th: "ช่องทาง" },
+  rpMissingOwner: { en: "Missing. Owner: {owner}", th: "ยังไม่มี ผู้รับผิดชอบ: {owner}" },
+  rpMissingNoOwner: { en: "Missing. No owner is recorded.", th: "ยังไม่มี ไม่มีผู้รับผิดชอบที่บันทึกไว้" },
+  rpIdentity: { en: "Spec and packet identity (SHA-256)", th: "ตัวตนของสเปกและชุดหลักฐาน (SHA-256)" },
+  rpSpecSha: { en: "Spec SHA-256", th: "SHA-256 ของสเปก" },
+  rpPacketSha: { en: "Packet SHA-256", th: "SHA-256 ของชุดหลักฐาน" },
+
+  // evidence groups and items
+  rpGeneralGroup: { en: "General evidence: {endpoint}", th: "หลักฐานทั่วไป: {endpoint}" },
+  rpCaseGroup: { en: "Case evidence: {endpoint}", th: "หลักฐานของกรณี: {endpoint}" },
+  rpNoScope: { en: "Evidence without a recorded scope", th: "หลักฐานที่ไม่มีขอบเขตที่บันทึกไว้" },
+  rpItem: { en: "Item", th: "รายการ" },
+  rpOriginalState: { en: "Original state code: {code}", th: "รหัสสถานะเดิม: {code}" },
+  rpOwner: { en: "Owner: {owner}", th: "ผู้รับผิดชอบ: {owner}" },
+  rpOwnerNone: { en: "Owner not recorded", th: "ไม่มีผู้รับผิดชอบที่บันทึกไว้" },
+  rpValue: { en: "Value", th: "ค่า" },
+  rpYes: { en: "Yes", th: "ใช่" },
+  rpNo: { en: "No", th: "ไม่" },
+  rpLimitationLabel: { en: "Limitation", th: "ข้อจำกัด" },
+  rpWithheld: { en: "Withheld", th: "งดแสดง" },
+  rpCiteLabel: { en: "Source and receipt for {item}", th: "แหล่งข้อมูลและใบรับรองของ {item}" },
+  rpTraceMissing: { en: "No source or receipt trace", th: "ไม่มีร่องรอยแหล่งข้อมูลหรือใบรับรอง" },
+  rpCauseStale: {
+    en: "The case binding differs from the sealed spec or packet.",
+    th: "ข้อมูลผูกของกรณีไม่ตรงกับสเปกหรือชุดหลักฐานที่ปิดผนึกไว้",
+  },
+  rpCauseEngland: {
+    en: "A forecast for England is shown only with the scope words current-release, England community dispensing. This record does not carry that scope.",
+    th: "จะแสดงผลพยากรณ์ของอังกฤษได้เฉพาะเมื่อขอบเขตระบุว่า current-release, England community dispensing แต่รายการนี้ไม่ได้ระบุขอบเขตดังกล่าว",
+  },
+  rpCauseUnverified: { en: "The reader supplied a value without support, so it is withheld here.", th: "ตัวอ่านส่งค่ามาโดยไม่มีหลักฐานรองรับ จึงงดแสดง" },
+  rpCauseNoSupport: { en: "No source and receipt support this value.", th: "ไม่มีแหล่งข้อมูลและใบรับรองรองรับค่านี้" },
+  rpCauseNoValue: { en: "No value is recorded.", th: "ไม่มีค่าที่บันทึกไว้" },
+  rpEnglandQualified: {
+    en: "Forecast scope: current-release, England community dispensing",
+    th: "ขอบเขตผลพยากรณ์: current-release, England community dispensing",
+  },
+
+  // evidence labels and statuses (closed contract, RESEARCH-PANE-PLAN.md)
+  lblObserved: { en: "Observed", th: "ข้อมูลที่ตรวจพบ" },
+  lblForecast: { en: "Forecast", th: "ผลพยากรณ์" },
+  lblScenario: { en: "Scenario", th: "กรณีสมมติ" },
+  lblHumanPending: { en: "Awaiting review", th: "รอผู้รับผิดชอบตรวจ" },
+  lblUnverified: { en: "Unverified", th: "ยังไม่ยืนยัน" },
+  stBlocked: { en: "Blocked", th: "ติดข้อจำกัด" },
+  stNotRun: { en: "Not run", th: "ยังไม่ได้ดำเนินการ" },
+  stExcluded: { en: "Excluded", th: "ไม่นำมาประเมิน" },
+
+  // source and receipt drawer
+  rpDrawerTitle: { en: "Source and receipt", th: "แหล่งข้อมูลและใบรับรอง" },
+  rpDrawerFor: { en: "Evidence for {item}", th: "หลักฐานของ {item}" },
+  rpSource: { en: "Source", th: "แหล่งข้อมูล" },
+  rpReceipt: { en: "Receipt", th: "ใบรับรอง" },
+  rpId: { en: "ID", th: "รหัส" },
+  rpSummary: { en: "Summary", th: "สรุป" },
+  rpTerms: { en: "Terms", th: "เงื่อนไข" },
+  rpTransformation: { en: "Change made", th: "การเปลี่ยนแปลงที่ทำ" },
+  rpRedistribution: { en: "Redistribution allowed", th: "อนุญาตให้เผยแพร่ต่อ" },
+  rpCommercial: { en: "Commercial use allowed", th: "อนุญาตให้ใช้เชิงพาณิชย์" },
+  rpTraceMissingBody: {
+    en: "No source or receipt is recorded for this item.",
+    th: "รายการนี้ไม่มีแหล่งข้อมูลหรือใบรับรองที่บันทึกไว้",
+  },
+
+  // audit table
+  rpAuditTitle: { en: "Audit table of every field", th: "ตารางตรวจทานทุกรายการ" },
+  rpAuditMeta: {
+    en: "Labels, original state codes and reasons for withheld values, as supplied",
+    th: "ป้าย รหัสสถานะเดิม และเหตุผลที่งดแสดง ตามที่ได้รับมา",
+  },
+  rpColLabel: { en: "Evidence label", th: "ป้ายหลักฐาน" },
+  rpColValue: { en: "Value", th: "ค่า" },
+  rpColStatus: { en: "Status", th: "สถานะ" },
+  rpColState: { en: "Original state", th: "สถานะเดิม" },
+  rpColOwner: { en: "Owner", th: "ผู้รับผิดชอบ" },
+  rpColTrace: { en: "Trace", th: "ร่องรอย" },
+  rpKindGeneral: { en: "General scope", th: "ขอบเขตทั่วไป" },
+  rpKindCase: { en: "Case scope", th: "ขอบเขตของกรณี" },
+
+  // next actions
+  rpActionsMeta: { en: "Open reviews and blockers", th: "เรื่องรอตรวจและอุปสรรค" },
+  rpActionsEmpty: {
+    en: "No open review or blocker is recorded in this edition.",
+    th: "ฉบับนี้ไม่มีเรื่องรอตรวจหรืออุปสรรคที่บันทึกไว้",
+  },
 } satisfies Record<string, Entry>;
 
 export type Key = keyof typeof STRINGS;
