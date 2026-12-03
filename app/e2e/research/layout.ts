@@ -1,0 +1,62 @@
+import type { Page } from "@playwright/test";
+
+export async function tableClipping(page: Page) {
+  return page.getByTestId("rp-audit").evaluate((table) => {
+    const wrap = table.parentElement!.getBoundingClientRect();
+    const failures: string[] = [];
+    for (const row of table.querySelectorAll("tbody tr")) {
+      const id = row.querySelector(".rp-id")?.textContent ?? "(missing ID)";
+      const rowBox = row.getBoundingClientRect();
+      if (!rowBox.height || rowBox.left < wrap.left - 1 || rowBox.right > wrap.right + 1) {
+        failures.push(id + ": row outside audit wrapper");
+      }
+      for (const [index, cell] of [...row.querySelectorAll("td")].entries()) {
+        const box = cell.getBoundingClientRect();
+        const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (!node.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          if ([...range.getClientRects()].some((rect) => rect.width > 0 && (
+            rect.left < box.left - 1 || rect.right > box.right + 1 ||
+            rect.top < rowBox.top - 1 || rect.bottom > rowBox.bottom + 1
+          ))) failures.push(`${id}, column ${index + 1}: "${node.textContent.trim()}" outside row/cell`);
+        }
+      }
+    }
+    return failures;
+  });
+}
+
+export async function shortHeadingLines(page: Page) {
+  return page.locator("main h1, main h2, main h3").evaluateAll((headings) => {
+    const words = new Intl.Segmenter(document.documentElement.lang, { granularity: "word" });
+    const graphemes = new Intl.Segmenter(document.documentElement.lang, { granularity: "grapheme" });
+    const failures: string[] = [];
+    for (const heading of headings) {
+      if (!heading.getBoundingClientRect().height) continue;
+      const lines: { top: number; text: string }[] = [];
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const { index, segment } of graphemes.segment(node.textContent ?? "")) {
+          const range = document.createRange();
+          range.setStart(node, index);
+          range.setEnd(node, index + segment.length);
+          const rect = range.getBoundingClientRect();
+          if (!rect.width) continue;
+          let line = lines.find((existing) => Math.abs(existing.top - rect.top) < 2);
+          if (!line) {
+            line = { top: rect.top, text: "" };
+            lines.push(line);
+          }
+          line.text += segment;
+        }
+      }
+      if (lines.length < 2) continue;
+      const short = lines.filter(({ text }) => [...words.segment(text)].filter((word) => word.isWordLike).length <= 2);
+      if (short.length) failures.push(`${heading.textContent?.trim()} => ${lines.map(({ text }) => text.trim()).join(" | ")}`);
+    }
+    return failures;
+  });
+}
+
