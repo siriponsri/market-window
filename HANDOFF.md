@@ -1,5 +1,21 @@
 # Market Window handoff
 
+## Resume on 10 December 2026 (research pane and three-question dossier)
+
+Last update: 4 Dec 2026, about 02:00 Bangkok. Local commits on `main` are not pushed.
+
+What is done:
+- The research pane and its integration are complete. MW-RP-UI-FIX (a6ffd67), MW-RP-PERF (51a3155) and MW-RP-PERF-TEST (db659ce) are in.
+- Test results: Playwright 135 passed, 0 failed, 6 skipped. vitest 200 passed, 19 skipped. `npm run check` reports 0 errors and 0 warnings.
+- The Windows installer builds with the MSVC toolchain using `app/scripts/build-windows.ps1`. The installer and exe are archived outside the repo.
+
+Next:
+- Implement `docs/plan/THREE-QUESTION-DOSSIER-PLAN.md` (contract `mw-research/1.1.0`).
+- Wire in the research results when Study R (patent evidence locators) and Study F (descriptive for now) report.
+- Tauri WebView execution and G6 PDF conformance are still NOT_RUN.
+- Frontend falls back to Claude Sonnet 5.5 if the OpenRouter envelope runs out (D84).
+
+
 Owner of this file: the main planner. Last update: 29 Nov 2026, 21:09 Bangkok time.
 
 ## Decisions so far
