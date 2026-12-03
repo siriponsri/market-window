@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import paneFixture from "../../../data-pack/research/fixtures/FIXTURE-pane.json" with { type: "json" };
 import { fixture, reader, productionDir, installedPins, releaseQuery } from "../../tests/research/fixtures.ts";
 import { readResearch } from "../../src/lib/research/reader.ts";
@@ -181,9 +181,151 @@ for (const lang of languages) {
   });
 }
 
+const windowGroups = [
+  { total: 60, withheld: [] },
+  { total: 61, withheld: [] },
+  { total: 125, withheld: [1, 21, 120, 125] },
+];
+
+const windowCopy = {
+  en: {
+    showing: (shown: number, total: number) => `Showing ${shown} of ${total} fields in this group.`,
+    withheld: (count: number) => `${count} of the fields not shown have a withheld value.`,
+    more: (count: number) => `Show ${count} more fields`,
+    all: (count: number) => `Show all ${count} fields`,
+    fewer: "Show only the first 20 fields",
+    audit: (shown: number) => `Rows follow the cards: ${shown} of 246 fields are listed. Use the buttons in each evidence group to list the rest. Printing includes every field.`,
+  },
+  th: {
+    showing: (shown: number, total: number) => `กลุ่มนี้แสดง ${shown} จาก ${total} รายการ`,
+    withheld: (count: number) => `รายการที่ยังไม่แสดงมี ${count} รายการที่งดแสดงค่า`,
+    more: (count: number) => `แสดงเพิ่ม ${count} รายการ`,
+    all: (count: number) => `แสดงทั้ง ${count} รายการ`,
+    fewer: "แสดงเฉพาะ 20 รายการแรก",
+    audit: (shown: number) => `แถวในตารางตามรายการที่แสดงในแต่ละกลุ่ม ขณะนี้แสดง ${shown} จาก 246 รายการ กดปุ่มในแต่ละกลุ่มเพื่อดูส่วนที่เหลือ การพิมพ์จะรวมทุกรายการ`,
+  },
+};
+
+function windowFields(total: number, shown = total) {
+  return Array.from({ length: shown }, (_, index) => `fixture.window.${total}.${index + 1}`);
+}
+
+async function expectWindowFields(page: Page, shown: number[]) {
+  const ids = windowGroups.flatMap(({ total }, index) => windowFields(total, shown[index]));
+  await expect(page.getByTestId("rp-item").locator(".rp-id")).toHaveText(ids);
+  await expect(page.getByTestId("rp-audit-row").locator(".rp-id")).toHaveText(ids);
+}
+
+for (const lang of languages) {
+  test(`group windows, withheld counts, keyboard focus and audit note, ${lang}`, async ({ page }) => {
+    const seed = paneFixture.pane;
+    const scope = seed.scopes[0];
+    const observed = seed.fields[0];
+    const blocked = seed.fields[2];
+    await replaceCurrentFixture(page, {
+      ...seed,
+      scopes: windowGroups.map(({ total }) => ({ ...scope, id: `window-${total}`, endpoint: `Fictional ${total}-field group` })),
+      fields: windowGroups.flatMap(({ total, withheld }) => windowFields(total).map((id, index) => ({
+        ...(withheld.includes(index + 1) ? blocked : observed), id, scopeId: `window-${total}`,
+      }))),
+    });
+    await openPane(page, url(undefined, "current", lang));
+
+    const copy = windowCopy[lang];
+    const group = (total: number) => page.getByRole("region", { name: `Fictional ${total}-field group` });
+    const medium = group(61);
+    const large = group(125);
+    const status = large.getByRole("status");
+    const more = large.getByRole("button", { name: copy.more(100), exact: true });
+    const all = large.getByRole("button", { name: copy.all(125), exact: true });
+    const fewer = large.getByRole("button", { name: copy.fewer, exact: true });
+    const auditNote = page.locator(".rp-audit-note");
+
+    await expectWindowFields(page, [60, 20, 20]);
+    await expect(group(60).getByRole("status")).toHaveCount(0);
+    await expect(medium.getByRole("status")).toHaveText(copy.showing(20, 61));
+    await expect(status).toHaveText(`${copy.showing(20, 125)} ${copy.withheld(3)}`);
+    await expect(large.getByTestId("rp-withheld")).toHaveCount(1);
+    await expect(auditNote).toHaveText(copy.audit(100));
+
+    await more.press("Enter");
+    await expectWindowFields(page, [60, 20, 120]);
+    await expect(large.getByRole("button", { name: copy.more(5), exact: true })).toBeFocused();
+    await expect(status).toHaveText(`${copy.showing(120, 125)} ${copy.withheld(1)}`);
+    await expect(auditNote).toHaveText(copy.audit(200));
+
+    await page.keyboard.press("Tab");
+    await expect(all).toBeFocused();
+    await page.keyboard.press("Space");
+    await expectWindowFields(page, [60, 20, 125]);
+    await expect(fewer).toBeFocused();
+    await expect(status).toHaveText(copy.showing(125, 125));
+    await expect(auditNote).toHaveText(copy.audit(205));
+
+    await medium.getByRole("button", { name: copy.more(41), exact: true }).press("Enter");
+    await expectWindowFields(page, [60, 61, 125]);
+    await expect(medium.getByRole("button", { name: copy.fewer, exact: true })).toBeFocused();
+    await expect(auditNote).toHaveCount(0);
+
+    await fewer.press("Enter");
+    await expectWindowFields(page, [60, 61, 20]);
+    await expect(all).toBeFocused();
+    await expect(status).toHaveText(`${copy.showing(20, 125)} ${copy.withheld(3)}`);
+    await expect(auditNote).toHaveText(copy.audit(141));
+  });
+}
+
+test("WF005 print media and beforeprint open all groups and afterprint restores the window", async ({ page }) => {
+  await openPane(page, url("WF005"));
+  await expect(page.getByTestId("rp-header")).toContainText("WF005");
+  const cards = page.getByTestId("rp-item");
+  const rows = page.getByTestId("rp-audit-row");
+  const auditNote = page.locator(".rp-audit-note");
+  const largeGroups = [95, 107, 1048].map((total) => {
+    const formatted = total.toLocaleString("en-US");
+    return { total, cards: page.getByRole("region").filter({
+      has: page.locator(".rp-more").filter({ hasText: new RegExp(`Showing \\d[\\d,]* of ${formatted} fields in this group\\.`) }),
+    }).getByTestId("rp-item") };
+  });
+
+  async function expectCounts(printing: boolean) {
+    await expect(cards).toHaveCount(printing ? 1414 : 224);
+    await expect(rows).toHaveCount(printing ? 1414 : 224);
+    for (const group of largeGroups) await expect(group.cards).toHaveCount(printing ? group.total : 20);
+  }
+
+  await expectCounts(false);
+  await expect(auditNote).toContainText("224 of 1,414 fields are listed");
+  await expect(page.getByText("260 of the fields not shown have a withheld value.", { exact: false })).toBeVisible();
+
+  await page.emulateMedia({ media: "print" });
+  await expectCounts(true);
+  await expect(cards.last()).toBeVisible();
+  await expect(rows.last()).toBeVisible();
+  await expect(page.locator(".rp-more").first()).toBeHidden();
+  await expect(auditNote).toHaveCount(0);
+
+  await page.emulateMedia({ media: "screen" });
+  // Chromium does not reliably dispatch the print media change on the return to screen.
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await expectCounts(false);
+  await expect(auditNote).toBeVisible();
+
+  // Exercise the print-dialog event separately, with the media query still on screen.
+  const countDuringBeforePrint = await page.evaluate(() => {
+    window.dispatchEvent(new Event("beforeprint"));
+    return document.querySelectorAll('[data-testid="rp-audit-row"]').length;
+  });
+  expect(countDuringBeforePrint).toBe(1414);
+  await expectCounts(true);
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await expectCounts(false);
+  await expect(auditNote).toContainText("224 of 1,414 fields are listed");
+});
+
 // Feed synthetic or reader-derived responses into the built fixture module. The real
 // route tests above keep the production bundle and its trusted pin unmodified.
-async function replaceCurrentFixture(page: import("@playwright/test").Page, pane: unknown) {
+async function replaceCurrentFixture(page: Page, pane: unknown) {
   await page.route(/\/assets\/FIXTURE-pane-[^/]+\.js$/, (route) => route.fulfill({
     contentType: "text/javascript",
     body: `export default ${JSON.stringify({ ...paneFixture, pane })};`,
