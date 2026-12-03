@@ -1,6 +1,7 @@
 node_modules/
 dist/
 target/
+/target-rp-be2/
 test-results/
 playwright-report/
 .vite/

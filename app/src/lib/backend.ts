@@ -2,8 +2,10 @@
 // The desktop build asks the Rust command layer, which uses crates/mw-pack. Both return the same JSON.
 import { invoke } from "@tauri-apps/api/core";
 import pins from "../../pins.json";
-import type { Pane, ResearchApi } from "./research/index.ts";
+import { RESEARCH_EDITION_AS_OF, type Pane, type ResearchApi } from "./research/index.ts";
 import { emptyResearchPane, MissingResearchPack, readResearch } from "./research/reader.ts";
+import { emptyWorkflowRecords, projectWorkflow, runWorkflow, type WorkflowAction, type WorkflowQuery,
+  type WorkflowRecords, type WorkflowView } from "./workflow/integration.ts";
 import { G3_VERSION, FTO_DISCLAIMER, type ActionResult, type Edition, type G3Api,
   type LaneAdapter, type LaneContext, type LocalRecords, type ModuleQuery, type ModuleView } from "./g3/index.ts";
 import { makeLaneA, storageRecords, type LaneABase } from "./g3/a/index.ts";
@@ -21,9 +23,11 @@ export interface Backend {
   readonly kind: "web" | "desktop";
   readonly g3: G3Api;
   readonly research: ResearchApi;
+  readonly workflow: WorkflowApi;
   summary(): Promise<PackSummary>;
   search(query: string): Promise<SearchResult>;
   dossier(drugId: string): Promise<DossierView | null>;
+  dossier(query: WorkflowQuery): Promise<WorkflowDossierView | null>;
   replayCases(): Promise<ReplayListView>;
   replayCase(caseId: string): Promise<ReplayCaseView | null>;
   replayReveal(caseId: string): Promise<ReplayRevealView>;
@@ -32,9 +36,32 @@ export interface Backend {
 
 export type { DossierView, SearchResult, SearchHit, ReplayListView, ReplayCaseView, ReplayRevealView } from "./commandViews.ts";
 export type { ReplayReveal };
+export { RESEARCH_EDITION_AS_OF };
+export type { WorkflowAction, WorkflowQuery, WorkflowView };
+export type WorkflowDossierView = Pick<WorkflowView, "header" | "sourceBinding" | "missingOwners" | "provenance" | "blocker" | "traces">;
+
+interface WorkflowApi {
+  read(query: WorkflowQuery): Promise<WorkflowView | null>;
+  runLocalAction(query: WorkflowQuery, action: WorkflowAction): Promise<ActionResult>;
+}
+
+function dossierBackend(workflow: WorkflowApi, drug: (id: string) => Promise<DossierView | null>): Backend["dossier"] {
+  function dossier(id: string): Promise<DossierView | null>;
+  function dossier(query: WorkflowQuery): Promise<WorkflowDossierView | null>;
+  async function dossier(input: string | WorkflowQuery): Promise<DossierView | WorkflowDossierView | null> {
+    if (typeof input === "string") return drug(input);
+    const view = await workflow.read(input);
+    if (!view) return null;
+    const { header, sourceBinding, missingOwners, provenance, blocker, traces } = view;
+    return { header, sourceBinding, missingOwners, provenance, blocker, traces };
+  }
+  return dossier;
+}
 
 const fetchReader = (folder: string, optional = false): ReadFile => async (name, maxBytes) => {
-  const response = await fetch(new URL(`${folder}/${name}`, document.baseURI), { cache: "no-cache" });
+  const response = await fetch(new URL(`${folder}/${name}`, document.baseURI), {
+    cache: "no-cache", ...(optional && name === "manifest.json" ? { headers: { Accept: "application/json" } } : {}),
+  });
   if (optional && name === "manifest.json" && (response.status === 404 || response.status === 410)) {
     throw new MissingSidecar();
   }
@@ -77,10 +104,69 @@ const adapters = () => {
   }
 };
 
+const workflowParts = {
+  studio: ["bounds", "annual", "publishedScenarios", "memo", "memoVersions", "historicalMemo", "blocker"],
+  portfolio: ["queue"],
+  market: ["bounds", "annual", "publishedScenarios"],
+  regulatory: ["filing", "handoff"],
+  patent: ["search", "handoff"],
+  fto: ["search", "handoff", "queue", "returns", "blocker"],
+} as const satisfies Partial<Record<ModuleQuery["module"], readonly (keyof WorkflowView)[]>>;
+
+function selectedWorkflow(query: ModuleQuery): WorkflowQuery | undefined {
+  if (!Object.hasOwn(workflowParts, query.module) || !query.workflow ||
+      (query.drugId !== undefined && query.drugId !== query.workflow.caseId) ||
+      !["TH", "ALL"].includes(query.territory)) return undefined;
+  return query.workflow;
+}
+
+function workflowBackend(storage: (lane: string) => LocalRecords, dispatch: (
+  query: WorkflowQuery, records: WorkflowRecords, action: WorkflowAction | null, now: string,
+) => Promise<WorkflowView | null | { ok: true; data: unknown; records: WorkflowRecords } | { ok: false; code: string }>): WorkflowApi {
+  let writes: Promise<unknown> = Promise.resolve();
+  const records = (query: WorkflowQuery) => {
+    const store = storage("workflow");
+    const key = `case/${query.caseId}`;
+    const snapshot = () => (store.get(key) as WorkflowRecords | null) ?? emptyWorkflowRecords();
+    return { store, key, snapshot };
+  };
+  return {
+    async read(query) {
+      try {
+        return await dispatch(query, records(query).snapshot(), null, "") as WorkflowView | null;
+      } catch {
+        return null;
+      }
+    },
+    runLocalAction(query, action) {
+      const run = async (): Promise<ActionResult> => {
+        try {
+          const { store, key, snapshot } = records(query);
+          const result = await dispatch(query, snapshot(), action, new Date().toISOString());
+          if (result && "ok" in result) {
+            if (!result.ok) return failure("action", "", result.code, "The workflow action was withheld.");
+            store.set(key, result.records);
+            return { ok: true, data: result.data };
+          }
+        } catch {
+          return failure("action", "", "local_action_failed", "The local workflow action could not be completed.");
+        }
+        return failure("action", "", "unavailable", "Open a verified workflow case.");
+      };
+      const result = writes.then(() => typeof navigator !== "undefined" && navigator.locks
+        ? navigator.locks.request("market-window:workflow:" + query.caseId, run) : run())
+        .catch(() => failure("action", "", "local_action_failed", "The local workflow action could not be completed."));
+      writes = result;
+      return result;
+    },
+  };
+}
+
 function g3Backend(options: {
   summary(): Promise<PackSummary>;
   base(query: ModuleQuery): Promise<LaneABase>;
   sidecar(query: ModuleQuery, edition: Edition): Promise<LaneContext | null>;
+  workflow: WorkflowApi;
   calculate?(method: "studio" | "preference", input: unknown): Promise<ActionResult>;
   storage?: (lane: string) => LocalRecords;
   nativeRead?(query: ModuleQuery, records: Record<string, unknown>): Promise<ModuleView>;
@@ -95,6 +181,8 @@ function g3Backend(options: {
   const storage = options.storage ?? ((lane) => storageRecords(() => window.localStorage, lane));
   const shared = adapters();
   const activeQueries = new Map<ModuleQuery["module"], ModuleQuery>();
+  const activeWorkflows = new Map<ModuleQuery["module"], WorkflowQuery>();
+  const requestedWorkflows = new Map<ModuleQuery["module"], ModuleQuery>();
   const a = makeLaneA({
     base: options.base, currentQuery, records: storage("a"), calculate: options.calculate,
     sidecar: (query, base) => options.sidecar(query, base.edition),
@@ -113,34 +201,58 @@ function g3Backend(options: {
   };
 
   let localQueue: Promise<unknown> = Promise.resolve();
+  const decorate = async (query: ModuleQuery, view: ModuleView): Promise<ModuleView> => {
+    const selected = selectedWorkflow(query);
+    if (!selected) return view;
+    const workflow = await options.workflow.read(selected);
+    if (!workflow) return { ...view, workflow: null };
+    if (requestedWorkflows.get(query.module) === query) activeWorkflows.set(query.module, selected);
+    const keys = workflowParts[query.module as keyof typeof workflowParts];
+    return { ...view, workflow: {
+      provenance: workflow.provenance, header: workflow.header, sourceBinding: workflow.sourceBinding,
+      missingOwners: workflow.missingOwners, traces: workflow.traces,
+      ...Object.fromEntries(keys.map((key) => [key, workflow[key]])),
+    } };
+  };
   return {
     async readModule(query) {
+      requestedWorkflows.set(query.module, query);
+      activeWorkflows.delete(query.module);
       const { edition, current } = await scope(query);
       const lane = laneOf(query.module)!;
-      if (lane === "a") return a.readModule(query);
       activeQueries.delete(query.module);
+      if (lane === "a") return decorate(query, await a.readModule(query));
       if (options.nativeRead) {
         const result = await options.nativeRead(query, object(storage(lane).get("native-records")));
         if (result.status === "available" || result.status === "partial") activeQueries.set(query.module, query);
-        return result;
+        return decorate(query, result);
       }
       const load = shared["./g3/" + lane + "/index.ts"];
       try {
         const context = await options.sidecar(query, edition);
-        if (!context || !load) return empty(query, edition, "unavailable");
+        if (!context || !load) return decorate(query, empty(query, edition, "unavailable"));
         const { adapter } = await load();
         const cutoff = effectiveCutoff(current, query, context.edition);
         const result = await adapter.readModule({ ...query, cutoff }, context, storage(lane));
         activeQueries.set(query.module, query);
-        return result;
+        return decorate(query, result);
       } catch {
-        return empty(query, edition, "incompatible");
+        return decorate(query, empty(query, edition, "incompatible"));
       }
     },
     runLocalAction(action) {
       const run = async (): Promise<ActionResult> => {
         const lane = laneOf(action.module);
         try {
+          if (action.action.startsWith("workflow")) {
+            const selected = activeWorkflows.get(action.module);
+            const allowed = action.action === "workflowReturn" ? action.module === "fto"
+              : action.action === "workflowReorder" ? ["fto", "portfolio"].includes(action.module)
+              : action.action === "workflowReferral" ? action.module === "regulatory"
+              : action.module === "studio";
+            if (selected && allowed) return options.workflow.runLocalAction(selected, action as WorkflowAction);
+            return failure("action", "", "out_of_scope", "Open the current case in the workflow module.");
+          }
           if (lane === "a") return await a.runLocalAction(action);
           const query = activeQueries.get(action.module);
           if (query && lane && options.nativeAction) {
@@ -216,6 +328,15 @@ function webBackend(
     return buildReplayReveal(pack, verified);
   };
   const summary = async () => summarize(await open());
+  const workflow = workflowBackend(storage ?? ((lane) => storageRecords(() => window.localStorage, lane)),
+    async (query, records, action, now) => {
+      const baseDigest = (await summary()).manifest_sha256;
+      const pane = await readResearch(readResearchPack, pins.research, {
+        baseDigest, asOf: query.asOf ?? RESEARCH_EDITION_AS_OF, binding: null,
+      }, baseDigest, query.caseId);
+      return action ? runWorkflow(pane, pins.research, query, records, action, now)
+        : (await projectWorkflow(pane, pins.research, query, records))?.view ?? null;
+    });
   const sidecar: Parameters<typeof g3Backend>[0]["sidecar"] = async (query, edition) => {
     const pack = await open();
     return openSidecar(readG3, pins.g3, laneOf(query.module)!, edition,
@@ -224,6 +345,7 @@ function webBackend(
   return {
     kind: "web",
     summary,
+    workflow,
     research: {
       async read(query) {
         try {
@@ -233,9 +355,9 @@ function webBackend(
         }
       },
     },
-    g3: g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage }),
+    g3: g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage, workflow }),
     search: async (query) => searchNamedDrugs(await open(), query),
-    dossier: async (drugId) => buildNamedDossier(await open(), drugId),
+    dossier: dossierBackend(workflow, async (drugId) => buildNamedDossier(await open(), drugId)),
     replayCases: async () => listReplayCases(await replay()),
     replayCase: async (caseId) => buildReplayCase(await replay(), caseId),
     replayReveal: reveal,
@@ -253,19 +375,22 @@ function desktopBackend(): Backend {
   };
   const reveal = (caseId: string) => call<ReplayRevealView>("reveal_replay_case", { caseId });
   const summary = () => call<PackSummary>("pack_summary");
+  const workflow = workflowBackend((lane) => storageRecords(() => window.localStorage, lane),
+    (query, records, action, now) => call("workflow_case", { query, records, action, now }));
   return {
     kind: "desktop",
     summary,
+    workflow,
     research: { read: (query) => call<Pane>("research_read", { query }) },
     g3: g3Backend({
-      summary, base: (query) => call<LaneABase>("g3_base", { query }),
+      summary, workflow, base: (query) => call<LaneABase>("g3_base", { query }),
       sidecar: (query) => call<LaneContext | null>("g3_sidecar", { query }),
       calculate: (method, input) => call<ActionResult>("g3_calculate", { method, input }),
       nativeRead: (query, records) => call("g3_read", { query, records }),
       nativeAction: (query, action, records) => call("g3_action", { query, action, records }),
     }),
     search: (query) => call<SearchResult>("search_drugs", { query }),
-    dossier: (drugId) => call<DossierView | null>("get_dossier", { drugId }),
+    dossier: dossierBackend(workflow, (drugId) => call<DossierView | null>("get_dossier", { drugId })),
     replayCases: () => call<ReplayListView>("list_replay_cases"),
     replayCase: (caseId) => call<ReplayCaseView | null>("open_replay_case", { caseId }),
     replayReveal: reveal,

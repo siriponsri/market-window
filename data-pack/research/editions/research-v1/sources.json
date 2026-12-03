@@ -1,6 +1,6 @@
 {
   "exposure": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -14,7 +14,7 @@
     "summary": "Approved development and historical exposure items."
   },
   "s1-matrix": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -28,7 +28,7 @@
     "summary": "Project audit of source access, integrity, rights and fitness."
   },
   "s1-pca": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "NHSBSA and Patent-to-Pilot contributors",
     "rights": {
       "attribution": "NHSBSA and Patent-to-Pilot contributors",
@@ -42,7 +42,7 @@
     "summary": "Annual England PCA audit metadata."
   },
   "s1-thai": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -56,7 +56,7 @@
     "summary": "Thai source admission, measures and known gaps."
   },
   "s2-v1": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
     "rights": {
       "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
@@ -70,7 +70,7 @@
     "summary": "FiNE-Patents v1 schema stop."
   },
   "s2b-v11": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
     "rights": {
       "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
@@ -84,7 +84,7 @@
     "summary": "FiNE-Patents v1.1 aggregate train-only engineering smoke."
   },
   "s3-audit": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "NHSBSA and Patent-to-Pilot contributors",
     "rights": {
       "attribution": "NHSBSA and Patent-to-Pilot contributors",
@@ -98,7 +98,7 @@
     "summary": "Audited current-release EPD tablet panel and paired contrast."
   },
   "s3-diagnostic": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "NHSBSA and Patent-to-Pilot contributors",
     "rights": {
       "attribution": "NHSBSA and Patent-to-Pilot contributors",
@@ -112,7 +112,7 @@
     "summary": "Retrospective diagnostics and separate CPU addendum."
   },
   "s4-reuse": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -126,7 +126,7 @@
     "summary": "Historical method crosswalk and reuse gates."
   },
   "s5-protocol": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -140,7 +140,7 @@
     "summary": "Frozen identifier, ingredient queries and IPC filters."
   },
   "s5-questions": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -154,7 +154,7 @@
     "summary": "Project-authored evaluator questions."
   },
   "s5-summary": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "USPTO via PatentsView and Patent-to-Pilot contributors",
     "rights": {
       "attribution": "USPTO via PatentsView and Patent-to-Pilot contributors",
@@ -168,7 +168,7 @@
     "summary": "Aggregate US grants from a dated retrieval census."
   },
   "s6-lock": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -181,8 +181,50 @@
     "sha256": "e1c2f4b0d81310dcadb0e6e4a611d8f961e6189729a16a10b51c603fb31162e3",
     "summary": "Technical control procedure for solo opening."
   },
+  "s6-results": {
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
+    "summary": "Technical endpoint and slot count from the synthetic S6 rehearsal."
+  },
+  "s7-result": {
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Project-authored counts and verdict only. No underlying source records."
+    },
+    "sha256": "32cc48834b3951cc9ef5724ec173a2f6a79346dd5d4e22c61d6d55d5344c4937",
+    "summary": "Project-authored aggregate counts and unscored census verdict."
+  },
+  "s7b-result": {
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Project-authored counts and verdict only. No underlying source records."
+    },
+    "sha256": "e144602775af5eb41337e749e2a52b5732e9b0e081761b914091a79233535361",
+    "summary": "Project-authored aggregate counts and unscored census verdict."
+  },
   "solo-amendment": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -196,7 +238,7 @@
     "summary": "Prospective rules for custody, exposure and minimum cohort."
   },
   "w14-results": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -210,7 +252,7 @@
     "summary": "Original historical as-of study admission stop."
   },
   "w5-bundle": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -224,7 +266,7 @@
     "summary": "Synthetic WF005 annual channel and commercial values."
   },
   "w9-packet": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",

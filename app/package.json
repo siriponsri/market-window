@@ -5,8 +5,10 @@
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
+    "predev": "node scripts/stage-research.mjs",
     "dev": "vite",
     "stage-pack": "node scripts/stage-pack.mjs",
+    "prebuild": "node scripts/stage-research.mjs",
     "build": "vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "check": "svelte-check --tsconfig ./tsconfig.json",

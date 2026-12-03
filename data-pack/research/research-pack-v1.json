@@ -29428,6 +29428,54 @@
       "admission": "public",
       "assignedReview": false,
       "failure": null,
+      "id": "s6.synthetic_slots",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s6",
+        "locator": "lines:10-10"
+      },
+      "scopeId": "s6.rehearsal",
+      "source": {
+        "id": "s6-results",
+        "locator": "lines:10-10"
+      },
+      "status": null,
+      "synthetic": true,
+      "unit": "arm/case/seed slots",
+      "value": 36
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s6.technical_verdict",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s6",
+        "locator": "lines:9-10"
+      },
+      "scopeId": "s6.rehearsal",
+      "source": {
+        "id": "s6-results",
+        "locator": "lines:9-9"
+      },
+      "status": null,
+      "synthetic": true,
+      "unit": null,
+      "value": "PASS"
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
       "id": "solo.amendment.rules",
       "originalState": null,
       "owner": null,
@@ -33407,6 +33455,486 @@
       "synthetic": true,
       "unit": "fraction",
       "value": 0.6331989247311828
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.verdict",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/verdict"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": null,
+      "value": "NO_LOCKABLE_CASES"
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.oral_tablets",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/attrition/0/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 4234
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.unit_calendar",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/attrition/1/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 2558
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.technical_grant_joins",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/screening/unit_coverage_with_dated_pv_metadata"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 57
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.lockable_decisions",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/lockable_decisions"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.dev.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/allocation/splits/dev/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.selection.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/allocation/splits/selection/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.final.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/allocation/splits/final/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.verdict",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/verdict"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": null,
+      "value": "NO_LOCKABLE_CASES"
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.oral_tablets",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/attrition/0/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 4234
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.unit_calendar",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/attrition/1/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 2558
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.technical_grant_joins",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/screening/unit_coverage_with_dated_pv_metadata"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 57
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.lockable_decisions",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/lockable_decisions"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.dev.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/allocation/splits/dev/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.selection.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/allocation/splits/selection/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.final.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/allocation/splits/final/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.technical_bridge_components",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/family_projection/technical_bridge_components"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "components",
+      "value": 18
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.quarantined_components",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/family_projection/technical_bridge_components_quarantined_for_foreign_priority"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "components",
+      "value": 18
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.candidate_fits",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/annual_capability/candidate_fits_attempted"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "fits",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.candidate_capability",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/annual_capability/candidate_capability"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": null,
+      "value": "NOT_RUN"
     }
   ],
   "fixture": false,
@@ -34705,6 +35233,28 @@
       "s6.independent_custody",
       "s6.real_opening",
       "s6.synthetic_rehearsal",
+      "s6.synthetic_slots",
+      "s6.technical_verdict",
+      "s7.dev.certified_capacity",
+      "s7.final.certified_capacity",
+      "s7.lockable_decisions",
+      "s7.oral_tablets",
+      "s7.selection.certified_capacity",
+      "s7.technical_grant_joins",
+      "s7.unit_calendar",
+      "s7.verdict",
+      "s7b.candidate_capability",
+      "s7b.candidate_fits",
+      "s7b.dev.certified_capacity",
+      "s7b.final.certified_capacity",
+      "s7b.lockable_decisions",
+      "s7b.oral_tablets",
+      "s7b.quarantined_components",
+      "s7b.selection.certified_capacity",
+      "s7b.technical_bridge_components",
+      "s7b.technical_grant_joins",
+      "s7b.unit_calendar",
+      "s7b.verdict",
       "solo.amendment.rules",
       "solo.exposure.is1_dev_diagnostic.allowed",
       "solo.exposure.is1_dev_diagnostic.prohibited",
@@ -34842,16 +35392,16 @@
         "sizeBytes": 776
       },
       "fields.json": {
-        "sha256": "dfafc19f2e46b9b402615ece7841acd65b96505e03223b6f770398ddfabf5eea",
-        "sizeBytes": 946238
+        "sha256": "980918a838f4f53aa25529f139a83a927f08c0609446d17c1edf16080c29e0eb",
+        "sizeBytes": 960541
       },
       "receipts.json": {
-        "sha256": "04a9ce0056b286d07c7aea13249600aeeeecab2bfe5d4dcb057a1ebbbb53ef55",
-        "sizeBytes": 6292
+        "sha256": "d48fd34c9e4bb104117c4e2e02234a759bffe4895f908933b09f02f977a28951",
+        "sizeBytes": 7477
       },
       "sources.json": {
-        "sha256": "dc1f3a3144f925e06eb756890ef5239e45a2d6d0e536610b66b8f19e022937f0",
-        "sizeBytes": 10431
+        "sha256": "bae80bee2a6623433760db960813f947adf21dc3f7bd5ae501eaf85cf39c174d",
+        "sizeBytes": 12232
       }
     },
     "receiptPins": {
@@ -34862,12 +35412,14 @@
       "s4": "054fd823c4ff1bdad38c11f2f9dc17ff0eb685b54909d0c7b8876d5677981c5a",
       "s5": "eff1719a2a5888c44c87e310e0e8ffaddb0c60f4d2bba801cf4adef6ec074e77",
       "s6": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
+      "s7": "7397239ac2104780a37b0a8414b857ec400f2947d2be414a3222cac3aff8b071",
+      "s7b": "bf99d5d7f6e6cdf5afe33e690e0e7a81df333df59f33fe740cea5f368d66d3c6",
       "w14": "dace766962d1f19e28511cca212a67a20bbda37ea7e6db0d01785d3c8e8de792",
       "w14b": "8cafd3e602d8446ecc7ce9d32c65922018651c88ba7389d2ee9a67cf15adae10",
       "w5": "1f3d4c5d118c64235306b342884935755e1838d1c57594089aec236591398b60",
       "w9": "f6fca46bb682126e70e21b8132eaa4fedc7f3d55530c1b2b55d3ccf897c5e1f7"
     },
-    "researchCommit": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "researchCommit": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "sourcePins": {
       "exposure": "e86e0c9225daaea506690f829012ade032e520236f4eab20efe1b0cadb76623c",
       "s1-matrix": "8e1df4da72e5ff1af45254423ba50fe48352032d598c89bf2744cbde1a421570",
@@ -34882,6 +35434,9 @@
       "s5-questions": "d70091cf4a7c23ffe0e1aadf275ebe9962529dfe751aa1865684570664666586",
       "s5-summary": "d70091cf4a7c23ffe0e1aadf275ebe9962529dfe751aa1865684570664666586",
       "s6-lock": "e1c2f4b0d81310dcadb0e6e4a611d8f961e6189729a16a10b51c603fb31162e3",
+      "s6-results": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
+      "s7-result": "32cc48834b3951cc9ef5724ec173a2f6a79346dd5d4e22c61d6d55d5344c4937",
+      "s7b-result": "e144602775af5eb41337e749e2a52b5732e9b0e081761b914091a79233535361",
       "solo-amendment": "d84dc363bf14a4070355906a8b82b058227ec3d93f2abe3ecff2fbb213a7a38c",
       "w14-results": "da3cc362f27aea219eef47ab345c88c9445647957618408adbd6a9dc830c9313",
       "w5-bundle": "4f48a3e9a8e8c780f9975a42c059ed9a6d9519a99ba9695f2bfdbc855b8fd9fd",
@@ -34891,7 +35446,7 @@
   },
   "receipts": {
     "s1": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34905,7 +35460,7 @@
       "summary": "Scoped source admission and documented gaps."
     },
     "s2": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34919,7 +35474,7 @@
       "summary": "The v1 schema gate stopped before real admissions."
     },
     "s2b": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34933,7 +35488,7 @@
       "summary": "Train-only development retrieval smoke with a fixed top ten."
     },
     "s3": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34947,7 +35502,7 @@
       "summary": "Reconciled endpoints, scope and diagnostics from saved predictions."
     },
     "s4": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34961,7 +35516,7 @@
       "summary": "Historical method reuse supports prospective design context."
     },
     "s5": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34975,7 +35530,7 @@
       "summary": "Dated US grant census and unresolved qualified checks."
     },
     "s6": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -34988,8 +35543,36 @@
       "sha256": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
       "summary": "Synthetic technical rehearsal with scientific validation pending."
     },
+    "s7": {
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+      "issuer": "Patent-to-Pilot",
+      "rights": {
+        "attribution": "Patent-to-Pilot contributors",
+        "commercialUse": true,
+        "license": "Apache-2.0",
+        "redistribution": true,
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "transformation": "Project-authored counts and verdict only. No underlying source records."
+      },
+      "sha256": "7397239ac2104780a37b0a8414b857ec400f2947d2be414a3222cac3aff8b071",
+      "summary": "Project census execution, evidence admission and limits."
+    },
+    "s7b": {
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+      "issuer": "Patent-to-Pilot",
+      "rights": {
+        "attribution": "Patent-to-Pilot contributors",
+        "commercialUse": true,
+        "license": "Apache-2.0",
+        "redistribution": true,
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "transformation": "Project-authored counts and verdict only. No underlying source records."
+      },
+      "sha256": "bf99d5d7f6e6cdf5afe33e690e0e7a81df333df59f33fe740cea5f368d66d3c6",
+      "summary": "Project census execution, evidence admission and limits."
+    },
     "w14": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35003,7 +35586,7 @@
       "summary": "Historical source admission stopped model execution."
     },
     "w14b": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35017,7 +35600,7 @@
       "summary": "Revised-history diagnostic and interpretation boundary."
     },
     "w5": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35031,7 +35614,7 @@
       "summary": "WF005 synthetic forecast and scenario workflow."
     },
     "w9": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35133,7 +35716,7 @@
       "geography": "England",
       "id": "s3.paired",
       "kind": "general",
-      "limitation": "Current-release revised EPD with simulated September training cutoffs. The 95% ingredient-cluster interval describes the difference in absolute tablet error on this fixed panel.",
+      "limitation": "Current release EPD covers England community dispensing. September training cutoffs were simulated on revised history. The 95% ingredient-cluster interval describes the difference in absolute tablet error on this fixed panel.",
       "presentation": "Tablets",
       "retrievedOn": "2026-12-02"
     },
@@ -35146,7 +35729,7 @@
       "geography": "England",
       "id": "s3.diagnostic",
       "kind": "general",
-      "limitation": "Per-arm and lead denominators. Current revised values with simulated September training cutoffs. Prospective performance and Thai transfer remain unmeasured.",
+      "limitation": "Current release EPD covers England community dispensing. The revised-history diagnostic has simulated September training cutoffs and per-arm and lead denominators. Prospective performance and Thai transfer remain unmeasured.",
       "presentation": "Tablets",
       "retrievedOn": "2026-12-02"
     },
@@ -35159,7 +35742,7 @@
       "geography": "England",
       "id": "s3.timesfm_cpu",
       "kind": "general",
-      "limitation": "Same frozen panel and simulated September cutoff. CPU addendum follows local memory stop.",
+      "limitation": "The separate CPU addendum uses the same current release England community dispensing panel and simulated September cutoffs. It follows a local memory stop.",
       "presentation": "Tablets",
       "retrievedOn": "2026-12-02"
     },
@@ -35172,7 +35755,7 @@
       "geography": "England",
       "id": "w14.primary",
       "kind": "general",
-      "limitation": "Historical release vintages and dated mapping were insufficient.",
+      "limitation": "The historical estimate for England community dispensing remains withheld because historical release vintages and dated mapping were insufficient. The current release supports the separate diagnostic.",
       "presentation": "Tablets",
       "retrievedOn": null
     },
@@ -35240,11 +35823,37 @@
       "limitation": "Fictional units and prices. Five-year quantity ranges are uncalibrated.",
       "presentation": "Synthetic oral tablet",
       "retrievedOn": null
+    },
+    {
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "endpoint": "Unscored case-admission census",
+      "eventPeriod": "England monthly presence, October 2023 through September 2026",
+      "exposure": "UNSCORED_CENSUS",
+      "geography": "England and US",
+      "id": "s7.census",
+      "kind": "general",
+      "limitation": "Technical grant joins are aggregate diagnostics. Exact-edition PatentsView rights are unverified. Family authority, annual forecast receipts and exposure reconciliation remain open.",
+      "presentation": "Oral tablets",
+      "retrievedOn": null
+    },
+    {
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "endpoint": "Unscored case-admission census",
+      "eventPeriod": "England monthly presence, October 2023 through September 2026",
+      "exposure": "UNSCORED_CENSUS",
+      "geography": "England and US",
+      "id": "s7b.census",
+      "kind": "general",
+      "limitation": "Technical grant joins are aggregate diagnostics. Exact-edition PatentsView rights are unverified. All 18 bridge components lack foreign-priority authority. Candidate fits were not run.",
+      "presentation": "Oral tablets",
+      "retrievedOn": null
     }
   ],
   "sources": {
     "exposure": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35258,7 +35867,7 @@
       "summary": "Approved development and historical exposure items."
     },
     "s1-matrix": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35272,7 +35881,7 @@
       "summary": "Project audit of source access, integrity, rights and fitness."
     },
     "s1-pca": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "NHSBSA and Patent-to-Pilot contributors",
       "rights": {
         "attribution": "NHSBSA and Patent-to-Pilot contributors",
@@ -35286,7 +35895,7 @@
       "summary": "Annual England PCA audit metadata."
     },
     "s1-thai": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35300,7 +35909,7 @@
       "summary": "Thai source admission, measures and known gaps."
     },
     "s2-v1": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
       "rights": {
         "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
@@ -35314,7 +35923,7 @@
       "summary": "FiNE-Patents v1 schema stop."
     },
     "s2b-v11": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
       "rights": {
         "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
@@ -35328,7 +35937,7 @@
       "summary": "FiNE-Patents v1.1 aggregate train-only engineering smoke."
     },
     "s3-audit": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "NHSBSA and Patent-to-Pilot contributors",
       "rights": {
         "attribution": "NHSBSA and Patent-to-Pilot contributors",
@@ -35342,7 +35951,7 @@
       "summary": "Audited current-release EPD tablet panel and paired contrast."
     },
     "s3-diagnostic": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "NHSBSA and Patent-to-Pilot contributors",
       "rights": {
         "attribution": "NHSBSA and Patent-to-Pilot contributors",
@@ -35356,7 +35965,7 @@
       "summary": "Retrospective diagnostics and separate CPU addendum."
     },
     "s4-reuse": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35370,7 +35979,7 @@
       "summary": "Historical method crosswalk and reuse gates."
     },
     "s5-protocol": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35384,7 +35993,7 @@
       "summary": "Frozen identifier, ingredient queries and IPC filters."
     },
     "s5-questions": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35398,7 +36007,7 @@
       "summary": "Project-authored evaluator questions."
     },
     "s5-summary": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "USPTO via PatentsView and Patent-to-Pilot contributors",
       "rights": {
         "attribution": "USPTO via PatentsView and Patent-to-Pilot contributors",
@@ -35412,7 +36021,7 @@
       "summary": "Aggregate US grants from a dated retrieval census."
     },
     "s6-lock": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35425,8 +36034,50 @@
       "sha256": "e1c2f4b0d81310dcadb0e6e4a611d8f961e6189729a16a10b51c603fb31162e3",
       "summary": "Technical control procedure for solo opening."
     },
+    "s6-results": {
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+      "issuer": "Patent-to-Pilot",
+      "rights": {
+        "attribution": "Patent-to-Pilot contributors",
+        "commercialUse": true,
+        "license": "Apache-2.0",
+        "redistribution": true,
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "transformation": "Selected project-authored metadata and paraphrases."
+      },
+      "sha256": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
+      "summary": "Technical endpoint and slot count from the synthetic S6 rehearsal."
+    },
+    "s7-result": {
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+      "issuer": "Patent-to-Pilot",
+      "rights": {
+        "attribution": "Patent-to-Pilot contributors",
+        "commercialUse": true,
+        "license": "Apache-2.0",
+        "redistribution": true,
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "transformation": "Project-authored counts and verdict only. No underlying source records."
+      },
+      "sha256": "32cc48834b3951cc9ef5724ec173a2f6a79346dd5d4e22c61d6d55d5344c4937",
+      "summary": "Project-authored aggregate counts and unscored census verdict."
+    },
+    "s7b-result": {
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+      "issuer": "Patent-to-Pilot",
+      "rights": {
+        "attribution": "Patent-to-Pilot contributors",
+        "commercialUse": true,
+        "license": "Apache-2.0",
+        "redistribution": true,
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "transformation": "Project-authored counts and verdict only. No underlying source records."
+      },
+      "sha256": "e144602775af5eb41337e749e2a52b5732e9b0e081761b914091a79233535361",
+      "summary": "Project-authored aggregate counts and unscored census verdict."
+    },
     "solo-amendment": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35440,7 +36091,7 @@
       "summary": "Prospective rules for custody, exposure and minimum cohort."
     },
     "w14-results": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35454,7 +36105,7 @@
       "summary": "Original historical as-of study admission stop."
     },
     "w5-bundle": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",
@@ -35468,7 +36119,7 @@
       "summary": "Synthetic WF005 annual channel and commercial values."
     },
     "w9-packet": {
-      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
       "issuer": "Patent-to-Pilot",
       "rights": {
         "attribution": "Patent-to-Pilot contributors",

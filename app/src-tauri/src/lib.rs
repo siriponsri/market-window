@@ -128,9 +128,23 @@ fn research_read(app: AppHandle, query: serde_json::Value) -> mw_app_core::resea
     research::read(&resources.join("research").join(&pin), &pin, &query, &session.summary().manifest_sha256)
 }
 
+#[tauri::command]
+fn workflow_case(
+    app: AppHandle, query: mw_app_core::workflow::integration::Query,
+    records: mw_app_core::workflow::integration::Records,
+    action: Option<mw_app_core::workflow::integration::Action>, now: String,
+) -> Result<serde_json::Value, String> {
+    use mw_app_core::{research, workflow::integration};
+    let pin = research::trusted_pin(PINS).ok_or("Missing research manifest pin")?;
+    let as_of = research::trusted_as_of(PINS).ok_or("Missing research edition date")?;
+    let resources = app.path().resource_dir().map_err(|error| error.to_string())?;
+    integration::run(&resources.join("research").join(&pin), &pin, &session(&app)?.summary().manifest_sha256,
+        &as_of, &query, records, action, &now).map_err(|error| error.to_string())
+}
+
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![pack_summary, search_drugs, get_dossier, list_replay_cases, open_replay_case, reveal_replay_case, g3_base, g3_sidecar, g3_calculate, g3_read, g3_action, research_read])
+        .invoke_handler(tauri::generate_handler![pack_summary, search_drugs, get_dossier, list_replay_cases, open_replay_case, reveal_replay_case, g3_base, g3_sidecar, g3_calculate, g3_read, g3_action, research_read, workflow_case])
         .run(tauri::generate_context!())
         .expect("run Market Window");
 }

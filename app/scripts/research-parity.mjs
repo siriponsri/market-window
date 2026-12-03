@@ -5,6 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { MissingResearchPack, readResearch } from "../src/lib/research/reader.ts";
+import { emptyWorkflowRecords, projectWorkflow, runWorkflow } from "../src/lib/workflow/integration.ts";
 import { app, fixture, fixtureBase, installedPins, productionDir, reader, releaseQuery } from "../tests/research/fixtures.ts";
 
 const [binary, stage] = process.argv.slice(2);
@@ -70,3 +71,55 @@ try {
   }
 }
 console.log(`PASS ${cases} Web/Rust research projections; each of five sealed members identical in Web and desktop staging.`);
+
+const workflowQuery = { caseId: "WF005", period: {
+  id: "fixture-review", startsOn: "2026-12-01", endsOn: "2026-12-31", capacity: 1,
+} };
+const now = "2026-12-03T07:00:00.000Z";
+let workflowCases = 0;
+async function compareWorkflow(query, action = null) {
+  const pane = await readResearch(reader(stagedWeb), installedPins.research,
+    { ...releaseQuery, asOf: query.asOf ?? installedPins.researchAsOf, binding: null },
+    releaseQuery.baseDigest, query.caseId);
+  const records = emptyWorkflowRecords();
+  const expected = action ? await runWorkflow(pane, installedPins.research, query, records, action, now)
+    : (await projectWorkflow(pane, installedPins.research, query, records))?.view ?? null;
+  const native = spawnSync(resolve(binary), [fixtureBase, appPins, "workflow-case",
+    JSON.stringify({ query, records, action, now }), stagedDesktop], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 });
+  if (native.error) throw native.error;
+  if (native.status !== 0) throw new Error("Native workflow parity command failed: " + native.stderr);
+  deepStrictEqual(JSON.parse(native.stdout), expected, action?.action ?? "workflow read");
+  workflowCases++;
+  return expected;
+}
+
+const workflow = await compareWorkflow(workflowQuery);
+await compareWorkflow({ ...workflowQuery, asOf: "2026-12-02" });
+await compareWorkflow({ caseId: "OTHER" });
+const { binding } = workflow.handoff;
+const returnInput = {
+  binding, reviewerId: "fixture-reviewer", reviewedOn: "2026-12-03",
+  issues: workflow.handoff.issues.map(({ issueId }) => ({ issueId, disposition: "EVIDENCE_INCOMPLETE", openQuestionIds: [] })),
+};
+await compareWorkflow(workflowQuery, { action: "workflowReturn", payload: returnInput });
+await compareWorkflow(workflowQuery, { action: "workflowReturn", payload: { ...returnInput, binding: workflow.sourceBinding } });
+const [issue, anchor] = [...workflow.queue.active, ...workflow.queue.deferred].map(({ id, binding }) => ({ id, binding }));
+await compareWorkflow(workflowQuery, { action: "workflowReorder", payload: { issue, anchor, placement: "after",
+  actor: "fixture-reviewer", reason: "Fixture deadline review", expectedHistoryLength: 0 } });
+await compareWorkflow(workflowQuery, { action: "workflowReferral", payload: { binding, taskIds: ["be-schedule"] } });
+await compareWorkflow(workflowQuery, { action: "workflowMemo", payload: {
+  binding, issuedOn: "2026-12-03", expectedVersion: null, decision: null,
+  threshold: { en: "Review evidence", th: "ตรวจหลักฐาน" }, reopeningTrigger: { en: "New evidence", th: "มีหลักฐานใหม่" },
+} });
+const trace = workflow.traces.find((entry) => entry.id === "wf005.scenario.base.2027.net_price_thb");
+const scenarios = ["base", "conservative", "delayed"].map((id) => ({ id, name: id }));
+const assumptions = scenarios.flatMap(({ id }) => [2027, 2028, 2029, 2030, 2031].map((year) => ({
+  scenarioId: id, year, quantityUnit: "tablet", currency: "THB", share: 0.25, shareBasis: "AVAILABLE_PERIOD",
+  availableFraction: id === "delayed" && year === 2027 ? 0 : 1, marketPrice: 10, netPrice: 5, variableUnitCogs: 2,
+  allocatedFixedCogs: 0, unitCostIncludesFixed: false, label: "assumption",
+  source: { owner: trace.source.issuer, version: trace.source.edition, traceId: trace.id, availableOn: workflow.header.cutoff },
+})));
+const annual = await compareWorkflow(workflowQuery, { action: "workflowAnnual",
+  payload: { binding, scenarios, assumptions, expectedMemoVersion: null } });
+equal(annual.data.data.rows.length, 15);
+console.log(`PASS ${workflowCases} Web/Rust workflow projections and actions.`);

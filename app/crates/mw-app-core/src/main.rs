@@ -34,6 +34,16 @@ fn run() -> Result<()> {
                 &session.summary().manifest_sha256,
             ))?
         }
+        ("workflow-case", [request, research_dir]) => {
+            use mw_app_core::{research, workflow::integration};
+            let request: serde_json::Value = serde_json::from_str(request)?;
+            let pin = research::trusted_pin(&pins).ok_or("Missing research manifest pin")?;
+            let as_of = research::trusted_as_of(&pins).ok_or("Missing research edition date")?;
+            integration::run(std::path::Path::new(research_dir), &pin, &session.summary().manifest_sha256,
+                &as_of, &serde_json::from_value(request["query"].clone())?,
+                request.get("records").cloned().map(serde_json::from_value).transpose()?.unwrap_or_default(),
+                serde_json::from_value(request["action"].clone())?, request["now"].as_str().unwrap_or(""))?.to_string()
+        }
         ("g3-base", [query]) => serde_json::to_string(&mw_app_core::g3::a::frozen_base(&session, &serde_json::from_str(query)?)?)?,
         ("g3-read", [query]) => serde_json::to_string(&mw_app_core::g3::read_lane(
             &session, &serde_json::from_str(query)?, &pins, std::env::var_os("MW_G3_DIR").as_deref().map(std::path::Path::new),

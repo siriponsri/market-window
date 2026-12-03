@@ -415,6 +415,7 @@ impl Pane {
 
 fn project(
     manifest: Manifest, doc: Fields, sources: &Map<String, Value>, receipts: &Map<String, Value>, query: &ResearchQuery,
+    selected_case: Option<&str>,
 ) -> Checked<Pane> {
     let field_ids: HashSet<_> = manifest.field_ids.iter().map(String::as_str).collect();
     let mut scopes = BTreeMap::new();
@@ -430,10 +431,14 @@ fn project(
     {
         return Err(());
     }
+    let binding = match selected_case {
+        Some(case) => doc.header.as_ref().filter(|header| header.binding.case_id == case).map(|header| &header.binding),
+        None => query.binding.as_ref(),
+    };
     let included = |scope: &Scope| scope.available_on <= query.as_of && before(scope.cutoff.as_deref(), &query.as_of);
     let case_visible = doc.scopes.iter().any(|scope| scope.kind == ScopeKind::Case && included(scope));
     let mut pane = Pane { edition: Some(manifest.edition), ..Pane::empty(PaneState::Available) };
-    if let Some(binding) = &query.binding {
+    if let Some(binding) = binding {
         if case_visible {
             pane.binding_state = if doc.header.as_ref().is_some_and(|header| header.cutoff <= query.as_of && header.binding == *binding) {
                 BindingState::Current
@@ -450,7 +455,7 @@ fn project(
         }
         let id = row["id"].as_str().filter(|id| is_id(id) && seen.insert(*id)).ok_or(())?;
         let scope = *scopes.get(row["scopeId"].as_str().ok_or(())?).ok_or(())?;
-        if scope.kind == ScopeKind::Case && query.binding.is_none() { continue; }
+        if scope.kind == ScopeKind::Case && binding.is_none() { continue; }
         if !included(scope) {
             restricted = true;
             continue;
@@ -518,6 +523,7 @@ fn project(
 
 fn load_edition(
     manifest_bytes: &[u8], expected_pin: &str, query: &ResearchQuery,
+    selected_case: Option<&str>,
     mut reader: impl FnMut(&str, usize) -> io::Result<Vec<u8>>,
 ) -> Checked<Pane> {
     if manifest_bytes.len() > MAX_MANIFEST || mw_pack::sha256(manifest_bytes) != expected_pin { return Err(()); }
@@ -553,7 +559,7 @@ fn load_edition(
     }
     let fields = serde_json::from_value(raw_fields).map_err(|_| ())?;
     project(manifest, fields, documents["sources.json"].as_object().ok_or(())?,
-        documents["receipts.json"].as_object().ok_or(())?, query)
+        documents["receipts.json"].as_object().ok_or(())?, query, selected_case)
 }
 
 fn linked(meta: &Metadata) -> bool {
@@ -579,6 +585,16 @@ fn read_regular(path: &Path, cap: usize) -> io::Result<Vec<u8>> {
 
 /// Manifest lookup is the only optional read. Every named member of an existing edition is required.
 pub fn read(dir: &Path, pin: &str, query: &ResearchQuery, active_base: &str) -> Pane {
+    read_edition(dir, pin, query, active_base, None)
+}
+
+/// Select the case from the verified edition before projecting its evidence.
+pub fn read_case(dir: &Path, pin: &str, active_base: &str, as_of: &str, case_id: &str) -> Pane {
+    let query = ResearchQuery { base_digest: active_base.into(), as_of: as_of.into(), binding: None };
+    read_edition(dir, pin, &query, active_base, Some(case_id))
+}
+
+fn read_edition(dir: &Path, pin: &str, query: &ResearchQuery, active_base: &str, selected_case: Option<&str>) -> Pane {
     if !is_hex(pin, 64) || !is_hex(&query.base_digest, 64) || query.base_digest != active_base
         || !day(&query.as_of) || !query.binding.as_ref().is_none_or(binding_ok)
     {
@@ -592,7 +608,7 @@ pub fn read(dir: &Path, pin: &str, query: &ResearchQuery, active_base: &str) -> 
     match read_regular(&dir.join("manifest.json"), MAX_MANIFEST) {
         Err(error) if error.kind() == io::ErrorKind::NotFound => Pane::empty(PaneState::Unavailable),
         Err(_) => Pane::empty(PaneState::Incompatible),
-        Ok(bytes) => load_edition(&bytes, pin, query, |name, cap| read_regular(&dir.join(name), cap))
+        Ok(bytes) => load_edition(&bytes, pin, query, selected_case, |name, cap| read_regular(&dir.join(name), cap))
             .unwrap_or_else(|_| Pane::empty(PaneState::Incompatible)),
     }
 }
@@ -600,6 +616,11 @@ pub fn read(dir: &Path, pin: &str, query: &ResearchQuery, active_base: &str) -> 
 pub fn trusted_pin(pins: &str) -> Option<String> {
     let pins: Value = serde_json::from_str(pins).ok()?;
     pins["research"].as_str().filter(|pin| is_hex(pin, 64)).map(str::to_owned)
+}
+
+pub fn trusted_as_of(pins: &str) -> Option<String> {
+    let pins: Value = serde_json::from_str(pins).ok()?;
+    pins["researchAsOf"].as_str().filter(|as_of| day(as_of)).map(str::to_owned)
 }
 
 #[cfg(test)]
@@ -635,7 +656,7 @@ mod tests {
 
     fn run_fixture(change: impl FnOnce(&mut Value)) -> Pane {
         let (manifest, hash, query, files) = fixture(change);
-        load_edition(&manifest, &hash, &query, |name, _| Ok(files[name].clone())).unwrap()
+        load_edition(&manifest, &hash, &query, None, |name, _| Ok(files[name].clone())).unwrap()
     }
 
     fn field(pane: &Pane, id: &str) -> Value {
@@ -757,9 +778,9 @@ mod tests {
     #[test]
     fn rejects_altered_sealed_members_and_malformed_queries() {
         let (manifest, hash, query, files) = fixture(|_| {});
-        assert!(load_edition(&manifest, &"f".repeat(64), &query, |name, _| Ok(files[name].clone())).is_err());
+        assert!(load_edition(&manifest, &"f".repeat(64), &query, None, |name, _| Ok(files[name].clone())).is_err());
         for altered in ["fields.json", "sources.json", "receipts.json", "NOTICE"] {
-            assert!(load_edition(&manifest, &hash, &query, |name, _| {
+            assert!(load_edition(&manifest, &hash, &query, None, |name, _| {
                 let mut current = files[name].clone();
                 if name == altered { current.push(b' '); }
                 Ok(current)

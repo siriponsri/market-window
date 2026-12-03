@@ -29428,6 +29428,54 @@
       "admission": "public",
       "assignedReview": false,
       "failure": null,
+      "id": "s6.synthetic_slots",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s6",
+        "locator": "lines:10-10"
+      },
+      "scopeId": "s6.rehearsal",
+      "source": {
+        "id": "s6-results",
+        "locator": "lines:10-10"
+      },
+      "status": null,
+      "synthetic": true,
+      "unit": "arm/case/seed slots",
+      "value": 36
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s6.technical_verdict",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s6",
+        "locator": "lines:9-10"
+      },
+      "scopeId": "s6.rehearsal",
+      "source": {
+        "id": "s6-results",
+        "locator": "lines:9-9"
+      },
+      "status": null,
+      "synthetic": true,
+      "unit": null,
+      "value": "PASS"
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
       "id": "solo.amendment.rules",
       "originalState": null,
       "owner": null,
@@ -33407,6 +33455,486 @@
       "synthetic": true,
       "unit": "fraction",
       "value": 0.6331989247311828
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.verdict",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/verdict"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": null,
+      "value": "NO_LOCKABLE_CASES"
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.oral_tablets",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/attrition/0/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 4234
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.unit_calendar",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/attrition/1/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 2558
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.technical_grant_joins",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/screening/unit_coverage_with_dated_pv_metadata"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 57
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.lockable_decisions",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/lockable_decisions"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.dev.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/allocation/splits/dev/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.selection.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/allocation/splits/selection/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7.final.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7",
+        "locator": "lines:64-70"
+      },
+      "scopeId": "s7.census",
+      "source": {
+        "id": "s7-result",
+        "locator": "json:/allocation/splits/final/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.verdict",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/verdict"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": null,
+      "value": "NO_LOCKABLE_CASES"
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.oral_tablets",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/attrition/0/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 4234
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.unit_calendar",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/attrition/1/count"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 2558
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.technical_grant_joins",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/screening/unit_coverage_with_dated_pv_metadata"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "presentations",
+      "value": 57
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.lockable_decisions",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/lockable_decisions"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.dev.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/allocation/splits/dev/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.selection.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/allocation/splits/selection/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.final.certified_capacity",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/allocation/splits/final/capacity"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "decisions",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.technical_bridge_components",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/family_projection/technical_bridge_components"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "components",
+      "value": 18
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.quarantined_components",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/family_projection/technical_bridge_components_quarantined_for_foreign_priority"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "components",
+      "value": 18
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.candidate_fits",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/annual_capability/candidate_fits_attempted"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": "fits",
+      "value": 0
+    },
+    {
+      "admission": "public",
+      "assignedReview": false,
+      "failure": null,
+      "id": "s7b.candidate_capability",
+      "originalState": null,
+      "owner": null,
+      "projection": null,
+      "provenance": "observed",
+      "reason": null,
+      "receipt": {
+        "id": "s7b",
+        "locator": "lines:3-3"
+      },
+      "scopeId": "s7b.census",
+      "source": {
+        "id": "s7b-result",
+        "locator": "json:/annual_capability/candidate_capability"
+      },
+      "status": null,
+      "synthetic": false,
+      "unit": null,
+      "value": "NOT_RUN"
     }
   ],
   "header": {
@@ -33521,7 +34049,7 @@
       "geography": "England",
       "id": "s3.paired",
       "kind": "general",
-      "limitation": "Current-release revised EPD with simulated September training cutoffs. The 95% ingredient-cluster interval describes the difference in absolute tablet error on this fixed panel.",
+      "limitation": "Current release EPD covers England community dispensing. September training cutoffs were simulated on revised history. The 95% ingredient-cluster interval describes the difference in absolute tablet error on this fixed panel.",
       "presentation": "Tablets",
       "retrievedOn": "2026-12-02"
     },
@@ -33534,7 +34062,7 @@
       "geography": "England",
       "id": "s3.diagnostic",
       "kind": "general",
-      "limitation": "Per-arm and lead denominators. Current revised values with simulated September training cutoffs. Prospective performance and Thai transfer remain unmeasured.",
+      "limitation": "Current release EPD covers England community dispensing. The revised-history diagnostic has simulated September training cutoffs and per-arm and lead denominators. Prospective performance and Thai transfer remain unmeasured.",
       "presentation": "Tablets",
       "retrievedOn": "2026-12-02"
     },
@@ -33547,7 +34075,7 @@
       "geography": "England",
       "id": "s3.timesfm_cpu",
       "kind": "general",
-      "limitation": "Same frozen panel and simulated September cutoff. CPU addendum follows local memory stop.",
+      "limitation": "The separate CPU addendum uses the same current release England community dispensing panel and simulated September cutoffs. It follows a local memory stop.",
       "presentation": "Tablets",
       "retrievedOn": "2026-12-02"
     },
@@ -33560,7 +34088,7 @@
       "geography": "England",
       "id": "w14.primary",
       "kind": "general",
-      "limitation": "Historical release vintages and dated mapping were insufficient.",
+      "limitation": "The historical estimate for England community dispensing remains withheld because historical release vintages and dated mapping were insufficient. The current release supports the separate diagnostic.",
       "presentation": "Tablets",
       "retrievedOn": null
     },
@@ -33627,6 +34155,32 @@
       "kind": "case",
       "limitation": "Fictional units and prices. Five-year quantity ranges are uncalibrated.",
       "presentation": "Synthetic oral tablet",
+      "retrievedOn": null
+    },
+    {
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "endpoint": "Unscored case-admission census",
+      "eventPeriod": "England monthly presence, October 2023 through September 2026",
+      "exposure": "UNSCORED_CENSUS",
+      "geography": "England and US",
+      "id": "s7.census",
+      "kind": "general",
+      "limitation": "Technical grant joins are aggregate diagnostics. Exact-edition PatentsView rights are unverified. Family authority, annual forecast receipts and exposure reconciliation remain open.",
+      "presentation": "Oral tablets",
+      "retrievedOn": null
+    },
+    {
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "endpoint": "Unscored case-admission census",
+      "eventPeriod": "England monthly presence, October 2023 through September 2026",
+      "exposure": "UNSCORED_CENSUS",
+      "geography": "England and US",
+      "id": "s7b.census",
+      "kind": "general",
+      "limitation": "Technical grant joins are aggregate diagnostics. Exact-edition PatentsView rights are unverified. All 18 bridge components lack foreign-priority authority. Candidate fits were not run.",
+      "presentation": "Oral tablets",
       "retrievedOn": null
     }
   ]

@@ -14,6 +14,7 @@ pub use mw_pack::Result;
 mod replay;
 pub mod g3;
 pub mod research;
+pub mod workflow;
 pub use replay::{ReplayCaseView, ReplayListView, ReplayRevealView, ReplaySession};
 
 pub const SEARCH_LIMIT: usize = 50;

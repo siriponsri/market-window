@@ -1,12 +1,8 @@
-export const RESEARCH_VERSION = "mw-research/1.0.0" as const;
+import type { Binding as WorkflowBinding } from "../workflow/spec.ts";
+export type { SpecHeader as WorkflowSpecHeader } from "../workflow/spec.ts";
+export type Binding = { -readonly [Key in keyof WorkflowBinding]: WorkflowBinding[Key] };
 
-export type Binding = {
-  caseId: string;
-  specId: string;
-  version: string;
-  specSha256: string;
-  packetSha256: string;
-};
+export const RESEARCH_VERSION = "mw-research/1.0.0" as const;
 
 export type ResearchQuery = { baseDigest: string; asOf: string; binding: Binding | null };
 export type Label = "observed" | "forecast" | "scenario" | "human-pending" | "UNVERIFIED";

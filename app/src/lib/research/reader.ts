@@ -125,7 +125,7 @@ function staleScope(scope: Scope): Scope {
     retrievedOn: null, limitation: staleReason };
 }
 
-function project(manifest: Obj, doc: unknown, sources: unknown, receipts: unknown, query: ResearchQuery): Pane {
+function project(manifest: Obj, doc: unknown, sources: unknown, receipts: unknown, query: ResearchQuery, selectedCase?: string): Pane {
   if (!keys(doc, ["fields", "scopes", "header", "headerSupport"]) || !record(sources) || !record(receipts) ||
       !Array.isArray(doc.fields) || !Array.isArray(doc.scopes) || !Array.isArray(doc.headerSupport) ||
       !doc.headerSupport.every(id) || (doc.header !== null && !isHeader(doc.header))) throw new Error("Invalid research members");
@@ -137,12 +137,14 @@ function project(manifest: Obj, doc: unknown, sources: unknown, receipts: unknow
     scopes.set(scope.id, scope);
   }
   const header = doc.header as SpecHeader | null;
+  const binding = selectedCase === undefined ? query.binding
+    : header?.binding.caseId === selectedCase ? header.binding : null;
   const scopeCutoff = query.asOf;
   const included = (scope: Scope) => scope.availableOn <= scopeCutoff && before(scope.cutoff, scopeCutoff);
   const caseVisible = [...scopes.values()].some((scope) => scope.kind === "case" && included(scope));
   const pane: Pane = { ...emptyResearchPane("unavailable"), state: "available", edition: manifest.edition as string };
-  if (query.binding && caseVisible) {
-    pane.bindingState = header && header.cutoff <= scopeCutoff && sameBinding(header.binding, query.binding) ? "current" : "STALE";
+  if (binding && caseVisible) {
+    pane.bindingState = header && header.cutoff <= scopeCutoff && sameBinding(header.binding, binding) ? "current" : "STALE";
   }
   const visible = new Set<string>(), seen = new Set<string>();
   let restricted = false;
@@ -153,7 +155,7 @@ function project(manifest: Obj, doc: unknown, sources: unknown, receipts: unknow
     const scope = scopes.get(row.scopeId);
     if (!scope) throw new Error("Missing research scope");
     seen.add(row.id);
-    if (scope.kind === "case" && !query.binding) continue;
+    if (scope.kind === "case" && !binding) continue;
     if (!included(scope)) {
       restricted = true;
       continue;
@@ -212,7 +214,8 @@ function project(manifest: Obj, doc: unknown, sources: unknown, receipts: unknow
 
 export class MissingResearchPack extends Error {}
 
-export async function readResearch(read: ReadFile, expectedPin: string, query: ResearchQuery, activeBase: string): Promise<Pane> {
+export async function readResearch(read: ReadFile, expectedPin: string, query: ResearchQuery, activeBase: string,
+  selectedCase?: string): Promise<Pane> {
   if (!keys(query, ["baseDigest", "asOf", "binding"]) || !digest(expectedPin) || !digest(query.baseDigest) ||
       query.baseDigest !== activeBase || !day(query.asOf) || (query.binding !== null && !isBinding(query.binding))) {
     return emptyResearchPane("incompatible");
@@ -244,7 +247,7 @@ export async function readResearch(read: ReadFile, expectedPin: string, query: R
       if (bytes.length !== pin.sizeBytes || await sha256(bytes) !== pin.sha256) throw new Error("Invalid research member");
       return member === "NOTICE" ? null : parse(bytes);
     }));
-    return project(manifest, doc, sources, receipts, query);
+    return project(manifest, doc, sources, receipts, query, selectedCase);
   } catch (error) {
     return emptyResearchPane(!hasManifest && error instanceof MissingResearchPack ? "unavailable" : "incompatible");
   }

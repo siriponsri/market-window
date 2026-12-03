@@ -1,6 +1,6 @@
 {
   "s1": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -14,7 +14,7 @@
     "summary": "Scoped source admission and documented gaps."
   },
   "s2": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -28,7 +28,7 @@
     "summary": "The v1 schema gate stopped before real admissions."
   },
   "s2b": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -42,7 +42,7 @@
     "summary": "Train-only development retrieval smoke with a fixed top ten."
   },
   "s3": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -56,7 +56,7 @@
     "summary": "Reconciled endpoints, scope and diagnostics from saved predictions."
   },
   "s4": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -70,7 +70,7 @@
     "summary": "Historical method reuse supports prospective design context."
   },
   "s5": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -84,7 +84,7 @@
     "summary": "Dated US grant census and unresolved qualified checks."
   },
   "s6": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -97,8 +97,36 @@
     "sha256": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
     "summary": "Synthetic technical rehearsal with scientific validation pending."
   },
+  "s7": {
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Project-authored counts and verdict only. No underlying source records."
+    },
+    "sha256": "7397239ac2104780a37b0a8414b857ec400f2947d2be414a3222cac3aff8b071",
+    "summary": "Project census execution, evidence admission and limits."
+  },
+  "s7b": {
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Project-authored counts and verdict only. No underlying source records."
+    },
+    "sha256": "bf99d5d7f6e6cdf5afe33e690e0e7a81df333df59f33fe740cea5f368d66d3c6",
+    "summary": "Project census execution, evidence admission and limits."
+  },
   "w14": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -112,7 +140,7 @@
     "summary": "Historical source admission stopped model execution."
   },
   "w14b": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -126,7 +154,7 @@
     "summary": "Revised-history diagnostic and interpretation boundary."
   },
   "w5": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",
@@ -140,7 +168,7 @@
     "summary": "WF005 synthetic forecast and scenario workflow."
   },
   "w9": {
-    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "edition": "e20c7dfed9d15af15e8879b2230f47ed449c0f96",
     "issuer": "Patent-to-Pilot",
     "rights": {
       "attribution": "Patent-to-Pilot contributors",

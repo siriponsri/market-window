@@ -1,4 +1,5 @@
 /** Market Window G3 interface and stable route slugs, version 1.0.0. */
+import type { WorkflowAction, WorkflowQuery, WorkflowView } from "../workflow/integration.ts";
 export const G3_VERSION = "mw-g3/1.0.0" as const;
 export const DOSSIER_MODULES = [
   "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio",
@@ -20,6 +21,8 @@ export interface ModuleQuery {
   /** Optional current sidecar evidence date. The forecast cutoff still selects the G2 release. */
   evidenceCutoff?: string;
   horizon: 12 | 24;
+  /** Explicitly selected workflow case. A dossier drug ID must match the selected case. */
+  workflow?: WorkflowQuery;
 }
 
 /** Verified scope exposed to the module view for its local actions. */
@@ -66,6 +69,7 @@ export interface ModuleView<Row extends ProjectedRow = ProjectedRow> {
   openTasks: OpenTask[];
   edition: Edition;
   disclaimer?: string;
+  workflow?: Partial<WorkflowView> | null;
 }
 
 export interface FieldError {
@@ -76,7 +80,7 @@ export interface FieldError {
 }
 
 export type LocalActionName = "import" | "confirm" | "calculate" | "copy" | "assign" | "verify" |
-  "lock" | "exportReferral" | "remove";
+  "lock" | "exportReferral" | "remove" | WorkflowAction["action"];
 export interface LocalAction<Payload = unknown> {
   action: LocalActionName;
   module: ModuleId;
