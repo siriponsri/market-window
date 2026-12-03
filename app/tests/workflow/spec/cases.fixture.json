@@ -1,0 +1,249 @@
+{
+  "provenance": "FIXTURE",
+  "packetDigests": {
+    "original": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "replacement": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "sealedSpecSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "artifactValue": {
+    "provenance": "FIXTURE",
+    "quantity": 0,
+    "reviewed": false
+  },
+  "specs": [
+    {
+      "id": "baseline",
+      "input": {
+        "caseId": "FIXTURE-001",
+        "specId": "FIXTURE-spec",
+        "version": "v1",
+        "presentation": {
+          "ingredient": "ตัวยาสมมติ 💊",
+          "strength": "10 mg",
+          "dosageForm": "tablet",
+          "route": "oral"
+        },
+        "jurisdiction": "TH",
+        "channel": "FIXTURE-channel",
+        "cutoff": "2024-02-29"
+      },
+      "missingOwners": [],
+      "expectedPayload": [
+        "mw-shared-spec/1",
+        "FIXTURE-001",
+        "FIXTURE-spec",
+        "v1",
+        [
+          "ตัวยาสมมติ 💊",
+          "10 mg",
+          "tablet",
+          "oral",
+          "TH",
+          "FIXTURE-channel",
+          "2024-02-29"
+        ],
+        []
+      ],
+      "specSha256": "09bb82b0607b70aed0ab5574100c24046a33e0fa37572c1e996c00edc8a9e495"
+    },
+    {
+      "id": "strength",
+      "input": {
+        "caseId": "FIXTURE-001",
+        "specId": "FIXTURE-spec",
+        "version": "v1",
+        "presentation": {
+          "ingredient": "ตัวยาสมมติ 💊",
+          "strength": "20 mg",
+          "dosageForm": "tablet",
+          "route": "oral"
+        },
+        "jurisdiction": "TH",
+        "channel": "FIXTURE-channel",
+        "cutoff": "2024-02-29"
+      },
+      "missingOwners": [],
+      "expectedPayload": [
+        "mw-shared-spec/1",
+        "FIXTURE-001",
+        "FIXTURE-spec",
+        "v1",
+        [
+          "ตัวยาสมมติ 💊",
+          "20 mg",
+          "tablet",
+          "oral",
+          "TH",
+          "FIXTURE-channel",
+          "2024-02-29"
+        ],
+        []
+      ],
+      "specSha256": "8eb4d5d66511da59275d749c3c1ae9683f9767361973aa51ba98fbe0f261adc3"
+    },
+    {
+      "id": "missing",
+      "input": {
+        "caseId": "FIXTURE-002",
+        "specId": "FIXTURE-spec-missing",
+        "version": "v1",
+        "presentation": {
+          "ingredient": "สมมติ \"A\" \\ \t \u000b",
+          "strength": null,
+          "dosageForm": "​ ",
+          "route": "oral"
+        },
+        "jurisdiction": null,
+        "channel": null,
+        "cutoff": " ",
+        "owners": {
+          "cutoff": "DATA_OWNER",
+          "presentation.strength": "R_AND_D",
+          "presentation.dosageForm": "R_AND_D",
+          "jurisdiction": "RA",
+          "presentation.route": "R_AND_D"
+        }
+      },
+      "missingOwners": [
+        {
+          "field": "presentation.strength",
+          "owner": "R_AND_D"
+        },
+        {
+          "field": "presentation.dosageForm",
+          "owner": "R_AND_D"
+        },
+        {
+          "field": "jurisdiction",
+          "owner": "RA"
+        },
+        {
+          "field": "channel",
+          "owner": null
+        },
+        {
+          "field": "cutoff",
+          "owner": "DATA_OWNER"
+        }
+      ],
+      "expectedPayload": [
+        "mw-shared-spec/1",
+        "FIXTURE-002",
+        "FIXTURE-spec-missing",
+        "v1",
+        [
+          "สมมติ \"A\" \\ \t \u000b",
+          null,
+          null,
+          "oral",
+          null,
+          null,
+          null
+        ],
+        [
+          [
+            "presentation.strength",
+            "R_AND_D"
+          ],
+          [
+            "presentation.dosageForm",
+            "R_AND_D"
+          ],
+          [
+            "jurisdiction",
+            "RA"
+          ],
+          [
+            "channel",
+            null
+          ],
+          [
+            "cutoff",
+            "DATA_OWNER"
+          ]
+        ]
+      ],
+      "specSha256": "109819e6339ce519579d21367c681c92bd6e7145978f219fcee2ade420afc1af"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "same spec and packet",
+      "currentSpec": "baseline",
+      "currentPacket": "original",
+      "change": {},
+      "originalState": "REVIEWED",
+      "expectedState": "current",
+      "evaluatorAccepted": true
+    },
+    {
+      "id": "new strength changes the spec digest",
+      "currentSpec": "strength",
+      "currentPacket": "original",
+      "change": {},
+      "originalState": "REVIEWED",
+      "expectedState": "STALE",
+      "evaluatorAccepted": false
+    },
+    {
+      "id": "new packet for the same spec",
+      "currentSpec": "baseline",
+      "currentPacket": "replacement",
+      "change": {},
+      "originalState": "LOCKED",
+      "expectedState": "STALE",
+      "evaluatorAccepted": false
+    },
+    {
+      "id": "same digests and different case",
+      "currentSpec": "baseline",
+      "currentPacket": "original",
+      "change": {
+        "caseId": "FIXTURE-wrong-case"
+      },
+      "originalState": "REVIEWED",
+      "expectedState": "STALE",
+      "evaluatorAccepted": false
+    },
+    {
+      "id": "same digests and different spec ID",
+      "currentSpec": "baseline",
+      "currentPacket": "original",
+      "change": {
+        "specId": "FIXTURE-wrong-spec"
+      },
+      "originalState": "REVIEWED",
+      "expectedState": "STALE",
+      "evaluatorAccepted": false
+    },
+    {
+      "id": "same digests and different version",
+      "currentSpec": "baseline",
+      "currentPacket": "original",
+      "change": {
+        "version": "v2"
+      },
+      "originalState": "REVIEWED",
+      "expectedState": "STALE",
+      "evaluatorAccepted": false
+    },
+    {
+      "id": "no selected case and packet",
+      "currentSpec": null,
+      "currentPacket": "original",
+      "change": {},
+      "originalState": "NOT_REVIEWED",
+      "expectedState": "STALE",
+      "evaluatorAccepted": false
+    },
+    {
+      "id": "stored STALE survives matching pins",
+      "currentSpec": "baseline",
+      "currentPacket": "original",
+      "change": {},
+      "originalState": "STALE",
+      "expectedState": "STALE",
+      "evaluatorAccepted": true
+    }
+  ]
+}
