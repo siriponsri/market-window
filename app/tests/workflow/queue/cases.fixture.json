@@ -1,0 +1,60 @@
+{
+  "provenance": "FIXTURE",
+  "period": { "id": "FIXTURE-2026-12-A", "startsOn": "2026-12-03", "endsOn": "2026-12-09", "capacity": 2 },
+  "asOf": "2026-12-03",
+  "evidenceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "replacementEvidenceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "cases": [
+    {
+      "id": "FIXTURE-LATER",
+      "schedules": [
+        { "issueId": "GB/import", "deadline": "2026-12-21", "priority": 100, "assignee": "FIXTURE-GB-EVALUATOR" }
+      ]
+    },
+    {
+      "id": "FIXTURE-NEAR",
+      "schedules": [
+        { "issueId": "TH/sale", "deadline": "2026-12-08", "priority": 2, "assignee": null },
+        { "issueId": "TH/manufacture", "deadline": "2026-12-08", "priority": 2, "assignee": "FIXTURE-TH-EVALUATOR" },
+        { "issueId": "US/sale", "deadline": null, "priority": 100, "assignee": null },
+        { "issueId": "US/manufacture", "deadline": "2026-12-08", "priority": 8, "assignee": "FIXTURE-US-EVALUATOR" },
+        { "issueId": "TH/import", "deadline": "2026-12-03", "priority": 500, "assignee": null, "state": "STALE" }
+      ]
+    },
+    {
+      "id": "FIXTURE-OLD",
+      "packetChanged": true,
+      "schedules": [
+        { "issueId": "TH/sale", "deadline": "2026-12-03", "priority": 500, "assignee": null }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "issueId": "FIXTURE-LATER/GB/import", "anchorId": "FIXTURE-NEAR/US/manufacture", "placement": "before",
+      "actor": "FIXTURE-EVALUATOR-A", "at": "2026-12-03T09:10:00.000Z", "reason": "Verify import documents while the assigned reviewer is available.",
+      "expectedHistoryLength": 0, "beforePosition": 4, "afterPosition": 1
+    },
+    {
+      "issueId": "FIXTURE-NEAR/TH/manufacture", "anchorId": "FIXTURE-LATER/GB/import", "placement": "after",
+      "actor": "FIXTURE-EVALUATOR-B", "at": "2026-12-03T09:11:00.000Z", "reason": "ตรวจทะเบียนไทยในรอบนี้",
+      "expectedHistoryLength": 1, "beforePosition": 3, "afterPosition": 2
+    }
+  ],
+  "defaultOrder": [
+    ["FIXTURE-NEAR/US/manufacture", "DECLARED_PRIORITY"],
+    ["FIXTURE-NEAR/TH/manufacture", "DECLARED_PRIORITY"],
+    ["FIXTURE-NEAR/TH/sale", "STABLE_ID"],
+    ["FIXTURE-LATER/GB/import", "DEADLINE"],
+    ["FIXTURE-NEAR/US/sale", "DEADLINE"]
+  ],
+  "finalOrder": [
+    ["FIXTURE-LATER/GB/import", "MANUAL_OVERRIDE"],
+    ["FIXTURE-NEAR/TH/manufacture", "MANUAL_OVERRIDE"],
+    ["FIXTURE-NEAR/US/manufacture", "MANUAL_OVERRIDE"],
+    ["FIXTURE-NEAR/TH/sale", "MANUAL_OVERRIDE"],
+    ["FIXTURE-NEAR/US/sale", "DEADLINE"]
+  ],
+  "expectedBaseSha256": "857071fad971e8acd342d34c3c4e6eeee35517fffc71e7e92b810ada68657738",
+  "expectedFinalSha256": "0831c27cc5e342345b51fa2b007c6a07c3e994c50380ec67897613d03fcc6dbd"
+}
