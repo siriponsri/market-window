@@ -85,3 +85,68 @@ Not run: axe accessibility scan, PDF page-break inspection by a person, real edi
 8. Print A4 in both languages from the same fixture: IDs, values, units, original state codes, limitations, null reasons, both locators with full SHA-256 and the counsel line. No clipped row, no heading stranded at a page break, Thai glyphs present.
 9. Labels: the eight closed words match the plan table exactly in both languages; an unknown label or status renders as Unverified or Not run.
 10. Overflow with the existing `overflow-check.ts` rules on the pane, including the table inside `.tablewrap`.
+
+## Polisher (MiMo V2.6 Flash)
+
+**3 December 2026 | card MW-RP-UI, polish pass | Worked in place on the paths named in the card, no Git writes, no test file written.**
+
+### Thai strings changed (old -> new, TH only unless noted)
+
+| Key | Old | New |
+| --- | --- | --- |
+| `rpEndpoint` | จุดสิ้นสุดที่วัด | จุดสิ้นสุด (matches `colEndpoint` in `Scientific.svelte`) |
+| `rpExposure` | การเปิดใช้ข้อมูล | การได้รับยา (scope exposure is drug exposure, as in `EXPOSURE-LEDGER` and "development exposure", not data access) |
+| `rpFixtureStale` | ดูตัวอย่างที่ข้อมูลกรณีไม่ตรง | ดูตัวอย่างกรณีที่ข้อมูลไม่ตรง |
+| `rpStaleTitle` | งดแสดงหลักฐานของกรณี | หลักฐานของกรณีถูกงดแสดง (statement, not an instruction) |
+| `rpStaleBody` | ข้อมูลกรณีไม่ตรงกับสเปกหรือชุดหลักฐานที่ปิดผนึกไว้ จึงงดแสดงค่าของกรณีนี้และล้างส่วนหัวของกรณีปัจจุบัน งานวิจัยทั่วไปยังแสดงตามปกติ | ข้อมูลของกรณีไม่ตรงกับสเปกหรือชุดหลักฐานที่ปิดผนึกไว้อีกต่อไป จึงงดแสดงค่าของกรณีนี้และไม่แสดงหัวข้อกรณีปัจจุบัน ส่วนงานวิจัยทั่วไปยังแสดงตามปกติ |
+| `rpIncompatibleBody` | ข้อมูลไม่ตรงกับที่รุ่นนี้ล็อกไว้ จึงไม่แสดงค่าใด | ข้อมูลไม่ตรงกับที่รุ่นนี้กำหนดไว้ จึงไม่แสดงค่าใด |
+| `rpMissingOwner` | ยังไม่มี ผู้รับผิดชอบ: {owner} | ยังไม่มีค่า ผู้รับผิดชอบ: {owner} |
+| `rpMissingNoOwner` | ยังไม่มี ไม่มีผู้รับผิดชอบที่บันทึกไว้ | ยังไม่มีค่า ไม่ได้บันทึกผู้รับผิดชอบ |
+| `rpIdentity` | ตัวตนของสเปกและชุดหลักฐาน (SHA-256) | สเปกและชุดหลักฐาน (SHA-256) |
+| `rpNoScope` | หลักฐานที่ไม่มีขอบเขตที่บันทึกไว้ | หลักฐานที่ไม่ได้บันทึกขอบเขตไว้ |
+| `rpOwnerNone` | ไม่มีผู้รับผิดชอบที่บันทึกไว้ | ไม่มีผู้รับผิดชอบ (also shortens the Owner column) |
+| `rpTraceMissing` | ไม่มีร่องรอยแหล่งข้อมูลหรือใบรับรอง | ไม่มีแหล่งข้อมูลหรือใบรับรอง |
+| `rpCauseStale` | ข้อมูลผูกของกรณีไม่ตรงกับสเปกหรือชุดหลักฐานที่ปิดผนึกไว้ | การผูกข้อมูลของกรณีนี้ไม่ตรงกับสเปกหรือชุดหลักฐานที่ปิดผนึกไว้ |
+| `rpCauseEngland` | ... แต่รายการนี้ไม่ได้ระบุขอบเขตดังกล่าว | ... แต่รายการนี้ไม่มีขอบเขตดังกล่าว (the required phrase is unchanged in both languages) |
+| `rpCauseUnverified` | ... จึงงดแสดง | ... จึงงดแสดงที่นี่ |
+| `rpTransformation` | การเปลี่ยนแปลงที่ทำ | การเปลี่ยนแปลง |
+| `rpAuditTitle` | ตารางตรวจทานทุกรายการ | ตารางตรวจสอบทุกรายการ |
+| `rpAuditMeta` | ป้าย รหัสสถานะเดิม และเหตุผลที่งดแสดง ตามที่ได้รับมา | ป้ายหลักฐาน รหัสสถานะเดิม และเหตุผลที่งดแสดงค่า ตามที่ได้รับมา |
+| `rpColTrace` | ร่องรอย | แหล่งอ้างอิง |
+
+Checked and kept: `rpWithheld` TH **งดแสดง** (two syllables, register matches the pane, and it now appears in the same words in the STALE notice and every reason), the eight closed label and status words (they are fixed by the plan table, so untouched), `rpRetrievedOn`/`rpSnapshotOn` (one pattern: พร้อมใช้เมื่อ / ดึงเมื่อ / สำเนาเมื่อ), and all EN strings.
+
+New key: **`rpActionsTitle`** `{ en: "Next actions for this evidence", th: "สิ่งที่ต้องทำต่อกับหลักฐานชุดนี้" }`, used only by this pane instead of the shared `actionsTitle` (`Next actions` / `สิ่งที่ต้องทำต่อ`), whose heading line of two words (EN) and one segment (TH) broke the no-short-heading rule. Shared keys were not edited.
+
+### Headings and captions
+
+`text-wrap: balance` now covers every heading on the pane: `h1`, `.rp-panel h2, h3`, `.rp-sum h3`, and `.rp-state h2` (the five state headings were not covered before); `.panel-meta` inside a research panel gets `balance` too. Paragraphs keep `pretty` from the global rule. The actions panel gained the `rp-panel` class so its heading and meta line take those rules. No manual break, no uppercase and no letter-spacing was added to Thai. No em dash or middle dot appears in any UI string (grep over `app/src/**/*.svelte` and `i18n.ts`: no match).
+
+### Audit table (A4 print and 390 px)
+
+- `table-layout: fixed` with column widths 16 / 14 / 19 / 11 / 17 / 14 / 9 percent (item, label, value, status, original state, owner, trace). Value keeps a readable measure; Owner cannot be squeezed to a sliver by the auto layout.
+- `overflow-wrap: break-word` on audit cells: the owner and label break at word and Thai word boundaries, and only break mid-word when the word alone cannot fit. The old `white-space: nowrap` on the headers was dropped, and `rp-nowrap` was removed from the state cell, so no cell can overflow into its neighbour.
+- An original state code is emitted with `<wbr />` after each underscore, so `REVISED_HISTORY_DIAGNOSTIC` breaks as `REVISED_HISTORY_` / `DIAGNOSTIC` instead of mid-word, and `NOT_ESTIMABLE` still prints on one line.
+- Print rules: `.rp-audit-panel .panel-body` padding `--s2`, cells `padding: 4px 6px` and `font-size: var(--t-xs)`, first and last cell padding 6 px. The old `.rp-audit td:nth-child(6) { white-space: nowrap }` was removed, because it was what forced the Owner column wide.
+- 390 px (inside the existing `max-width: 640px` block): the research `.tablewrap` is shown again (the generic rule hides tables below 640 px), the header row is clipped but kept in the accessibility tree, and each row becomes a block whose cells are label-plus-value pairs driven by a new `data-th` on every cell. `td small` (the scope kind) sits in the value column.
+
+### Colour and states
+
+Amber is the only warm hue on the pane: `--amber` / `--amber-bg` / `--amber-line` appear on the two notices, `.tag-gap` (unverified and human-pending labels, the BLOCKED status and the withheld tag in a card) and `.rp-word-gap` (the withheld word in the audit table). No red, orange or brown is rendered anywhere on this route: the read-error state stays neutral, and `--red` is not used by any research rule. Green (`--green`) and blue (`--link`) appear only on the observed and model tags.
+
+Icon and word, every state: fixture notice and STALE notice (`i-warn` + sentence); loading `i-check`, read error `i-warn`, unavailable `i-lock`, incompatible `i-warn`, empty edition `i-close` (these five `.state` headings had no icon before, and now sit in `.rp-state`); all five evidence labels and all three statuses carry their icon and word; a withheld value carries `i-warn` + Withheld in the card and, newly, in the audit table cell. Colour-free definition readouts (edition state in the meta line, missing header field, empty next actions, missing trace) keep their word only, as they carry no hue.
+
+### Evidence
+
+| Check | Result |
+| --- | --- |
+| `npm run check` (svelte-check) | 0 errors, 0 warnings. |
+| `npm run build` | PASS, 1.12 s. |
+| Strings | No em dash, middle dot or en dash in any UI string; the eight closed words and both England phrases unchanged; EN parity kept for every changed TH string. |
+| Tests | None written, per the card. `app/e2e/research/**` stays with MW-RP-TEST. |
+
+Not run here: bounding-box measurement with the real fonts at A4 and 390 px, print PDF inspection, axe, and the fixture journey in a browser. Column widths were derived from the fixture and `research-v1` field IDs and state codes, not measured; MW-RP-TEST should confirm no clipped row and no overflow under the existing rules.
+
+## Planner review of the Polisher pass
+
+`rpExposure` was corrected by the main planner. The field carries the data-exposure category of the evidence (DEVELOPMENT, SIMULATION, SYNTHETIC_CONTROLS, UNSCORED_CENSUS and so on, from the research exposure ledger), not drug exposure. English is now "Data exposure" and Thai "สถานะการเปิดดูข้อมูล".

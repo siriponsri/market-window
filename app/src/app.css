@@ -284,6 +284,7 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 .rp-notice .icon { margin-top: 2px; }
 .rp-notice b { font-weight: 700; }
 .rp-panel h2, .rp-panel h3 { text-wrap: balance; }
+.rp-panel .panel-meta { text-wrap: balance; }
 .rp-sum { display: grid; gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
 .rp-sum:first-child { padding-top: 0; }
 .rp-sum:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -312,9 +313,22 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 .rp-identity dt { color: var(--muted); }
 .rp-identity dd { overflow-wrap: anywhere; }
 .rp-audit-panel { margin-top: var(--s5); }
-.rp-audit th, .rp-audit .rp-nowrap { white-space: nowrap; }
+/* Fixed column widths: the value keeps a readable measure and the owner never breaks mid-word.
+   No cell is nowrap, so a long state code breaks after its underscore instead of colliding. */
+.rp-audit { table-layout: fixed; }
+.rp-audit td { overflow-wrap: break-word; }
+.rp-audit th:nth-child(1) { width: 16%; }
+.rp-audit th:nth-child(2) { width: 14%; }
+.rp-audit th:nth-child(3) { width: 19%; }
+.rp-audit th:nth-child(4) { width: 11%; }
+.rp-audit th:nth-child(5) { width: 17%; }
+.rp-audit th:nth-child(6) { width: 14%; }
+.rp-audit th:nth-child(7) { width: 9%; }
 .rp-audit td small { display: block; color: var(--muted); font-size: var(--t-xs); }
-.rp-word-gap { color: var(--amber); font-weight: 700; }
+.rp-word-gap { display: inline-flex; align-items: center; gap: 4px; color: var(--amber); font-weight: 700; }
+.rp-word-gap .icon { width: 14px; height: 14px; }
+.rp-state h2 { text-wrap: balance; }
+.rp-state h2 .icon { margin-right: 6px; vertical-align: -3px; }
 .rp-actions li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s2); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); font-size: var(--t-sm); }
 .rp-actions li:last-child { border-bottom: 0; }
 .rp-actions b { color: var(--head); font-weight: 700; max-width: 100%; }
@@ -323,6 +337,16 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
   .rp-scope { grid-template-columns: minmax(0, 1fr); }
   .rp-sum-rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .rp-identity { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  /* The audit table stacks below 640 px: one record per block, every cell with its own header word.
+     The header row leaves the view but stays in the accessibility tree. */
+  .rp-audit-panel .tablewrap { display: block; }
+  .rp-audit thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rp-audit, .rp-audit tbody, .rp-audit tr, .rp-audit td { display: block; }
+  .rp-audit tr { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .rp-audit tr:last-child { border-bottom: 0; }
+  .rp-audit td { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s3); padding: 4px var(--s4); border-bottom: 0; }
+  .rp-audit td::before { content: attr(data-th); flex: 0 0 auto; min-width: 40%; color: var(--muted); font-size: var(--t-xs); font-weight: 600; }
+  .rp-audit td small { width: 60%; margin-left: 40%; }
 }
 
 @media print {
@@ -343,5 +367,10 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
   .panel-head, .rp-panel h2, .rp-panel h3, .rp-sum h3 { break-after: avoid; }
   .rp-card, .rp-sum, .rp-actions li, .facts .row, .rp-audit tr { break-inside: avoid; }
   .rp-notice { margin-top: var(--s2); }
-  .rp-audit td:nth-child(6) { white-space: nowrap; }
+  /* audit table at A4: label size and 6 px cell padding buy the value column its width back,
+     and the owner wraps at word boundaries instead of forcing a column break */
+  .rp-audit-panel .panel-body { padding: var(--s2); }
+  .rp-audit th, .rp-audit td { padding: 4px 6px; font-size: var(--t-xs); }
+  .rp-audit th:first-child, .rp-audit td:first-child { padding-left: 6px; }
+  .rp-audit th:last-child, .rp-audit td:last-child { padding-right: 6px; }
 }

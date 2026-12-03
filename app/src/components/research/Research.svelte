@@ -87,11 +87,11 @@
 </script>
 
 {#if loaded.status === "loading"}
-  <div class="state" role="status"><h2>{tr("loading")}</h2></div>
+  <div class="state rp-state" role="status"><h2><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{tr("loading")}</h2></div>
 {:else if loaded.status === "error"}
   <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a></nav>
   <h1>{tr("rpTitle")}</h1>
-  <div class="state" role="alert"><h2>{tr("rpReadErrorTitle")}</h2><p><code>{loaded.message}</code></p><button type="button" class="btn" onclick={load}>{tr("retry")}</button></div>
+  <div class="state rp-state" role="alert"><h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("rpReadErrorTitle")}</h2><p><code>{loaded.message}</code></p><button type="button" class="btn" onclick={load}>{tr("retry")}</button></div>
 {:else}
   {@const pane = loaded.pane}
   <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a><span aria-hidden="true">/</span><span>{tr("modResearch")}</span></nav>
@@ -122,12 +122,12 @@
   {/if}
 
   {#if pane.state === "unavailable" || pane.state === "incompatible"}
-    <div class="state" role="status">
-      <h2>{tr(pane.state === "unavailable" ? "rpUnavailableTitle" : "rpIncompatibleTitle")}</h2>
+    <div class="state rp-state" role="status">
+      <h2><svg class="icon" aria-hidden="true"><use href={pane.state === "unavailable" ? "#i-lock" : "#i-warn"}/></svg>{tr(pane.state === "unavailable" ? "rpUnavailableTitle" : "rpIncompatibleTitle")}</h2>
       <p>{tr(pane.state === "unavailable" ? "rpUnavailableBody" : "rpIncompatibleBody")}</p>
     </div>
   {:else if !view || view.items.length === 0}
-    <div class="state" role="status"><h2>{tr("rpEmpty")}</h2></div>
+    <div class="state rp-state" role="status"><h2><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>{tr("rpEmpty")}</h2></div>
   {:else}
     {@const current = view}
     <div class="grid-2">
@@ -177,8 +177,8 @@
         {/each}
       </div>
       <div class="stack">
-        <section class="panel" aria-labelledby="rp-act-h">
-          <div class="panel-head"><h2 id="rp-act-h">{tr("actionsTitle")}</h2><span class="panel-meta">{tr("rpActionsMeta")}</span></div>
+        <section class="panel rp-panel" aria-labelledby="rp-act-h">
+          <div class="panel-head"><h2 id="rp-act-h">{tr("rpActionsTitle")}</h2><span class="panel-meta">{tr("rpActionsMeta")}</span></div>
           {#if actions.length === 0}
             <p class="empty">{tr("rpActionsEmpty")}</p>
           {:else}
