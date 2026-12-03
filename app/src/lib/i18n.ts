@@ -460,11 +460,23 @@ export const STRINGS = {
   },
 
   // audit table
-  rpAuditTitle: { en: "Audit table of every field", th: "ตารางตรวจสอบทุกรายการ" },
+  rpAuditTitle: { en: "Audit table of fields", th: "ตารางตรวจสอบรายการหลักฐาน" },
   rpAuditMeta: {
     en: "Labels, original state codes and reasons for withheld values, as supplied",
     th: "ป้ายหลักฐาน รหัสสถานะเดิม และเหตุผลที่งดแสดงค่า ตามที่ได้รับมา",
   },
+  rpAuditPartial: {
+    en: "Rows follow the cards: {shown} of {total} fields are listed. Use the buttons in each evidence group to list the rest. Printing includes every field.",
+    th: "แถวในตารางตามรายการที่แสดงในแต่ละกลุ่ม ขณะนี้แสดง {shown} จาก {total} รายการ กดปุ่มในแต่ละกลุ่มเพื่อดูส่วนที่เหลือ การพิมพ์จะรวมทุกรายการ",
+  },
+  rpShowing: { en: "Showing {shown} of {total} fields in this group.", th: "กลุ่มนี้แสดง {shown} จาก {total} รายการ" },
+  rpHiddenWithheld: {
+    en: "{n} of the fields not shown have a withheld value.",
+    th: "รายการที่ยังไม่แสดงมี {n} รายการที่งดแสดงค่า",
+  },
+  rpShowMore: { en: "Show {n} more fields", th: "แสดงเพิ่ม {n} รายการ" },
+  rpShowAll: { en: "Show all {n} fields", th: "แสดงทั้ง {n} รายการ" },
+  rpShowFewer: { en: "Show only the first {n} fields", th: "แสดงเฉพาะ {n} รายการแรก" },
   rpColLabel: { en: "Evidence label", th: "ป้ายหลักฐาน" },
   rpColValue: { en: "Value", th: "ค่า" },
   rpColStatus: { en: "Status", th: "สถานะ" },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, untrack } from "svelte";
+  import { flushSync, onDestroy, tick, untrack } from "svelte";
   import { RESEARCH_EDITION_AS_OF, type Backend } from "../../lib/backend.ts";
   import type { PackSummary } from "../../lib/view.ts";
   import { formatDay } from "../../lib/dates.ts";
@@ -33,6 +33,57 @@
   const view = $derived<View | null>(loaded.status === "ready" ? paneView(loaded.pane) : null);
   const actions = $derived<Action[]>(view ? actionsOf(view.groups) : []);
 
+  // A group can hold over a thousand fields (the S3 diagnostic arms). Rendering every card and audit
+  // row costs thousands of citation buttons and DOM nodes. A group of up to FULL fields renders in
+  // full. A larger group shows its first WINDOW fields and the reader adds STEP at a time or all of
+  // them. The cards and the audit table share the window, nothing is dropped from the model, and
+  // printing opens every group so the printed record stays complete.
+  const WINDOW = 20;
+  const STEP = 100;
+  const FULL = 60;
+  let limits = $state<Record<number, number>>({});
+  let printing = $state(false);
+  const total = (group: View["groups"][number]) => group.items.length;
+  const limitOf = (i: number, group: View["groups"][number]) =>
+    printing || total(group) <= FULL ? total(group) : Math.min(limits[i] ?? WINDOW, total(group));
+  const visible = $derived(view ? view.groups.map((group, i) => group.items.slice(0, limitOf(i, group))) : []);
+  const tableItems = $derived(visible.flat());
+  const truncated = $derived(view ? tableItems.length < view.items.length : false);
+  const fmt = (n: number) => new Intl.NumberFormat("en-US").format(n);
+
+  // A pressed button can be replaced by its counterpart (Show all becomes Show only the first
+  // fields), so focus returns to the group's second control after each change.
+  const refocus = (i: number) => void tick().then(() => document.getElementById(`rp-all-${i}`)?.focus());
+  function more(i: number) {
+    limits[i] = (limits[i] ?? WINDOW) + STEP;
+    const group = view?.groups[i];
+    if (group && limits[i] >= total(group)) refocus(i);
+  }
+  function all(i: number, group: View["groups"][number]) {
+    limits[i] = total(group);
+    refocus(i);
+  }
+  function fewer(i: number) {
+    limits[i] = WINDOW;
+    refocus(i);
+  }
+
+  // Print and print preview open every group first. beforeprint fires for Ctrl+P and window.print().
+  $effect(() => {
+    const media = window.matchMedia("print");
+    const open = () => { printing = true; flushSync(); };
+    const close = () => { printing = false; };
+    const change = (e: MediaQueryListEvent) => { printing = e.matches; };
+    window.addEventListener("beforeprint", open);
+    window.addEventListener("afterprint", close);
+    media.addEventListener("change", change);
+    return () => {
+      window.removeEventListener("beforeprint", open);
+      window.removeEventListener("afterprint", close);
+      media.removeEventListener("change", change);
+    };
+  });
+
   // A deliberate case selection (for example WF005) carries the verified case binding from the shared
   // workflow spec, so the reader returns the case scopes beside the general ones. General research
   // keeps binding null and stays separate from case evidence. A missing or non-case id yields null.
@@ -48,6 +99,7 @@
   async function load() {
     const mine = ++seq;
     loaded = { status: "loading" };
+    limits = {};
     closeResearchTrace();
     // Tolerates a build in which MW-RP-BE has not added the reader yet.
     const reader = (backend as Backend & { research?: ResearchApi }).research;
@@ -190,10 +242,30 @@
             <div class="panel-body">
               <ScopeFacts scope={group.scope} />
               <div class="rp-group">
-                {#each group.items as item (item.field.id)}
+                {#each visible[i] as item (item.field.id)}
                   <EvidenceCard {item} number={number(pane, item.field.traceId)} />
                 {/each}
               </div>
+              {#if total(group) > FULL}
+                {@const hidden = total(group) - visible[i].length}
+                {@const hiddenWithheld = group.items.slice(visible[i].length).filter((item) => item.withheld).length}
+                <div class="rp-more rp-noprint">
+                  <p class="small" role="status">
+                    {tr("rpShowing", { shown: fmt(visible[i].length), total: fmt(total(group)) })}
+                    {#if hiddenWithheld > 0}{tr("rpHiddenWithheld", { n: fmt(hiddenWithheld) })}{/if}
+                  </p>
+                  <div class="chips">
+                    {#if hidden > 0}
+                      <button type="button" class="btn btn-2 btn-sm" onclick={() => more(i)}>{tr("rpShowMore", { n: fmt(Math.min(STEP, hidden)) })}</button>
+                    {/if}
+                    {#if hidden > 0}
+                      <button type="button" class="btn btn-2 btn-sm" id="rp-all-{i}" onclick={() => all(i, group)}>{tr("rpShowAll", { n: fmt(total(group)) })}</button>
+                    {:else}
+                      <button type="button" class="btn btn-2 btn-sm" id="rp-all-{i}" onclick={() => fewer(i)}>{tr("rpShowFewer", { n: fmt(WINDOW) })}</button>
+                    {/if}
+                  </div>
+                </div>
+              {/if}
             </div>
           </section>
         {/each}
@@ -203,7 +275,10 @@
             <span class="panel-meta">{tr("rpAuditMeta")}</span>
           </div>
           <div class="panel-body">
-            <AuditTable items={current.items} number={(traceId) => number(pane, traceId)} />
+            <AuditTable items={tableItems} number={(traceId) => number(pane, traceId)} />
+            {#if truncated}
+              <p class="small rp-noprint rp-audit-note">{tr("rpAuditPartial", { shown: fmt(tableItems.length), total: fmt(current.items.length) })}</p>
+            {/if}
           </div>
         </section>
       </div>
