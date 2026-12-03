@@ -1,0 +1,248 @@
+{
+  "designation": "FIXTURE",
+  "spec": {
+    "caseId": "FIXTURE-bounds",
+    "specId": "FIXTURE-shared-spec",
+    "version": "1",
+    "presentation": {
+      "ingredient": "Fixture ingredient",
+      "strength": "10 mg",
+      "dosageForm": "tablet",
+      "route": "oral"
+    },
+    "jurisdiction": "TH",
+    "channel": "Fixture hospital tender",
+    "cutoff": "2027-12-31"
+  },
+  "handoff": {
+    "asOf": "2027-12-31",
+    "evidenceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scopes": [
+      {
+        "jurisdiction": "TH",
+        "activity": "sale",
+        "specFields": [
+          "jurisdiction",
+          "channel"
+        ],
+        "candidates": []
+      }
+    ]
+  },
+  "firstSale": {
+    "horizonEnd": "2030-01-01",
+    "dependencies": {
+      "earliest": {
+        "be": {
+          "basis": "BE_STUDY",
+          "status": "SUPPORTED",
+          "date": "2028-01-20",
+          "label": "assumption",
+          "source": {
+            "owner": "BE",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/earliest/be"
+          },
+          "relatedId": "be-schedule"
+        },
+        "filing": {
+          "basis": "FILING_APPROVAL",
+          "status": "SUPPORTED",
+          "date": "2028-06-01",
+          "label": "assumption",
+          "source": {
+            "owner": "RA",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/earliest/filing"
+          },
+          "relatedId": "filing-path"
+        },
+        "supply": {
+          "basis": "SUPPLY_READINESS",
+          "status": "SUPPORTED",
+          "date": "2028-06-12",
+          "label": "assumption",
+          "source": {
+            "owner": "SUPPLY",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/earliest/supply"
+          },
+          "relatedId": null
+        },
+        "tender": {
+          "basis": "TENDER_OPPORTUNITY",
+          "status": "SUPPORTED",
+          "date": "2028-07-01",
+          "label": "assumption",
+          "source": {
+            "owner": "PROCUREMENT",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/earliest/tender"
+          },
+          "relatedId": null
+        },
+        "legal": {
+          "basis": "COUNSEL_PLANNING_NOTE",
+          "status": "SUPPORTED",
+          "date": "2028-03-01",
+          "label": "assumption",
+          "source": {
+            "owner": "COUNSEL",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/earliest/legal"
+          },
+          "relatedId": "TH/sale"
+        }
+      },
+      "later": {
+        "be": {
+          "basis": "BE_STUDY",
+          "status": "SUPPORTED",
+          "date": "2029-01-20",
+          "label": "assumption",
+          "source": {
+            "owner": "BE",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/later/be"
+          },
+          "relatedId": "be-schedule"
+        },
+        "filing": {
+          "basis": "FILING_APPROVAL",
+          "status": "SUPPORTED",
+          "date": "2029-06-01",
+          "label": "assumption",
+          "source": {
+            "owner": "RA",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/later/filing"
+          },
+          "relatedId": "filing-path"
+        },
+        "supply": {
+          "basis": "SUPPLY_READINESS",
+          "status": "SUPPORTED",
+          "date": "2029-06-12",
+          "label": "assumption",
+          "source": {
+            "owner": "SUPPLY",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/later/supply"
+          },
+          "relatedId": null
+        },
+        "tender": {
+          "basis": "TENDER_OPPORTUNITY",
+          "status": "SUPPORTED",
+          "date": "2029-07-01",
+          "label": "assumption",
+          "source": {
+            "owner": "PROCUREMENT",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/later/tender"
+          },
+          "relatedId": null
+        },
+        "legal": {
+          "basis": "COUNSEL_PLANNING_NOTE",
+          "status": "SUPPORTED",
+          "date": "2029-03-01",
+          "label": "assumption",
+          "source": {
+            "owner": "COUNSEL",
+            "version": "timeline-v1",
+            "availableOn": "2027-12-31",
+            "traceId": "FIXTURE/later/legal"
+          },
+          "relatedId": "TH/sale"
+        }
+      }
+    }
+  },
+  "expectedBounds": [
+    "2028-07-01",
+    "2029-07-01"
+  ],
+  "scope": {
+    "startYear": 2027,
+    "quantityUnit": "tablet",
+    "currency": "THB"
+  },
+  "annual": {
+    "scenarios": [
+      {
+        "id": "limited",
+        "name": "Limited access"
+      },
+      {
+        "id": "base",
+        "name": "Base case"
+      },
+      {
+        "id": "expanded",
+        "name": "Expanded access"
+      }
+    ],
+    "market": [
+      {"year":2027,"quantity":1000,"quantityUnit":"tablet","label":"observed","source":{"owner":"DATA_OWNER","version":"observations-v1","availableOn":"2027-12-31","traceId":"FIXTURE/quantity/2027"}},
+      {"year":2028,"quantity":1200,"quantityUnit":"tablet","label":"forecast","source":{"owner":"DATA_OWNER","version":"forecast-v1","availableOn":"2027-12-31","traceId":"FIXTURE/quantity/2028"}},
+      {"year":2029,"quantity":0,"quantityUnit":"tablet","label":"forecast","source":{"owner":"DATA_OWNER","version":"forecast-v1","availableOn":"2027-12-31","traceId":"FIXTURE/quantity/2029"}},
+      {"year":2030,"quantity":1600,"quantityUnit":"tablet","label":"forecast","source":{"owner":"DATA_OWNER","version":"forecast-v1","availableOn":"2027-12-31","traceId":"FIXTURE/quantity/2030"}},
+      {"year":2031,"quantity":2000,"quantityUnit":"tablet","label":"forecast","source":{"owner":"DATA_OWNER","version":"forecast-v1","availableOn":"2027-12-31","traceId":"FIXTURE/quantity/2031"}}
+    ],
+    "assumptions": [
+      {"scenarioId":"limited","year":2027,"quantityUnit":"tablet","currency":"THB","share":0.1,"shareBasis":"AVAILABLE_PERIOD","availableFraction":0,"marketPrice":4,"netPrice":2,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/limited/2027"}},
+      {"scenarioId":"limited","year":2028,"quantityUnit":"tablet","currency":"THB","share":0.1,"shareBasis":"AVAILABLE_PERIOD","availableFraction":0.5,"marketPrice":4,"netPrice":2,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/limited/2028"}},
+      {"scenarioId":"limited","year":2029,"quantityUnit":"tablet","currency":"THB","share":0.1,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":2,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/limited/2029"}},
+      {"scenarioId":"limited","year":2030,"quantityUnit":"tablet","currency":"THB","share":0.1,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":2,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/limited/2030"}},
+      {"scenarioId":"limited","year":2031,"quantityUnit":"tablet","currency":"THB","share":0.1,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":2,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/limited/2031"}},
+      {"scenarioId":"base","year":2027,"quantityUnit":"tablet","currency":"THB","share":0.2,"shareBasis":"AVAILABLE_PERIOD","availableFraction":0.5,"marketPrice":4,"netPrice":3,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/base/2027"}},
+      {"scenarioId":"base","year":2028,"quantityUnit":"tablet","currency":"THB","share":0.2,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":3,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/base/2028"}},
+      {"scenarioId":"base","year":2029,"quantityUnit":"tablet","currency":"THB","share":0.2,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":3,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/base/2029"}},
+      {"scenarioId":"base","year":2030,"quantityUnit":"tablet","currency":"THB","share":0.2,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":3,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/base/2030"}},
+      {"scenarioId":"base","year":2031,"quantityUnit":"tablet","currency":"THB","share":0.2,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":3,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/base/2031"}},
+      {"scenarioId":"expanded","year":2027,"quantityUnit":"tablet","currency":"THB","share":0.25,"shareBasis":"AVAILABLE_PERIOD","availableFraction":0.5,"marketPrice":4,"netPrice":4,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/expanded/2027"}},
+      {"scenarioId":"expanded","year":2028,"quantityUnit":"tablet","currency":"THB","share":0.25,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":4,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/expanded/2028"}},
+      {"scenarioId":"expanded","year":2029,"quantityUnit":"tablet","currency":"THB","share":0.25,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":4,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/expanded/2029"}},
+      {"scenarioId":"expanded","year":2030,"quantityUnit":"tablet","currency":"THB","share":0.25,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":4,"variableUnitCogs":1,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/expanded/2030"}},
+      {"scenarioId":"expanded","year":2031,"quantityUnit":"tablet","currency":"THB","share":0.25,"shareBasis":"AVAILABLE_PERIOD","availableFraction":1,"marketPrice":4,"netPrice":4,"variableUnitCogs":null,"allocatedFixedCogs":10,"unitCostIncludesFixed":false,"label":"assumption","source":{"owner":"BD","version":"assumptions-v1","availableOn":"2027-12-31","traceId":"FIXTURE/assumptions/expanded/2031"}}
+    ]
+  },
+  "economicsColumns": [
+    "marketValue",
+    "companyQuantity",
+    "demandShare",
+    "revenue",
+    "cogs",
+    "grossProfit",
+    "grossMargin",
+    "cogsReason",
+    "grossMarginReason"
+  ],
+  "expectedEconomics": [
+    [4000,0,0,0,10,-10,null,null,"ZERO_REVENUE"],
+    [4800,60,0.05,120,70,50,0.4166666666666667,null,null],
+    [0,0,null,0,10,-10,null,null,"ZERO_REVENUE"],
+    [6400,160,0.1,320,170,150,0.46875,null,null],
+    [8000,200,0.1,400,210,190,0.475,null,null],
+    [4000,100,0.1,300,110,190,0.6333333333333333,null,null],
+    [4800,240,0.2,720,250,470,0.6527777777777778,null,null],
+    [0,0,null,0,10,-10,null,null,"ZERO_REVENUE"],
+    [6400,320,0.2,960,330,630,0.65625,null,null],
+    [8000,400,0.2,1200,410,790,0.6583333333333333,null,null],
+    [4000,125,0.125,500,135,365,0.73,null,null],
+    [4800,300,0.25,1200,310,890,0.7416666666666667,null,null],
+    [0,0,null,0,10,-10,null,null,"ZERO_REVENUE"],
+    [6400,400,0.25,1600,410,1190,0.74375,null,null],
+    [8000,500,0.25,2000,null,null,null,"MISSING_VARIABLE_UNIT_COGS","MISSING_VARIABLE_UNIT_COGS"]
+  ]
+}
