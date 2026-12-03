@@ -13,6 +13,7 @@ use std::path::Path;
 pub use mw_pack::Result;
 mod replay;
 pub mod g3;
+pub mod research;
 pub use replay::{ReplayCaseView, ReplayListView, ReplayRevealView, ReplaySession};
 
 pub const SEARCH_LIMIT: usize = 50;

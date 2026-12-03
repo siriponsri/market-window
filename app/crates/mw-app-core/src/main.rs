@@ -27,6 +27,13 @@ fn run() -> Result<()> {
     }
     let session = Session::open(dir, &pins_from_json(&pins)?)?;
     let json = match (command.as_str(), rest) {
+        ("research-read", [query, research_dir]) => {
+            let pin = mw_app_core::research::trusted_pin(&pins).ok_or("Missing research manifest pin")?;
+            serde_json::to_string(&mw_app_core::research::read(
+                std::path::Path::new(research_dir), &pin, &serde_json::from_str(query)?,
+                &session.summary().manifest_sha256,
+            ))?
+        }
         ("g3-base", [query]) => serde_json::to_string(&mw_app_core::g3::a::frozen_base(&session, &serde_json::from_str(query)?)?)?,
         ("g3-read", [query]) => serde_json::to_string(&mw_app_core::g3::read_lane(
             &session, &serde_json::from_str(query)?, &pins, std::env::var_os("MW_G3_DIR").as_deref().map(std::path::Path::new),

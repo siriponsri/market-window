@@ -1,0 +1,240 @@
+{
+  "exposure": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "e86e0c9225daaea506690f829012ade032e520236f4eab20efe1b0cadb76623c",
+    "summary": "Approved development and historical exposure items."
+  },
+  "s1-matrix": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "8e1df4da72e5ff1af45254423ba50fe48352032d598c89bf2744cbde1a421570",
+    "summary": "Project audit of source access, integrity, rights and fitness."
+  },
+  "s1-pca": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "NHSBSA and Patent-to-Pilot contributors",
+    "rights": {
+      "attribution": "NHSBSA and Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "OGL-UK-3.0",
+      "redistribution": true,
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "transformation": "UK annual PCA audit metadata and monthly EPD diagnostic aggregates."
+    },
+    "sha256": "8e1df4da72e5ff1af45254423ba50fe48352032d598c89bf2744cbde1a421570",
+    "summary": "Annual England PCA audit metadata."
+  },
+  "s1-thai": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "651b31b38b61e2c06bbd96612f19f79fffc3af0b53ad948791feb2c7b1463ffe",
+    "summary": "Thai source admission, measures and known gaps."
+  },
+  "s2-v1": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+    "rights": {
+      "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+      "commercialUse": true,
+      "license": "CC-BY-4.0",
+      "redistribution": true,
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "transformation": "Train-only aggregate engineering counts. Corpus text excluded."
+    },
+    "sha256": "c776b469d5f8e3399dc7b6586814b70bc7ac84a443468e3effe9ee15cdcb4edb",
+    "summary": "FiNE-Patents v1 schema stop."
+  },
+  "s2b-v11": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+    "rights": {
+      "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+      "commercialUse": true,
+      "license": "CC-BY-4.0",
+      "redistribution": true,
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "transformation": "Train-only aggregate engineering counts. Corpus text excluded."
+    },
+    "sha256": "714657dc7501c63425f657541cb34063733c777b8a6b89dabd731c7cbe0e096e",
+    "summary": "FiNE-Patents v1.1 aggregate train-only engineering smoke."
+  },
+  "s3-audit": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "NHSBSA and Patent-to-Pilot contributors",
+    "rights": {
+      "attribution": "NHSBSA and Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "OGL-UK-3.0",
+      "redistribution": true,
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "transformation": "UK annual PCA audit metadata and monthly EPD diagnostic aggregates."
+    },
+    "sha256": "ffd523a05878dadad51a0307e33ba455fe3ef812c800733334a17a0312afa1fe",
+    "summary": "Audited current-release EPD tablet panel and paired contrast."
+  },
+  "s3-diagnostic": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "NHSBSA and Patent-to-Pilot contributors",
+    "rights": {
+      "attribution": "NHSBSA and Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "OGL-UK-3.0",
+      "redistribution": true,
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "transformation": "UK annual PCA audit metadata and monthly EPD diagnostic aggregates."
+    },
+    "sha256": "2ebbc652ae2a54514949978d4db563db66f48ed828e800fe05262f5a99683b91",
+    "summary": "Retrospective diagnostics and separate CPU addendum."
+  },
+  "s4-reuse": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "6517d942605cc2fd0571ff62ea7f9f65bdd4847fd110ac4aace562254e345fce",
+    "summary": "Historical method crosswalk and reuse gates."
+  },
+  "s5-protocol": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "179f866dec196533ebe5c9791dcddfb669075c9a3d3f17e5bb65d727cc2c35af",
+    "summary": "Frozen identifier, ingredient queries and IPC filters."
+  },
+  "s5-questions": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "d70091cf4a7c23ffe0e1aadf275ebe9962529dfe751aa1865684570664666586",
+    "summary": "Project-authored evaluator questions."
+  },
+  "s5-summary": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "USPTO via PatentsView and Patent-to-Pilot contributors",
+    "rights": {
+      "attribution": "USPTO via PatentsView and Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "US public domain (official grant facts only); Apache-2.0 (authored projection)",
+      "redistribution": true,
+      "termsUrl": "https://www.uspto.gov/terms-use-uspto-websites",
+      "transformation": "Official grant facts summarized in aggregate. Exact restored archive terms unverified."
+    },
+    "sha256": "d70091cf4a7c23ffe0e1aadf275ebe9962529dfe751aa1865684570664666586",
+    "summary": "Aggregate US grants from a dated retrieval census."
+  },
+  "s6-lock": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "e1c2f4b0d81310dcadb0e6e4a611d8f961e6189729a16a10b51c603fb31162e3",
+    "summary": "Technical control procedure for solo opening."
+  },
+  "solo-amendment": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "d84dc363bf14a4070355906a8b82b058227ec3d93f2abe3ecff2fbb213a7a38c",
+    "summary": "Prospective rules for custody, exposure and minimum cohort."
+  },
+  "w14-results": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "da3cc362f27aea219eef47ab345c88c9445647957618408adbd6a9dc830c9313",
+    "summary": "Original historical as-of study admission stop."
+  },
+  "w5-bundle": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "4f48a3e9a8e8c780f9975a42c059ed9a6d9519a99ba9695f2bfdbc855b8fd9fd",
+    "summary": "Synthetic WF005 annual channel and commercial values."
+  },
+  "w9-packet": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "909c1027a1b8d04741182e94d0808afce0ef0e5c0e17e0a5c67cd26b114b6656",
+    "summary": "WF005 sealed fixture binding and review questions."
+  }
+}

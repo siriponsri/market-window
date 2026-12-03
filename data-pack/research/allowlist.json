@@ -1,0 +1,3830 @@
+{
+  "version": "mw-research/1.0.0",
+  "edition": "research-v1",
+  "researchCommit": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+  "asOf": "2026-12-03",
+  "compatibleBaseDigests": [
+    "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
+    "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
+    "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7"
+  ],
+  "assets": {
+    "s1-thai": {
+      "path": "docs/v2/solo/data/THAI-ADMISSION.json",
+      "format": "json",
+      "summary": "Thai source admission, measures and known gaps.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "651b31b38b61e2c06bbd96612f19f79fffc3af0b53ad948791feb2c7b1463ffe"
+    },
+    "s1-matrix": {
+      "path": "docs/v2/solo/data/SOURCE-MATRIX.csv",
+      "format": "csv",
+      "summary": "Project audit of source access, integrity, rights and fitness.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "8e1df4da72e5ff1af45254423ba50fe48352032d598c89bf2744cbde1a421570"
+    },
+    "s1-pca": {
+      "path": "docs/v2/solo/data/SOURCE-MATRIX.csv",
+      "format": "csv",
+      "summary": "Annual England PCA audit metadata.",
+      "rights": {
+        "license": "OGL-UK-3.0",
+        "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": "NHSBSA and Patent-to-Pilot contributors",
+        "transformation": "UK annual PCA audit metadata and monthly EPD diagnostic aggregates.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "NHSBSA and Patent-to-Pilot contributors",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "8e1df4da72e5ff1af45254423ba50fe48352032d598c89bf2744cbde1a421570"
+    },
+    "s1": {
+      "path": "docs/v2/receipts/S1-data.md",
+      "format": "lines",
+      "summary": "Scoped source admission and documented gaps.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "bbc9ea1f51117b96af6cba2ccfdc53480020dad17db3df277c904de9d8f6750f"
+    },
+    "s2-v1": {
+      "path": "docs/v2/index/solo/FINE-IMPORT-SOLO-v1-MANIFEST.json",
+      "format": "json",
+      "summary": "FiNE-Patents v1 schema stop.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+        "transformation": "Train-only aggregate engineering counts. Corpus text excluded.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "c776b469d5f8e3399dc7b6586814b70bc7ac84a443468e3effe9ee15cdcb4edb"
+    },
+    "s2b-v11": {
+      "path": "docs/v2/index/solo/FINE-IMPORT-SOLO-v1.1-MANIFEST.json",
+      "format": "json",
+      "summary": "FiNE-Patents v1.1 aggregate train-only engineering smoke.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+        "transformation": "Train-only aggregate engineering counts. Corpus text excluded.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "FiNE-Patents by Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "714657dc7501c63425f657541cb34063733c777b8a6b89dabd731c7cbe0e096e"
+    },
+    "s2": {
+      "path": "docs/v2/receipts/S2-fine-import.md",
+      "format": "lines",
+      "summary": "The v1 schema gate stopped before real admissions.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "688c30bcf23d8eab8a84887b1b99ad0d4c974c6f36cb41f73ae5b661d322ac86"
+    },
+    "s2b": {
+      "path": "docs/v2/receipts/S2b-fine-import.md",
+      "format": "lines",
+      "summary": "Train-only development retrieval smoke with a fixed top ten.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "59d7d2f3627e5cf902495598d1ec626d04e1e9a529febec3d7b63cfe9920d4a2"
+    },
+    "s3-audit": {
+      "path": "docs/v2/forecast/AUDIT-S3.json",
+      "format": "json",
+      "summary": "Audited current-release EPD tablet panel and paired contrast.",
+      "rights": {
+        "license": "OGL-UK-3.0",
+        "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": "NHSBSA and Patent-to-Pilot contributors",
+        "transformation": "UK annual PCA audit metadata and monthly EPD diagnostic aggregates.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "NHSBSA and Patent-to-Pilot contributors",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "ffd523a05878dadad51a0307e33ba455fe3ef812c800733334a17a0312afa1fe"
+    },
+    "s3-diagnostic": {
+      "path": "docs/v2/forecast/DIAGNOSTIC-RESULTS.json",
+      "format": "json",
+      "summary": "Retrospective diagnostics and separate CPU addendum.",
+      "rights": {
+        "license": "OGL-UK-3.0",
+        "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": "NHSBSA and Patent-to-Pilot contributors",
+        "transformation": "UK annual PCA audit metadata and monthly EPD diagnostic aggregates.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "NHSBSA and Patent-to-Pilot contributors",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "2ebbc652ae2a54514949978d4db563db66f48ed828e800fe05262f5a99683b91"
+    },
+    "w14-results": {
+      "path": "docs/v2/forecast/results.json",
+      "format": "json",
+      "summary": "Original historical as-of study admission stop.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "da3cc362f27aea219eef47ab345c88c9445647957618408adbd6a9dc830c9313"
+    },
+    "s3": {
+      "path": "docs/v2/receipts/S3-d67-audit.md",
+      "format": "lines",
+      "summary": "Reconciled endpoints, scope and diagnostics from saved predictions.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "d9aaa22b94dd5c75ee26691dbb68dd241c56c1de8d645f07a6768341d5743aea"
+    },
+    "w14": {
+      "path": "docs/v2/receipts/W14-forecast.md",
+      "format": "lines",
+      "summary": "Historical source admission stopped model execution.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "dace766962d1f19e28511cca212a67a20bbda37ea7e6db0d01785d3c8e8de792"
+    },
+    "w14b": {
+      "path": "docs/v2/receipts/W14b-diagnostic.md",
+      "format": "lines",
+      "summary": "Revised-history diagnostic and interpretation boundary.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "8cafd3e602d8446ecc7ce9d32c65922018651c88ba7389d2ee9a67cf15adae10"
+    },
+    "s4-reuse": {
+      "path": "docs/v2/solo/IS1-REUSE.csv",
+      "format": "csv",
+      "summary": "Historical method crosswalk and reuse gates.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "6517d942605cc2fd0571ff62ea7f9f65bdd4847fd110ac4aace562254e345fce"
+    },
+    "exposure": {
+      "path": "docs/v2/solo/EXPOSURE-LEDGER.csv",
+      "format": "csv",
+      "summary": "Approved development and historical exposure items.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "e86e0c9225daaea506690f829012ade032e520236f4eab20efe1b0cadb76623c"
+    },
+    "s4": {
+      "path": "docs/v2/receipts/S4-is1-reuse.md",
+      "format": "lines",
+      "summary": "Historical method reuse supports prospective design context.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "054fd823c4ff1bdad38c11f2f9dc17ff0eb685b54909d0c7b8876d5677981c5a"
+    },
+    "s5-summary": {
+      "path": "docs/v2/solo/pv/summary.json",
+      "format": "json",
+      "summary": "Aggregate US grants from a dated retrieval census.",
+      "rights": {
+        "license": "US public domain (official grant facts only); Apache-2.0 (authored projection)",
+        "termsUrl": "https://www.uspto.gov/terms-use-uspto-websites",
+        "attribution": "USPTO via PatentsView and Patent-to-Pilot contributors",
+        "transformation": "Official grant facts summarized in aggregate. Exact restored archive terms unverified.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "USPTO via PatentsView and Patent-to-Pilot contributors",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "d70091cf4a7c23ffe0e1aadf275ebe9962529dfe751aa1865684570664666586"
+    },
+    "s5-questions": {
+      "path": "docs/v2/solo/pv/summary.json",
+      "format": "json",
+      "summary": "Project-authored evaluator questions.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "d70091cf4a7c23ffe0e1aadf275ebe9962529dfe751aa1865684570664666586"
+    },
+    "s5-protocol": {
+      "path": "docs/v2/solo/PV-SEARCH-SPEC.md",
+      "format": "lines",
+      "summary": "Frozen identifier, ingredient queries and IPC filters.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "179f866dec196533ebe5c9791dcddfb669075c9a3d3f17e5bb65d727cc2c35af"
+    },
+    "s5": {
+      "path": "docs/v2/receipts/S5-pv-evidence.md",
+      "format": "lines",
+      "summary": "Dated US grant census and unresolved qualified checks.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "eff1719a2a5888c44c87e310e0e8ffaddb0c60f4d2bba801cf4adef6ec074e77"
+    },
+    "s6-lock": {
+      "path": "docs/v2/solo/LOCK-PROCEDURE.md",
+      "format": "lines",
+      "summary": "Technical control procedure for solo opening.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "e1c2f4b0d81310dcadb0e6e4a611d8f961e6189729a16a10b51c603fb31162e3"
+    },
+    "solo-amendment": {
+      "path": "docs/v2/protocols/AMEND-SOLO-01.md",
+      "format": "lines",
+      "summary": "Prospective rules for custody, exposure and minimum cohort.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "d84dc363bf14a4070355906a8b82b058227ec3d93f2abe3ecff2fbb213a7a38c"
+    },
+    "s6": {
+      "path": "docs/v2/receipts/S6-solo-lock.md",
+      "format": "lines",
+      "summary": "Synthetic technical rehearsal with scientific validation pending.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda"
+    },
+    "w5-bundle": {
+      "path": "product/demo/data/workflow-demo.js",
+      "format": "workflow",
+      "summary": "Synthetic WF005 annual channel and commercial values.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "4f48a3e9a8e8c780f9975a42c059ed9a6d9519a99ba9695f2bfdbc855b8fd9fd"
+    },
+    "w9-packet": {
+      "path": "docs/v2/fto_packet/WF005.packet.json",
+      "format": "json",
+      "summary": "WF005 sealed fixture binding and review questions.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "sources",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "909c1027a1b8d04741182e94d0808afce0ef0e5c0e17e0a5c67cd26b114b6656"
+    },
+    "w5": {
+      "path": "docs/v2/receipts/W5-demo.md",
+      "format": "lines",
+      "summary": "WF005 synthetic forecast and scenario workflow.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "1f3d4c5d118c64235306b342884935755e1838d1c57594089aec236591398b60"
+    },
+    "w9": {
+      "path": "docs/v2/receipts/W9-fto-packet.md",
+      "format": "lines",
+      "summary": "WF005 synthetic evidence packet and human review gates.",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Patent-to-Pilot contributors",
+        "transformation": "Selected project-authored metadata and paraphrases.",
+        "redistribution": true,
+        "commercialUse": true
+      },
+      "role": "receipts",
+      "issuer": "Patent-to-Pilot",
+      "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+      "sha256": "f6fca46bb682126e70e21b8132eaa4fedc7f3d55530c1b2b55d3ccf897c5e1f7"
+    }
+  },
+  "scopes": {
+    "s1.thai": {
+      "id": "s1.thai",
+      "kind": "general",
+      "endpoint": "Thai source admission",
+      "geography": "Thailand",
+      "presentation": null,
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": "2022–2025",
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": "2026-12-02",
+      "limitation": "Thai launch-year units require a verified presentation and physical-unit crosswalk."
+    },
+    "s1.pca": {
+      "id": "s1.pca",
+      "kind": "general",
+      "endpoint": "Annual Prescription Cost Analysis",
+      "geography": "England",
+      "presentation": "Tablets",
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": "2015–2025",
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Three exact BNF tablet presentations and 33 current-release annual observations. Separate from monthly EPD."
+    },
+    "s1.fine": {
+      "id": "s1.fine",
+      "kind": "general",
+      "endpoint": "Original PTP source admission",
+      "geography": "Patent corpus",
+      "presentation": null,
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": null,
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Original mixed-archive gate."
+    },
+    "s2.schema": {
+      "id": "s2.schema",
+      "kind": "general",
+      "endpoint": "FiNE-Patents v1 import",
+      "geography": "Patent corpus",
+      "presentation": null,
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": null,
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Schema stop before document admission. Held-out overlap remains unverified."
+    },
+    "s2b.smoke": {
+      "id": "s2b.smoke",
+      "kind": "general",
+      "endpoint": "FiNE-Patents v1.1 train-only BM25",
+      "geography": "Patent corpus",
+      "presentation": null,
+      "exposure": "ENGINEERING_SMOKE",
+      "eventPeriod": null,
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Top-ten own-citation recovery covers five train-only development queries. Independent evaluation is unrun."
+    },
+    "s3.audit": {
+      "id": "s3.audit",
+      "kind": "general",
+      "endpoint": "Current-release monthly EPD audit",
+      "geography": "England",
+      "presentation": "Tablets",
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": "2014-01 through 2025-12",
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": "2026-12-02",
+      "limitation": "England-issued NHSBSA prescriptions dispensed in the community. Retrospective source evidence."
+    },
+    "s3.paired": {
+      "id": "s3.paired",
+      "kind": "general",
+      "endpoint": "December +1 paired absolute error, AutoETS minus seasonal naive",
+      "geography": "England",
+      "presentation": "Tablets",
+      "exposure": "DEVELOPMENT / REVISED_HISTORY_DIAGNOSTIC",
+      "eventPeriod": "December outcomes 2018–2025",
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": "2026-12-02",
+      "limitation": "Current-release revised EPD with simulated September training cutoffs. The 95% ingredient-cluster interval describes the difference in absolute tablet error on this fixed panel."
+    },
+    "s3.diagnostic": {
+      "id": "s3.diagnostic",
+      "kind": "general",
+      "endpoint": "December +1 to +5 current-release EPD diagnostic",
+      "geography": "England",
+      "presentation": "Tablets",
+      "exposure": "DEVELOPMENT / REVISED_HISTORY_DIAGNOSTIC",
+      "eventPeriod": "2014-01 through 2025-12",
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": "2026-12-02",
+      "limitation": "Per-arm and lead denominators. Current revised values with simulated September training cutoffs. Prospective performance and Thai transfer remain unmeasured."
+    },
+    "s3.timesfm_cpu": {
+      "id": "s3.timesfm_cpu",
+      "kind": "general",
+      "endpoint": "TimesFM 2.0 500M separate CPU addendum",
+      "geography": "England",
+      "presentation": "Tablets",
+      "exposure": "DEVELOPMENT / REVISED_HISTORY_DIAGNOSTIC",
+      "eventPeriod": "2014-01 through 2025-12",
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": "2026-12-02",
+      "limitation": "Same frozen panel and simulated September cutoff. CPU addendum follows local memory stop."
+    },
+    "w14.primary": {
+      "id": "w14.primary",
+      "kind": "general",
+      "endpoint": "Historical as-of December +1 tablet contrast",
+      "geography": "England",
+      "presentation": "Tablets",
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": null,
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Historical release vintages and dated mapping were insufficient."
+    },
+    "solo.context": {
+      "id": "solo.context",
+      "kind": "general",
+      "endpoint": "Historical reuse and exposure",
+      "geography": "Research lane",
+      "presentation": null,
+      "exposure": "CONTEXT",
+      "eventPeriod": null,
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Historical methods and exposure inform the prospective protocol."
+    },
+    "s6.rehearsal": {
+      "id": "s6.rehearsal",
+      "kind": "general",
+      "endpoint": "Solo scorer technical rehearsal",
+      "geography": "Research lane",
+      "presentation": null,
+      "exposure": "SYNTHETIC_CONTROLS",
+      "eventPeriod": null,
+      "availableOn": "2026-12-03",
+      "cutoff": null,
+      "retrievedOn": null,
+      "limitation": "Real opening, independent custody and human validation remain unrun."
+    },
+    "s5.census": {
+      "id": "s5.census",
+      "kind": "general",
+      "endpoint": "PatentsView US grant retrieval census",
+      "geography": "US",
+      "presentation": null,
+      "exposure": "DEVELOPMENT",
+      "eventPeriod": "1976-01-06 through 2025-12-30",
+      "availableOn": "2026-12-03",
+      "cutoff": "2025-12-30",
+      "retrievedOn": "2026-11-18",
+      "limitation": "Ingredient terms in title or abstract with IPC filters. Claim scope, term, status and Thai family coverage need separate review."
+    },
+    "wf005.case": {
+      "id": "wf005.case",
+      "kind": "case",
+      "endpoint": "WF005 spec and FTO questions",
+      "geography": "TH",
+      "presentation": "Synthetic oral tablet",
+      "exposure": "SIMULATION",
+      "eventPeriod": "2026-12-02",
+      "availableOn": "2026-12-03",
+      "cutoff": "2026-12-02",
+      "retrievedOn": null,
+      "limitation": "Fictional workflow, sealed case and spec. Qualified reviewers own disposition."
+    },
+    "wf005.scenario": {
+      "id": "wf005.scenario",
+      "kind": "case",
+      "endpoint": "WF005 annual channel and commercial scenarios",
+      "geography": "TH",
+      "presentation": "Synthetic oral tablet",
+      "exposure": "SIMULATION",
+      "eventPeriod": "2027–2031",
+      "availableOn": "2026-12-03",
+      "cutoff": "2026-12-02",
+      "retrievedOn": null,
+      "limitation": "Fictional units and prices. Five-year quantity ranges are uncalibrated."
+    }
+  },
+  "groups": [
+    {
+      "defaults": {
+        "scopeId": "s1.thai",
+        "sourceId": "s1-thai",
+        "receiptId": "s1",
+        "receiptLocator": "lines:23-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s1.nhso.decision",
+          "selector": "json:/source_decisions/nhso/decision",
+          "type": "enum",
+          "allowed": [
+            "ADMITTED_SCOPED"
+          ]
+        },
+        {
+          "id": "s1.nhso.fitness",
+          "selector": "json:/source_decisions/nhso/fitness",
+          "type": "summary",
+          "expected": "Local description of selected UCS programme rows at the inspected service-month, facility, province, zone and raw item-name grain. N_DRUGS is source-reported QTY with physical unit UNVERIFIED. N_POP counts reported recipients per row and N_SERVICE counts service occasions. Hold repeated keys from aggregation pending reconciliation. No tablet conversion, annual unique patients, national sales or national demand.",
+          "summary": "Selected UCS programme rows. QTY, recipient and service counts describe the source rows.",
+          "unit": null
+        },
+        {
+          "id": "s1.population.decision",
+          "selector": "json:/source_decisions/population/decision",
+          "type": "enum",
+          "allowed": [
+            "ADMITTED_SCOPED"
+          ]
+        },
+        {
+          "id": "s1.population.fitness",
+          "selector": "json:/source_decisions/population/fitness",
+          "type": "summary",
+          "expected": "Local mid-year population denominators in persons at resource year, province code, original age group and gender for 2022–2025. Province linkage and age harmonization require a verified crosswalk. No medicine outcome or demand label.",
+          "summary": "Mid-year denominators count persons. Province and age linkage need a verified crosswalk.",
+          "unit": "persons"
+        },
+        {
+          "id": "s1.hdc.decision",
+          "selector": "json:/source_decisions/hdc/decision",
+          "type": "enum",
+          "allowed": [
+            "PARTIAL"
+          ]
+        },
+        {
+          "id": "s1.hdc.fitness",
+          "selector": "json:/source_decisions/hdc/fitness",
+          "type": "summary",
+          "expected": "PREFIX_ONLY structure and code quality diagnostics. date_com is a processing stamp. Full-file coverage, reporting period, ranking scope and product/unit mapping are UNVERIFIED. No quantity or value series admitted.",
+          "summary": "HDC prefixes support structure checks. Period, quantity and presentation mapping remain unverified.",
+          "unit": null
+        },
+        {
+          "id": "s1.nhso.grain",
+          "selector": "json:/nhso_grain",
+          "type": "summary",
+          "expected": [
+            "MONTH_NO",
+            "HCODE",
+            "PROV",
+            "NHSO_ZONENAME",
+            "ITEM_NAME",
+            "DATA_SOURCE"
+          ],
+          "summary": "Service month, facility, province, zone, raw item name and programme."
+        },
+        {
+          "id": "s1.population.grain",
+          "selector": "json:/population_grain_within_resource_year",
+          "type": "summary",
+          "expected": [
+            "province_code",
+            "age_group",
+            "gender"
+          ],
+          "summary": "Resource year, province code, original age group and gender."
+        },
+        {
+          "id": "s1.nhso.missing_months",
+          "selector": "json:/nhso_missing_months_2022_10_through_2025_12",
+          "type": "summary",
+          "expected": [
+            "202303",
+            "202401",
+            "202402",
+            "202403",
+            "202404",
+            "202405",
+            "202406",
+            "202407",
+            "202408",
+            "202409",
+            "202410",
+            "202411",
+            "202412"
+          ],
+          "summary": "2023-03 and every month from 2024-01 through 2024-12."
+        },
+        {
+          "id": "s1.nhso.physical_unit",
+          "selector": "json:/source_decisions/nhso/decision",
+          "type": "enum",
+          "allowed": [
+            "ADMITTED_SCOPED"
+          ],
+          "provenance": "unknown",
+          "originalState": "UNVERIFIED",
+          "status": null,
+          "reason": "Physical unit of NHSO QTY remains unverified."
+        },
+        {
+          "id": "s1.thai.launch_year_units",
+          "selector": "json:/source_decisions/nhso/decision",
+          "type": "enum",
+          "allowed": [
+            "ADMITTED_SCOPED"
+          ],
+          "provenance": "unknown",
+          "originalState": "NOT_ESTIMABLE",
+          "status": "BLOCKED",
+          "reason": "Verified Thai presentation-level physical units and product crosswalk are unavailable."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s1.thai",
+        "sourceId": "s1-matrix",
+        "receiptId": "s1",
+        "receiptLocator": "lines:23-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s1.th_nhso_drug_uc.access",
+          "selector": "csv:source_id=TH_NHSO_DRUG_UC#access",
+          "type": "summary",
+          "expected": "Full 6 CSVs plus dictionary",
+          "summary": "Six full CSVs and a dictionary."
+        },
+        {
+          "id": "s1.th_nhso_drug_uc.integrity",
+          "selector": "csv:source_id=TH_NHSO_DRUG_UC#integrity",
+          "type": "summary",
+          "expected": "MATCH at downloaded scope",
+          "summary": "Matched within downloaded scope."
+        },
+        {
+          "id": "s1.th_nhso_drug_uc.rights",
+          "selector": "csv:source_id=TH_NHSO_DRUG_UC#rights",
+          "type": "summary",
+          "expected": "Instrument/version UNVERIFIED. Local analysis only",
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "UNVERIFIED",
+          "status": null,
+          "reason": "Redistribution and commercial use of the underlying source are unresolved."
+        },
+        {
+          "id": "s1.th_nhso_drug_uc.fitness",
+          "selector": "csv:source_id=TH_NHSO_DRUG_UC#fitness",
+          "type": "summary",
+          "expected": "Local description of selected UCS programme rows at the inspected service-month, facility, province, zone and raw item-name grain. N_DRUGS is source-reported QTY with physical unit UNVERIFIED. N_POP counts reported recipients per row and N_SERVICE counts service occasions. Hold repeated keys from aggregation pending reconciliation. No tablet conversion, annual unique patients, national sales or national demand.",
+          "summary": "Scoped local description of selected UCS rows."
+        },
+        {
+          "id": "s1.th_nhso_drug_uc.overall",
+          "selector": "csv:source_id=TH_NHSO_DRUG_UC#overall",
+          "type": "enum",
+          "allowed": [
+            "PARTIAL"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s1.thai",
+        "sourceId": "s1-matrix",
+        "receiptId": "s1",
+        "receiptLocator": "lines:23-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s1.th_hdc_s_pharm4.access",
+          "selector": "csv:source_id=TH_HDC_S_PHARM4#access",
+          "type": "summary",
+          "expected": "Four 150,000-byte prefixes plus full dictionary",
+          "summary": "Four sampled prefixes and the full dictionary."
+        },
+        {
+          "id": "s1.th_hdc_s_pharm4.integrity",
+          "selector": "csv:source_id=TH_HDC_S_PHARM4#integrity",
+          "type": "summary",
+          "expected": "MATCH at downloaded scope",
+          "summary": "Matched within downloaded scope."
+        },
+        {
+          "id": "s1.th_hdc_s_pharm4.rights",
+          "selector": "csv:source_id=TH_HDC_S_PHARM4#rights",
+          "type": "summary",
+          "expected": "Instrument/version UNVERIFIED. Local analysis only",
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "UNVERIFIED",
+          "status": null,
+          "reason": "Redistribution and commercial use of the underlying source are unresolved."
+        },
+        {
+          "id": "s1.th_hdc_s_pharm4.fitness",
+          "selector": "csv:source_id=TH_HDC_S_PHARM4#fitness",
+          "type": "summary",
+          "expected": "PREFIX_ONLY structure and code quality diagnostics. date_com is a processing stamp. Full-file coverage, reporting period, ranking scope and product/unit mapping are UNVERIFIED. No quantity or value series admitted.",
+          "summary": "Prefix-only structure and code-quality checks."
+        },
+        {
+          "id": "s1.th_hdc_s_pharm4.overall",
+          "selector": "csv:source_id=TH_HDC_S_PHARM4#overall",
+          "type": "enum",
+          "allowed": [
+            "PARTIAL"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s1.thai",
+        "sourceId": "s1-matrix",
+        "receiptId": "s1",
+        "receiptLocator": "lines:23-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s1.th_ddc_midyear_pop.access",
+          "selector": "csv:source_id=TH_DDC_MIDYEAR_POP#access",
+          "type": "summary",
+          "expected": "Full 4 CSVs plus dictionary",
+          "summary": "Four full CSVs and a dictionary."
+        },
+        {
+          "id": "s1.th_ddc_midyear_pop.integrity",
+          "selector": "csv:source_id=TH_DDC_MIDYEAR_POP#integrity",
+          "type": "summary",
+          "expected": "MATCH at downloaded scope",
+          "summary": "Matched within downloaded scope."
+        },
+        {
+          "id": "s1.th_ddc_midyear_pop.rights",
+          "selector": "csv:source_id=TH_DDC_MIDYEAR_POP#rights",
+          "type": "summary",
+          "expected": "Instrument/version UNVERIFIED. Local analysis only",
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "UNVERIFIED",
+          "status": null,
+          "reason": "Redistribution and commercial use of the underlying source are unresolved."
+        },
+        {
+          "id": "s1.th_ddc_midyear_pop.fitness",
+          "selector": "csv:source_id=TH_DDC_MIDYEAR_POP#fitness",
+          "type": "summary",
+          "expected": "Local mid-year population denominators in persons at resource year, province code, original age group and gender for 2022–2025. Province linkage and age harmonization require a verified crosswalk. No medicine outcome or demand label.",
+          "summary": "Local mid-year denominator in persons."
+        },
+        {
+          "id": "s1.th_ddc_midyear_pop.overall",
+          "selector": "csv:source_id=TH_DDC_MIDYEAR_POP#overall",
+          "type": "enum",
+          "allowed": [
+            "PARTIAL"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s1.pca",
+        "sourceId": "s1-pca",
+        "receiptId": "s1",
+        "receiptLocator": "lines:23-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s1.pca_annual_pilot.access",
+          "selector": "csv:source_id=PCA_ANNUAL_PILOT#access",
+          "type": "summary",
+          "expected": "Local CSV and 11 SQL aggregate responses",
+          "summary": "Local CSV and eleven aggregate responses."
+        },
+        {
+          "id": "s1.pca_annual_pilot.integrity",
+          "selector": "csv:source_id=PCA_ANNUAL_PILOT#integrity",
+          "type": "summary",
+          "expected": "MATCH for CSV, query file and 11 responses",
+          "summary": "Matched CSV, query and aggregate responses."
+        },
+        {
+          "id": "s1.pca_annual_pilot.rights",
+          "selector": "csv:source_id=PCA_ANNUAL_PILOT#rights",
+          "type": "summary",
+          "expected": "OGL-UK-3.0 as declared by publisher",
+          "summary": "Publisher-declared OGL v3."
+        },
+        {
+          "id": "s1.pca_annual_pilot.fitness",
+          "selector": "csv:source_id=PCA_ANNUAL_PILOT#fitness",
+          "type": "summary",
+          "expected": "Three tablet presentations, 33 observations, 2015–2025. CURRENT_RELEASE_ONLY",
+          "summary": "Three exact tablet presentations, 33 current-release annual observations."
+        },
+        {
+          "id": "s1.pca_annual_pilot.overall",
+          "selector": "csv:source_id=PCA_ANNUAL_PILOT#overall",
+          "type": "enum",
+          "allowed": [
+            "VERIFIED"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s1.fine",
+        "sourceId": "s1-matrix",
+        "receiptId": "s1",
+        "receiptLocator": "lines:23-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s1.fine_patents.access",
+          "selector": "csv:source_id=FINE_PATENTS#access",
+          "type": "summary",
+          "expected": "Seven reference files and W23 mixed-archive audit",
+          "summary": "Seven reference files and an archive audit."
+        },
+        {
+          "id": "s1.fine_patents.integrity",
+          "selector": "csv:source_id=FINE_PATENTS#integrity",
+          "type": "summary",
+          "expected": "MATCH for all seven reference files. Corpus projection UNVERIFIED",
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "UNVERIFIED",
+          "status": null,
+          "reason": "Corpus projection remains unverified."
+        },
+        {
+          "id": "s1.fine_patents.rights",
+          "selector": "csv:source_id=FINE_PATENTS#rights",
+          "type": "summary",
+          "expected": "MIT code and CC BY 4.0 packaged data for the pinned repository",
+          "summary": "MIT code and CC BY 4.0 packaged data."
+        },
+        {
+          "id": "s1.fine_patents.fitness",
+          "selector": "csv:source_id=FINE_PATENTS#fitness",
+          "type": "summary",
+          "expected": "D67 STOP. Zero admitted passages. Candidate train-only path requires separate admission.",
+          "summary": "Original mixed-archive admission stopped."
+        },
+        {
+          "id": "s1.fine_patents.overall",
+          "selector": "csv:source_id=FINE_PATENTS#overall",
+          "type": "enum",
+          "allowed": [
+            "BLOCKED"
+          ],
+          "provenance": "unknown",
+          "originalState": "BLOCKED",
+          "status": "BLOCKED",
+          "reason": "Original source admission stopped."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s2.schema",
+        "sourceId": "s2-v1",
+        "receiptId": "s2",
+        "receiptLocator": "lines:12-17",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s2.schema_stop",
+          "selector": "json:/status",
+          "type": "enum",
+          "allowed": [
+            "BLOCKED"
+          ],
+          "provenance": "unknown",
+          "originalState": "BLOCKED",
+          "status": "BLOCKED",
+          "reason": "The schema gate stopped before document admission."
+        },
+        {
+          "id": "s2.admitted_documents",
+          "selector": "json:/index/train_documents_admitted",
+          "type": "int",
+          "unit": "documents"
+        },
+        {
+          "id": "s2.admitted_passages",
+          "selector": "json:/index/passages_written",
+          "type": "int",
+          "unit": "passages"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s2b.smoke",
+        "sourceId": "s2b-v11",
+        "receiptId": "s2b",
+        "receiptLocator": "lines:13-16",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s2b.admitted_documents",
+          "selector": "json:/index/document_count",
+          "type": "int",
+          "unit": "documents"
+        },
+        {
+          "id": "s2b.admitted_passages",
+          "selector": "json:/index/passage_count",
+          "type": "int",
+          "unit": "passages"
+        },
+        {
+          "id": "s2b.development_queries",
+          "selector": "json:/smoke/development_queries",
+          "type": "int",
+          "unit": "queries"
+        },
+        {
+          "id": "s2b.ranked_queries",
+          "selector": "json:/smoke/queries_with_ranked_passages",
+          "type": "int",
+          "unit": "queries"
+        },
+        {
+          "id": "s2b.own_citation_top_10",
+          "selector": "json:/smoke/own_cited_hits",
+          "type": "int",
+          "unit": "queries"
+        },
+        {
+          "id": "s2b.top_k",
+          "selector": "json:/smoke/top_k_passages",
+          "type": "int",
+          "unit": "passages"
+        },
+        {
+          "id": "s2b.heldout_overlap",
+          "selector": "json:/overlap/held_out_publication_text_and_family_overlap",
+          "type": "enum",
+          "allowed": [
+            "UNVERIFIED"
+          ],
+          "provenance": "unknown",
+          "originalState": "UNVERIFIED",
+          "status": null,
+          "reason": "Publication, text and family overlap remain unverified."
+        },
+        {
+          "id": "s2b.independent_evaluation",
+          "selector": "json:/smoke/label",
+          "type": "enum",
+          "allowed": [
+            "ENGINEERING_SMOKE"
+          ],
+          "provenance": "unknown",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "Independent evaluation was unrun."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.audit",
+        "sourceId": "s3-audit",
+        "receiptId": "s3",
+        "receiptLocator": "lines:5-11",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s3.audit.verdict",
+          "selector": "json:/audit_verdict",
+          "type": "enum",
+          "allowed": [
+            "PASS"
+          ]
+        },
+        {
+          "id": "s3.audit.forecast_refits",
+          "selector": "json:/forecast_refits",
+          "type": "int",
+          "unit": "refits"
+        },
+        {
+          "id": "s3.audit.diagnostic_status",
+          "selector": "json:/diagnostic_status",
+          "type": "enum",
+          "allowed": [
+            "REVISED_HISTORY_DIAGNOSTIC"
+          ]
+        },
+        {
+          "id": "s3.target.vintage",
+          "selector": "json:/target/data_vintage",
+          "type": "enum",
+          "allowed": [
+            "CURRENT_RELEASE"
+          ]
+        },
+        {
+          "id": "s3.target.unit",
+          "selector": "json:/target/quantity_unit",
+          "type": "enum",
+          "allowed": [
+            "tablet"
+          ]
+        },
+        {
+          "id": "s3.target.source_months",
+          "selector": "json:/target/source_months",
+          "type": "int",
+          "unit": "months"
+        },
+        {
+          "id": "s3.target.scored_presentations",
+          "selector": "json:/target/scored_presentations",
+          "type": "int",
+          "unit": "presentations"
+        },
+        {
+          "id": "s3.target.excluded_capsules",
+          "selector": "json:/target/excluded_capsules",
+          "type": "int",
+          "unit": "presentations"
+        },
+        {
+          "id": "s3.target.admitted_tablet_months",
+          "selector": "json:/target/admitted_tablet_months",
+          "type": "int",
+          "unit": "presentation-months"
+        },
+        {
+          "id": "s3.target.training_cutoff",
+          "selector": "json:/predictions/training_cutoff",
+          "type": "summary",
+          "expected": "September of the decision-origin year",
+          "summary": "Simulated September cutoff in each decision-origin year."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.paired",
+        "sourceId": "s3-audit",
+        "receiptId": "s3",
+        "receiptLocator": "lines:12-14",
+        "provenance": "diagnostic",
+        "originalState": "REVISED_HISTORY_DIAGNOSTIC"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s3.paired.pairs",
+          "selector": "json:/paired_plus_one/pairs",
+          "type": "int",
+          "unit": "pairs"
+        },
+        {
+          "id": "s3.paired.origins",
+          "selector": "json:/paired_plus_one/origins",
+          "type": "int",
+          "unit": "origins"
+        },
+        {
+          "id": "s3.paired.ingredient_clusters",
+          "selector": "json:/paired_plus_one/ingredient_clusters",
+          "type": "int",
+          "unit": "ingredient clusters"
+        },
+        {
+          "id": "s3.paired.autoets_mae",
+          "selector": "json:/paired_plus_one/autoets_mae_tablets",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "s3.paired.seasonal_naive_mae",
+          "selector": "json:/paired_plus_one/seasonal_naive_mae_tablets",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "s3.paired.difference",
+          "selector": "json:/paired_plus_one/difference_tablets",
+          "type": "rounded",
+          "unit": "tablets"
+        },
+        {
+          "id": "s3.paired.interval95_lower",
+          "selector": "json:/paired_plus_one/diagnostic_interval_95_tablets/0",
+          "type": "rounded",
+          "unit": "tablets"
+        },
+        {
+          "id": "s3.paired.interval95_upper",
+          "selector": "json:/paired_plus_one/diagnostic_interval_95_tablets/1",
+          "type": "rounded",
+          "unit": "tablets"
+        },
+        {
+          "id": "s3.paired.usable_draws",
+          "selector": "json:/paired_plus_one/usable_draws",
+          "type": "int",
+          "unit": "bootstrap draws"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.diagnostic",
+        "sourceId": "s3-diagnostic",
+        "receiptId": "w14b",
+        "receiptLocator": "lines:51-57",
+        "provenance": "diagnostic",
+        "originalState": "REVISED_HISTORY_DIAGNOSTIC"
+      },
+      "axes": {
+        "arm": [
+          "last_observed",
+          "seasonal_naive",
+          "drift",
+          "autoets",
+          "autoarima",
+          "theta",
+          "global_hgb",
+          "chronos_bolt_small",
+          "timesfm_2_0_500m",
+          "moirai_1_1_r_small",
+          "hgb_loe_queue_pair"
+        ],
+        "lead": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "fields": [
+        {
+          "id": "s3.arm.{arm}.{lead}.eligible",
+          "selector": "json:/arms/{arm}/horizons/{lead}/eligible",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.predicted",
+          "selector": "json:/arms/{arm}/horizons/{lead}/predicted",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.failed",
+          "selector": "json:/arms/{arm}/horizons/{lead}/failed",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.paired_with_actual",
+          "selector": "json:/arms/{arm}/horizons/{lead}/paired_with_actual",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.mase_n",
+          "selector": "json:/arms/{arm}/horizons/{lead}/mase_n",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.wql_complete_n",
+          "selector": "json:/arms/{arm}/horizons/{lead}/wql_complete_n",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.mae_tablets",
+          "selector": "json:/arms/{arm}/horizons/{lead}/mae_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.mase",
+          "selector": "json:/arms/{arm}/horizons/{lead}/mase",
+          "type": "number",
+          "unit": "ratio",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.wql",
+          "selector": "json:/arms/{arm}/horizons/{lead}/wql",
+          "type": "number",
+          "unit": "ratio",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.wql_actual_tablets_denominator",
+          "selector": "json:/arms/{arm}/horizons/{lead}/wql_actual_tablets_denominator",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval50.n",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/50/n",
+          "type": "number",
+          "unit": "cells",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval50.coverage",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/50/coverage",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval50.mean_width_tablets",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/50/mean_width_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval80.n",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/80/n",
+          "type": "number",
+          "unit": "cells",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval80.coverage",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/80/coverage",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval80.mean_width_tablets",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/80/mean_width_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval90.n",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/90/n",
+          "type": "number",
+          "unit": "cells",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval90.coverage",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/90/coverage",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.arm.{arm}.{lead}.interval90.mean_width_tablets",
+          "selector": "json:/arms/{arm}/horizons/{lead}/intervals/90/mean_width_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.timesfm_cpu",
+        "sourceId": "s3-diagnostic",
+        "receiptId": "s3",
+        "receiptLocator": "lines:10-12",
+        "provenance": "diagnostic",
+        "originalState": "REVISED_HISTORY_DIAGNOSTIC"
+      },
+      "axes": {
+        "lead": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "fields": [
+        {
+          "id": "s3.timesfm_cpu.{lead}.eligible",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/eligible",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.predicted",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/predicted",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.failed",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/failed",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.paired_with_actual",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/paired_with_actual",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.mase_n",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/mase_n",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.wql_complete_n",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/wql_complete_n",
+          "type": "int",
+          "unit": "cells"
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.mae_tablets",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/mae_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.mase",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/mase",
+          "type": "number",
+          "unit": "ratio",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.wql",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/wql",
+          "type": "number",
+          "unit": "ratio",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.wql_actual_tablets_denominator",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/wql_actual_tablets_denominator",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval50.n",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/50/n",
+          "type": "number",
+          "unit": "cells",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval50.coverage",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/50/coverage",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval50.mean_width_tablets",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/50/mean_width_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval80.n",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/80/n",
+          "type": "number",
+          "unit": "cells",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval80.coverage",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/80/coverage",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval80.mean_width_tablets",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/80/mean_width_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval90.n",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/90/n",
+          "type": "number",
+          "unit": "cells",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval90.coverage",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/90/coverage",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        },
+        {
+          "id": "s3.timesfm_cpu.{lead}.interval90.mean_width_tablets",
+          "selector": "json:/timesfm_cpu_pod_addendum/arms/timesfm_2_0_500m/horizons/{lead}/intervals/90/mean_width_tablets",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "reason": "Interval measure is unavailable on the stated denominator."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.diagnostic",
+        "sourceId": "s3-diagnostic",
+        "receiptId": "w14b",
+        "receiptLocator": "lines:43-53",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s3.arm.timesfm_2_0_500m.execution",
+          "selector": "json:/arms/timesfm_2_0_500m/execution/status",
+          "type": "enum",
+          "allowed": [
+            "NOT_RUN"
+          ],
+          "provenance": "unknown",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "Local fixture stopped at the memory limit. A separate CPU addendum is available."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.diagnostic",
+        "sourceId": "s3-diagnostic",
+        "receiptId": "w14b",
+        "receiptLocator": "lines:43-53",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s3.arm.moirai_1_1_r_small.execution",
+          "selector": "json:/arms/moirai_1_1_r_small/execution/status",
+          "type": "enum",
+          "allowed": [
+            "NOT_RUN"
+          ],
+          "provenance": "unknown",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "Noncommercial model admission was unavailable."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s3.diagnostic",
+        "sourceId": "s3-diagnostic",
+        "receiptId": "w14b",
+        "receiptLocator": "lines:43-53",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s3.arm.hgb_loe_queue_pair.execution",
+          "selector": "json:/arms/hgb_loe_queue_pair/execution/status",
+          "type": "enum",
+          "allowed": [
+            "BLOCKED"
+          ],
+          "provenance": "unknown",
+          "originalState": "BLOCKED",
+          "status": "BLOCKED",
+          "reason": "Dated queue vintage, mapping and a transfer cohort were missing."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "w14.primary",
+        "sourceId": "w14-results",
+        "receiptId": "w14",
+        "receiptLocator": "lines:3-9",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "w14.primary.status",
+          "selector": "json:/study_status",
+          "type": "enum",
+          "allowed": [
+            "BLOCKED"
+          ],
+          "provenance": "unknown",
+          "originalState": "BLOCKED",
+          "status": "BLOCKED",
+          "reason": "Historical source admission was blocked."
+        },
+        {
+          "id": "w14.primary.admitted_pairs",
+          "selector": "json:/primary/paired_cells",
+          "type": "int",
+          "unit": "pairs",
+          "originalState": "NOT_ESTIMABLE"
+        },
+        {
+          "id": "w14.primary.estimate",
+          "selector": "json:/primary/difference",
+          "type": "number",
+          "unit": "tablets",
+          "nullable": true,
+          "provenance": "unknown",
+          "originalState": "NOT_ESTIMABLE",
+          "status": "BLOCKED",
+          "reason": "NO_ADMITTED_MATURE_ARM_PAIRS",
+          "requires": [
+            {
+              "selector": "json:/primary/status",
+              "expected": "NOT_ESTIMABLE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "s4-reuse",
+        "receiptId": "s4",
+        "receiptLocator": "lines:53-55",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s4.reuse.bm25",
+          "selector": "csv:Component=BM25 first stage#Decision",
+          "type": "enum",
+          "allowed": [
+            "ADAPT"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "s4-reuse",
+        "receiptId": "s4",
+        "receiptLocator": "lines:53-55",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s4.reuse.paired_bootstrap",
+          "selector": "csv:Component=Paired bootstrap with family sensitivity#Decision",
+          "type": "enum",
+          "allowed": [
+            "ADAPT"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "s4-reuse",
+        "receiptId": "s4",
+        "receiptLocator": "lines:53-55",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s4.reuse.receipt_pattern",
+          "selector": "csv:Component=Reproducibility and receipt pattern#Decision",
+          "type": "enum",
+          "allowed": [
+            "REUSE"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "s4-reuse",
+        "receiptId": "s4",
+        "receiptLocator": "lines:53-55",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s4.reuse.dapfam",
+          "selector": "csv:Component=DAPFAM data and qrels#Decision",
+          "type": "enum",
+          "allowed": [
+            "EXCLUDE"
+          ],
+          "status": "EXCLUDED"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "exposure",
+        "receiptId": "s1",
+        "receiptLocator": "lines:20-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "solo.exposure.pca.allowed",
+          "selector": "csv:item=PCA_ANNUAL_PILOT#may_be_used_for",
+          "type": "summary",
+          "expected": "Development and aggregation checks",
+          "summary": "Development and aggregation checks"
+        },
+        {
+          "id": "solo.exposure.pca.prohibited",
+          "selector": "csv:item=PCA_ANNUAL_PILOT#never_used_for",
+          "type": "summary",
+          "expected": "Final holdout, as-of primary, Thai demand or FTO truth",
+          "summary": "Final holdout, as-of primary, Thai demand or FTO truth"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "exposure",
+        "receiptId": "s1",
+        "receiptLocator": "lines:20-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "solo.exposure.w12.allowed",
+          "selector": "csv:item=W12_PILOT#may_be_used_for",
+          "type": "summary",
+          "expected": "Engineering verification",
+          "summary": "Engineering verification"
+        },
+        {
+          "id": "solo.exposure.w12.prohibited",
+          "selector": "csv:item=W12_PILOT#never_used_for",
+          "type": "summary",
+          "expected": "Final holdout, independent human validation or confirmatory D-minus-A",
+          "summary": "Final holdout, independent human validation or confirmatory D-minus-A"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "exposure",
+        "receiptId": "s1",
+        "receiptLocator": "lines:20-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "solo.exposure.is1_dev_diagnostic.allowed",
+          "selector": "csv:item=IS1_DEV_DIAGNOSTIC_181#may_be_used_for",
+          "type": "summary",
+          "expected": "Historical IS1 description and exposure exclusion",
+          "summary": "Historical IS1 description and exposure exclusion"
+        },
+        {
+          "id": "solo.exposure.is1_dev_diagnostic.prohibited",
+          "selector": "csv:item=IS1_DEV_DIAGNOSTIC_181#never_used_for",
+          "type": "summary",
+          "expected": "Fresh v2 holdout or unqualified independent evidence",
+          "summary": "Fresh v2 holdout or unqualified independent evidence"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s6.rehearsal",
+        "sourceId": "s6-lock",
+        "receiptId": "s6",
+        "receiptLocator": "lines:7-14",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s6.synthetic_rehearsal",
+          "selector": "lines:1-5",
+          "type": "summary",
+          "expected": true,
+          "summary": "Scoring and opening machinery was rehearsed with synthetic controls.",
+          "synthetic": true,
+          "originalState": "SIMULATION"
+        },
+        {
+          "id": "s6.real_opening",
+          "selector": "lines:1-5",
+          "type": "summary",
+          "expected": true,
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "This gate was unrun for real cases."
+        },
+        {
+          "id": "s6.independent_custody",
+          "selector": "lines:1-5",
+          "type": "summary",
+          "expected": true,
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "This gate was unrun for real cases."
+        },
+        {
+          "id": "s6.human_validation",
+          "selector": "lines:1-5",
+          "type": "summary",
+          "expected": true,
+          "summary": null,
+          "provenance": "unknown",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "This gate was unrun for real cases."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "solo.context",
+        "sourceId": "solo-amendment",
+        "receiptId": "s6",
+        "receiptLocator": "lines:9-14",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "solo.amendment.rules",
+          "selector": "lines:5-10",
+          "type": "summary",
+          "expected": true,
+          "summary": "The prospective amendment keeps the 17-family and 60-case floors, places exposed material in development and conditions comparison on admission."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-summary",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.coverage_end",
+          "selector": "json:/snapshot_coverage_end",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-summary",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.amlodipine.grant_count",
+          "selector": "json:/molecules/amlodipine/grant_count",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.amlodipine.earliest_grant_date",
+          "selector": "json:/molecules/amlodipine/earliest_grant_date",
+          "type": "date"
+        },
+        {
+          "id": "s5.amlodipine.latest_grant_date",
+          "selector": "json:/molecules/amlodipine/latest_grant_date",
+          "type": "date"
+        },
+        {
+          "id": "s5.amlodipine.decade.1980s",
+          "selector": "json:/molecules/amlodipine/matching_grants_by_decade/1980s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.amlodipine.decade.1990s",
+          "selector": "json:/molecules/amlodipine/matching_grants_by_decade/1990s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.amlodipine.decade.2000s",
+          "selector": "json:/molecules/amlodipine/matching_grants_by_decade/2000s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.amlodipine.decade.2010s",
+          "selector": "json:/molecules/amlodipine/matching_grants_by_decade/2010s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.amlodipine.decade.2020s",
+          "selector": "json:/molecules/amlodipine/matching_grants_by_decade/2020s",
+          "type": "int",
+          "unit": "grants"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-protocol",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.amlodipine.query_terms",
+          "selector": "lines:23-26",
+          "type": "summary",
+          "expected": true,
+          "summary": "amlodipine, amlodipine besylate, amlodipine besilate, amlodipine maleate"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-questions",
+        "receiptId": "s5",
+        "receiptLocator": "lines:41-45",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.amlodipine.review.status",
+          "selector": "json:/molecules/amlodipine/evaluator_questions/0",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.amlodipine.review.term",
+          "selector": "json:/molecules/amlodipine/evaluator_questions/1",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.amlodipine.review.term_adjustments",
+          "selector": "json:/molecules/amlodipine/evaluator_questions/2",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.amlodipine.review.thai_family",
+          "selector": "json:/molecules/amlodipine/evaluator_questions/3",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.amlodipine.review.claims",
+          "selector": "json:/molecules/amlodipine/evaluator_questions/4",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-summary",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.atorvastatin.grant_count",
+          "selector": "json:/molecules/atorvastatin/grant_count",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.atorvastatin.earliest_grant_date",
+          "selector": "json:/molecules/atorvastatin/earliest_grant_date",
+          "type": "date"
+        },
+        {
+          "id": "s5.atorvastatin.latest_grant_date",
+          "selector": "json:/molecules/atorvastatin/latest_grant_date",
+          "type": "date"
+        },
+        {
+          "id": "s5.atorvastatin.decade.1990s",
+          "selector": "json:/molecules/atorvastatin/matching_grants_by_decade/1990s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.atorvastatin.decade.2000s",
+          "selector": "json:/molecules/atorvastatin/matching_grants_by_decade/2000s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.atorvastatin.decade.2010s",
+          "selector": "json:/molecules/atorvastatin/matching_grants_by_decade/2010s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.atorvastatin.decade.2020s",
+          "selector": "json:/molecules/atorvastatin/matching_grants_by_decade/2020s",
+          "type": "int",
+          "unit": "grants"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-protocol",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.atorvastatin.query_terms",
+          "selector": "lines:23-26",
+          "type": "summary",
+          "expected": true,
+          "summary": "atorvastatin, atorvastatin calcium"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-questions",
+        "receiptId": "s5",
+        "receiptLocator": "lines:41-45",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.atorvastatin.review.status",
+          "selector": "json:/molecules/atorvastatin/evaluator_questions/0",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.atorvastatin.review.term",
+          "selector": "json:/molecules/atorvastatin/evaluator_questions/1",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.atorvastatin.review.term_adjustments",
+          "selector": "json:/molecules/atorvastatin/evaluator_questions/2",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.atorvastatin.review.thai_family",
+          "selector": "json:/molecules/atorvastatin/evaluator_questions/3",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.atorvastatin.review.claims",
+          "selector": "json:/molecules/atorvastatin/evaluator_questions/4",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-summary",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.metformin.grant_count",
+          "selector": "json:/molecules/metformin/grant_count",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.metformin.earliest_grant_date",
+          "selector": "json:/molecules/metformin/earliest_grant_date",
+          "type": "date"
+        },
+        {
+          "id": "s5.metformin.latest_grant_date",
+          "selector": "json:/molecules/metformin/latest_grant_date",
+          "type": "date"
+        },
+        {
+          "id": "s5.metformin.decade.1970s",
+          "selector": "json:/molecules/metformin/matching_grants_by_decade/1970s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.metformin.decade.1990s",
+          "selector": "json:/molecules/metformin/matching_grants_by_decade/1990s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.metformin.decade.2000s",
+          "selector": "json:/molecules/metformin/matching_grants_by_decade/2000s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.metformin.decade.2010s",
+          "selector": "json:/molecules/metformin/matching_grants_by_decade/2010s",
+          "type": "int",
+          "unit": "grants"
+        },
+        {
+          "id": "s5.metformin.decade.2020s",
+          "selector": "json:/molecules/metformin/matching_grants_by_decade/2020s",
+          "type": "int",
+          "unit": "grants"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-protocol",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.metformin.query_terms",
+          "selector": "lines:23-26",
+          "type": "summary",
+          "expected": true,
+          "summary": "metformin, metformin hydrochloride, metformin hcl"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-questions",
+        "receiptId": "s5",
+        "receiptLocator": "lines:41-45",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.metformin.review.status",
+          "selector": "json:/molecules/metformin/evaluator_questions/0",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.metformin.review.term",
+          "selector": "json:/molecules/metformin/evaluator_questions/1",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.metformin.review.term_adjustments",
+          "selector": "json:/molecules/metformin/evaluator_questions/2",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.metformin.review.thai_family",
+          "selector": "json:/molecules/metformin/evaluator_questions/3",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "s5.metformin.review.claims",
+          "selector": "json:/molecules/metformin/evaluator_questions/4",
+          "type": "question",
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "status": "NOT_RUN",
+          "originalState": "NOT_REVIEWED"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "s5.census",
+        "sourceId": "s5-protocol",
+        "receiptId": "s5",
+        "receiptLocator": "lines:18-24",
+        "provenance": "observed"
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "s5.search_method",
+          "selector": "lines:9-13",
+          "type": "summary",
+          "expected": true,
+          "summary": "Scan the dated US snapshot for locked ingredient terms in title or abstract and locked IPC prefixes at issue. Join by patent ID."
+        },
+        {
+          "id": "s5.ipc_prefixes",
+          "selector": "lines:19-26",
+          "type": "summary",
+          "expected": true,
+          "summary": "A61K31, A61P9, A61P3"
+        },
+        {
+          "id": "s5.index_edition",
+          "selector": "lines:19-26",
+          "type": "summary",
+          "expected": true,
+          "summary": "S5-PV-SEARCH-1, archived PatentsView bulk snapshot"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.case",
+        "sourceId": "w9-packet",
+        "receiptId": "w9",
+        "receiptLocator": "lines:9-12",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SIMULATION"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.dataset_provenance",
+          "selector": "json:/dataset_provenance",
+          "type": "enum",
+          "allowed": [
+            "SIMULATION"
+          ]
+        },
+        {
+          "id": "wf005.legal_clearance_issued",
+          "selector": "json:/legal_clearance_issued",
+          "type": "bool",
+          "expected": false
+        },
+        {
+          "id": "wf005.review_status",
+          "selector": "json:/review_status",
+          "type": "enum",
+          "allowed": [
+            "NOT_REVIEWED"
+          ],
+          "assignedReview": true,
+          "owner": "FTO evaluator",
+          "originalState": "NOT_REVIEWED"
+        },
+        {
+          "id": "wf005.spec.ingredient",
+          "selector": "json:/spec_fields/ingredient/value",
+          "type": "enum",
+          "allowed": [
+            "Invented ingredient A"
+          ],
+          "owner": "RA",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/spec_fields/ingredient/data_type",
+              "expected": "SIMULATION"
+            }
+          ]
+        },
+        {
+          "id": "wf005.spec.strength",
+          "selector": "json:/spec_fields/strength/value",
+          "type": "enum",
+          "allowed": [
+            "10 synthetic mg"
+          ],
+          "owner": "RA",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/spec_fields/strength/data_type",
+              "expected": "SIMULATION"
+            }
+          ]
+        },
+        {
+          "id": "wf005.spec.dosage_form",
+          "selector": "json:/spec_fields/dosage_form/value",
+          "type": "enum",
+          "allowed": [
+            "tablet"
+          ],
+          "owner": "RA",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/spec_fields/dosage_form/data_type",
+              "expected": "SIMULATION"
+            }
+          ]
+        },
+        {
+          "id": "wf005.spec.route",
+          "selector": "json:/spec_fields/route/value",
+          "type": "enum",
+          "allowed": [
+            "oral"
+          ],
+          "owner": "RA",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/spec_fields/route/data_type",
+              "expected": "SIMULATION"
+            }
+          ]
+        },
+        {
+          "id": "wf005.spec.formulation",
+          "selector": "json:/spec_fields/formulation/data_type",
+          "type": "enum",
+          "allowed": [
+            "MISSING"
+          ],
+          "provenance": "missing",
+          "originalState": "MISSING",
+          "status": null,
+          "reason": "The sealed fixture leaves formulation open.",
+          "owner": "R_AND_D"
+        },
+        {
+          "id": "wf005.search.live_count",
+          "selector": "json:/dataset_provenance",
+          "type": "enum",
+          "allowed": [
+            "SIMULATION"
+          ],
+          "provenance": "missing",
+          "originalState": "NOT_RUN",
+          "status": "NOT_RUN",
+          "reason": "Live patent and register searches were unrun.",
+          "receiptLocator": "lines:11-12"
+        },
+        {
+          "id": "wf005.issue.verify_search_coverage",
+          "selector": "json:/issues/0/questions/0/code",
+          "type": "enum",
+          "allowed": [
+            "verify_search_coverage"
+          ],
+          "assignedReview": true,
+          "owner": "FTO_EVALUATOR",
+          "originalState": "NOT_REVIEWED",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/issues/0/questions/0/owner",
+              "expected": "FTO_EVALUATOR"
+            }
+          ]
+        },
+        {
+          "id": "wf005.issue.patent_status_requires_human_check",
+          "selector": "json:/issues/1/questions/0/code",
+          "type": "enum",
+          "allowed": [
+            "patent_status_requires_human_check"
+          ],
+          "assignedReview": true,
+          "owner": "FTO_EVALUATOR",
+          "originalState": "NOT_REVIEWED",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/issues/1/questions/0/owner",
+              "expected": "FTO_EVALUATOR"
+            }
+          ]
+        },
+        {
+          "id": "wf005.issue.claim_mapping_requires_human_check",
+          "selector": "json:/issues/1/questions/1/code",
+          "type": "enum",
+          "allowed": [
+            "claim_mapping_requires_human_check"
+          ],
+          "assignedReview": true,
+          "owner": "FTO_EVALUATOR",
+          "originalState": "NOT_REVIEWED",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/issues/1/questions/1/owner",
+              "expected": "FTO_EVALUATOR"
+            }
+          ]
+        },
+        {
+          "id": "wf005.issue.provide_spec_field",
+          "selector": "json:/issues/2/questions/0/code",
+          "type": "enum",
+          "allowed": [
+            "provide_spec_field"
+          ],
+          "assignedReview": true,
+          "owner": "R_AND_D",
+          "originalState": "NOT_REVIEWED",
+          "requires": [
+            {
+              "selector": "json:/dataset_provenance",
+              "expected": "SIMULATION"
+            },
+            {
+              "selector": "json:/issues/2/questions/0/owner",
+              "expected": "R_AND_D"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.forecast.calibration",
+          "selector": "json:/forecast/calibration_status",
+          "type": "enum",
+          "allowed": [
+            "SYNTHETIC_UNCALIBRATED"
+          ]
+        },
+        {
+          "id": "wf005.forecast.target",
+          "selector": "json:/forecast/target_meaning",
+          "type": "enum",
+          "allowed": [
+            "SYNTHETIC_ANNUAL_CHANNEL_QUANTITY"
+          ]
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          }
+        ]
+      },
+      "axes": {
+        "year": [
+          2027,
+          2028,
+          2029,
+          2030,
+          2031
+        ]
+      },
+      "fields": [
+        {
+          "id": "wf005.forecast.{year}.point",
+          "selector": "json:/forecast/annual_forecast/{year}/point",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.forecast.{year}.q10",
+          "selector": "json:/forecast/annual_forecast/{year}/q10",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.forecast.{year}.q90",
+          "selector": "json:/forecast/annual_forecast/{year}/q90",
+          "type": "number",
+          "unit": "tablets"
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/0/scenario_id",
+            "expected": "base"
+          },
+          {
+            "selector": "json:/scenarios/0/year",
+            "expected": 2027
+          },
+          {
+            "selector": "json:/scenarios/0/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.base.2027.market_quantity",
+          "selector": "json:/scenarios/0/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2027.company_quantity",
+          "selector": "json:/scenarios/0/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2027.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/0/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2027.net_price_thb",
+          "selector": "json:/scenarios/0/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2027.revenue_thb",
+          "selector": "json:/scenarios/0/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.base.2027.gross_margin",
+          "selector": "json:/scenarios/0/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/1/scenario_id",
+            "expected": "base"
+          },
+          {
+            "selector": "json:/scenarios/1/year",
+            "expected": 2028
+          },
+          {
+            "selector": "json:/scenarios/1/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.base.2028.market_quantity",
+          "selector": "json:/scenarios/1/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2028.company_quantity",
+          "selector": "json:/scenarios/1/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2028.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/1/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2028.net_price_thb",
+          "selector": "json:/scenarios/1/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2028.revenue_thb",
+          "selector": "json:/scenarios/1/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.base.2028.gross_margin",
+          "selector": "json:/scenarios/1/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/2/scenario_id",
+            "expected": "base"
+          },
+          {
+            "selector": "json:/scenarios/2/year",
+            "expected": 2029
+          },
+          {
+            "selector": "json:/scenarios/2/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.base.2029.market_quantity",
+          "selector": "json:/scenarios/2/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2029.company_quantity",
+          "selector": "json:/scenarios/2/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2029.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/2/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2029.net_price_thb",
+          "selector": "json:/scenarios/2/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2029.revenue_thb",
+          "selector": "json:/scenarios/2/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.base.2029.gross_margin",
+          "selector": "json:/scenarios/2/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/3/scenario_id",
+            "expected": "base"
+          },
+          {
+            "selector": "json:/scenarios/3/year",
+            "expected": 2030
+          },
+          {
+            "selector": "json:/scenarios/3/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.base.2030.market_quantity",
+          "selector": "json:/scenarios/3/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2030.company_quantity",
+          "selector": "json:/scenarios/3/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2030.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/3/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2030.net_price_thb",
+          "selector": "json:/scenarios/3/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2030.revenue_thb",
+          "selector": "json:/scenarios/3/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.base.2030.gross_margin",
+          "selector": "json:/scenarios/3/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/4/scenario_id",
+            "expected": "base"
+          },
+          {
+            "selector": "json:/scenarios/4/year",
+            "expected": 2031
+          },
+          {
+            "selector": "json:/scenarios/4/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.base.2031.market_quantity",
+          "selector": "json:/scenarios/4/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2031.company_quantity",
+          "selector": "json:/scenarios/4/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.base.2031.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/4/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2031.net_price_thb",
+          "selector": "json:/scenarios/4/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.base.2031.revenue_thb",
+          "selector": "json:/scenarios/4/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.base.2031.gross_margin",
+          "selector": "json:/scenarios/4/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/5/scenario_id",
+            "expected": "conservative"
+          },
+          {
+            "selector": "json:/scenarios/5/year",
+            "expected": 2027
+          },
+          {
+            "selector": "json:/scenarios/5/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.conservative.2027.market_quantity",
+          "selector": "json:/scenarios/5/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2027.company_quantity",
+          "selector": "json:/scenarios/5/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2027.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/5/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2027.net_price_thb",
+          "selector": "json:/scenarios/5/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2027.revenue_thb",
+          "selector": "json:/scenarios/5/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.conservative.2027.gross_margin",
+          "selector": "json:/scenarios/5/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/6/scenario_id",
+            "expected": "conservative"
+          },
+          {
+            "selector": "json:/scenarios/6/year",
+            "expected": 2028
+          },
+          {
+            "selector": "json:/scenarios/6/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.conservative.2028.market_quantity",
+          "selector": "json:/scenarios/6/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2028.company_quantity",
+          "selector": "json:/scenarios/6/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2028.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/6/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2028.net_price_thb",
+          "selector": "json:/scenarios/6/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2028.revenue_thb",
+          "selector": "json:/scenarios/6/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.conservative.2028.gross_margin",
+          "selector": "json:/scenarios/6/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/7/scenario_id",
+            "expected": "conservative"
+          },
+          {
+            "selector": "json:/scenarios/7/year",
+            "expected": 2029
+          },
+          {
+            "selector": "json:/scenarios/7/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.conservative.2029.market_quantity",
+          "selector": "json:/scenarios/7/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2029.company_quantity",
+          "selector": "json:/scenarios/7/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2029.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/7/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2029.net_price_thb",
+          "selector": "json:/scenarios/7/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2029.revenue_thb",
+          "selector": "json:/scenarios/7/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.conservative.2029.gross_margin",
+          "selector": "json:/scenarios/7/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/8/scenario_id",
+            "expected": "conservative"
+          },
+          {
+            "selector": "json:/scenarios/8/year",
+            "expected": 2030
+          },
+          {
+            "selector": "json:/scenarios/8/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.conservative.2030.market_quantity",
+          "selector": "json:/scenarios/8/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2030.company_quantity",
+          "selector": "json:/scenarios/8/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2030.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/8/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2030.net_price_thb",
+          "selector": "json:/scenarios/8/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2030.revenue_thb",
+          "selector": "json:/scenarios/8/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.conservative.2030.gross_margin",
+          "selector": "json:/scenarios/8/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/9/scenario_id",
+            "expected": "conservative"
+          },
+          {
+            "selector": "json:/scenarios/9/year",
+            "expected": 2031
+          },
+          {
+            "selector": "json:/scenarios/9/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.conservative.2031.market_quantity",
+          "selector": "json:/scenarios/9/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2031.company_quantity",
+          "selector": "json:/scenarios/9/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.conservative.2031.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/9/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2031.net_price_thb",
+          "selector": "json:/scenarios/9/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.conservative.2031.revenue_thb",
+          "selector": "json:/scenarios/9/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.conservative.2031.gross_margin",
+          "selector": "json:/scenarios/9/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/10/scenario_id",
+            "expected": "expansion"
+          },
+          {
+            "selector": "json:/scenarios/10/year",
+            "expected": 2027
+          },
+          {
+            "selector": "json:/scenarios/10/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.expansion.2027.market_quantity",
+          "selector": "json:/scenarios/10/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2027.company_quantity",
+          "selector": "json:/scenarios/10/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2027.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/10/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2027.net_price_thb",
+          "selector": "json:/scenarios/10/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2027.revenue_thb",
+          "selector": "json:/scenarios/10/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.expansion.2027.gross_margin",
+          "selector": "json:/scenarios/10/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/11/scenario_id",
+            "expected": "expansion"
+          },
+          {
+            "selector": "json:/scenarios/11/year",
+            "expected": 2028
+          },
+          {
+            "selector": "json:/scenarios/11/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.expansion.2028.market_quantity",
+          "selector": "json:/scenarios/11/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2028.company_quantity",
+          "selector": "json:/scenarios/11/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2028.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/11/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2028.net_price_thb",
+          "selector": "json:/scenarios/11/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2028.revenue_thb",
+          "selector": "json:/scenarios/11/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.expansion.2028.gross_margin",
+          "selector": "json:/scenarios/11/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/12/scenario_id",
+            "expected": "expansion"
+          },
+          {
+            "selector": "json:/scenarios/12/year",
+            "expected": 2029
+          },
+          {
+            "selector": "json:/scenarios/12/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.expansion.2029.market_quantity",
+          "selector": "json:/scenarios/12/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2029.company_quantity",
+          "selector": "json:/scenarios/12/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2029.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/12/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2029.net_price_thb",
+          "selector": "json:/scenarios/12/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2029.revenue_thb",
+          "selector": "json:/scenarios/12/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.expansion.2029.gross_margin",
+          "selector": "json:/scenarios/12/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/13/scenario_id",
+            "expected": "expansion"
+          },
+          {
+            "selector": "json:/scenarios/13/year",
+            "expected": 2030
+          },
+          {
+            "selector": "json:/scenarios/13/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.expansion.2030.market_quantity",
+          "selector": "json:/scenarios/13/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2030.company_quantity",
+          "selector": "json:/scenarios/13/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2030.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/13/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2030.net_price_thb",
+          "selector": "json:/scenarios/13/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2030.revenue_thb",
+          "selector": "json:/scenarios/13/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.expansion.2030.gross_margin",
+          "selector": "json:/scenarios/13/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    },
+    {
+      "defaults": {
+        "scopeId": "wf005.scenario",
+        "sourceId": "w5-bundle",
+        "receiptId": "w5",
+        "receiptLocator": "lines:47-50",
+        "provenance": "observed",
+        "synthetic": true,
+        "originalState": "SIMULATION",
+        "requires": [
+          {
+            "selector": "json:/dataset_provenance",
+            "expected": "SYNTHETIC_WORKFLOW_FIXTURE"
+          },
+          {
+            "selector": "json:/scenarios/14/scenario_id",
+            "expected": "expansion"
+          },
+          {
+            "selector": "json:/scenarios/14/year",
+            "expected": 2031
+          },
+          {
+            "selector": "json:/scenarios/14/provenance_type",
+            "expected": "ASSUMED_SCENARIO"
+          }
+        ]
+      },
+      "axes": {},
+      "fields": [
+        {
+          "id": "wf005.scenario.expansion.2031.market_quantity",
+          "selector": "json:/scenarios/14/market_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2031.company_quantity",
+          "selector": "json:/scenarios/14/company_quantity",
+          "type": "number",
+          "unit": "tablets"
+        },
+        {
+          "id": "wf005.scenario.expansion.2031.market_average_price_thb_per_unit",
+          "selector": "json:/scenarios/14/market_average_price_thb_per_unit",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2031.net_price_thb",
+          "selector": "json:/scenarios/14/net_price_thb",
+          "type": "number",
+          "unit": "THB/tablet"
+        },
+        {
+          "id": "wf005.scenario.expansion.2031.revenue_thb",
+          "selector": "json:/scenarios/14/revenue_thb",
+          "type": "number",
+          "unit": "THB"
+        },
+        {
+          "id": "wf005.scenario.expansion.2031.gross_margin",
+          "selector": "json:/scenarios/14/gross_margin",
+          "type": "number",
+          "unit": "fraction",
+          "nullable": true,
+          "reason": "Gross margin requires nonzero scenario revenue."
+        }
+      ]
+    }
+  ]
+}

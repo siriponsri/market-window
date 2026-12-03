@@ -2,6 +2,8 @@
 // The desktop build asks the Rust command layer, which uses crates/mw-pack. Both return the same JSON.
 import { invoke } from "@tauri-apps/api/core";
 import pins from "../../pins.json";
+import type { Pane, ResearchApi } from "./research/index.ts";
+import { emptyResearchPane, MissingResearchPack, readResearch } from "./research/reader.ts";
 import { G3_VERSION, FTO_DISCLAIMER, type ActionResult, type Edition, type G3Api,
   type LaneAdapter, type LaneContext, type LocalRecords, type ModuleQuery, type ModuleView } from "./g3/index.ts";
 import { makeLaneA, storageRecords, type LaneABase } from "./g3/a/index.ts";
@@ -18,6 +20,7 @@ import {
 export interface Backend {
   readonly kind: "web" | "desktop";
   readonly g3: G3Api;
+  readonly research: ResearchApi;
   summary(): Promise<PackSummary>;
   search(query: string): Promise<SearchResult>;
   dossier(drugId: string): Promise<DossierView | null>;
@@ -194,6 +197,14 @@ function webBackend(
   readReveal: ReadFile = fetchReader("replay/reveals"),
   readG3: ReadFile = fetchReader("g3/" + pins.g3, true),
   storage?: (lane: string) => LocalRecords,
+  readResearchPack: ReadFile = async (name, cap) => {
+    try {
+      return await fetchReader("research/" + pins.research, true)(name, cap);
+    } catch (error) {
+      if (error instanceof MissingSidecar) throw new MissingResearchPack();
+      throw error;
+    }
+  },
 ): Backend {
   const open = retryable<Pack>(() => openPack(read, Object.values(pins.packs)));
   const replay = retryable<ReplayPack>(() => openReplayPack(readReplay, [pins.packs["historical-replay-v1"]]));
@@ -213,6 +224,15 @@ function webBackend(
   return {
     kind: "web",
     summary,
+    research: {
+      async read(query) {
+        try {
+          return await readResearch(readResearchPack, pins.research, query, (await summary()).manifest_sha256);
+        } catch {
+          return emptyResearchPane("incompatible");
+        }
+      },
+    },
     g3: g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage }),
     search: async (query) => searchNamedDrugs(await open(), query),
     dossier: async (drugId) => buildNamedDossier(await open(), drugId),
@@ -236,6 +256,7 @@ function desktopBackend(): Backend {
   return {
     kind: "desktop",
     summary,
+    research: { read: (query) => call<Pane>("research_read", { query }) },
     g3: g3Backend({
       summary, base: (query) => call<LaneABase>("g3_base", { query }),
       sidecar: (query) => call<LaneContext | null>("g3_sidecar", { query }),

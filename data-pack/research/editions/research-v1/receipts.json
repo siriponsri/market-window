@@ -1,0 +1,156 @@
+{
+  "s1": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "bbc9ea1f51117b96af6cba2ccfdc53480020dad17db3df277c904de9d8f6750f",
+    "summary": "Scoped source admission and documented gaps."
+  },
+  "s2": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "688c30bcf23d8eab8a84887b1b99ad0d4c974c6f36cb41f73ae5b661d322ac86",
+    "summary": "The v1 schema gate stopped before real admissions."
+  },
+  "s2b": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "59d7d2f3627e5cf902495598d1ec626d04e1e9a529febec3d7b63cfe9920d4a2",
+    "summary": "Train-only development retrieval smoke with a fixed top ten."
+  },
+  "s3": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "d9aaa22b94dd5c75ee26691dbb68dd241c56c1de8d645f07a6768341d5743aea",
+    "summary": "Reconciled endpoints, scope and diagnostics from saved predictions."
+  },
+  "s4": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "054fd823c4ff1bdad38c11f2f9dc17ff0eb685b54909d0c7b8876d5677981c5a",
+    "summary": "Historical method reuse supports prospective design context."
+  },
+  "s5": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "eff1719a2a5888c44c87e310e0e8ffaddb0c60f4d2bba801cf4adef6ec074e77",
+    "summary": "Dated US grant census and unresolved qualified checks."
+  },
+  "s6": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "e3bf835199b8cdb748eb52677c92d8cd3cd9753636c4b70626aa348d1609fdda",
+    "summary": "Synthetic technical rehearsal with scientific validation pending."
+  },
+  "w14": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "dace766962d1f19e28511cca212a67a20bbda37ea7e6db0d01785d3c8e8de792",
+    "summary": "Historical source admission stopped model execution."
+  },
+  "w14b": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "8cafd3e602d8446ecc7ce9d32c65922018651c88ba7389d2ee9a67cf15adae10",
+    "summary": "Revised-history diagnostic and interpretation boundary."
+  },
+  "w5": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "1f3d4c5d118c64235306b342884935755e1838d1c57594089aec236591398b60",
+    "summary": "WF005 synthetic forecast and scenario workflow."
+  },
+  "w9": {
+    "edition": "848e8a744e3185f0b52f028ed6d8f54a12c1aeac",
+    "issuer": "Patent-to-Pilot",
+    "rights": {
+      "attribution": "Patent-to-Pilot contributors",
+      "commercialUse": true,
+      "license": "Apache-2.0",
+      "redistribution": true,
+      "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "transformation": "Selected project-authored metadata and paraphrases."
+    },
+    "sha256": "f6fca46bb682126e70e21b8132eaa4fedc7f3d55530c1b2b55d3ccf897c5e1f7",
+    "summary": "WF005 synthetic evidence packet and human review gates."
+  }
+}

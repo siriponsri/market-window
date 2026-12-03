@@ -1,0 +1,11 @@
+Market Window research evidence projection
+
+Contains NHSBSA data from annual Prescription Cost Analysis and monthly English Prescribing Data. Adapted as scoped aggregate metadata and diagnostic statistics. Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+FiNE-Patents: Valentin Knappich, Anna Hätty, Simon Razniewski and Annemarie Friedrich. CC BY 4.0. Adapted as aggregate import and engineering-smoke counts only.
+https://creativecommons.org/licenses/by/4.0/
+
+US grant facts are from USPTO records via PatentsView. The project-authored census summary is supplied. Restored archive terms remain unverified.
+
+Other projections and original summaries are Market Window and Patent-to-Pilot project material, Apache-2.0.

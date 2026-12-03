@@ -1,0 +1,784 @@
+{
+  "fixture": "FIXTURE",
+  "query": {
+    "baseDigest": "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7",
+    "asOf": "2026-12-03",
+    "binding": {
+      "caseId": "FIXTURE-CASE",
+      "specId": "FIXTURE-SPEC",
+      "version": "1",
+      "specSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "packetSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  },
+  "manifest": {
+    "version": "mw-research/1.0.0",
+    "edition": "FIXTURE-release",
+    "researchCommit": "0000000000000000000000000000000000000000",
+    "asOf": "2026-12-04",
+    "compatibleBaseDigests": [
+      "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7"
+    ],
+    "sourcePins": {
+      "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tampered-source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "future-source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "receiptPins": {
+      "receipt": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "tampered-receipt": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "absent": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fieldIds": [
+      "fixture.assigned_review",
+      "fixture.assumed",
+      "fixture.case_forecast",
+      "fixture.complete_official",
+      "fixture.denied_synthetic",
+      "fixture.derived",
+      "fixture.diag_forecast",
+      "fixture.excluded",
+      "fixture.future",
+      "fixture.future_projection_issue",
+      "fixture.incomplete_official",
+      "fixture.missing",
+      "fixture.missing_receipt",
+      "fixture.missing_receipt_locator",
+      "fixture.missing_source_locator",
+      "fixture.not_measured",
+      "fixture.observed_zero",
+      "fixture.synthetic_forecast",
+      "fixture.tampered_receipt",
+      "fixture.tampered_source",
+      "fixture.unknown_enum",
+      "fixture.unknown_null",
+      "fixture.unknown_status"
+    ]
+  },
+  "document": {
+    "header": {
+      "binding": {
+        "caseId": "FIXTURE-CASE",
+        "specId": "FIXTURE-SPEC",
+        "version": "1",
+        "specSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "packetSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "presentation": "Fictional tablets",
+      "jurisdiction": "TH",
+      "channel": "FICTIONAL",
+      "cutoff": "2026-12-03",
+      "missingOwners": {}
+    },
+    "headerSupport": [
+      "fixture.case_forecast"
+    ],
+    "fields": [
+      {
+        "id": "fixture.observed_zero",
+        "value": 0,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.unknown_null",
+        "value": null,
+        "admission": "public",
+        "provenance": "unknown",
+        "status": "BLOCKED",
+        "originalState": "NOT_ESTIMABLE",
+        "reason": "No fictional eligible pair",
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.not_measured",
+        "value": null,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": "NOT_MEASURED",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.diag_forecast",
+        "value": 100,
+        "admission": "public",
+        "provenance": "diagnostic",
+        "status": null,
+        "originalState": "REVISED_HISTORY_DIAGNOSTIC",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.synthetic_forecast",
+        "value": 100,
+        "admission": "public",
+        "provenance": "diagnostic",
+        "status": null,
+        "originalState": "SIMULATION",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": true,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.assigned_review",
+        "value": "Verify the fictional tablet.",
+        "admission": "public",
+        "provenance": "diagnostic",
+        "status": "NOT_RUN",
+        "originalState": "NOT_REVIEWED",
+        "reason": null,
+        "unit": null,
+        "owner": "Fixture evaluator",
+        "scopeId": "fixture.general",
+        "assignedReview": true,
+        "synthetic": true,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.assumed",
+        "value": 5,
+        "admission": "public",
+        "provenance": "assumed",
+        "status": null,
+        "originalState": "ASSUMED",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.derived",
+        "value": 7,
+        "admission": "public",
+        "provenance": "derived",
+        "status": null,
+        "originalState": "DERIVED",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.missing",
+        "value": 99,
+        "admission": "public",
+        "provenance": "missing",
+        "status": null,
+        "originalState": "MISSING",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": true,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.excluded",
+        "value": null,
+        "admission": "public",
+        "provenance": "observed",
+        "status": "EXCLUDED",
+        "originalState": "EXCLUDED",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.complete_official",
+        "value": 101,
+        "admission": "public",
+        "provenance": "official-projection",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": {
+          "issuedOn": "2026-12-01",
+          "cutoff": "2026-11-30",
+          "target": "Fictional tablets",
+          "horizon": "2028"
+        }
+      },
+      {
+        "id": "fixture.incomplete_official",
+        "value": 111,
+        "admission": "public",
+        "provenance": "official-projection",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": {
+          "issuedOn": "2026-12-01",
+          "cutoff": "2026-11-30",
+          "target": "Fictional tablets"
+        }
+      },
+      {
+        "id": "fixture.future_projection_issue",
+        "value": 444,
+        "admission": "public",
+        "provenance": "official-projection",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": {
+          "issuedOn": "2026-12-04",
+          "cutoff": "2026-11-30",
+          "target": "Fictional tablets",
+          "horizon": "2028"
+        }
+      },
+      {
+        "id": "fixture.missing_source_locator",
+        "value": 222,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": ""
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.missing_receipt_locator",
+        "value": 333,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": ""
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.missing_receipt",
+        "value": 343,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "absent",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.tampered_source",
+        "value": 555,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "tampered-source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.tampered_receipt",
+        "value": 666,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "tampered-receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.unknown_enum",
+        "value": 777,
+        "admission": "public",
+        "provenance": "MADE_UP_ENUM",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": "Fixture evaluator",
+        "scopeId": "fixture.general",
+        "assignedReview": true,
+        "synthetic": true,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.unknown_status",
+        "value": 778,
+        "admission": "public",
+        "provenance": "observed",
+        "status": "MADE_UP_STATUS",
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.denied_synthetic",
+        "value": "FIXTURE_DENIED_RAW_VALUE",
+        "admission": "denied",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": "Fixture evaluator",
+        "scopeId": "fixture.general",
+        "assignedReview": true,
+        "synthetic": true,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.out_of_inventory",
+        "value": 979,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.general",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.case_forecast",
+        "value": 12,
+        "admission": "public",
+        "provenance": "diagnostic",
+        "status": null,
+        "originalState": "SIMULATION",
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.case",
+        "assignedReview": false,
+        "synthetic": true,
+        "source": {
+          "id": "source",
+          "locator": "json:/sample"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      },
+      {
+        "id": "fixture.future",
+        "value": 923,
+        "admission": "public",
+        "provenance": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": null,
+        "owner": null,
+        "scopeId": "fixture.future",
+        "assignedReview": false,
+        "synthetic": false,
+        "source": {
+          "id": "future-source",
+          "locator": "json:/future"
+        },
+        "receipt": {
+          "id": "receipt",
+          "locator": "lines:1-2"
+        },
+        "failure": null,
+        "projection": null
+      }
+    ],
+    "scopes": [
+      {
+        "id": "fixture.general",
+        "kind": "general",
+        "endpoint": "Fictional reviewed endpoint",
+        "geography": "TH",
+        "presentation": "Fictional tablets",
+        "exposure": "FIXTURE",
+        "eventPeriod": null,
+        "availableOn": "2026-12-03",
+        "cutoff": "2026-12-03",
+        "retrievedOn": null,
+        "limitation": "Fictional evidence"
+      },
+      {
+        "id": "fixture.case",
+        "kind": "case",
+        "endpoint": "Fictional reviewed endpoint",
+        "geography": "TH",
+        "presentation": "Fictional tablets",
+        "exposure": "FIXTURE",
+        "eventPeriod": null,
+        "availableOn": "2026-12-03",
+        "cutoff": "2026-12-03",
+        "retrievedOn": null,
+        "limitation": "Fictional evidence"
+      },
+      {
+        "id": "fixture.future",
+        "kind": "general",
+        "endpoint": "Fictional reviewed endpoint",
+        "geography": "TH",
+        "presentation": "Fictional tablets",
+        "exposure": "FIXTURE",
+        "eventPeriod": null,
+        "availableOn": "2026-12-04",
+        "cutoff": "2026-12-04",
+        "retrievedOn": null,
+        "limitation": "Fictional evidence"
+      }
+    ]
+  },
+  "sources": {
+    "source": {
+      "issuer": "Market Window contributors",
+      "edition": "FIXTURE",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "summary": "Fictional source",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Market Window contributors",
+        "transformation": "Fictional fixture",
+        "redistribution": true,
+        "commercialUse": true
+      }
+    },
+    "tampered-source": {
+      "issuer": "Market Window contributors",
+      "edition": "FIXTURE",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "summary": "Fictional source must be withheld",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Market Window contributors",
+        "transformation": "Fictional fixture",
+        "redistribution": true,
+        "commercialUse": true
+      }
+    },
+    "future-source": {
+      "issuer": "Market Window contributors",
+      "edition": "FIXTURE",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "summary": "Fictional future source",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Market Window contributors",
+        "transformation": "Fictional fixture",
+        "redistribution": true,
+        "commercialUse": true
+      }
+    }
+  },
+  "receipts": {
+    "receipt": {
+      "issuer": "Market Window contributors",
+      "edition": "FIXTURE",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "summary": "Fictional receipt",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Market Window contributors",
+        "transformation": "Fictional fixture",
+        "redistribution": true,
+        "commercialUse": true
+      }
+    },
+    "tampered-receipt": {
+      "issuer": "Market Window contributors",
+      "edition": "FIXTURE",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "summary": "Fictional receipt must be withheld",
+      "rights": {
+        "license": "Apache-2.0",
+        "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "Market Window contributors",
+        "transformation": "Fictional fixture",
+        "redistribution": true,
+        "commercialUse": true
+      }
+    }
+  }
+}

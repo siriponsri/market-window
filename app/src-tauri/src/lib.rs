@@ -114,9 +114,23 @@ fn g3_action(app: AppHandle, query: serde_json::Value, action: serde_json::Value
     Ok(serde_json::json!({"result":result,"records":records}))
 }
 
+#[tauri::command]
+fn research_read(app: AppHandle, query: serde_json::Value) -> mw_app_core::research::Pane {
+    use mw_app_core::research::{self, Pane, PaneState};
+    if query.as_object().is_none_or(|keys| !keys.contains_key("binding")) {
+        return Pane::empty(PaneState::Incompatible);
+    }
+    let (Some(pin), Ok(query), Ok(session), Ok(resources)) = (
+        research::trusted_pin(PINS), serde_json::from_value(query), session(&app), app.path().resource_dir(),
+    ) else {
+        return Pane::empty(PaneState::Incompatible);
+    };
+    research::read(&resources.join("research").join(&pin), &pin, &query, &session.summary().manifest_sha256)
+}
+
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![pack_summary, search_drugs, get_dossier, list_replay_cases, open_replay_case, reveal_replay_case, g3_base, g3_sidecar, g3_calculate, g3_read, g3_action])
+        .invoke_handler(tauri::generate_handler![pack_summary, search_drugs, get_dossier, list_replay_cases, open_replay_case, reveal_replay_case, g3_base, g3_sidecar, g3_calculate, g3_read, g3_action, research_read])
         .run(tauri::generate_context!())
         .expect("run Market Window");
 }

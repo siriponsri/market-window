@@ -1,0 +1,165 @@
+{
+  "fixture": "FIXTURE",
+  "query": {
+    "baseDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "asOf": "2026-12-03",
+    "binding": {
+      "caseId": "FIXTURE-001",
+      "specId": "FIXTURE-SPEC",
+      "version": "1",
+      "specSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "packetSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  },
+  "pane": {
+    "version": "mw-research/1.0.0",
+    "edition": "FIXTURE",
+    "state": "partial",
+    "header": {
+      "binding": {
+        "caseId": "FIXTURE-001",
+        "specId": "FIXTURE-SPEC",
+        "version": "1",
+        "specSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "packetSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "presentation": "Fictional tablet",
+      "jurisdiction": "TH",
+      "channel": null,
+      "cutoff": "2026-12-03",
+      "missingOwners": {
+        "channel": "Commercial reviewer"
+      }
+    },
+    "bindingState": "current",
+    "fields": [
+      {
+        "id": "fixture.audit",
+        "value": 0,
+        "label": "observed",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": "pairs",
+        "scopeId": "fixture.general",
+        "traceId": "fixture.reviewed",
+        "owner": null
+      },
+      {
+        "id": "fixture.performance",
+        "value": -42,
+        "label": "forecast",
+        "status": null,
+        "originalState": null,
+        "reason": null,
+        "unit": "tablets",
+        "scopeId": "fixture.general",
+        "traceId": "fixture.reviewed",
+        "owner": null
+      },
+      {
+        "id": "fixture.blocked",
+        "value": null,
+        "label": "UNVERIFIED",
+        "status": "BLOCKED",
+        "originalState": "NOT_ESTIMABLE",
+        "reason": "Fictional prerequisite missing.",
+        "unit": null,
+        "scopeId": "fixture.general",
+        "traceId": "fixture.reviewed",
+        "owner": null
+      },
+      {
+        "id": "fixture.scenario",
+        "value": 900,
+        "label": "scenario",
+        "status": null,
+        "originalState": "SIMULATION",
+        "reason": null,
+        "unit": "packs",
+        "scopeId": "fixture.case",
+        "traceId": "fixture.reviewed",
+        "owner": null
+      },
+      {
+        "id": "fixture.review",
+        "value": "Confirm the filing basis.",
+        "label": "human-pending",
+        "status": "NOT_RUN",
+        "originalState": "NOT_REVIEWED",
+        "reason": null,
+        "unit": null,
+        "scopeId": "fixture.case",
+        "traceId": "fixture.reviewed",
+        "owner": "RA"
+      }
+    ],
+    "scopes": [
+      {
+        "id": "fixture.general",
+        "kind": "general",
+        "endpoint": "Fictional benchmark",
+        "geography": "England",
+        "presentation": "Tablets",
+        "exposure": "FIXTURE",
+        "eventPeriod": "Fictional December",
+        "availableOn": "2026-12-03",
+        "cutoff": "2026-12-03",
+        "retrievedOn": null,
+        "limitation": "FIXTURE. Values are fictional."
+      },
+      {
+        "id": "fixture.case",
+        "kind": "case",
+        "endpoint": "Fictional benchmark",
+        "geography": "TH",
+        "presentation": "Tablets",
+        "exposure": "FIXTURE",
+        "eventPeriod": "Fictional December",
+        "availableOn": "2026-12-03",
+        "cutoff": "2026-12-03",
+        "retrievedOn": null,
+        "limitation": "FIXTURE. Values are fictional."
+      }
+    ],
+    "traces": [
+      {
+        "id": "fixture.reviewed",
+        "source": {
+          "id": "fixture-source",
+          "issuer": "Market Window contributors",
+          "edition": "FIXTURE",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "json:/examples/0",
+          "summary": "Fictional example for UI development.",
+          "rights": {
+            "license": "Apache-2.0",
+            "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+            "attribution": "Market Window contributors",
+            "transformation": "Fictional example",
+            "redistribution": true,
+            "commercialUse": true
+          }
+        },
+        "receipt": {
+          "id": "fixture-receipt",
+          "issuer": "Market Window contributors",
+          "edition": "FIXTURE",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "locator": "lines:1-2",
+          "summary": "Fictional example for UI development.",
+          "rights": {
+            "license": "Apache-2.0",
+            "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+            "attribution": "Market Window contributors",
+            "transformation": "Fictional example",
+            "redistribution": true,
+            "commercialUse": true
+          }
+        },
+        "snapshot": "2026-12-03",
+        "reason": null
+      }
+    ]
+  }
+}
