@@ -1,0 +1,262 @@
+{
+  "fixtureOnly": true,
+  "evidenceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "spec": {
+    "caseId": "FIXTURE-P06",
+    "specId": "FIXTURE-WF",
+    "version": "1",
+    "presentation": {
+      "ingredient": "สารสมมติ",
+      "strength": "5 mg",
+      "dosageForm": "tablet",
+      "route": "oral"
+    },
+    "jurisdiction": "TH",
+    "channel": null,
+    "cutoff": "2026-03-01",
+    "owners": {
+      "channel": "Market analyst"
+    }
+  },
+  "asOf": "2026-03-02",
+  "scopes": [
+    {
+      "jurisdiction": "US",
+      "activity": "manufacture",
+      "specFields": [
+        "presentation.strength",
+        "presentation.route"
+      ],
+      "candidates": [
+        {
+          "provenance": "US_SNAPSHOT",
+          "snapshot": {
+            "observedOn": "2026-02-20",
+            "traceId": "FIXTURE/us-publication",
+            "edition": "FIXTURE-us-snapshot"
+          },
+          "publicationId": "FIXTURE-US-01",
+          "applicationId": null,
+          "claimNumber": "2",
+          "claimLocator": "claims/2",
+          "originalSpan": "Synthetic fragment \"A\".\nข้อความสมมติ 🧪",
+          "parentClaimNumber": "1",
+          "parentClaimLocator": null,
+          "familyId": "FIXTURE-FAMILY-01",
+          "register": [
+            {
+              "observedOn": "2026-02-21",
+              "traceId": "FIXTURE/us-register"
+            }
+          ]
+        },
+        {
+          "provenance": "FIXTURE",
+          "snapshot": {
+            "observedOn": "2026-02-20",
+            "traceId": "FIXTURE/us-publication",
+            "edition": "FIXTURE-us-snapshot"
+          },
+          "publicationId": "FIXTURE-US-02",
+          "applicationId": null,
+          "claimNumber": "1",
+          "claimLocator": "claims/1",
+          "originalSpan": null,
+          "parentClaimNumber": null,
+          "parentClaimLocator": null,
+          "familyId": null,
+          "register": []
+        }
+      ]
+    },
+    {
+      "jurisdiction": "TH",
+      "activity": "sale",
+      "specFields": [
+        "jurisdiction",
+        "channel"
+      ],
+      "candidates": []
+    },
+    {
+      "jurisdiction": "US",
+      "activity": "sale",
+      "specFields": [
+        "presentation.dosageForm"
+      ],
+      "candidates": []
+    },
+    {
+      "jurisdiction": "GB",
+      "activity": "import",
+      "specFields": [
+        "presentation.ingredient"
+      ],
+      "candidates": []
+    }
+  ],
+  "searchRecords": [
+    {
+      "caseId": "FIXTURE-P06",
+      "rows": [
+        {
+          "id": "us-hits",
+          "sourceId": "FIXTURE/search-source",
+          "market": "US",
+          "state": "EXECUTED_WITH_HITS",
+          "corpusSnapshot": "FIXTURE-us-snapshot",
+          "coverageEnd": "2025-12-30",
+          "executedOn": "2026-02-19",
+          "queryTerms": [
+            "สารสมมติ"
+          ],
+          "filters": [
+            "FIXTURE-classification"
+          ],
+          "indexEdition": "v1",
+          "depth": "full",
+          "hitCount": 2,
+          "hitUnit": "grants",
+          "reason": null,
+          "traceIds": [
+            "FIXTURE/us-hits"
+          ]
+        },
+        {
+          "id": "us-zero",
+          "sourceId": "FIXTURE/search-source",
+          "market": "US",
+          "state": "EXECUTED_ZERO_HITS",
+          "corpusSnapshot": "FIXTURE-us-snapshot",
+          "coverageEnd": null,
+          "executedOn": "2026-02-20",
+          "queryTerms": null,
+          "filters": null,
+          "indexEdition": null,
+          "depth": null,
+          "hitCount": 0,
+          "hitUnit": "grants",
+          "reason": null,
+          "traceIds": [
+            "FIXTURE/us-zero"
+          ]
+        },
+        {
+          "id": "th-blocked",
+          "sourceId": "FIXTURE/search-source",
+          "market": "TH",
+          "state": "BLOCKED_SOURCE",
+          "corpusSnapshot": null,
+          "coverageEnd": null,
+          "executedOn": null,
+          "queryTerms": null,
+          "filters": null,
+          "indexEdition": null,
+          "depth": null,
+          "hitCount": null,
+          "hitUnit": null,
+          "reason": "FIXTURE register access unavailable",
+          "traceIds": [
+            "FIXTURE/th-blocked"
+          ]
+        },
+        {
+          "id": "th-unrun",
+          "sourceId": "FIXTURE/search-source",
+          "market": "TH",
+          "state": "NOT_RUN_QUERY",
+          "corpusSnapshot": null,
+          "coverageEnd": null,
+          "executedOn": null,
+          "queryTerms": null,
+          "filters": null,
+          "indexEdition": null,
+          "depth": null,
+          "hitCount": null,
+          "hitUnit": null,
+          "reason": null,
+          "traceIds": [
+            "FIXTURE/th-unrun"
+          ]
+        },
+        {
+          "id": "ca-excluded",
+          "sourceId": "FIXTURE/search-source",
+          "market": "CA",
+          "state": "EXCLUDED_MARKET",
+          "corpusSnapshot": null,
+          "coverageEnd": null,
+          "executedOn": null,
+          "queryTerms": null,
+          "filters": null,
+          "indexEdition": null,
+          "depth": null,
+          "hitCount": null,
+          "hitUnit": null,
+          "reason": null,
+          "traceIds": [
+            "FIXTURE/ca-excluded"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "FIXTURE-other",
+      "rows": [
+        {
+          "id": "wrong-case",
+          "sourceId": "FIXTURE/search-source",
+          "market": "US",
+          "state": "EXECUTED_ZERO_HITS",
+          "corpusSnapshot": null,
+          "coverageEnd": null,
+          "executedOn": null,
+          "queryTerms": null,
+          "filters": null,
+          "indexEdition": null,
+          "depth": null,
+          "hitCount": 0,
+          "hitUnit": "grants",
+          "reason": null,
+          "traceIds": [
+            "FIXTURE/wrong-case"
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluator": {
+    "reviewerId": "FIXTURE-reviewer",
+    "reviewedOn": "2026-03-03",
+    "issues": [
+      {
+        "issueId": "TH/sale",
+        "disposition": "EVIDENCE_INCOMPLETE",
+        "openQuestionIds": [
+          "TH_COUNTERPART",
+          "TH_FILING"
+        ]
+      },
+      {
+        "issueId": "US/manufacture",
+        "disposition": "ACCEPTED_FOR_FURTHER_REVIEW",
+        "openQuestionIds": []
+      },
+      {
+        "issueId": "US/sale",
+        "disposition": "NEEDS_ADDITIONAL_FACTS",
+        "openQuestionIds": [
+          "CLAIM_AND_DEPENDENCY"
+        ]
+      },
+      {
+        "issueId": "GB/import",
+        "disposition": "SEARCH_SCOPE_INSUFFICIENT",
+        "openQuestionIds": [
+          "SEARCH_SCOPE"
+        ]
+      }
+    ]
+  },
+  "expectedPacketSha256": "a706a7d96b73954c9908149afc8854064b4ec0129b234964a6d673eb2e620818"
+}
