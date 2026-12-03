@@ -12,9 +12,15 @@
     UNVERIFIED: { icon: "i-warn", tone: "gap" },
   };
 
-  let { label }: { label: Label } = $props();
+  // A suppressed England forecast keeps the contract label for the data, but the tag reads as
+  // withheld so the screen never presents an unqualified number as a forecast.
+  let { label, withheld = false }: { label: Label; withheld?: boolean } = $props();
   // A label outside the contract is shown as unverified, never as a class it does not name.
   const tag = $derived(ICONS[label] ?? ICONS.UNVERIFIED);
 </script>
 
-<span class="tag tag-{tag.tone}" data-testid="rp-label"><svg class="icon" aria-hidden="true"><use href="#{tag.icon}"/></svg>{tr(labelKey(label))}</span>
+{#if withheld}
+  <span class="tag tag-gap" data-testid="rp-label"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("rpWithheld")}</span>
+{:else}
+  <span class="tag tag-{tag.tone}" data-testid="rp-label"><svg class="icon" aria-hidden="true"><use href="#{tag.icon}"/></svg>{tr(labelKey(label))}</span>
+{/if}

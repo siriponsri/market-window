@@ -75,6 +75,11 @@ export function itemOf(pane: Pane, field: Field, scopes: Map<string, Scope>, tra
   };
 }
 
+/** A withheld England forecast: its label reads as withheld, never as Forecast. */
+export function isWithheldForecast(item: Item): boolean {
+  return item.withheld && item.cause === "england-forecast";
+}
+
 function questionOf(items: Item[]): Question {
   const review = items.find((i) => i.field.label === "human-pending" && !i.withheld && typeof i.field.value === "string" && i.field.value.length > 0);
   if (review) return { kind: "review", text: review.field.value as string, cause: null, owner: review.field.owner, item: review };

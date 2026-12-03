@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tr, ui } from "../../lib/state.svelte.ts";
   import { formatDay } from "../../lib/dates.ts";
-  import { formatValue, type Item } from "./model.ts";
+  import { formatValue, isWithheldForecast, type Item } from "./model.ts";
   import { causeText } from "./labels.ts";
   import LabelTag from "./LabelTag.svelte";
   import StatusTag from "./StatusTag.svelte";
@@ -16,7 +16,7 @@
 <article class="rp-card" class:rp-is-withheld={item.withheld} data-testid="rp-item">
   <div class="rp-card-head">
     <span class="rp-id" lang="en">{item.field.id}</span>
-    <LabelTag label={item.field.label} />
+    <LabelTag label={item.field.label} withheld={isWithheldForecast(item)} />
     {#if item.field.status}<StatusTag status={item.field.status} />{/if}
     {#if item.field.originalState}<span class="small" lang="en">{tr("rpOriginalState", { code: item.field.originalState })}</span>{/if}
   </div>

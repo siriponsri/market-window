@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tr } from "../../lib/state.svelte.ts";
-  import { formatValue, type Item } from "./model.ts";
+  import { formatValue, isWithheldForecast, type Item } from "./model.ts";
   import { causeText, labelKey, statusKey } from "./labels.ts";
   import CiteButton from "./CiteButton.svelte";
 
@@ -31,10 +31,10 @@
       {#each items as item (item.field.id)}
         <tr data-testid="rp-audit-row">
           <td data-th={tr("rpItem")}><span class="rp-id" lang="en">{item.field.id}</span><small>{item.kind === "case" ? tr("rpKindCase") : item.kind === "general" ? tr("rpKindGeneral") : tr("rpNoScope")}</small></td>
-          <td data-th={tr("rpColLabel")} data-testid="rp-label">{tr(labelKey(item.field.label))}</td>
+          <td data-th={tr("rpColLabel")} data-testid="rp-label">{isWithheldForecast(item) ? tr("rpWithheld") : tr(labelKey(item.field.label))}</td>
           <td data-th={tr("rpColValue")}>
             {#if item.withheld}
-              <span class="rp-withheld"><span class="rp-word-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("rpWithheld")}</span><span>{item.reason ?? causeText(item.cause)}</span></span>
+              <span class="rp-withheld"><span class="rp-word-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("rpWithheld")}</span><span class="rp-reason">{item.reason ?? causeText(item.cause)}</span></span>
             {:else}
               <span data-testid="rp-value">{value(item)}</span>{#if item.field.unit} <span lang="en">{item.field.unit}</span>{/if}
             {/if}

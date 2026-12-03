@@ -98,6 +98,14 @@
     return owner ? tr("rpMissingOwner", { owner }) : tr("rpMissingNoOwner");
   }
   const number = (pane: Pane, traceId: string) => traceNumber(pane, traceId);
+  // Each evidence group is a named region. Groups can share a kind and endpoint, so a repeated name
+  // gets its position appended and every landmark name stays unique (axe landmark-unique).
+  function groupLabel(groups: View["groups"], i: number): string {
+    const base = (g: View["groups"][number]) =>
+      g.scope?.endpoint ? `${groupTitle(g.scope, g.kind)}: ${g.scope.endpoint}` : groupTitle(g.scope, g.kind);
+    const name = base(groups[i]);
+    return groups.filter((g) => base(g) === name).length > 1 ? `${name} (${i + 1})` : name;
+  }
 </script>
 
 {#if loaded.status === "loading"}
@@ -174,7 +182,7 @@
         </section>
         {/if}
         {#each current.groups as group, i (i)}
-          <section class="panel rp-panel" aria-labelledby="rp-g{i}">
+          <section class="panel rp-panel" aria-label={groupLabel(current.groups, i)}>
             <div class="panel-head">
               <h2 id="rp-g{i}">{groupTitle(group.scope, group.kind)}</h2>
               {#if group.scope?.eventPeriod}<span class="panel-meta">{group.scope.eventPeriod}</span>{/if}
@@ -189,6 +197,15 @@
             </div>
           </section>
         {/each}
+        <section class="panel rp-panel rp-audit-panel" aria-labelledby="rp-audit-h">
+          <div class="panel-head">
+            <h2 id="rp-audit-h">{tr("rpAuditTitle")}</h2>
+            <span class="panel-meta">{tr("rpAuditMeta")}</span>
+          </div>
+          <div class="panel-body">
+            <AuditTable items={current.items} number={(traceId) => number(pane, traceId)} />
+          </div>
+        </section>
       </div>
       <div class="stack">
         <section class="panel rp-panel" aria-labelledby="rp-act-h">
@@ -211,15 +228,6 @@
         </section>
       </div>
     </div>
-    <section class="panel rp-panel rp-audit-panel" aria-labelledby="rp-audit-h">
-      <div class="panel-head">
-        <h2 id="rp-audit-h">{tr("rpAuditTitle")}</h2>
-        <span class="panel-meta">{tr("rpAuditMeta")}</span>
-      </div>
-      <div class="panel-body">
-        <AuditTable items={current.items} number={(traceId) => number(pane, traceId)} />
-      </div>
-    </section>
   {/if}
 {/if}
 

@@ -334,7 +334,7 @@ export const STRINGS = {
 
   // research evidence pane (mw-research/1.0.0)
   modResearch: { en: "Research evidence", th: "หลักฐานงานวิจัย" },
-  rpTitle: { en: "Research evidence for this dossier", th: "หลักฐานงานวิจัยของแฟ้มข้อมูลนี้" },
+  rpTitle: { en: "Evidence for this dossier", th: "หลักฐานงานวิจัยของแฟ้มข้อมูลนี้" },
   rpLede: {
     en: "Reviewed research records with their scope, limits and source trace. General studies stay general, even when opened from a dossier.",
     th: "บันทึกงานวิจัยที่ตรวจแล้ว พร้อมขอบเขต ข้อจำกัด และแหล่งที่มา งานวิจัยทั่วไปยังเป็นงานทั่วไป แม้เปิดจากแฟ้มข้อมูลยา",
@@ -403,8 +403,8 @@ export const STRINGS = {
   rpPacketSha: { en: "Packet SHA-256", th: "SHA-256 ของชุดหลักฐาน" },
 
   // evidence groups and items
-  rpGeneralGroup: { en: "General evidence: {endpoint}", th: "หลักฐานทั่วไป: {endpoint}" },
-  rpCaseGroup: { en: "Case evidence: {endpoint}", th: "หลักฐานของกรณี: {endpoint}" },
+  rpGeneralGroup: { en: "General evidence", th: "หลักฐานทั่วไป" },
+  rpCaseGroup: { en: "Case evidence", th: "หลักฐานของกรณี" },
   rpNoScope: { en: "Evidence without a recorded scope", th: "หลักฐานที่ไม่ได้บันทึกขอบเขตไว้" },
   rpItem: { en: "Item", th: "รายการ" },
   rpOriginalState: { en: "Original state code: {code}", th: "รหัสสถานะเดิม: {code}" },
@@ -415,7 +415,7 @@ export const STRINGS = {
   rpNo: { en: "No", th: "ไม่" },
   rpLimitationLabel: { en: "Limitation", th: "ข้อจำกัด" },
   rpWithheld: { en: "Withheld", th: "งดแสดง" },
-  rpCiteLabel: { en: "Source and receipt for {item}", th: "แหล่งข้อมูลและใบรับรองของ {item}" },
+  rpCiteLabel: { en: "[{n}] Source and receipt for {item}", th: "[{n}] แหล่งข้อมูลและใบรับรองของ {item}" },
   rpTraceMissing: { en: "No source or receipt trace", th: "ไม่มีแหล่งข้อมูลหรือใบรับรอง" },
   rpCauseStale: {
     en: "The case binding differs from the sealed spec or packet.",

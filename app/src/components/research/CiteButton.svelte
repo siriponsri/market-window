@@ -13,7 +13,7 @@
     type="button"
     class="cite"
     aria-expanded={ui.researchDrawer?.fieldId === fieldId}
-    aria-label={tr("rpCiteLabel", { item: fieldId })}
+    aria-label={tr("rpCiteLabel", { n: number, item: fieldId })}
     onclick={(e) => openResearchTrace({ fieldId, label, trace }, e.currentTarget)}
   >[{number}]</button>
 {:else}

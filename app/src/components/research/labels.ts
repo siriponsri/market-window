@@ -21,7 +21,7 @@ export function statusKey(status: Exclude<Status, null>): Key {
 
 export function groupTitle(scope: Scope | null, kind: "general" | "case" | "unknown"): string {
   if (!scope || kind === "unknown") return tr("rpNoScope");
-  return kind === "case" ? tr("rpCaseGroup", { endpoint: scope.endpoint }) : tr("rpGeneralGroup", { endpoint: scope.endpoint });
+  return kind === "case" ? tr("rpCaseGroup") : tr("rpGeneralGroup");
 }
 
 export function causeText(cause: Cause | null): string {

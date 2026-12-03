@@ -312,11 +312,13 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 .rp-identity { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px var(--s3); margin-top: var(--s2); }
 .rp-identity dt { color: var(--muted); }
 .rp-identity dd { overflow-wrap: anywhere; }
-.rp-audit-panel { margin-top: var(--s5); }
 /* Fixed column widths: the value keeps a readable measure and the owner never breaks mid-word.
-   No cell is nowrap, so a long state code breaks after its underscore instead of colliding. */
+   No cell is nowrap. A long token such as NO_ADMITTED_MATURE_ARM_PAIRS breaks inside the cell
+   (overflow-wrap: anywhere, which also lowers the min-content size of the withheld flex item), so
+   the full code stays readable and copyable at 1280 and 1440 px. */
 .rp-audit { table-layout: fixed; }
-.rp-audit td { overflow-wrap: break-word; }
+.rp-audit td { overflow-wrap: anywhere; }
+.rp-audit .rp-reason { min-width: 0; overflow-wrap: anywhere; }
 .rp-audit th:nth-child(1) { width: 16%; }
 .rp-audit th:nth-child(2) { width: 14%; }
 .rp-audit th:nth-child(3) { width: 19%; }
@@ -373,4 +375,10 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
   .rp-audit th, .rp-audit td { padding: 4px 6px; font-size: var(--t-xs); }
   .rp-audit th:first-child, .rp-audit td:first-child { padding-left: 6px; }
   .rp-audit th:last-child, .rp-audit td:last-child { padding-right: 6px; }
+  /* Keep the audit heading with its table header and the first row, so no header-only fragment
+     is left at the foot of a page. */
+  .rp-audit-panel .panel-head { break-after: avoid; }
+  .rp-audit thead { break-after: avoid; break-inside: avoid; }
+  .rp-audit thead tr { break-inside: avoid; }
+  .rp-audit tbody tr:first-child { break-before: avoid; }
 }
