@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
-  import type { Backend } from "../../lib/backend.ts";
+  import { RESEARCH_EDITION_AS_OF, type Backend } from "../../lib/backend.ts";
   import type { PackSummary } from "../../lib/view.ts";
   import { formatDay } from "../../lib/dates.ts";
   import { drugHash, tr, ui, closeResearchTrace } from "../../lib/state.svelte.ts";
   import type { Key } from "../../lib/i18n.ts";
-  import type { Pane, ResearchApi } from "../../lib/research/index.ts";
+  import type { Binding, Pane, ResearchApi } from "../../lib/research/index.ts";
   import { actionsOf, NO_EDITION, paneView, traceNumber, type Action, type View } from "./model.ts";
   import { checkedPane, loadFixture, type FixtureKind } from "./fixtures.ts";
   import { groupTitle, questionText } from "./labels.ts";
@@ -33,6 +33,18 @@
   const view = $derived<View | null>(loaded.status === "ready" ? paneView(loaded.pane) : null);
   const actions = $derived<Action[]>(view ? actionsOf(view.groups) : []);
 
+  // A deliberate case selection (for example WF005) carries the verified case binding from the shared
+  // workflow spec, so the reader returns the case scopes beside the general ones. General research
+  // keeps binding null and stays separate from case evidence. A missing or non-case id yields null.
+  async function caseBinding(): Promise<Binding | null> {
+    try {
+      const view = await backend.dossier({ caseId: id });
+      return view?.sourceBinding ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   async function load() {
     const mine = ++seq;
     loaded = { status: "loading" };
@@ -41,8 +53,10 @@
     const reader = (backend as Backend & { research?: ResearchApi }).research;
     try {
       if (reader && !fixtureForced) {
-        // No locally selected spec exists yet (MW-RP-SPEC), so the request asks for general evidence.
-        const pane = await reader.read({ baseDigest: summary.manifest_sha256, asOf: summary.cutoff, binding: null });
+        // The research edition is read at RESEARCH_EDITION_AS_OF with the installed base manifest
+        // hash, not at the G2 pack cutoff. The selected case supplies its sourceBinding.
+        const binding = await caseBinding();
+        const pane = await reader.read({ baseDigest: summary.manifest_sha256, asOf: RESEARCH_EDITION_AS_OF, binding });
         if (mine === seq) loaded = { status: "ready", pane: checkedPane(pane) ?? NO_EDITION, fixture: false };
       } else {
         const file = await loadFixture(fixtureKind);
@@ -99,7 +113,7 @@
   <p class="lede rp-lede">{tr("rpLede")}</p>
   <p class="meta">
     <span>{tr("dEdition")} <b>{pane.edition ?? tr("metaNone")}</b></span>
-    <span>{tr("rpMetaAsOf", { date: formatDay(summary.cutoff, ui.lang) })}</span>
+    <span>{tr("rpMetaAsOf", { date: formatDay(RESEARCH_EDITION_AS_OF, ui.lang) })}</span>
     <span>{tr("rpMetaState")} <b>{tr(STATE_KEY[pane.state])}</b></span>
   </p>
 

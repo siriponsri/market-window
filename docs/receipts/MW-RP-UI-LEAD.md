@@ -150,3 +150,42 @@ Not run here: bounding-box measurement with the real fonts at A4 and 390 px, pri
 ## Planner review of the Polisher pass
 
 `rpExposure` was corrected by the main planner. The field carries the data-exposure category of the evidence (DEVELOPMENT, SIMULATION, SYNTHETIC_CONTROLS, UNSCORED_CENSUS and so on, from the research exposure ledger), not drug exposure. English is now "Data exposure" and Thai "สถานะการเปิดดูข้อมูล".
+
+## Developer (DeepSeek V4.1 Flash)
+
+**3 December 2026 | card MW-RP-UI, developer pass | Worked in place, no Git writes, no test file written.**
+
+### Changes
+
+| File | Change |
+| --- | --- |
+| `app/src/components/research/Research.svelte` | Imports `RESEARCH_EDITION_AS_OF` from `lib/backend.ts` beside the `Backend` type. The reader path now reads at `asOf: RESEARCH_EDITION_AS_OF` with the installed base `summary.manifest_sha256`, not the G2 `summary.cutoff`. Adds `caseBinding()`, which asks `Backend.dossier({ caseId: id })` for the shared spec `sourceBinding` and returns it, or null for a missing or non-case id or any error. The read passes that binding; general research keeps `binding: null`. The meta line "Evidence as of" now shows `RESEARCH_EDITION_AS_OF`. The `?fixture=` path and the absent-reader fallback are unchanged, so real data is the default and the fictional examples load only for review or tests. |
+
+No other file was edited. `app/src/lib/state.svelte.ts` and `app/src/lib/i18n.ts` needed no change, because the existing header panel already renders the case binding and no new UI string was required.
+
+### What this does
+
+1. The read is at the research edition date (`2026-12-03`), so the general S3, S5, S6, S7 and S7b scopes are included and shown as the edition returns them. No statistic, chip count or score was added.
+2. A case selection (WF005) supplies its verified `sourceBinding` from the shared workflow spec, so the reader returns the case scopes beside the general ones and sets `bindingState: "current"`. The header panel then shows the case binding (case id, spec id and version, spec SHA-256, packet SHA-256). A non-case id, or a case the workflow does not know, keeps `binding: null` and stays general.
+3. General evidence stays separate from case evidence: the reader skips case scopes when the binding is null, and the pane titles each group "General evidence: ..." or "Case evidence: ...".
+4. A STALE response is unchanged: the reader withholds the case values and returns no header, and the pane shows the STALE notice with the current case header absent.
+5. The England forecast guard is unchanged: a forecast field whose scope names England renders only when the scope text carries both "current release" and "community dispensing", with the qualifier line.
+
+### Evidence
+
+| Check | Result |
+| --- | --- |
+| `npm run check` (svelte-check) | 0 errors, 0 warnings. |
+| `npm run build` | PASS, 197 modules transformed, about 1.2 s. |
+| Strings | No UI string changed, so no em dash, middle dot or short heading line was introduced. |
+
+Not run here: the real staged edition in a browser, the WF005 case journey, the absent, tampered and stale controls, and the Tauri build.
+
+### What MW-RP-TEST should check
+
+1. Real edition: with `data-pack/research/editions/research-v1` staged, `#/drug/<id>/research` shows the general S3, S5, S6, S7 and S7b fields with the edition's verbatim values, units and original state codes, and the meta line reads "Evidence as of" 2026-12-03.
+2. Case selection: `#/drug/WF005/research` shows the case evidence groups beside the general ones with `bindingState` current, and the header panel carries the case binding (case id, spec id and version, spec SHA-256, packet SHA-256). A non-case id shows general evidence only and no case header.
+3. Separation: case fields appear only with a case binding; general fields appear in both modes.
+4. STALE: a tampered case binding shows the STALE notice, no current case header, and case values withheld with the reader's reason, while general groups keep their values.
+5. England guard: the S3 forecast fields render only with the "current-release, England community dispensing" qualifier line; a forecast scope missing either phrase is withheld.
+6. Fixtures: `?fixture=current` and `?fixture=stale` still load the fictional examples; without the parameter the real reader is used.
