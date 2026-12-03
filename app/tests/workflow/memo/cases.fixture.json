@@ -1,0 +1,79 @@
+{
+  "designation": "FIXTURE",
+  "issuedOn": "2028-01-03",
+  "decision": {
+    "choice": "HOLD",
+    "rationale": {
+      "en": "Wait for the next simulated procurement cycle before funding feasibility.",
+      "th": "รอข้อมูลรอบจัดซื้อจำลองครั้งถัดไปก่อนจัดสรรงบศึกษาความเป็นไปได้"
+    }
+  },
+  "threshold": {
+    "en": "A supported tender window and at least 20% base-scenario gross margin.",
+    "th": "มีข้อมูลรองรับช่วงยื่นประมูล และอัตรากำไรขั้นต้นในกรณีฐานอย่างน้อย 20%"
+  },
+  "reopeningTrigger": {
+    "en": "Review again when the Thai quantity crosswalk or tender date changes.",
+    "th": "ทบทวนเมื่อข้อมูลเทียบหน่วยปริมาณในไทยหรือวันประมูลเปลี่ยน"
+  },
+  "period": {"id": "FIXTURE-2028", "startsOn": "2028-01-01", "endsOn": "2028-01-31", "capacity": 0},
+  "schedule": {"issueId": "TH/sale", "deadline": "2028-01-15", "assignee": "FIXTURE-COUNSEL", "priority": 3},
+  "filingDates": {"be-schedule": "2028-01-14", "filing-path": "2028-01-17"},
+  "blockers": [
+    {
+      "id": "FIXTURE-TH-QUANTITY",
+      "summary": {"en": "Thai quantity conversion is unverified.", "th": "ยังไม่ยืนยันการแปลงหน่วยปริมาณในไทย"},
+      "nextQuestion": {"en": "Which conversion links the reported measure to tablets of this presentation?", "th": "ใช้อัตราแปลงใดเพื่อเทียบหน่วยที่รายงานเป็นจำนวนเม็ดของผลิตภัณฑ์ตามสเปกนี้"},
+      "owner": "DATA_OWNER",
+      "dueDate": "2028-01-13",
+      "traceId": "FIXTURE/trace/th-quantity",
+      "receiptId": "FIXTURE/receipt/th-quantity"
+    },
+    {
+      "id": "FIXTURE-TH-REGISTER",
+      "summary": {"en": "The Thai register review is pending.", "th": "อยู่ระหว่างรอตรวจทะเบียนสิทธิบัตรไทย"},
+      "nextQuestion": {"en": "Which dated DIP records cover the family?", "th": "รายการใดของกรมทรัพย์สินทางปัญญาที่ลงวันที่และครอบคลุมตระกูลสิทธิบัตรนี้"},
+      "owner": null,
+      "dueDate": null,
+      "traceId": "FIXTURE/trace/th-register",
+      "receiptId": "FIXTURE/receipt/th-register"
+    }
+  ],
+  "searchRows": [
+    {
+      "id": "FIXTURE-TH-INDEX",
+      "sourceId": "FIXTURE-INDEX",
+      "market": "TH",
+      "state": "EXECUTED_ZERO_HITS",
+      "corpusSnapshot": "FIXTURE-2027",
+      "coverageEnd": "2027-12-30",
+      "executedOn": "2027-12-31",
+      "queryTerms": ["FIXTURE term"],
+      "filters": ["TH"],
+      "indexEdition": "v1",
+      "depth": "All results in the simulated edition",
+      "hitCount": 0,
+      "hitUnit": "records",
+      "reason": null,
+      "traceIds": ["FIXTURE/trace/zero-hit"]
+    },
+    {
+      "id": "FIXTURE-TH-REGISTER",
+      "sourceId": "FIXTURE-REGISTER",
+      "market": "TH",
+      "state": "NOT_RUN_QUERY",
+      "corpusSnapshot": null,
+      "coverageEnd": null,
+      "executedOn": null,
+      "queryTerms": null,
+      "filters": null,
+      "indexEdition": null,
+      "depth": null,
+      "hitCount": null,
+      "hitUnit": null,
+      "reason": "FIXTURE gap",
+      "traceIds": ["FIXTURE/trace/th-register"]
+    }
+  ],
+  "expectedSha256": "97c183016dcbc35ab6c750c3063bdab8e594a44a2fe095dc87fb98c6073bde70"
+}
