@@ -1,5 +1,40 @@
 import { expect, test } from "@playwright/test";
 import { problems } from "./overflow-check.ts";
+import { shortHeadingLines } from "./research/layout.ts";
+
+test("twrap contains table overflow without exempting an oversized wrapper", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setContent('<!doctype html><div class="twrap" style="width: 360px; overflow-x: auto"><div style="width: 640px">Table content</div></div>');
+  const wrapper = page.locator(".twrap");
+  expect(await wrapper.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  expect(await problems(page)).toEqual([]);
+
+  await wrapper.evaluate((el) => { el.style.width = "640px"; });
+  const right = await problems(page);
+  expect(right).toEqual(expect.arrayContaining([
+    expect.stringContaining("page scrolls sideways"),
+    expect.stringContaining("outside viewport: div.twrap"),
+  ]));
+
+  await wrapper.evaluate((el) => {
+    el.style.width = "360px";
+    el.style.transform = "translateX(-40px)";
+  });
+  expect(await problems(page)).toEqual(expect.arrayContaining([expect.stringContaining("outside viewport: div.twrap")]));
+
+  await wrapper.evaluate((el) => {
+    el.style.transform = "";
+    el.style.overflowX = "visible";
+  });
+  expect(await problems(page)).toEqual(expect.arrayContaining([expect.stringContaining("page scrolls sideways")]));
+});
+
+test("the heading helper checks the selected labels and fails for an empty selection", async ({ page }) => {
+  await page.setContent("<!doctype html><html lang='en'><main><h2>Single line heading</h2><div id='label'>Words on the first line<br>Now</div></main></html>");
+  expect(await shortHeadingLines(page)).toEqual([]);
+  expect(await shortHeadingLines(page, "#label")).toEqual([expect.stringContaining(" | Now")]);
+  expect(await shortHeadingLines(page, "#missing")).toEqual(["No visible headings or labels for #missing"]);
+});
 
 // Bounding-box overflow check with the bundled fonts, English and Thai, at 1440, 1280 and 390 px.
 const FULL = process.env.MW_E2E_FULL === "1";

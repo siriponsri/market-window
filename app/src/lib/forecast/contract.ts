@@ -174,6 +174,8 @@ export function checkForecast(value: unknown): Check {
       f.values.forEach((v, j) => {
         const va = `${at}, year ${j + 1}`;
         if (!isObject(v)) return void errors.push(`${va} is not an object`);
+        if ("unit" in v && v.unit !== f.unit) errors.push(`${va}: unit differs from the field`);
+        if ("currency" in v && v.currency !== f.currency) errors.push(`${va}: currency differs from the field`);
         if (v.year !== j + 1) errors.push(`${va}: year must be ${j + 1}`);
         if (!KINDS.includes(v.kind as ValueKind)) return void errors.push(`${va}: kind is not in the closed set`);
         const kind = v.kind as ValueKind;

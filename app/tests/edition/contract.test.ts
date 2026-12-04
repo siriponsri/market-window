@@ -40,14 +40,20 @@ describe("dossier edition contract", () => {
   });
 
   it("refuses a noncommercial model licence", () => {
-    for (const licence of ["CC BY-NC 4.0", "Noncommercial research only", "non-commercial", "NXAI NC"]) {
+    for (const licence of ["CC BY-NC 4.0", "Noncommercial research only", "non-commercial", "NXAI NC", "Research Use Only", "Academic Use Only", "No commercial use"]) {
       const e = copy(edition);
       e.model_manifest.licence = licence;
-      expect(errorsOf(e).join("|"), licence).toMatch(/noncommercial/);
+      expect(errorsOf(e).join("|"), licence).toMatch(/model_manifest licence/);
     }
     const ok = copy(edition);
     ok.model_manifest.licence = "Apache-2.0";
     expect(errorsOf(ok)).toEqual([]);
+  });
+
+  it("does not admit the synthetic model licence for a real edition", () => {
+    const e = copy(edition);
+    e.synthetic = false;
+    expect(errorsOf(e).join("|")).toMatch(/model_manifest licence/);
   });
 
   it("needs real digests, a complete case binding and dated records", () => {
@@ -124,7 +130,36 @@ describe("dossier edition contract", () => {
     expect(bind(copy(edition), { pack: null }).state).toBe("INVALID");
   });
 
-  it("withholds the records of a stale bundle and reports invalid inputs", () => {
+  it("is INVALID when the locator claim matches but the run date differs", () => {
+    const e = copy(edition);
+    e.locator_sets[0].run_date = "2026-12-05";
+    const out = bind(e);
+    expect(out.state).toBe("INVALID");
+    expect(out.reasons.join()).toMatch(/locator set/);
+  });
+
+  it.each(["id", "retrieved_on"])("is INVALID when a forecast source has an unbound %s", (key) => {
+    const e = copy(edition);
+    e.sources[0][key] = key === "id" ? "OTHER" : "2026-11-29";
+    const out = bind(e);
+    expect(out.state).toBe("INVALID");
+    expect(out.reasons.join()).toMatch(/Source SYN-SRC-1.*not bound/);
+  });
+
+  it("compares unresolved IDs as elements even when an ID contains a pipe", () => {
+    const e = copy(edition);
+    const p = copy(locator);
+    p.claim.limitations.find((l: { status: string }) => l.status === "UNRESOLVED_LIMITATION").id = "A|B";
+    const checked = checkLocatorPack(p);
+    if (!checked.ok) throw new Error(checked.errors.join("\n"));
+    const [row] = e.unresolved_rows;
+    e.unresolved_rows = [{ ...row, limitation_id: "A" }, { ...row, limitation_id: "B" }];
+    const out = bind(e, { pack: checked.pack });
+    expect(out.state).toBe("INVALID");
+    expect(out.reasons.join()).toMatch(/unresolved rows/);
+  });
+
+  it("reports a stale binding and rejects malformed forecast input", () => {
     const stale = resolveBundle(edition, forecast, locator, (e) => ({ ...e.binding, specId: "OTHER" }));
     expect(stale.ok && stale.binding.state).toBe("STALE");
     const bad = copy(forecast);

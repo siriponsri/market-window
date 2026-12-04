@@ -16,6 +16,23 @@ async function open(page: Page, lang = "en", theme = "light") {
 const field = (page: Page, name: string) => page.locator(`[data-testid="fc-field"][data-field="${name}"]`);
 const cell = (page: Page, name: string, year: number) => field(page, name).locator(`[data-testid="fc-value"][data-year="${year}"]`);
 
+async function expectResultsWithheld(page: Page, state: "STALE" | "INVALID", reason: string) {
+  await expect(page.getByTestId("fc-panel")).toHaveAttribute("data-binding", state);
+  await expect(page.getByTestId("fc-withheld")).toContainText("Results withheld");
+  await expect(page.getByTestId("fc-withheld")).toContainText(reason);
+  for (const id of ["fc-value", "fc-field", "fc-basis", "fc-scenarios", "fc-sources", "fc-actions"]) {
+    await expect(page.getByTestId(id)).toHaveCount(0);
+  }
+  await expect(page.getByTestId("fc-clearance")).toHaveText("No");
+
+  await page.getByTestId("fc-locator-link").click();
+  await expect(page.getByTestId("loc-withheld")).toContainText(reason);
+  for (const id of ["loc-claim", "loc-summary", "loc-limitation", "loc-passage", "loc-checklist", "loc-pack"]) {
+    await expect(page.getByTestId(id)).toHaveCount(0);
+  }
+  await expect(page.getByTestId("loc-notice")).toBeVisible();
+}
+
 test("renders five annual intervals for each of the five fields", async ({ page }) => {
   await open(page);
   await expect(page.getByTestId("fc-panel").getByRole("heading", { level: 2 })).toHaveText("Demand and share at launch");
@@ -107,20 +124,28 @@ test("links to the evidence locator of the same edition and back", async ({ page
 test("withholds every value, in both views, when the binding is stale", async ({ page }) => {
   await open(page);
   await page.getByTestId("fc-stale-demo").click();
-  await expect(page.getByTestId("fc-panel")).toHaveAttribute("data-binding", "STALE");
-  await expect(page.getByTestId("fc-withheld")).toContainText("Results withheld");
-  await expect(page.getByTestId("fc-withheld")).toContainText("differs from the live case in packetSha256");
-  await expect(page.getByTestId("fc-value")).toHaveCount(0);
-  await expect(page.getByTestId("fc-field")).toHaveCount(0);
-  await expect(page.getByTestId("fc-clearance")).toHaveText("No");
-  // The locator view of the same edition withholds its rows too.
-  await page.getByTestId("fc-locator-link").click();
-  await expect(page.getByTestId("loc-withheld")).toBeVisible();
-  await expect(page.getByTestId("loc-limitation")).toHaveCount(0);
-  await expect(page.getByTestId("loc-notice")).toBeVisible();
+  await expectResultsWithheld(page, "STALE", "differs from the live case in packetSha256");
   await page.getByRole("link", { name: "Back to demand and share at launch" }).click();
   await page.getByTestId("fc-stale-demo").click();
   await expect(page.getByTestId("fc-value")).toHaveCount(25);
+});
+
+test("withholds every value in both views for an inconsistent edition", async ({ page }) => {
+  // The records are bundled until a reader is wired. Mutate only the synthetic edition's
+  // forecast date in the served asset, leaving the production checker and UI code intact.
+  const entry = /(SYNTHETIC-FORECAST-1["'\x60]\s*,\s*["']?issue_date["']?\s*:\s*["'\x60])2026-12-06/g;
+  let mutations = 0;
+  await page.route("**/assets/*.js", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(entry, (_match, beforeDate: string) => {
+      mutations++;
+      return beforeDate + "2026-12-05";
+    });
+    await route.fulfill({ response, body });
+  });
+  await page.goto(path());
+  await expectResultsWithheld(page, "INVALID", "The forecast is not one of the forecasts this edition binds.");
+  expect(mutations).toBe(1);
 });
 
 test("renders in Thai with the explanation first", async ({ page }) => {

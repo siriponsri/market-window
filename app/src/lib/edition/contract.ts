@@ -39,8 +39,9 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 const text = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const sha = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
-/** Research-only checkpoints (noncommercial licences) never enter a product edition. */
-const NONCOMMERCIAL = /(^|[^a-z])(nc|non-?commercial)([^a-z]|$)/i;
+// Product licence allowlist from the Three-Question Dossier Plan.
+const MODEL_LICENCES = new Set(["apache-2.0", "mit", "cc by 4.0", "cc-by-4.0", "ogl v3"]);
+const SYNTHETIC_MODEL_LICENCE = "Synthetic placeholder, not a real model";
 
 export function checkEdition(value: unknown): Check {
   const errors: string[] = [];
@@ -68,7 +69,8 @@ export function checkEdition(value: unknown): Check {
   });
   const m = value.model_manifest;
   if (!isObject(m) || !text(m.id) || !text(m.version) || !sha(m.sha256) || !text(m.licence)) errors.push("model_manifest needs id, version, a 64-digit sha256 and licence");
-  else if (NONCOMMERCIAL.test(m.licence)) errors.push("model_manifest licence is noncommercial and cannot be used for a product edition");
+  else if (!MODEL_LICENCES.has(m.licence.trim().toLowerCase()) && !(value.synthetic === true && m.licence === SYNTHETIC_MODEL_LICENCE))
+    errors.push("model_manifest licence is not admitted for commercial use");
   list("forecasts")?.forEach((f, i) => {
     if (!isObject(f) || !text(f.id) || !isDay(f.issue_date)) return void errors.push(`forecasts[${i}] needs id and issue_date`);
     if (asOf && f.issue_date > asOf) errors.push(`forecasts[${i}] was issued after the as-of date`);
@@ -110,16 +112,22 @@ export function bindEdition(edition: DossierEdition, ctx: { current: CaseBinding
     if (!edition.forecasts.some((e) => e.issue_date === f.issue_date)) invalid.push("The forecast is not one of the forecasts this edition binds.");
     const used = new Set(f.fields.flatMap((fl) => fl.values.map((v) => v.scenario_id).filter((s): s is string => !!s)));
     for (const id of used) if (!edition.scenario_ids.includes(id)) invalid.push(`Scenario ${id} is used by the forecast but not bound by the edition.`);
-    for (const s of f.sources) if (s.retrieved_on > edition.as_of) stale.push(`Source ${s.id} was retrieved after the edition as-of date.`);
+    for (const s of f.sources) {
+      if (s.retrieved_on > edition.as_of) stale.push(`Source ${s.id} was retrieved after the edition as-of date.`);
+      if (!edition.sources.some(({ id, retrieved_on }) => id === s.id && retrieved_on === s.retrieved_on))
+        invalid.push(`Source ${s.id} and its retrieval date are not bound by the edition.`);
+    }
   } else invalid.push("The edition binds a forecast that is not available.");
 
   const p = ctx.pack;
   if (p) {
-    if (!edition.locator_sets.some((s) => s.id === p.claim.id)) invalid.push("The locator set is not one this edition binds.");
+    if (!edition.locator_sets.some((s) => s.id === p.claim.id && s.run_date === p.meta.run_date))
+      invalid.push("The locator set ID and run date do not match a set this edition binds.");
     if (p.meta.run_date > edition.as_of) stale.push("The locator set was run after the edition as-of date.");
     const open = p.claim.limitations.filter((l) => l.status === "UNRESOLVED_LIMITATION").map((l) => l.id).sort();
     const listed = edition.unresolved_rows.filter((r) => r.locator_set_id === p.claim.id).map((r) => r.limitation_id).sort();
-    if (open.join("|") !== listed.join("|")) invalid.push("The unresolved rows of the edition differ from the unresolved limitations in the locator set.");
+    if (open.length !== listed.length || open.some((id, i) => id !== listed[i]))
+      invalid.push("The unresolved rows of the edition differ from the unresolved limitations in the locator set.");
   } else invalid.push("The edition binds a locator set that is not available.");
 
   if (stale.length) return { state: "STALE", reasons: [...stale, ...invalid] };

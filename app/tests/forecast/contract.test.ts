@@ -25,10 +25,18 @@ describe("commercial forecast contract", () => {
     for (const s of fixture.sources) expect(s.label).toMatch(/SYNTHETIC/);
   });
 
-  it("has exactly five annual values per field and shows every kind at least once", () => {
-    const kinds = new Set(fixture.fields.flatMap((f) => f.values.map((v) => v.kind)));
+  it("accepts exactly five annual values per field with all four kinds represented", () => {
+    const result = checkForecast(fixture);
+    if (!result.ok) throw new Error(result.errors.join("\n"));
+    const kinds = new Set(result.record.fields.flatMap((f) => f.values.map((v) => v.kind)));
     expect([...kinds].sort()).toEqual(["calibrated_distribution", "measured", "scenario", "unavailable"]);
-    for (const f of fixture.fields) expect(f.values).toHaveLength(5);
+    for (const f of result.record.fields) expect(f.values).toHaveLength(5);
+  });
+
+  it.each(["estimated", null, undefined])("rejects the out-of-contract kind %s", (kind) => {
+    const r = copy();
+    field(r, "market_units").values[0].kind = kind;
+    expect(errorsOf(r).join("|")).toMatch(/market_units, year 1: kind is not in the closed set/);
   });
 
   it("rejects a measured or calibrated value without a source", () => {
@@ -47,6 +55,15 @@ describe("commercial forecast contract", () => {
     const w = copy();
     field(w, "market_units").values[0].receipt_id = "SYN-RCP-2";
     expect(errorsOf(w).join("|")).toMatch(/does not belong to source/);
+  });
+
+  it.each(["source_id", "receipt_id"])("rejects a measured value without %s even with a scenario id", (key) => {
+    const r = copy();
+    const measured = field(r, "unit_price").values[0];
+    measured[key] = null;
+    measured.scenario_id = "SYN-SC-A";
+    const missing = key === "source_id" ? "source" : "receipt";
+    expect(errorsOf(r)).toContain(`field unit_price, year 1: a measured value needs a ${missing} id`);
   });
 
   it("rejects a scenario value without a scenario id, or with an undefined one", () => {
@@ -73,6 +90,15 @@ describe("commercial forecast contract", () => {
     expect(errorsOf(share).join("|")).toMatch(/entrant_share must not carry a currency/);
     expect(expectedUnit("unit_price", { unit: "tablet", currency: "THB" })).toBe("THB per tablet");
   });
+
+  it.each([["unit", "USD per SYNTHETIC tablet"], ["currency", "USD"]])(
+    "rejects a conflicting annual %s inside a field with a fixed unit and currency",
+    (key, value) => {
+      const r = copy();
+      field(r, "unit_price").values[1][key] = value;
+      expect(errorsOf(r)).toContain(`field unit_price, year 2: ${key} differs from the field`);
+    },
+  );
 
   it("rejects a simulated date placed in an observed-entry field", () => {
     const future = copy();

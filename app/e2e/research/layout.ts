@@ -30,12 +30,14 @@ export async function tableClipping(page: Page) {
 
 /** Lines of one or two words left alone at the end of a wrapped heading or label (owner layout rule). */
 export async function shortHeadingLines(page: Page, selector = "main h1, main h2, main h3") {
-  return page.locator(selector).evaluateAll((headings) => {
+  return page.locator(selector).evaluateAll((headings, checkedSelector) => {
     const words = new Intl.Segmenter(document.documentElement.lang, { granularity: "word" });
     const graphemes = new Intl.Segmenter(document.documentElement.lang, { granularity: "grapheme" });
     const failures: string[] = [];
+    let visible = false;
     for (const heading of headings) {
       if (!heading.getBoundingClientRect().height) continue;
+      visible = true;
       const lines: { top: number; text: string }[] = [];
       const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -57,7 +59,7 @@ export async function shortHeadingLines(page: Page, selector = "main h1, main h2
       const short = lines.filter(({ text }) => [...words.segment(text)].filter((word) => word.isWordLike).length <= 2);
       if (short.length) failures.push(`${heading.textContent?.trim()} => ${lines.map(({ text }) => text.trim()).join(" | ")}`);
     }
-    return failures;
-  });
+    return visible ? failures : ["No visible headings or labels for " + checkedSelector];
+  }, selector);
 }
 
