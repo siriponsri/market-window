@@ -58,12 +58,13 @@ describe("dossier edition contract", () => {
 
   it("needs real digests, a complete case binding and dated records", () => {
     const e = copy(edition);
+    e.version = "mw-edition/0.1.0";
     e.sources[0].sha256 = "abc";
     e.model_manifest.sha256 = "";
     delete e.binding.packetSha256;
     e.as_of = "6 Dec";
     const found = errorsOf(e).join("|");
-    for (const part of ["sources[0]", "model_manifest", "binding.packetSha256", "as_of"]) expect(found).toContain(part);
+    for (const part of [`version must be ${EDITION_VERSION}`, "sources[0]", "model_manifest", "binding.packetSha256", "as_of"]) expect(found).toContain(part);
   });
 
   it("rejects records dated after the as-of date", () => {
@@ -128,6 +129,19 @@ describe("dossier edition contract", () => {
   it("is INVALID when a bound record is missing", () => {
     expect(bind(copy(edition), { forecast: null }).state).toBe("INVALID");
     expect(bind(copy(edition), { pack: null }).state).toBe("INVALID");
+  });
+
+  it("is INVALID when the edition references a different forecast on the same issue date", () => {
+    const e = {
+      ...edition,
+      forecasts: edition.forecasts.map((reference) => ({ ...reference, id: "SYNTHETIC-OTHER-FORECAST" })),
+    };
+    const out = resolveBundle(e, forecast, locator, (checked) => checked.binding);
+    if (!out.ok) throw new Error(out.errors.join("\n"));
+    expect(out.binding).toEqual({
+      state: "INVALID",
+      reasons: ["The forecast ID and issue date do not match a forecast this edition binds."],
+    });
   });
 
   it("is INVALID when the locator claim matches but the run date differs", () => {

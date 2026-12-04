@@ -1,4 +1,4 @@
-// Dossier edition binding (mw-edition/0.1.0). One edition binds one case and one as-of date to the
+// Dossier edition binding (mw-edition/0.2.0). One edition binds one case and one as-of date to the
 // sources, the model manifest, the commercial forecast, the scenarios, the evidence locator sets, the
 // unresolved rows and the verifier actions that were available on that date. It is decision support:
 // legal_clearance_issued is always the literal false. A stale or invalid binding withholds every result,
@@ -8,7 +8,7 @@
 import type { ForecastRecord } from "../forecast/contract.ts";
 import type { LocatorPack } from "../locator/contract.ts";
 
-export const EDITION_VERSION = "mw-edition/0.1.0";
+export const EDITION_VERSION = "mw-edition/0.2.0";
 
 /** The same five keys as the case binding in mw-research/1.x. */
 export type CaseBinding = { caseId: string; specId: string; version: string; specSha256: string; packetSha256: string };
@@ -25,6 +25,7 @@ export type DossierEdition = {
   binding: CaseBinding;
   sources: { id: string; sha256: string; retrieved_on: string; licence: string }[];
   model_manifest: { id: string; version: string; sha256: string; licence: string };
+  /** Each id is a ForecastRecord.forecast_id. */
   forecasts: { id: string; issue_date: string }[];
   scenario_ids: string[];
   locator_sets: { id: string; run_date: string }[];
@@ -109,7 +110,8 @@ export function bindEdition(edition: DossierEdition, ctx: { current: CaseBinding
   const f = ctx.forecast;
   if (f) {
     if (f.issue_date > edition.as_of) stale.push("The forecast was issued after the edition as-of date.");
-    if (!edition.forecasts.some((e) => e.issue_date === f.issue_date)) invalid.push("The forecast is not one of the forecasts this edition binds.");
+    if (!edition.forecasts.some(({ id, issue_date }) => id === f.forecast_id && issue_date === f.issue_date))
+      invalid.push("The forecast ID and issue date do not match a forecast this edition binds.");
     const used = new Set(f.fields.flatMap((fl) => fl.values.map((v) => v.scenario_id).filter((s): s is string => !!s)));
     for (const id of used) if (!edition.scenario_ids.includes(id)) invalid.push(`Scenario ${id} is used by the forecast but not bound by the edition.`);
     for (const s of f.sources) {

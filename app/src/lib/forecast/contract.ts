@@ -1,10 +1,10 @@
-// Commercial forecast record (mw-forecast/0.1.0). It is separate from mw-research/1.x on purpose: the
+// Commercial forecast record (mw-forecast/0.2.0). It is separate from mw-research/1.x on purpose: the
 // historical research record carries a 12-month horizon and an observed entry date, so a simulated
 // launch date never goes there. This record is optional. A dossier without it shows every field as
 // unavailable. The numerical service computes every value; the page never multiplies or rounds them.
 // Design source: the co-planner's RS-ARCH-RESEARCH section 3 (flow 4 and the integration contract).
 
-export const FORECAST_VERSION = "mw-forecast/0.1.0";
+export const FORECAST_VERSION = "mw-forecast/0.2.0";
 
 export const KINDS = ["measured", "calibrated_distribution", "scenario", "unavailable"] as const;
 export type ValueKind = (typeof KINDS)[number];
@@ -46,6 +46,8 @@ export type Scenario = { id: string; label: string; assumptions: { key: string; 
 
 export type ForecastRecord = {
   version: typeof FORECAST_VERSION;
+  /** Producer-assigned ID for this issued record. Keep it stable and assign a new ID to each revision. */
+  forecast_id: string;
   /** True for invented placeholder values. The panel shows a visible notice for it. */
   synthetic: boolean;
   issue_date: string;
@@ -108,6 +110,7 @@ export function checkForecast(value: unknown): Check {
   const errors: string[] = [];
   if (!isObject(value)) return { ok: false, errors: ["record is not an object"] };
   if (value.version !== FORECAST_VERSION) errors.push(`version must be ${FORECAST_VERSION}`);
+  if (!text(value.forecast_id)) errors.push("forecast_id must be a non-empty string");
   if (typeof value.synthetic !== "boolean") errors.push("synthetic must be a boolean");
   if (!isDay(value.issue_date)) errors.push("issue_date must be yyyy-mm-dd");
   for (const key of ["channel", "unit", "price_basis", "supplier_definition"] as const) if (!text(value[key])) errors.push(`${key} is missing`);

@@ -18,6 +18,13 @@ describe("commercial forecast contract", () => {
     expect(out.ok && out.record.fields.map((f) => f.name)).toEqual([...FIELDS]);
   });
 
+  it.each([undefined, "", "   ", 123])("requires a nonblank string forecast_id and rejects %j", (forecast_id) => {
+    expect(checkForecast({ ...fixture, forecast_id })).toEqual({
+      ok: false,
+      errors: ["forecast_id must be a non-empty string"],
+    });
+  });
+
   it("keeps the fixture visibly synthetic and in the reserved test currency", () => {
     expect(fixture.currency).toBe("XTS");
     for (const s of [fixture.channel, fixture.unit, fixture.price_basis, fixture.supplier_definition]) expect(s).toMatch(/SYNTHETIC/);
@@ -173,7 +180,7 @@ describe("commercial forecast contract", () => {
 
   it("requires the record header: version, dates, channel, currency, baselines, horizon", () => {
     const r = copy();
-    r.version = "mw-forecast/9.9.9";
+    r.version = "mw-forecast/0.1.0";
     r.issue_date = "6 Dec 2026";
     r.channel = "";
     r.currency = "baht";

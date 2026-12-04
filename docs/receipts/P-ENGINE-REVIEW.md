@@ -68,3 +68,25 @@ Patch and unfiltered logs are under `../_private_artifacts/market-window/P-ENGIN
 - `app/tests/forecast/contract.test.ts`
 
 This receipt is `docs/receipts/P-ENGINE-REVIEW.md`. The detached worktree was removed after patch verification and the final test run. The planner can apply the patch to `0a86958`, resolve forecast identity in the contract, and require an ID-mismatch regression before acceptance.
+
+## Forecast identity fix
+
+Implemented in the `product/two-engine` working tree at `aed1980` under D51. `mw-forecast/0.2.0` requires a nonblank `forecast_id`. The producer keeps this ID stable for an issued record and assigns a new ID to each revision. `mw-edition/0.2.0` requires the forecast ID and issue date to match the same `forecasts` entry. A mismatch returns `INVALID` for a live case with no stale condition and reports that the ID and issue date do not match a forecast bound by the edition. The existing source, locator and stale checks still apply.
+
+Both version literals and their bundled fixtures moved to `0.2.0` because the forecast shape gained a required field and the edition's meaning of a valid forecast reference changed. The validated synthetic pair shares `SYNTHETIC-FORECAST-1` and resolves `current`. The checkers reject legacy version literals. The contract verifies producer-assigned IDs, so detection of changed forecast contents depends on the producer assigning a new ID to each revised record.
+
+The unit regression calls `resolveBundle` with a different edition forecast ID and the same issue date. Before the binding check changed, the case returned `current` and the test failed. Additional unit cases exercise absent, blank and nonstring IDs. The Playwright regression changes exactly one forecast reference ID in the served synthetic asset, verifies the rejection reason in the Market and Evidence Locator views, and checks that forecast values and locator evidence are absent from the DOM. A separate browser case changes only the issue date and exercises the same withholding path.
+
+Commands ran from `app` via `rtk proxy` with Node 24.19.0 and npm 12.1.0. Playwright used the pinned synthetic replay fixture, one Vite preview on `127.0.0.1:4179` and one headless Chromium worker. The logs are local in `app/test-results/forecast-identity-fix/`.
+
+| Status | Command | Exit | Exact result | Local log |
+| --- | --- | ---: | --- | --- |
+| FAIL reproduced | `npm test -- tests/edition/contract.test.ts tests/forecast/contract.test.ts` before the binding change | 1 | 46 passed, 1 failed, 0 skipped | [Regression log](../../app/test-results/forecast-identity-fix/regression-before-binding.log) |
+| PASS | `node scripts/stage-pack.mjs fixture web` | 0 | 26,030 pack bytes, 16,306 replay default bytes, 5,390 reveal bytes | [Staging log](../../app/test-results/forecast-identity-fix/stage-pack.log) |
+| PASS | `npm run check` | 0 | 0 errors, 0 warnings | [svelte-check log](../../app/test-results/forecast-identity-fix/svelte-check.log) |
+| PASS | `npm test` | 0 | 257 passed, 0 failed, 19 skipped across 20 test files | [Vitest log](../../app/test-results/forecast-identity-fix/vitest.log) |
+| PASS | `npm run e2e` | 0 | 176 passed, 0 failed, 6 skipped. Both forecast mismatch cases passed. | [Playwright log](../../app/test-results/forecast-identity-fix/playwright.log) |
+
+**NOT_RUN.** The 19 optional full-pack unit tests and the six browser tests gated on the full roster or explicit G3B/G3C opt-ins were skipped. Production forecast and locator ingestion, commercial calibration, and the Tauri WebView were outside this fixture run. Paid API calls, commits, pushes and merges totaled zero.
+
+The forecast identity finding is resolved in the tested working tree. The planner can review and commit the eight changed paths on `product/two-engine`.
