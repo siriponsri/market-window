@@ -3,6 +3,7 @@
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+  import ForecastPanel from "../../forecast/ForecastPanel.svelte";
   import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId }: ViewProps = $props();
@@ -10,7 +11,7 @@
   const S = {
     en: {
       title: "Market",
-      lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. Nothing here is a revenue figure, and nothing after the last observation is estimated.",
+      lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. In the observed panels below, nothing is a revenue figure and nothing after the last observation is estimated. The launch forecast panel above them is separate and labels every value as measured, calibrated, scenario or unavailable.",
       answerTitle: "What the evidence covers",
       answerMeta: "Observed rows only",
       answerSentence: "Every value below was reported by its source for the period shown. Where a source did not report a period, the line breaks and the table says why.",
@@ -110,7 +111,7 @@
     },
     th: {
       title: "ตลาด",
-      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ไม่มีตัวเลขใดที่นี่เป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด",
+      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตัวที่อยู่ด้านบนแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
       answerTitle: "หลักฐานนี้ครอบคลุมอะไร",
       answerMeta: "เฉพาะแถวที่สังเกตได้",
       answerSentence: "ทุกค่าด้านล่างมาจากที่แหล่งข้อมูลรายงานไว้สำหรับช่วงเวลาที่แสดง หากแหล่งข้อมูลไม่ได้รายงานช่วงใด เส้นจะขาดและตารางจะบอกเหตุผล",
@@ -484,6 +485,8 @@
   <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
 
 {#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
+
+{#if drugId}<div class="mt5"><ForecastPanel {drugId} /></div>{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>

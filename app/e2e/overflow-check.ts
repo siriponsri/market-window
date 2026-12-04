@@ -5,7 +5,7 @@ export async function problems(page: Page): Promise<string[]> {
     const out: string[] = [];
     const vw = window.innerWidth;
     if (document.documentElement.scrollWidth > vw + 0.5) out.push(`page scrolls sideways: ${document.documentElement.scrollWidth} > ${vw}`);
-    const inScroller = (el: Element) => !!el.closest(".rail, .tablewrap, .sr-only, .skip, .drawer:not(.open), svg");
+    const inScroller = (el: Element) => !!el.closest(".rail, .tablewrap, .twrap, .sr-only, .skip, .drawer:not(.open), svg");
     const describe = (el: Element) => `${el.tagName.toLowerCase()}.${(el as HTMLElement).className || ""} "${(el.textContent || "").trim().slice(0, 40)}"`;
     const display = (el: Element) => getComputedStyle(el).display;
 

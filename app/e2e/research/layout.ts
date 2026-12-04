@@ -28,8 +28,9 @@ export async function tableClipping(page: Page) {
   });
 }
 
-export async function shortHeadingLines(page: Page) {
-  return page.locator("main h1, main h2, main h3").evaluateAll((headings) => {
+/** Lines of one or two words left alone at the end of a wrapped heading or label (owner layout rule). */
+export async function shortHeadingLines(page: Page, selector = "main h1, main h2, main h3") {
+  return page.locator(selector).evaluateAll((headings) => {
     const words = new Intl.Segmenter(document.documentElement.lang, { granularity: "word" });
     const graphemes = new Intl.Segmenter(document.documentElement.lang, { granularity: "grapheme" });
     const failures: string[] = [];

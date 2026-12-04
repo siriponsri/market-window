@@ -1,0 +1,72 @@
+{
+  "version": "mw-edition/0.1.0",
+  "synthetic": true,
+  "edition_id": "SYNTHETIC-EDITION-1",
+  "as_of": "2026-12-06",
+  "binding": {
+    "caseId": "SYNTHETIC-CASE-1",
+    "specId": "SYNTHETIC-SPEC-1",
+    "version": "0.0.1",
+    "specSha256": "b5e626f998dc4616454e2f69b631acb89499fbdc32ab63ff3f557cebb608878b",
+    "packetSha256": "7fd06643ef1409ee460f9adf6a19cc7c10e86e2ef6fa8b99fdc879985575bba0"
+  },
+  "sources": [
+    {
+      "id": "SYN-SRC-1",
+      "sha256": "c23541b6edc6ef6e06f96db3c20f36b57881beabd872640a2babbfef8278c0d4",
+      "retrieved_on": "2026-12-01",
+      "licence": "Synthetic, no third-party rights"
+    },
+    {
+      "id": "SYN-SRC-2",
+      "sha256": "8feb43ae85ee5e4aac130126ca0eea0551877014175968914879af26498307ff",
+      "retrieved_on": "2026-11-30",
+      "licence": "Synthetic, no third-party rights"
+    }
+  ],
+  "model_manifest": {
+    "id": "SYNTHETIC-MODEL-0",
+    "version": "0.0.0",
+    "sha256": "988b95fea10a38475dc37db83cf1cd409b95b424fb4a8eae489c8c544eef91d8",
+    "licence": "Synthetic placeholder, not a real model"
+  },
+  "forecasts": [
+    {
+      "id": "SYNTHETIC-FORECAST-1",
+      "issue_date": "2026-12-06"
+    }
+  ],
+  "scenario_ids": [
+    "SYN-SC-A",
+    "SYN-SC-B",
+    "SYN-SC-C"
+  ],
+  "locator_sets": [
+    {
+      "id": "SYNTHETIC-CLAIM-1",
+      "run_date": "2026-12-06"
+    }
+  ],
+  "unresolved_rows": [
+    {
+      "locator_set_id": "SYNTHETIC-CLAIM-1",
+      "limitation_id": "SYNTHETIC-CLAIM-1-L3",
+      "reason": "SYNTHETIC: no candidate passage found in the searched documents"
+    }
+  ],
+  "verifier_actions": [
+    {
+      "id": "SYN-ACT-1",
+      "text": "SYNTHETIC: confirm the channel definition with the data owner",
+      "status": "open",
+      "owner": null
+    },
+    {
+      "id": "SYN-ACT-2",
+      "text": "SYNTHETIC: search by hand for the unresolved limitation",
+      "status": "open",
+      "owner": null
+    }
+  ],
+  "legal_clearance_issued": false
+}

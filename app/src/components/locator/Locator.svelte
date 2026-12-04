@@ -3,21 +3,18 @@
   import { formatDay } from "../../lib/dates.ts";
   import { drugHash, tr, ui } from "../../lib/state.svelte.ts";
   import type { Key } from "../../lib/i18n.ts";
-  import { checkLocatorPack, unresolvedCount, type Check } from "../../lib/locator/contract.ts";
+  import { unresolvedCount } from "../../lib/locator/contract.ts";
+  import { syntheticBundle } from "../../lib/edition/synthetic.svelte.ts";
 
   // Dossier evidence locator route (#/drug/<id>/locator). It shows a claim split into limitations, the
   // ranked candidate passages for each, and an explicit unresolved state. No reader is wired yet, so the
   // screen loads the synthetic example under a visible notice. The counsel notice is always shown.
   let { id }: { id: string } = $props();
 
-  type Load = { status: "loading" } | { status: "ready"; check: Check };
-  let loaded = $state<Load>({ status: "loading" });
+  const bundle = $derived(syntheticBundle());
   let onlyUnresolved = $state(false);
 
   onMount(() => {
-    void import("../../lib/locator/fixture.synthetic.json").then((m) => {
-      loaded = { status: "ready", check: checkLocatorPack(m.default) };
-    });
     document.title = `${tr("modLocator")} | Market Window`;
     return () => {
       document.title = "Market Window";
@@ -25,8 +22,9 @@
   });
 
   const CHECKS: Key[] = ["locCheck1", "locCheck2", "locCheck3", "locCheck4", "locCheck5"];
-  const ready = $derived(loaded.status === "ready" ? loaded.check : null);
-  const pack = $derived(ready && ready.ok ? ready.pack : null);
+  const pack = $derived(bundle.ok ? bundle.pack : null);
+  const edition = $derived(bundle.ok ? bundle.edition : null);
+  const binding = $derived(bundle.ok ? bundle.binding : null);
   const shown = $derived(pack ? pack.claim.limitations.filter((l) => !onlyUnresolved || l.status === "UNRESOLVED_LIMITATION") : []);
   const unresolved = $derived(pack ? unresolvedCount(pack) : 0);
   // A hash link would change the route, so the jump moves focus to the section directly.
@@ -47,12 +45,17 @@
   <span><b>{tr("locNoticeTitle")}.</b> {tr("locNoticeBody")}</span>
 </p>
 
-{#if loaded.status === "loading"}
-  <div class="state rp-state" role="status"><h2>{tr("loading")}</h2></div>
-{:else if !pack}
+{#if !pack || !edition || !binding}
   <div class="state rp-state" role="alert">
     <h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("locErrorTitle")}</h2>
-    {#if ready && !ready.ok}<ul class="plainlist">{#each ready.errors as error}<li><code>{error}</code></li>{/each}</ul>{/if}
+    {#if !bundle.ok}<ul class="plainlist">{#each bundle.errors as error}<li><code>{error}</code></li>{/each}</ul>{/if}
+  </div>
+{:else if binding.state !== "current"}
+  <div class="state rp-state fc-withheld" role="alert" data-testid="loc-withheld">
+    <h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("fcWithheldTitle")}</h2>
+    <p>{tr("fcWithheldBody")}</p>
+    <ul class="plainlist">{#each binding.reasons as reason}<li lang="en">{reason}</li>{/each}</ul>
+    <p><a href={drugHash(id, "market")}>{tr("fcMarketLink")}</a></p>
   </div>
 {:else}
   {#if pack.synthetic}
@@ -144,7 +147,10 @@
             <div><dt>{tr("locMethod")}</dt><dd lang="en">{pack.meta.method_version}</dd></div>
             <div><dt>{tr("locRunDate")}</dt><dd>{formatDay(pack.meta.run_date, ui.lang)}</dd></div>
             <div><dt>{tr("locClearance")}</dt><dd data-testid="loc-clearance">{tr("locNo")}</dd></div>
+            <div><dt>{tr("fcEdition")}</dt><dd lang="en" data-testid="loc-edition">{edition.edition_id}</dd></div>
+            <div><dt>{tr("fcAsOf")}</dt><dd>{formatDay(edition.as_of, ui.lang)}</dd></div>
           </dl>
+          <p class="small"><a href={drugHash(id, "market")} data-testid="loc-market-link">{tr("fcMarketLink")}</a></p>
         </div>
       </section>
     </div>

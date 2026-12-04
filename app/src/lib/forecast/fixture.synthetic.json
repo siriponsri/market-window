@@ -1,0 +1,413 @@
+{
+  "version": "mw-forecast/0.1.0",
+  "synthetic": true,
+  "issue_date": "2026-12-06",
+  "launch": {
+    "planned_period": "2027-Q3",
+    "modelled_period": "2027-Q4",
+    "modelled_kind": "simulated",
+    "observed_entry_date": null
+  },
+  "channel": "SYNTHETIC retail pharmacy channel",
+  "unit": "SYNTHETIC tablet",
+  "price_basis": "SYNTHETIC ex-manufacturer price per tablet",
+  "currency": "XTS",
+  "price_vintage": 2026,
+  "supplier_definition": "SYNTHETIC: every supplier of the same ingredient, strength and dosage form in this channel",
+  "baseline_ids": [
+    "SYN-BASE-AUTOARIMA",
+    "SYN-BASE-NAIVE"
+  ],
+  "validated_horizon_years": 1,
+  "sources": [
+    {
+      "id": "SYN-SRC-1",
+      "label": "SYNTHETIC channel demand history",
+      "receipt_id": "SYN-RCP-1",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "id": "SYN-SRC-2",
+      "label": "SYNTHETIC observed price list",
+      "receipt_id": "SYN-RCP-2",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SYN-SC-A",
+      "label": "SYNTHETIC channel growth",
+      "assumptions": [
+        {
+          "key": "Annual channel growth",
+          "value": "SYNTHETIC 4% a year after year 1"
+        }
+      ]
+    },
+    {
+      "id": "SYN-SC-B",
+      "label": "SYNTHETIC entrant uptake",
+      "assumptions": [
+        {
+          "key": "Share path",
+          "value": "SYNTHETIC S-curve from 2% to 12% over five years"
+        },
+        {
+          "key": "Competing entrants",
+          "value": "SYNTHETIC two other entrants by year 2"
+        }
+      ]
+    },
+    {
+      "id": "SYN-SC-C",
+      "label": "SYNTHETIC price erosion",
+      "assumptions": [
+        {
+          "key": "Price path",
+          "value": "SYNTHETIC fall of about 12% a year from the observed price"
+        },
+        {
+          "key": "Horizon",
+          "value": "Defined for years 2 to 4 only"
+        }
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "name": "market_units",
+      "unit": "SYNTHETIC tablet",
+      "currency": null,
+      "values": [
+        {
+          "year": 1,
+          "kind": "calibrated_distribution",
+          "median": 12000000,
+          "low80": 9500000,
+          "high80": 14500000,
+          "source_id": "SYN-SRC-1",
+          "receipt_id": "SYN-RCP-1",
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 2,
+          "kind": "scenario",
+          "median": 12500000,
+          "low80": 9000000,
+          "high80": 16000000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-A",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 3,
+          "kind": "scenario",
+          "median": 13000000,
+          "low80": 8500000,
+          "high80": 17500000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-A",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 4,
+          "kind": "scenario",
+          "median": 13500000,
+          "low80": 8000000,
+          "high80": 19000000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-A",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 5,
+          "kind": "scenario",
+          "median": 14000000,
+          "low80": 7500000,
+          "high80": 20500000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-A",
+          "observed_on": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "name": "entrant_share",
+      "unit": "share",
+      "currency": null,
+      "values": [
+        {
+          "year": 1,
+          "kind": "scenario",
+          "median": 0.02,
+          "low80": 0.01,
+          "high80": 0.04,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 2,
+          "kind": "scenario",
+          "median": 0.05,
+          "low80": 0.02,
+          "high80": 0.09,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 3,
+          "kind": "scenario",
+          "median": 0.08,
+          "low80": 0.03,
+          "high80": 0.12,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 4,
+          "kind": "scenario",
+          "median": 0.1,
+          "low80": 0.04,
+          "high80": 0.15,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 5,
+          "kind": "scenario",
+          "median": 0.12,
+          "low80": 0.05,
+          "high80": 0.18,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "name": "entrant_units",
+      "unit": "SYNTHETIC tablet",
+      "currency": null,
+      "values": [
+        {
+          "year": 1,
+          "kind": "scenario",
+          "median": 240000,
+          "low80": 95000,
+          "high80": 580000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 2,
+          "kind": "scenario",
+          "median": 625000,
+          "low80": 180000,
+          "high80": 1440000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 3,
+          "kind": "scenario",
+          "median": 1040000,
+          "low80": 255000,
+          "high80": 2100000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 4,
+          "kind": "scenario",
+          "median": 1350000,
+          "low80": 320000,
+          "high80": 2850000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 5,
+          "kind": "scenario",
+          "median": 1680000,
+          "low80": 375000,
+          "high80": 3690000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "name": "unit_price",
+      "unit": "XTS per SYNTHETIC tablet",
+      "currency": "XTS",
+      "values": [
+        {
+          "year": 1,
+          "kind": "measured",
+          "median": 2.5,
+          "low80": 2.5,
+          "high80": 2.5,
+          "source_id": "SYN-SRC-2",
+          "receipt_id": "SYN-RCP-2",
+          "scenario_id": null,
+          "observed_on": "2026-11-30",
+          "reason": null
+        },
+        {
+          "year": 2,
+          "kind": "scenario",
+          "median": 2.2,
+          "low80": 1.8,
+          "high80": 2.5,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-C",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 3,
+          "kind": "scenario",
+          "median": 1.9,
+          "low80": 1.4,
+          "high80": 2.3,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-C",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 4,
+          "kind": "scenario",
+          "median": 1.7,
+          "low80": 1.1,
+          "high80": 2.2,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-C",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 5,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "No price scenario is defined beyond year 4, so no price is shown for year 5."
+        }
+      ]
+    },
+    {
+      "name": "gross_value",
+      "unit": "XTS",
+      "currency": "XTS",
+      "values": [
+        {
+          "year": 1,
+          "kind": "scenario",
+          "median": 600000,
+          "low80": 237500,
+          "high80": 1450000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 2,
+          "kind": "scenario",
+          "median": 1375000,
+          "low80": 324000,
+          "high80": 3600000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 3,
+          "kind": "scenario",
+          "median": 1976000,
+          "low80": 357000,
+          "high80": 4830000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 4,
+          "kind": "scenario",
+          "median": 2295000,
+          "low80": 352000,
+          "high80": 6270000,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": "SYN-SC-B",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 5,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Gross value needs a unit price, and none is defined for year 5."
+        }
+      ]
+    }
+  ]
+}
