@@ -1,5 +1,15 @@
 # Market Window handoff
 
+## Product card P-LOC: evidence locator (6 Dec 2026, branch product/evidence-locator)
+
+Decision: add an evidence locator view for question 2 of the dossier (what evidence might block entry). Route `#/drug/<id>/locator`, rail entry "Evidence locator". Contract `mw-locator/0.1.0` in `app/src/lib/locator/contract.ts` (types plus `checkLocatorPack`). Study R emits one pack per patent claim: claim text, limitations, ranked candidate passages (doc id, locator kind and id, short quote, rank, source dataset, licence), status RESOLVED_CANDIDATE or UNRESOLVED_LIMITATION, and pack metadata (method version, run date, `legal_clearance_issued: false`). The checker rejects `legal_clearance_issued` other than false, a status that disagrees with the passages, ranks that are not 1..n, unknown locator kinds and missing licence or dataset.
+
+Evidence: synthetic fixture `app/src/lib/locator/fixture.synthetic.json` (invented text, labelled SYNTHETIC, no DAPFAM or NC data, no real patents). Vitest 210 passed, 19 skipped (10 new). Playwright 151 passed, 0 failed, 6 skipped (16 new: render, unresolved state and filter, counsel notice in EN and TH, keyboard, no horizontal scroll at 390 px, axe WCAG 2.2 AA in four modes, short heading lines). `npm run check` 0 errors, 0 warnings. Screenshots of the synthetic example at 390 px: `docs/design/locator/`.
+
+Limitations: no reader is wired, so the view always loads the synthetic fixture under a visible notice. The checklist is not saved. Jump buttons move focus instead of using hash links because hash links change the route. Tests were written by the Product Owner on the planner's card, which departs from D51 (Codex owns tests); Codex should review them. Tauri WebView execution is still NOT_RUN.
+
+Next action: when Study R reports, add a `Backend.locator` reader that validates with `checkLocatorPack` and drops the fixture path; Thai copy review by a Thai reader; planner review and merge.
+
 ## Resume on 10 December 2026 (research pane and three-question dossier)
 
 Last update: 4 Dec 2026, about 02:00 Bangkok. Local commits on `main` are not pushed.

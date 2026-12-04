@@ -72,7 +72,7 @@ export type Route =
   | { name: "replay" }
   | { name: "replayCase"; id: string };
 
-export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "research"] as const;
+export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "research", "locator"] as const;
 
 /** Frozen G3 module slugs. A view for a slug lives in components/g3/{a,b,c}/ in a file named after it. */
 export const G3_SLUGS = ["market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "portfolio"] as const;

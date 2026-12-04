@@ -1,0 +1,62 @@
+{
+  "version": "mw-locator/0.1.0",
+  "synthetic": true,
+  "claim": {
+    "id": "SYNTHETIC-CLAIM-1",
+    "text": "SYNTHETIC. A sample tablet comprising a fictional active compound in a coated core, wherein the coating dissolves above a fictional pH and the core releases the compound over a fictional period.",
+    "limitations": [
+      {
+        "id": "SYNTHETIC-CLAIM-1-L1",
+        "index": 1,
+        "text": "a sample tablet comprising a fictional active compound",
+        "status": "RESOLVED_CANDIDATE",
+        "passages": [
+          {
+            "doc_id": "SYNTHETIC-DOC-A",
+            "locator": { "kind": "paragraph", "id": "[0007]" },
+            "quote": "SYNTHETIC PLACEHOLDER. The sample tablet holds a fictional active compound in each unit.",
+            "rank": 1,
+            "source_dataset": "SYNTHETIC-DATASET",
+            "licence": "Synthetic text, no third-party rights"
+          },
+          {
+            "doc_id": "SYNTHETIC-DOC-B",
+            "locator": { "kind": "passage", "id": "p-0042" },
+            "quote": "SYNTHETIC PLACEHOLDER. A unit dose of the fictional compound is pressed into a tablet.",
+            "rank": 2,
+            "source_dataset": "SYNTHETIC-DATASET",
+            "licence": "Synthetic text, no third-party rights"
+          }
+        ]
+      },
+      {
+        "id": "SYNTHETIC-CLAIM-1-L2",
+        "index": 2,
+        "text": "a coated core, wherein the coating dissolves above a fictional pH",
+        "status": "RESOLVED_CANDIDATE",
+        "passages": [
+          {
+            "doc_id": "SYNTHETIC-DOC-C",
+            "locator": { "kind": "column_line", "id": "col. 4, lines 12-15" },
+            "quote": "SYNTHETIC PLACEHOLDER. The fictional coating opens when the fictional pH is passed.",
+            "rank": 1,
+            "source_dataset": "SYNTHETIC-DATASET",
+            "licence": "Synthetic text, no third-party rights"
+          }
+        ]
+      },
+      {
+        "id": "SYNTHETIC-CLAIM-1-L3",
+        "index": 3,
+        "text": "the core releases the compound over a fictional period",
+        "status": "UNRESOLVED_LIMITATION",
+        "passages": []
+      }
+    ]
+  },
+  "meta": {
+    "method_version": "SYNTHETIC-METHOD-0.0",
+    "run_date": "2026-12-06",
+    "legal_clearance_issued": false
+  }
+}
