@@ -15,3 +15,20 @@ The companion records assume a 2026-Q4 launch for illustration. Each annual mark
 Data source and attribution: NHS Business Services Authority, *Finalised Secondary Care Medicines Data (SCMD) with indicative price*, NHSBSA Open Data, accessed 6 December 2026. Contains public sector information licensed under the Open Government Licence v3.0. Reuse and adaptation, including commercial use, require attribution and the applicable licence terms. The individual public CSV resources, retrieval dates and SHA-256 digests are listed in each fan pack. [NHSBSA dataset and reuse guidance](https://opendata.nhsbsa.net/dataset/finalised-secondary-care-medicines-data-scmd-with-indicative-price). [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
 The analysis uses the Chronos-2 machine-learning model. NHSBSA has not reviewed or approved this analysis. The pinned Chronos-2 checkpoint is licensed under Apache-2.0. The product pack distributes derived results and source references. [Chronos-2 model card and checkpoint](https://huggingface.co/amazon/chronos-2/tree/95a9710e2596287d08352589f42634fa5abdf0a7)
+
+## Reading packs in the app
+
+Import the reader from [forecast/packs/index.ts](../../app/src/lib/forecast/packs/index.ts). The JSON ships in the Vite bundle for offline use.
+
+```ts
+listPacks(): PackSummary[]
+listPackIssues(): PackIssue[]
+loadPack(id: string, options?: { synthetic?: false }): { record: MwForecast; fan: FanPack }
+loadPack(id: undefined, options: { synthetic: true }): { record: MwForecast; fan: null }
+```
+
+- Use `listPacks()` for the selector. `PackSummary` contains `id`, `vmpName`, `unit`, `selectionGroup` (`high-volume`, `intermittent`, or `declining`) and `latestObservedMonth` (YYYY-MM, the data origin). Pass the selected `id` to `loadPack`. The pack ID identifies the VMP and unit. Use `record.forecast_id` and `record.issue_date` for edition binding.
+- Display the `id` and `reason` of each `PackIssue` beside the selector. An excluded or unknown ID makes `loadPack` throw an error with the reason. The explicitly requested synthetic fixture is annual only. Label it **Synthetic** and omit the monthly fan.
+- Use `PACK_ZONES` and each `fan.monthly` item's `zone`. The calibrated zone covers months 1–12 and provides 50%, 80% and 95% intervals. Months 13–30 are indicative and months 31–36 are scenarios. Their optional display bounds are assumption ranges without nominal coverage. Show the prior pooled validation scope from `fan.historical_validation.scope` with the calibrated zone.
+- Label each point with `timing: "elapsed"` as **Elapsed month** and label `"underway"` as **Month underway**, using the recorded `fan.decision_date`. Display these as modelled points with timing labels. In this edition April to November 2026 had elapsed and December 2026 was underway on 6 December 2026.
+- Display the source attribution above and the label **not Thai demand**. The data measure recorded stock-control issues in England's NHS secondary care. `fan.provenance` supplies the dataset and file receipts. Show `fan.persistence.limit` with the model probabilities. The annual `record.fields` carry their own value kinds and validated horizon.
