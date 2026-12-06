@@ -1,0 +1,408 @@
+{
+  "version": "mw-forecast/0.2.0",
+  "synthetic": false,
+  "issue_date": "2026-12-06",
+  "launch": {
+    "planned_period": "2026-Q4",
+    "modelled_period": "2026-Q4",
+    "modelled_kind": "simulated",
+    "observed_entry_date": null
+  },
+  "channel": "England NHS secondary care recorded stock-control issues",
+  "unit": "ML",
+  "price_basis": "Unavailable: no observed transaction price",
+  "currency": "GBP",
+  "price_vintage": 2026,
+  "supplier_definition": "All reported issues for the stated VMP and recorded unit, pooled across suppliers.",
+  "baseline_ids": [
+    "E1F-LAST-MONTH-NAIVE",
+    "E1F-SEASONAL-NAIVE"
+  ],
+  "validated_horizon_years": 0,
+  "sources": [
+    {
+      "id": "NHSBSA-FINALISED-SCMD",
+      "label": "NHSBSA Finalised SCMD | Sodium chloride 0.9% infusion 500ml bags",
+      "receipt_id": "docs/data/FORECAST-PACKS.md#nhsbsa-finalised-scmd",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "E1P-ISSUES-SCENARIO-1",
+      "label": "England NHS recorded issues, hypothetical launch years",
+      "assumptions": [
+        {
+          "key": "Launch",
+          "value": "2026-Q4 is an illustrative planned and modelled launch period."
+        },
+        {
+          "key": "Calendar",
+          "value": "Each year is a full calendar year. Year 1 is 2027."
+        },
+        {
+          "key": "Point path",
+          "value": "Sum monthly Chronos-2 points. Repeat h25–36 by month beyond h36."
+        },
+        {
+          "key": "Assumption range",
+          "value": "Use outward distances from the empirical p10/p90 direct annual errors times the trailing-12 total. Floor each distance at 5% of that total, multiply it by sqrt(year index), and clip the lower limit at zero. No nominal coverage."
+        },
+        {
+          "key": "Validated horizon",
+          "value": "None of the annual post-launch totals is calibrated."
+        },
+        {
+          "key": "Price metadata",
+          "value": "GBP and 2026 are demo display metadata for unavailable prices."
+        },
+        {
+          "key": "Fan source file",
+          "value": "scmd-4880611000001100-258773002.fan.json"
+        },
+        {
+          "key": "Fan content SHA-256",
+          "value": "b867ec41606cd55cef6174ffb3ecb89be6aff26c8b28919c3ff6e9d9fe5415fc"
+        }
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "name": "market_units",
+      "unit": "ML",
+      "currency": null,
+      "values": [
+        {
+          "year": 1,
+          "kind": "scenario",
+          "median": 2099405248.0,
+          "low80": 1179452109.8521123,
+          "high80": 4231108484.2044744,
+          "source_id": "NHSBSA-FINALISED-SCMD",
+          "receipt_id": "docs/data/FORECAST-PACKS.md#nhsbsa-finalised-scmd",
+          "scenario_id": "E1P-ISSUES-SCENARIO-1",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 2,
+          "kind": "scenario",
+          "median": 2135318096.0,
+          "low80": 834307891.2835677,
+          "high80": 5150001723.594986,
+          "source_id": "NHSBSA-FINALISED-SCMD",
+          "receipt_id": "docs/data/FORECAST-PACKS.md#nhsbsa-finalised-scmd",
+          "scenario_id": "E1P-ISSUES-SCENARIO-1",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 3,
+          "kind": "scenario",
+          "median": 2144470944.0,
+          "low80": 551065368.1454282,
+          "high80": 5836689255.765149,
+          "source_id": "NHSBSA-FINALISED-SCMD",
+          "receipt_id": "docs/data/FORECAST-PACKS.md#nhsbsa-finalised-scmd",
+          "scenario_id": "E1P-ISSUES-SCENARIO-1",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 4,
+          "kind": "scenario",
+          "median": 2144470944.0,
+          "low80": 304564667.7042246,
+          "high80": 6407877416.408949,
+          "source_id": "NHSBSA-FINALISED-SCMD",
+          "receipt_id": "docs/data/FORECAST-PACKS.md#nhsbsa-finalised-scmd",
+          "scenario_id": "E1P-ISSUES-SCENARIO-1",
+          "observed_on": null,
+          "reason": null
+        },
+        {
+          "year": 5,
+          "kind": "scenario",
+          "median": 2144470944.0,
+          "low80": 87393190.98706794,
+          "high80": 6911104288.009496,
+          "source_id": "NHSBSA-FINALISED-SCMD",
+          "receipt_id": "docs/data/FORECAST-PACKS.md#nhsbsa-finalised-scmd",
+          "scenario_id": "E1P-ISSUES-SCENARIO-1",
+          "observed_on": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "name": "entrant_share",
+      "unit": "share",
+      "currency": null,
+      "values": [
+        {
+          "year": 1,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD does not attribute issue volumes to the entrant."
+        },
+        {
+          "year": 2,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD does not attribute issue volumes to the entrant."
+        },
+        {
+          "year": 3,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD does not attribute issue volumes to the entrant."
+        },
+        {
+          "year": 4,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD does not attribute issue volumes to the entrant."
+        },
+        {
+          "year": 5,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD does not attribute issue volumes to the entrant."
+        }
+      ]
+    },
+    {
+      "name": "entrant_units",
+      "unit": "ML",
+      "currency": null,
+      "values": [
+        {
+          "year": 1,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant share and supplier-level issue volumes are unavailable."
+        },
+        {
+          "year": 2,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant share and supplier-level issue volumes are unavailable."
+        },
+        {
+          "year": 3,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant share and supplier-level issue volumes are unavailable."
+        },
+        {
+          "year": 4,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant share and supplier-level issue volumes are unavailable."
+        },
+        {
+          "year": 5,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant share and supplier-level issue volumes are unavailable."
+        }
+      ]
+    },
+    {
+      "name": "unit_price",
+      "unit": "GBP per ML",
+      "currency": "GBP",
+      "values": [
+        {
+          "year": 1,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD indicative cost is not an observed transaction price."
+        },
+        {
+          "year": 2,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD indicative cost is not an observed transaction price."
+        },
+        {
+          "year": 3,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD indicative cost is not an observed transaction price."
+        },
+        {
+          "year": 4,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD indicative cost is not an observed transaction price."
+        },
+        {
+          "year": 5,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "SCMD indicative cost is not an observed transaction price."
+        }
+      ]
+    },
+    {
+      "name": "gross_value",
+      "unit": "GBP",
+      "currency": "GBP",
+      "values": [
+        {
+          "year": 1,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant units and actual unit price are unavailable."
+        },
+        {
+          "year": 2,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant units and actual unit price are unavailable."
+        },
+        {
+          "year": 3,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant units and actual unit price are unavailable."
+        },
+        {
+          "year": 4,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant units and actual unit price are unavailable."
+        },
+        {
+          "year": 5,
+          "kind": "unavailable",
+          "median": null,
+          "low80": null,
+          "high80": null,
+          "source_id": null,
+          "receipt_id": null,
+          "scenario_id": null,
+          "observed_on": null,
+          "reason": "Entrant units and actual unit price are unavailable."
+        }
+      ]
+    }
+  ],
+  "forecast_id": "e1p-4880611000001100-258773002-2026-12-06-97e9953ee9cc17c4"
+}
