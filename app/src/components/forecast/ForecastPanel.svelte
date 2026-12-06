@@ -4,6 +4,7 @@
   import type { Key } from "../../lib/i18n.ts";
   import { FIELDS, type Field, type ValueKind, type YearValue } from "../../lib/forecast/contract.ts";
   import { preview, syntheticBundle } from "../../lib/edition/synthetic.svelte.ts";
+  import PackForecast from "./PackForecast.svelte";
 
   // Market view, "demand and share at launch". It renders the commercial forecast record (mw-forecast/0.1.0)
   // of the bound dossier edition (mw-edition/0.1.0): five annual 80% intervals for each of market units,
@@ -12,11 +13,14 @@
   // yet, so the panel loads the synthetic fixture under a visible notice. Nothing here computes a value.
   let { drugId }: { drugId: string } = $props();
 
+  // Real NHS packs are the default. The synthetic fixture shows only behind this explicit demo toggle.
+  let demo = $state(false);
+
   const bundle = $derived(syntheticBundle());
   const ready = $derived(bundle.ok ? bundle : null);
   const record = $derived(ready ? ready.forecast : null);
   const edition = $derived(ready ? ready.edition : null);
-  const state = $derived(ready ? ready.binding.state : null);
+  const bindState = $derived(ready ? ready.binding.state : null);
 
   const KIND_ICON: Record<ValueKind, string> = { measured: "i-check", calibrated_distribution: "i-model", scenario: "i-flask", unavailable: "i-warn" };
   const KIND_CLASS: Record<ValueKind, string> = { measured: "tag-observed", calibrated_distribution: "tag-model", scenario: "tag-scenario", unavailable: "tag-gap" };
@@ -42,17 +46,26 @@
   const KEYS: ValueKind[] = ["measured", "calibrated_distribution", "scenario", "unavailable"];
 </script>
 
-<section class="panel fc" aria-labelledby="fc-h" data-testid="fc-panel" data-binding={state ?? "error"}>
+<section class="panel fc" aria-labelledby="fc-h" data-testid="fc-panel" data-binding={bindState ?? "error"}>
   <div class="panel-head">
-    <h2 id="fc-h">{tr("fcTitle")}</h2>
-    {#if edition?.synthetic}<span class="tag tag-gap" data-testid="fc-synthetic-tag">SYNTHETIC</span>{/if}
+    <h2 id="fc-h">{demo ? tr("fcTitle") : tr("pkTitle")}</h2>
+    {#if demo && edition?.synthetic}<span class="tag tag-gap" data-testid="fc-synthetic-tag">SYNTHETIC</span>{/if}
   </div>
   <div class="panel-body fc-body">
-    <p class="fc-lede">{tr("fcLede")}</p>
+    <div class="pk-demo">
+      <button type="button" class="btn btn-2 btn-sm" aria-pressed={demo} onclick={() => (demo = !demo)} data-testid="fc-demo-toggle">
+        {demo ? tr("pkDemoOff") : tr("pkDemoOn")}
+      </button>
+      <span class="small">{tr("pkDemoHint")}</span>
+    </div>
+    <p class="fc-lede">{demo ? tr("fcLede") : tr("pkLede")}</p>
     <p class="asof rp-notice" role="note" data-testid="fc-notice">
       <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
       <span>{tr("fcNotice")}</span>
     </p>
+    {#if !demo}
+      <PackForecast />
+    {:else}
     {#if edition?.synthetic}
       <p class="asof rp-notice" role="note" data-testid="fc-synthetic">
         <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
@@ -73,8 +86,8 @@
           <div><dt>{tr("fcEdition")}</dt><dd lang="en" data-testid="fc-edition-id">{edition.edition_id}</dd></div>
           <div><dt>{tr("fcAsOf")}</dt><dd>{day(edition.as_of)}</dd></div>
           <div><dt>{tr("fcBinding")}</dt><dd data-testid="fc-binding">
-            <span class="tag" class:tag-observed={state === "current"} class:tag-gap={state !== "current"}>
-              <svg class="icon" aria-hidden="true"><use href={state === "current" ? "#i-check" : "#i-warn"} /></svg>{tr(`fcBind_${state}` as Key)}
+            <span class="tag" class:tag-observed={bindState === "current"} class:tag-gap={bindState !== "current"}>
+              <svg class="icon" aria-hidden="true"><use href={bindState === "current" ? "#i-check" : "#i-warn"} /></svg>{tr(`fcBind_${bindState}` as Key)}
             </span></dd></div>
           <div><dt>{tr("fcClearance")}</dt><dd data-testid="fc-clearance">{tr("locNo")}</dd></div>
           <div><dt>{tr("fcModel")}</dt><dd lang="en">{edition.model_manifest.id} {edition.model_manifest.version}</dd></div>
@@ -201,6 +214,7 @@
           </ul>
         </div>
       {/if}
+    {/if}
     {/if}
   </div>
 </section>

@@ -9,6 +9,8 @@ const path = (lang = "en", theme = "light", module = "market") => `/?lang=${lang
 async function open(page: Page, lang = "en", theme = "light") {
   await page.goto(path(lang, theme));
   await expect(page.getByTestId("fc-panel")).toBeVisible({ timeout: 12_000 });
+  // Real NHS packs are the default view. These tests cover the synthetic edition panel behind the demo toggle.
+  await page.getByTestId("fc-demo-toggle").click();
   await expect(page.getByTestId("fc-field").first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
@@ -126,6 +128,7 @@ test("withholds every value, in both views, when the binding is stale", async ({
   await page.getByTestId("fc-stale-demo").click();
   await expectResultsWithheld(page, "STALE", "differs from the live case in packetSha256");
   await page.getByRole("link", { name: "Back to demand and share at launch" }).click();
+  await page.getByTestId("fc-demo-toggle").click();
   await page.getByTestId("fc-stale-demo").click();
   await expect(page.getByTestId("fc-value")).toHaveCount(25);
 });
@@ -147,6 +150,7 @@ for (const { mismatch, id, issueDate } of [
       await route.fulfill({ response, body });
     });
     await page.goto(path());
+    await page.getByTestId("fc-demo-toggle").click();
     await expectResultsWithheld(page, "INVALID", "The forecast ID and issue date do not match a forecast this edition binds.");
     expect(mutations).toBe(1);
   });
