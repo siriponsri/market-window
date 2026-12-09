@@ -4,6 +4,7 @@
   import type { Key } from "../../lib/i18n.ts";
   import { FIELDS, type Field, type ValueKind, type YearValue } from "../../lib/forecast/contract.ts";
   import { preview, syntheticBundle } from "../../lib/edition/synthetic.svelte.ts";
+  import { locSource } from "../../lib/locator/source.svelte.ts";
   import PackForecast from "./PackForecast.svelte";
 
   // Market view, "demand and share at launch". It renders the commercial forecast record (mw-forecast/0.1.0)
@@ -101,7 +102,7 @@
           <div><dt>{tr("fcCountActions")}</dt><dd>{edition.verifier_actions.length}</dd></div>
         </dl>
         <div class="chips">
-          <a class="btn btn-2 btn-sm" href={drugHash(drugId, "locator")} data-testid="fc-locator-link">{tr("fcLocatorLink")}</a>
+          <a class="btn btn-2 btn-sm" href={drugHash(drugId, "locator")} onclick={() => (locSource.which = "synthetic")} data-testid="fc-locator-link">{tr("fcLocatorLink")}</a>
           {#if edition.synthetic}
             <button type="button" class="btn btn-2 btn-sm" aria-pressed={preview.stale} onclick={() => (preview.stale = !preview.stale)} data-testid="fc-stale-demo">
               {preview.stale ? tr("fcStaleReset") : tr("fcStaleDemo")}

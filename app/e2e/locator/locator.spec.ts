@@ -6,9 +6,15 @@ import { shortHeadingLines } from "../research/layout.ts";
 const DRUG = encodeURIComponent("FICTIONAL SAMPLE 1");
 const path = (lang = "en", theme = "light") => `/?lang=${lang}&theme=${theme}#/drug/${DRUG}/locator`;
 
-async function open(page: Page, lang = "en", theme = "light") {
+// The real FiNE-Patents sample is the default view. The synthetic example is the one bound to the synthetic
+// dossier edition, so the older tests select it explicitly.
+async function open(page: Page, lang = "en", theme = "light", source: "synthetic" | "real" = "synthetic") {
   await page.goto(path(lang, theme));
   await expect(page.getByTestId("loc-claim")).toBeVisible({ timeout: 12_000 });
+  if (source === "synthetic") {
+    await page.getByTestId("loc-source-synthetic").click();
+    await expect(page.getByTestId("loc-synthetic")).toBeVisible();
+  }
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -106,6 +112,77 @@ for (const lang of ["en", "th"]) {
       await open(page, lang);
       expect(await problems(page)).toEqual([]);
       expect(await shortHeadingLines(page)).toEqual([]);
+    });
+  }
+}
+
+// ---- real pack: FiNE-Patents TRAIN claims with Engine 2 predictions ----
+
+test("the default view is the real sample with its CC BY attribution and no synthetic notice", async ({ page }) => {
+  await open(page, "en", "light", "real");
+  await expect(page.getByTestId("loc-source-real")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("loc-synthetic")).toHaveCount(0);
+  await expect(page.getByTestId("loc-real")).toContainText("Real sample");
+  await expect(page.getByTestId("loc-attribution")).toContainText("Bosch Research");
+  await expect(page.getByTestId("loc-attribution")).toContainText("CC BY 4.0");
+  await expect(page.getByTestId("loc-attribution").getByRole("link", { name: /CC BY 4\.0/ })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+  await expect(page.getByTestId("loc-claim")).not.toContainText("SYNTHETIC");
+  await expect(page.getByTestId("loc-claim-select").locator("option")).toHaveCount(10);
+  await expect(page.getByTestId("loc-clearance")).toHaveText("No");
+  await expect(page.getByTestId("loc-edition")).toHaveCount(0);
+  await expect(page.getByTestId("loc-notice")).toContainText("Qualified counsel determines freedom to operate");
+  await expect(page.getByTestId("loc-real-limit")).toContainText("dataset order");
+});
+
+test("real claims list limitations with locators and licence, and show unresolved ones", async ({ page }) => {
+  await open(page, "en", "light", "real");
+  expect(await page.getByTestId("loc-limitation").count()).toBeGreaterThanOrEqual(3);
+  const passage = page.getByTestId("loc-passage").first();
+  await expect(passage).toContainText("Rank 1");
+  await expect(passage).toContainText("FiNE-Patents TRAIN");
+  await expect(passage).toContainText("CC BY 4.0");
+  await expect(passage.getByTestId("loc-locator")).toHaveText(/^\d+$/);
+  await expect(page.locator('[data-testid="loc-limitation"][data-status="UNRESOLVED_LIMITATION"]').first()).toBeVisible();
+  await expect(page.getByTestId("loc-summary")).toContainText(/\d+ of \d+ limitations have a candidate passage\. \d+ unresolved\./);
+});
+
+test("choosing another real claim changes the claim, and the source buttons switch both ways", async ({ page }) => {
+  await open(page, "en", "light", "real");
+  const before = await page.getByTestId("loc-claim").innerText();
+  await page.getByTestId("loc-claim-select").selectOption({ index: 3 });
+  await expect.poll(async () => page.getByTestId("loc-claim").innerText()).not.toBe(before);
+  await expect(page.getByTestId("loc-limitation").first()).toBeVisible();
+  await page.getByTestId("loc-source-synthetic").click();
+  await expect(page.getByTestId("loc-synthetic")).toBeVisible();
+  await page.getByTestId("loc-source-real").click();
+  await expect(page.getByTestId("loc-real")).toBeVisible();
+});
+
+test("the real sample explains itself in Thai and never claims clearance", async ({ page }) => {
+  await open(page, "th", "light", "real");
+  await expect(page.getByTestId("loc-real")).toContainText("ตัวอย่างจริง");
+  await expect(page.getByTestId("loc-attribution")).toContainText("ข้อมูล:");
+  await expect(page.getByTestId("loc-notice")).toContainText("ที่ปรึกษากฎหมายที่มีคุณสมบัติ");
+  await expect(page.getByTestId("loc-clearance")).toHaveText("ไม่ได้ออก");
+  await expect(page.locator("main")).not.toContainText(/FTO cleared|cleared for launch/i);
+});
+
+for (const lang of ["en", "th"]) {
+  test(`real sample: no horizontal scroll and no short heading lines at 390 px, ${lang}`, async ({ page }, info) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, lang, "light", "real");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    expect(await problems(page)).toEqual([]);
+    expect(await shortHeadingLines(page)).toEqual([]);
+    await page.screenshot({ path: info.outputPath(`locator-real-390-${lang}.png`), fullPage: true });
+  });
+
+  for (const theme of ["light", "dark"]) {
+    test(`real sample: axe WCAG 2.2 AA, ${lang} ${theme}`, async ({ page }) => {
+      await open(page, lang, theme, "real");
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      const summary = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
+      expect(summary, summary.join("\n")).toEqual([]);
     });
   }
 }

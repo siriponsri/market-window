@@ -549,6 +549,51 @@ export const STRINGS = {
   locCheck4: { en: "Search by hand for every unresolved limitation.", th: "ค้นหาด้วยตนเองสำหรับทุกองค์ประกอบที่ยังไม่พบข้อความรองรับ" },
   locCheck5: { en: "Pass the pack and your notes to qualified counsel for the decision.", th: "ส่งชุดหลักฐานและบันทึกของคุณให้ที่ปรึกษากฎหมายที่มีคุณสมบัติเพื่อตัดสิน" },
   locErrorTitle: { en: "This evidence pack could not be read", th: "อ่านชุดหลักฐานนี้ไม่ได้" },
+  locSourceLabel: { en: "Pack shown", th: "ชุดหลักฐานที่แสดง" },
+  locSourceReal: { en: "Real sample (FiNE-Patents)", th: "ตัวอย่างจริง (FiNE-Patents)" },
+  locSourceSynthetic: { en: "Synthetic example", th: "ตัวอย่างสมมติ" },
+  locRealTitle: { en: "Real sample from a public patent dataset", th: "ตัวอย่างจริงจากชุดข้อมูลสิทธิบัตรสาธารณะ" },
+  locRealBody: {
+    en: "{n} claims from the TRAIN split of a public patent dataset, with passages chosen by Engine 2. They are research examples, not products or drugs, and they carry no freedom-to-operate meaning.",
+    th: "ข้อถือสิทธิ {n} ข้อจากชุดฝึก (TRAIN) ของชุดข้อมูลสิทธิบัตรสาธารณะ พร้อมข้อความที่ Engine 2 เลือก เป็นตัวอย่างงานวิจัย ไม่ใช่ผลิตภัณฑ์หรือยา และไม่มีความหมายด้านเสรีภาพในการดำเนินการ",
+  },
+  locAttribution: { en: "Data:", th: "ข้อมูล:" },
+  locAttributionChanges: {
+    en: "We split each claim into limitations and ranked passages. A quote is the start of the source text, cut at a sentence or a word.",
+    th: "เราแบ่งข้อถือสิทธิเป็นองค์ประกอบย่อยและจัดอันดับข้อความ ข้อความอ้างอิงเป็นส่วนต้นของต้นฉบับ ตัดที่ท้ายประโยคหรือท้ายคำ",
+  },
+  locPick: { en: "Claim shown", th: "ข้อถือสิทธิที่แสดง" },
+  locRealLimit: {
+    en: "An unresolved limitation means none of the passages Engine 2 returned for the claim ranked in the top five for that limitation. Paragraph numbers follow the dataset order, not the numbers printed in the document.",
+    th: "องค์ประกอบที่ยังไม่พบข้อความรองรับ หมายถึงไม่มีข้อความที่ Engine 2 ส่งกลับสำหรับข้อถือสิทธิติดอันดับ 5 แรกขององค์ประกอบนั้น เลขย่อหน้าเรียงตามลำดับในชุดข้อมูล ไม่ใช่เลขย่อหน้าที่พิมพ์ในเอกสาร",
+  },
+
+  // Engine 2 measured results card (research pane)
+  erTitle: { en: "Engine 2 measured results: pointing to the relevant passage", th: "ผลการวัดของ Engine 2: การชี้ข้อความที่เกี่ยวข้อง" },
+  erMeta: { en: "FiNE official TEST, 932 claims, scored once on {date}", th: "ชุดทดสอบทางการของ FiNE 932 ข้อถือสิทธิ ให้คะแนนครั้งเดียวเมื่อ {date}" },
+  erPlain: {
+    en: "Engine 2 reads a patent claim and points to the paragraphs of the cited document that are most likely relevant. The score is strict claim F1 on a scale of 0 to 100. A higher score means its pointers match the passages the examiners marked, with fewer extra or missed pointers.",
+    th: "Engine 2 อ่านข้อถือสิทธิ แล้วชี้ย่อหน้าในเอกสารที่อ้างถึงซึ่งน่าจะเกี่ยวข้องที่สุด คะแนนที่ใช้คือ F1 ระดับข้อถือสิทธิแบบเข้มงวด เต็ม 100 ยิ่งสูง ตำแหน่งที่ชี้ยิ่งตรงกับที่ผู้ตรวจสอบเลือกไว้ และชี้เกินหรือพลาดน้อยลง",
+  },
+  erGain: {
+    en: "With examiner features, Engine 2 scores 20.54 against 17.46 for our reproduced baseline: +3.08 points (95% CI 2.38 to 3.77).",
+    th: "เมื่อใช้ลักษณะเด่นแบบผู้ตรวจสอบ Engine 2 ได้ 20.54 เทียบกับ 17.46 ของ baseline ที่เรารันซ้ำเอง ดีขึ้น 3.08 คะแนน (ช่วงความเชื่อมั่น 95% ตั้งแต่ 2.38 ถึง 3.77)",
+  },
+  erRowsLabel: { en: "Scores on the FiNE official TEST set", th: "คะแนนบนชุดทดสอบทางการของ FiNE" },
+  erBase: { en: "Reproduced baseline (our run)", th: "baseline ที่เรารันซ้ำเอง" },
+  erEngine: { en: "Engine 2 with examiner features", th: "Engine 2 พร้อมลักษณะเด่นแบบผู้ตรวจสอบ" },
+  erPub8b: { en: "Published, Qwen3-Embedding-8B", th: "ตัวเลขที่เผยแพร่ของ Qwen3-Embedding-8B" },
+  erPub397b: { en: "Published, 397B system", th: "ตัวเลขที่เผยแพร่ของระบบขนาด 397B" },
+  erKindMeasured: { en: "Measured by us", th: "เราวัดเอง" },
+  erKindReference: { en: "External reference", th: "อ้างอิงจากภายนอก" },
+  erAxis: {
+    en: "All bars share one axis from 0 to 30. Published figures are reported by others and were not run by us.",
+    th: "แท่งทั้งหมดใช้แกนเดียวกันตั้งแต่ 0 ถึง 30 ตัวเลขที่เผยแพร่เป็นของผู้อื่น เราไม่ได้รันเอง",
+  },
+  erLimit: {
+    en: "Decision support only. This score shows how well the pointers match the examiners' marks. It is not a freedom-to-operate opinion, and a pointer is a passage to read, not a finding. The published 397B system still scores higher (27.4 against our 20.54), and Engine 2 still misses many marked passages, so a reviewer must read the source.",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น คะแนนนี้วัดว่าตำแหน่งที่ชี้ตรงกับที่ผู้ตรวจสอบเลือกไว้เพียงใด ไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ (FTO) และตำแหน่งที่ชี้เป็นเพียงข้อความให้อ่าน ไม่ใช่ข้อสรุป ระบบขนาด 397B ที่เผยแพร่ยังได้คะแนนสูงกว่า (27.4 เทียบกับ 20.54 ของเรา) และ Engine 2 ยังพลาดหลายตำแหน่งที่ผู้ตรวจสอบเลือก ผู้ตรวจจึงต้องอ่านต้นฉบับเอง",
+  },
 
   // commercial forecast panel and dossier edition (mw-forecast/0.1.0, mw-edition/0.1.0)
   fcTitle: { en: "Demand and share at launch", th: "ความต้องการและส่วนแบ่งเมื่อเปิดตัว" },

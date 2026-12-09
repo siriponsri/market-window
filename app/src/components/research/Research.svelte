@@ -15,6 +15,7 @@
   import AuditTable from "./AuditTable.svelte";
   import ScopeFacts from "./ScopeFacts.svelte";
   import CiteButton from "./CiteButton.svelte";
+  import EngineResultsCard from "./EngineResultsCard.svelte";
 
   // Dossier research route (#/drug/<id>/research). It reads through Backend.research and shows the
   // answer as returned, including an absent or unreadable edition. The fictional examples appear under
@@ -194,6 +195,8 @@
       <span><b>{tr("rpStaleTitle")}</b> {tr("rpStaleBody")}</span>
     </p>
   {/if}
+
+  <EngineResultsCard />
 
   {#if pane.state === "unavailable" || pane.state === "incompatible"}
     <div class="state rp-state" role="status">

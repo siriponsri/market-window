@@ -387,7 +387,7 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 }
 
 /* evidence locator. Tokens only from DESIGN.md; no new colour, size or font. */
-.loc-claim { font-size: var(--t-md); color: var(--ink); overflow-wrap: anywhere; max-width: 72ch; }
+.loc-claim { font-size: var(--t-md); color: var(--ink); overflow-wrap: anywhere; max-width: 72ch; white-space: pre-line; }
 .loc-jump { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0 0; padding: 0; list-style: none; }
 .loc-lim { display: grid; gap: var(--s3); }
 .loc-lim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s2); }
@@ -523,3 +523,23 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 .pk-twrap { max-width: 100%; }
 .pk-axisnote { display: flex; align-items: flex-start; gap: 6px; color: var(--amber); font-weight: 600; }
 .pk-axisnote .icon { flex: none; margin-top: 2px; }
+
+/* real evidence pack and Engine 2 results card. Tokens only; the bar is never the only carrier of the number. */
+.loc-real { display: grid; gap: var(--s3); }
+.loc-real p { margin: 0; max-width: 72ch; }
+.loc-pick { display: grid; gap: var(--s1); max-width: 360px; font-size: var(--t-sm); font-weight: 600; }
+.loc-pick select { min-height: 40px; padding: 0 var(--s3); border-radius: var(--r-control); border: 1.5px solid var(--ctl); background: var(--surface); color: var(--ink); }
+.er h2, .er-name { text-wrap: balance; }
+.er-body { display: grid; gap: var(--s4); }
+.er-body p { margin: 0; max-width: 72ch; }
+.er-plain { font-size: var(--t-md); }
+.er-rows { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+.er-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: center; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); }
+.er-row[data-kind="reference"] { border-style: dashed; }
+.er-name { font-weight: 600; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.er-value { font-size: var(--t-md); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+.er-track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--select); overflow: hidden; }
+.er-fill { display: block; height: 100%; background: var(--accent-fill); }
+.er-row[data-kind="reference"] .er-fill { background: repeating-linear-gradient(135deg, var(--accent-fill) 0 4px, transparent 4px 8px); }
+.er-tag { justify-self: start; grid-column: 1 / -1; }
+.er-limit { font-weight: 400; }

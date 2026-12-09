@@ -1,5 +1,20 @@
 # Market Window handoff
 
+## Product card P-WIRE2: real evidence pack and Engine 2 results card (10 Dec 2026, branch product/two-engine, from 649483b)
+
+Decision: replace the synthetic evidence-locator default with a small real pack from Engine 2, and show the measured results honestly. No push, no merge.
+
+- Real pack: `tools/locator-pack/build_fine_pack.py` (inputs by command-line path, no private path in the repo) writes `app/src/lib/locator/real/fine-train-pack.json`: 10 claims in `mw-locator/0.1.0`, FiNE-Patents TRAIN only (boschresearch/fine-patents at 33b4fc8a, CC BY 4.0, Bosch Research, attribution shown in the view and in the file). Predictions are the R-EXP-6 arm "P + all examiners" on D3 TRAIN claims. Limitations are the FiNE semicolon/line-feed split. A passage is listed for a limitation only if Engine 2 returned it for the claim and the limitation's own dense retrieval ranked it in its top five; otherwise UNRESOLVED_LIMITATION. Claims were chosen without gold: 3 to 7 limitations, at least two resolved and one unresolved, ordered by SHA-256 of the claim id. Quotes are exact prefixes of the source text (sentence or word boundary). No TEST, validation or DAPFAM data was read.
+- Locator view: the real sample is the default, with a claim selector, source buttons and the attribution. The synthetic example stays one click away because it is the one bound to the synthetic dossier edition; the forecast panel link selects it. The real pack carries no edition binding (it is a research sample, not a dossier case).
+- Research pane: `EngineResultsCard` shows FiNE official TEST (932 claims, scored once 10 Dec 2026): reproduced baseline 17.46, Engine 2 with examiner features 20.54, +3.08 (95% CI 2.38 to 3.77), published Qwen3-Embedding-8B 17.4 and 397B system 27.4 labelled as external references on one 0 to 30 axis. Thai-first plain explanation and the limit: decision support, no FTO opinion, the 397B system is still higher.
+- Tests: vitest 284 passed, 19 skipped (7 new real-pack contract tests). Playwright, one preview server, full suite: 194 passed, 0 failed, 6 skipped (the same 6 named-pack skips as before); 18 new (real pack render, attribution, unresolved, selector, Thai, 390 px overflow and short lines in EN and TH, axe in four modes; results card EN and TH, 390 px, axe in four modes). After a final CSS weight change the 8 card tests were rerun alone and passed. `npm run check`: 0 errors, 0 warnings.
+
+Real versus synthetic: REAL are the 10 locator claims, their passages and the Engine 2 numbers on the card. SYNTHETIC remain the dossier edition, the forecast fixture behind the edition and the synthetic locator example. The Thai year in the card date follows the app date formatter.
+
+Limitations: the first limitation of most claims is the preamble ("1. A ... comprising:") and is usually unresolved, a faithful result of the splitter. Within-limitation ranking is dense retrieval, not a separate trained ranker, and passage quality is modest (F1 about 21 on the scored set); the view says candidates are for reading. Paragraph numbers follow dataset order. Published 8B and 397B figures are as supplied by the planner for this card; verify against the FiNE paper before outward use. Tests were written by the Product Owner on the planner's card, which departs from D51; Codex should review. Tauri WebView is still NOT_RUN.
+
+Next action: planner review; a reader that emits real dossier editions; Thai copy review by a Thai reader.
+
 ## Product card P-ENGINE: two engines in one dossier (6 Dec 2026, branch product/two-engine, cut from product/evidence-locator 71189e9)
 
 Decision: apply RS-ARCH-RESEARCH section 3 (flows 4 and 5, integration contract, rights, acceptance) to the product. No push, no merge.

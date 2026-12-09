@@ -5,13 +5,19 @@
   import type { Key } from "../../lib/i18n.ts";
   import { unresolvedCount } from "../../lib/locator/contract.ts";
   import { syntheticBundle } from "../../lib/edition/synthetic.svelte.ts";
+  import { REAL } from "../../lib/locator/real.ts";
+  import { locSource } from "../../lib/locator/source.svelte.ts";
 
   // Dossier evidence locator route (#/drug/<id>/locator). It shows a claim split into limitations, the
-  // ranked candidate passages for each, and an explicit unresolved state. No reader is wired yet, so the
-  // screen loads the synthetic example under a visible notice. The counsel notice is always shown.
+  // ranked candidate passages for each, and an explicit unresolved state. The default is a real sample:
+  // FiNE-Patents TRAIN claims with Engine 2 predictions (CC BY 4.0, attribution shown). The synthetic
+  // example stays available because it is the one bound to the synthetic dossier edition. The counsel
+  // notice is always shown.
   let { id }: { id: string } = $props();
 
-  const bundle = $derived(syntheticBundle());
+  const synthetic = $derived(locSource.which === "synthetic");
+  const bundle = $derived(synthetic ? syntheticBundle() : null);
+  const real = REAL;
   let onlyUnresolved = $state(false);
 
   onMount(() => {
@@ -22,9 +28,12 @@
   });
 
   const CHECKS: Key[] = ["locCheck1", "locCheck2", "locCheck3", "locCheck4", "locCheck5"];
-  const pack = $derived(bundle.ok ? bundle.pack : null);
-  const edition = $derived(bundle.ok ? bundle.edition : null);
-  const binding = $derived(bundle.ok ? bundle.binding : null);
+  const pick = (which: "real" | "synthetic") => (locSource.which = which);
+  const failure = $derived(synthetic ? (bundle && !bundle.ok ? bundle.errors : null) : real.ok ? null : real.errors);
+  const pack = $derived(synthetic ? (bundle?.ok ? bundle.pack : null) : real.ok ? (real.packs[locSource.index] ?? real.packs[0]) : null);
+  const edition = $derived(bundle?.ok ? bundle.edition : null);
+  const binding = $derived(bundle?.ok ? bundle.binding : null);
+  const withheld = $derived(synthetic && binding !== null && binding.state !== "current");
   const shown = $derived(pack ? pack.claim.limitations.filter((l) => !onlyUnresolved || l.status === "UNRESOLVED_LIMITATION") : []);
   const unresolved = $derived(pack ? unresolvedCount(pack) : 0);
   // A hash link would change the route, so the jump moves focus to the section directly.
@@ -45,12 +54,17 @@
   <span><b>{tr("locNoticeTitle")}.</b> {tr("locNoticeBody")}</span>
 </p>
 
-{#if !pack || !edition || !binding}
+<div class="chips rp-noprint" role="group" aria-label={tr("locSourceLabel")}>
+  <button type="button" class="btn btn-2 btn-sm" aria-pressed={!synthetic} onclick={() => pick("real")} data-testid="loc-source-real">{tr("locSourceReal")}</button>
+  <button type="button" class="btn btn-2 btn-sm" aria-pressed={synthetic} onclick={() => pick("synthetic")} data-testid="loc-source-synthetic">{tr("locSourceSynthetic")}</button>
+</div>
+
+{#if failure || !pack}
   <div class="state rp-state" role="alert">
     <h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("locErrorTitle")}</h2>
-    {#if !bundle.ok}<ul class="plainlist">{#each bundle.errors as error}<li><code>{error}</code></li>{/each}</ul>{/if}
+    {#if failure}<ul class="plainlist">{#each failure as error}<li><code>{error}</code></li>{/each}</ul>{/if}
   </div>
-{:else if binding.state !== "current"}
+{:else if withheld && binding}
   <div class="state rp-state fc-withheld" role="alert" data-testid="loc-withheld">
     <h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("fcWithheldTitle")}</h2>
     <p>{tr("fcWithheldBody")}</p>
@@ -63,6 +77,24 @@
       <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
       <span>{tr("locSyntheticNotice")}</span>
     </p>
+  {:else if real.ok}
+    <section class="panel rp-panel" aria-labelledby="loc-real-h" data-testid="loc-real">
+      <div class="panel-head"><h2 id="loc-real-h">{tr("locRealTitle")}</h2><span class="panel-meta" lang="en">{real.attribution.split.toUpperCase()}</span></div>
+      <div class="panel-body loc-real">
+        <p>{tr("locRealBody", { n: real.packs.length })}</p>
+        <p class="small" data-testid="loc-attribution">
+          {tr("locAttribution")}
+          <a href={real.attribution.source} lang="en" rel="noreferrer">{real.attribution.owner}, {real.attribution.dataset}</a>,
+          <a href={real.attribution.licence_url} lang="en" rel="noreferrer">{real.attribution.licence}</a>.
+          {tr("locAttributionChanges")}
+        </p>
+        <label class="loc-pick" for="loc-claim-select"><span>{tr("locPick")}</span>
+          <select id="loc-claim-select" data-testid="loc-claim-select" value={locSource.index} onchange={(e) => (locSource.index = Number(e.currentTarget.value))}>
+            {#each real.packs as p, i (p.claim.id)}<option value={i}>{p.claim.id}</option>{/each}
+          </select>
+        </label>
+      </div>
+    </section>
   {/if}
 
   <div class="grid-2">
@@ -147,9 +179,12 @@
             <div><dt>{tr("locMethod")}</dt><dd lang="en">{pack.meta.method_version}</dd></div>
             <div><dt>{tr("locRunDate")}</dt><dd>{formatDay(pack.meta.run_date, ui.lang)}</dd></div>
             <div><dt>{tr("locClearance")}</dt><dd data-testid="loc-clearance">{tr("locNo")}</dd></div>
-            <div><dt>{tr("fcEdition")}</dt><dd lang="en" data-testid="loc-edition">{edition.edition_id}</dd></div>
-            <div><dt>{tr("fcAsOf")}</dt><dd>{formatDay(edition.as_of, ui.lang)}</dd></div>
+            {#if edition}
+              <div><dt>{tr("fcEdition")}</dt><dd lang="en" data-testid="loc-edition">{edition.edition_id}</dd></div>
+              <div><dt>{tr("fcAsOf")}</dt><dd>{formatDay(edition.as_of, ui.lang)}</dd></div>
+            {/if}
           </dl>
+          {#if !pack.synthetic}<p class="small" data-testid="loc-real-limit">{tr("locRealLimit")}</p>{/if}
           <p class="small"><a href={drugHash(id, "market")} data-testid="loc-market-link">{tr("fcMarketLink")}</a></p>
         </div>
       </section>

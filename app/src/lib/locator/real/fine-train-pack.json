@@ -1,0 +1,1987 @@
+{
+  "attribution": {
+    "dataset": "FiNE-Patents",
+    "owner": "Bosch Research",
+    "source": "https://github.com/boschresearch/fine-patents",
+    "commit": "33b4fc8a6e5871541a0e6c3997c17842c669e910",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "split": "train",
+    "changes": "Claims split into limitations and passages ranked by Engine 2; quotes are exact prefixes of the source text, cut at a sentence or word boundary."
+  },
+  "engine": {
+    "arm": "P + all examiners",
+    "receipt": "R-EXP-6, 6 December 2026"
+  },
+  "packs": [
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP13159393:1",
+        "text": "1. A terminal apparatus comprising:\na display screen;\na display controller that displays a first display window with a second display window on the display screen in a superposed manner; and\nan input obtaining unit for obtaining a user's input for moving the first display window on the display screen,\nwherein the display controller changes, when a user's input for moving the first display window toward an outside of the display screen is obtained during a first display state in which the first display window is displayed in the display screen and the movement satisfies a predetermined criterion, the state of the first display window to a second display state in which the first display window is displayed in a region at an end of the display screen in accordance with a direction of the movement of the first display window.",
+        "limitations": [
+          {
+            "id": "EP13159393:1-L1",
+            "index": 1,
+            "text": "1. A terminal apparatus comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP13159393:1-L2",
+            "index": 2,
+            "text": "a display controller that displays a first display window with a second display window on the display screen in a superposed manner",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "17"
+                },
+                "quote": "In certain embodiments, a method of simultaneously controlling multiple windows separately is disclosed.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "93"
+                },
+                "quote": "The embodiments of the present disclosure provide a system for docking one window to a predefined docking point while hiding a portion of that window when it is hidden.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP13159393:1-L3",
+            "index": 3,
+            "text": "an input obtaining unit for obtaining a user's input for moving the first display window on the display screen,",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "19"
+                },
+                "quote": "In certain embodiments, a graphical user interface system is disclosed. The system includes a display and a processor, coupled to the display, configured to display a window.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "6"
+                },
+                "quote": "Additionally, only one window is configured to receive a user input at any given time, even if a plurality of windows are displayed in the display area.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP13159393:1-L4",
+            "index": 4,
+            "text": "wherein the display controller changes, when a user's input for moving the first display window toward an outside of the display screen is obtained during a first display state in which the first display window is displayed in the display screen and the movement satisfies a predetermined criterion, the state of the first display window to a second display state in which the first display window is displayed in a region at an end of the display screen in accordance with a direction of the movement of the first display window.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "3"
+                },
+                "quote": "3. The system of claim 2, wherein the window is further configured to move towards the edge of the display area upon receiving the window docking input indicating the request to dock the window on the edge of the display area.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "20"
+                },
+                "quote": "20. The method of claim 19, further comprising moving the window towards the edge of the display area in response to receiving the window docking input indicating the request to dock the window on the edge of the display area.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20120054674A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "66"
+                },
+                "quote": "FIGS. 7A-7E illustrate exemplary screenshots for docking a window to a first edge of a display area, and re-docking the window to a second edge of the display area, using the system of FIG. 1A. FIG.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP16179341:1",
+        "text": "1. An information presentation apparatus, comprising:\na detection unit that detects whether another information presentation apparatus is within a predetermined range from an own apparatus;\na specification unit that specifies a theme in which a first user corresponding to the own apparatus is interested; and\nan execution unit that, in a case where it is found by communication with the other information presentation apparatus which is detected as being in the predetermined range from the own apparatus by the detection unit that there is a common theme between a theme in which a second user corresponding to the other information presentation apparatus is interested and the first user's interest theme which is specified by the specification unit, executes a notification operation to notify that the first user and the second user are interested in the common theme to the first user and the second user.",
+        "limitations": [
+          {
+            "id": "EP16179341:1-L1",
+            "index": 1,
+            "text": "1. An information presentation apparatus, comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP16179341:1-L2",
+            "index": 2,
+            "text": "a detection unit that detects whether another information presentation apparatus is within a predetermined range from an own apparatus",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "44"
+                },
+                "quote": "Proximity detection (“PXD”) process 470 is a means for detecting the geographic or physical proximity between system 400 and another LMP-enabled device.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "9"
+                },
+                "quote": "9. The system of claim 8 wherein the detection of the common interest between the first person and the second person is based, at least in part, on the estimated geographical distance between the system and the device of the federation of devices.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP16179341:1-L3",
+            "index": 3,
+            "text": "a specification unit that specifies a theme in which a first user corresponding to the own apparatus is interested",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "1"
+                },
+                "quote": "1. A system for associating people via devices based on a common interest, the system comprising: an association between a first person and the system; first interest data of the first person stored on the system; a receiving means; a sending means; a …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "54"
+                },
+                "quote": "Block 590 indicates notifying the user of the device of a matching interest. The types and/or formats of such notifications may be specified by notification types data such as notification types 385 as described in connection with FIG. 3.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "21"
+                },
+                "quote": "A user of an LMP system, such as Bob in the Yankees fan example, may define or create an LMP board 311. Such an LMP board is typically used to make a user's interests know and/or to detect other's interests.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP16179341:1-L4",
+            "index": 4,
+            "text": "an execution unit that, in a case where it is found by communication with the other information presentation apparatus which is detected as being in the predetermined range from the own apparatus by the detection unit that there is a common theme between a theme in which a second user corresponding to the other information presentation apparatus is interested and the first user's interest theme which is specified by the specification unit, executes a notification operation to notify that the first user and the second user are interested in the common theme to the first user and the second user.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "54"
+                },
+                "quote": "Block 590 indicates notifying the user of the device of a matching interest. The types and/or formats of such notifications may be specified by notification types data such as notification types 385 as described in connection with FIG. 3.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20080154697A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "9"
+                },
+                "quote": "9. The system of claim 8 wherein the detection of the common interest between the first person and the second person is based, at least in part, on the estimated geographical distance between the system and the device of the federation of devices.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP18176687:1",
+        "text": "1. A computing system, comprising:\nmulti-machine aggregation logic configured to obtain and aggregate a set of machine performance metrics indicative of performance of a plurality of remote harvesting machines;\ngroup metric generator logic configured to generate a set of group performance metrics based on the aggregated machine performance metrics;\na communication system; and\nanalytics logic configured to control the communication system to send the set of group performance metrics to each of the plurality of remote harvesting machines from which the set of machine performance metrics are obtained, and to send the obtained machine performance metrics and the set of group performance metrics to a remote computing system corresponding to the plurality of remote harvesting machines.",
+        "limitations": [
+          {
+            "id": "EP18176687:1-L1",
+            "index": 1,
+            "text": "1. A computing system, comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP18176687:1-L2",
+            "index": 2,
+            "text": "multi-machine aggregation logic configured to obtain and aggregate a set of machine performance metrics indicative of performance of a plurality of remote harvesting machines",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "27"
+                },
+                "quote": "FIG. 1 is a block diagram of one example of an agricultural data sensing and processing architecture 100.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "1"
+                },
+                "quote": "1. An agricultural data retrieval system, comprising: a context filter system that receives machine context information, indicative of a context of an agricultural machine operated by a first operator, and identifies a first set of operator performance data …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "56"
+                },
+                "quote": "Logistics score generator 174 can include logic that evaluates the performance of the machine 102 during different operations.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "209"
+                },
+                "quote": "Example 1 is an agricultural data retrieval system, comprising: a context filter system that receives machine context information, indicative of a context of an agricultural machine operated by a first operator, and identifies a first set of operator …",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "254"
+                },
+                "quote": "Example 19 is an agricultural data retrieval system, comprising: a context filter system that receives machine context information, indicative of a context of an agricultural machine operated by a first operator; a filter criteria identifier component that …",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP18176687:1-L3",
+            "index": 3,
+            "text": "group metric generator logic configured to generate a set of group performance metrics based on the aggregated machine performance metrics",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "56"
+                },
+                "quote": "Logistics score generator 174 can include logic that evaluates the performance of the machine 102 during different operations.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "60"
+                },
+                "quote": "Once the composite score and the recommendations are generated, report generator component 188 illustratively generates an operator performance report 110 indicative of the performance of operator 101.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "114"
+                },
+                "quote": "Uptime summary generator 176 in layer 106 receives the outputs from component 528 and uses them to generate uptime summary information indicative of the performance of operator 101, in operating machine 102, in terms of uptime.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "Each of the pillar scores 124 are provided to pillar score aggregation layer 108. Layer 108 illustratively generates a composite score and operator performance reports 110, based upon the various pillar scores 124 that are received for operator 101.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP18176687:1-L4",
+            "index": 4,
+            "text": "a communication system",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP18176687:1-L5",
+            "index": 5,
+            "text": "analytics logic configured to control the communication system to send the set of group performance metrics to each of the plurality of remote harvesting machines from which the set of machine performance metrics are obtained, and to send the obtained machine performance metrics and the set of group performance metrics to a remote computing system corresponding to the plurality of remote harvesting machines.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "27"
+                },
+                "quote": "FIG. 1 is a block diagram of one example of an agricultural data sensing and processing architecture 100.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "43"
+                },
+                "quote": "In many agricultural machines, data from sensors (such as from raw data sensing layer 116) are illustratively communicated to other computational components within machine 102, such as computer processor 140.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "172"
+                },
+                "quote": "The performance and financial analysis features not only greatly improve the performance of an operator, farm manager, or other consumer of the information, but it greatly enhances performance of the agricultural or other mobile machine.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20160078391A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "1"
+                },
+                "quote": "1. An agricultural data retrieval system, comprising: a context filter system that receives machine context information, indicative of a context of an agricultural machine operated by a first operator, and identifies a first set of operator performance data …",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP20188509:1",
+        "text": "1. A computer-implemented method comprising:\nstoring, in memory, a model to relate parameters of a product image to parameters determined to meet one or more specific criteria;\nobtaining a particular product image, the particular product image having been generated by a user device;\ndetermining particular parameters of the particular product image;\ngenerating, using the model and the particular parameters, a recommendation for modifying the particular product image; and\ninstructing the user device to display the recommendation on the user device.",
+        "limitations": [
+          {
+            "id": "EP20188509:1-L1",
+            "index": 1,
+            "text": "1. A computer-implemented method comprising:",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "12"
+                },
+                "quote": "In accordance with another aspect of the disclosure, a computer program product is provided.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP20188509:1-L2",
+            "index": 2,
+            "text": "storing, in memory, a model to relate parameters of a product image to parameters determined to meet one or more specific criteria",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "133"
+                },
+                "quote": "The user may select at least one of the plurality of photographs, and may store or delete the selected photograph.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "103"
+                },
+                "quote": "According to an embodiment, the AI processor may model a recommended photographing composition or a recommendation photographing setting value by identifying the photographing composition and the subject from the photograph images 301 of the professionals and …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "295"
+                },
+                "quote": "The data recognizer 1320 may determine a recommendation situation based on data. The data recognizer 1320 may recognize the recommendation situation from detected data by using the trained data recognition model.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "287"
+                },
+                "quote": "Programs stored in the memory 1700 may be classified into a plurality of modules according to functions of the memory 1700, for example, a recommendation model 1711. The recommendation model 1711 corresponds to the recommendation model 300 of FIG.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "99"
+                },
+                "quote": "According to an embodiment, the AI processor may obtain photograph images 301, photograph metadata 302, and surrounding environment information 303, and may generate the recommendation model 300 by using the photograph images 301, the photograph metadata 302, …",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP20188509:1-L3",
+            "index": 3,
+            "text": "obtaining a particular product image, the particular product image having been generated by a user device",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "200"
+                },
+                "quote": "In operation S1850, the electronic apparatus 1000 may receive a user input that selects one of the plurality of recommended photographing compositions.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "202"
+                },
+                "quote": "According to an embodiment, the electronic apparatus 1000 may obtain a photograph image corresponding to the recommended photographing composition selected by the user.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "14"
+                },
+                "quote": "14. The electronic apparatus of claim 12, further comprising: a communication interface for: transmitting information about the preview image and the information related to the light in the surroundings of the subject to a server connected to the electronic …",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "209"
+                },
+                "quote": "Referring to 2000-1 of FIG. 20, the electronic apparatus 1000 may display an icon 2001 for requesting for a recommended photographing composition on a preview image 2010 obtained by a first camera.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP20188509:1-L4",
+            "index": 4,
+            "text": "determining particular parameters of the particular product image",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "12"
+                },
+                "quote": "In accordance with another aspect of the disclosure, a computer program product is provided.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "21"
+                },
+                "quote": "21. A computer program product comprising a computer readable storage medium having a computer readable program stored therein, wherein the computer readable program, when executed on an electronic apparatus, causes the electronic apparatus to: identify a …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP20188509:1-L5",
+            "index": 5,
+            "text": "generating, using the model and the particular parameters, a recommendation for modifying the particular product image",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "103"
+                },
+                "quote": "According to an embodiment, the AI processor may model a recommended photographing composition or a recommendation photographing setting value by identifying the photographing composition and the subject from the photograph images 301 of the professionals and …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "133"
+                },
+                "quote": "The user may select at least one of the plurality of photographs, and may store or delete the selected photograph.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "295"
+                },
+                "quote": "The data recognizer 1320 may determine a recommendation situation based on data. The data recognizer 1320 may recognize the recommendation situation from detected data by using the trained data recognition model.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "254"
+                },
+                "quote": "Accordingly, when a preview image 2601 and surrounding environment information 2602 are input to the recommendation model 300, the recommendation model 300 may determine a recommendation face angle by using the personalized learning data.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190174056A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "105"
+                },
+                "quote": "According to an embodiment, the AI processor may generate the recommendation model 300 for each individual by using the personalized learning data 304 in addition to the photograph image 301, the photograph metadata 302, and the surrounding environment …",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP20188509:1-L6",
+            "index": 6,
+            "text": "instructing the user device to display the recommendation on the user device.",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP17202606:1",
+        "text": "1. A method for delivering payloads through an interface; the method comprising:\n- receiving an out-of-sequence data transfer unit, DTU;\n- segmenting the out-of-sequence DTU into at least one data unit;\n- determining at least one priority level of the at least one data unit; and\n- for any particular data unit among the at least one data unit, selectively forwarding a payload of the particular data unit to the interface if its priority level satisfies a priority condition or holding the particular data unit if its priority level does not satisfy the priority condition.",
+        "limitations": [
+          {
+            "id": "EP17202606:1-L1",
+            "index": 1,
+            "text": "1. A method for delivering payloads through an interface",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP17202606:1-L2",
+            "index": 2,
+            "text": "the method comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP17202606:1-L3",
+            "index": 3,
+            "text": "- receiving an out-of-sequence data transfer unit, DTU",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20120170445A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "31"
+                },
+                "quote": "Referring again to FIG. 2B, at 225, the client receives the retransmitted data packet(s) from the TCP/IP module which received the retransmitted data packet(s) from the network interface module.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20120170445A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "5"
+                },
+                "quote": "5. A method for operating a client device, said method comprising: receiving data from a server; determining if said received data includes any corrupted data; inserting said received data into a queue responsive to said determination; transmitting, to said …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17202606:1-L4",
+            "index": 4,
+            "text": "- segmenting the out-of-sequence DTU into at least one data unit",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20120170445A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "31"
+                },
+                "quote": "Referring again to FIG. 2B, at 225, the client receives the retransmitted data packet(s) from the TCP/IP module which received the retransmitted data packet(s) from the network interface module.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20120170445A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "5"
+                },
+                "quote": "5. A method for operating a client device, said method comprising: receiving data from a server; determining if said received data includes any corrupted data; inserting said received data into a queue responsive to said determination; transmitting, to said …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17202606:1-L5",
+            "index": 5,
+            "text": "- determining at least one priority level of the at least one data unit",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20120170445A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "5"
+                },
+                "quote": "5. A method for operating a client device, said method comprising: receiving data from a server; determining if said received data includes any corrupted data; inserting said received data into a queue responsive to said determination; transmitting, to said …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17202606:1-L6",
+            "index": 6,
+            "text": "- for any particular data unit among the at least one data unit, selectively forwarding a payload of the particular data unit to the interface if its priority level satisfies a priority condition or holding the particular data unit if its priority level does not satisfy the priority condition.",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP17182136:1",
+        "text": "1. An electronic device comprising:\na housing;\nan antenna unit disposed inside the housing and comprising a conductive pattern configured to generate a magnetic field;\na plate comprising at least a part of the housing and comprising a material through which at least a part of the magnetic field generated by the conductive pattern can pass; and\na control circuit configured to transmit at least one piece of payment information to an external device using the conductive pattern,\nwherein the antenna unit comprising the conductive pattern comprises: a first coil having a first plurality of turns that passes through the antenna unit in directions substantially perpendicular to one surface of the plate; and a second coil having a second plurality of turns that is substantially parallel to the one surface of the plate, and\na shielding structure comprising a shielding material disposed inside the first coil or below the second coil.",
+        "limitations": [
+          {
+            "id": "EP17182136:1-L1",
+            "index": 1,
+            "text": "1. An electronic device comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP17182136:1-L2",
+            "index": 2,
+            "text": "an antenna unit disposed inside the housing and comprising a conductive pattern configured to generate a magnetic field",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "22"
+                },
+                "quote": "22. The antenna device according to claim 2, wherein the body includes a magnetic material region; and at least a portion of the coil conductor of the first coil antenna and at least a portion of the coil conductor of the second coil antenna are provided on a …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "Preferably, the body includes a magnetic material region. At least a portion of the coil conductor of the first coil antenna and at least a portion of the coil conductor of the second coil antenna are provided on a surface or outside of the magnetic material …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "93"
+                },
+                "quote": "However, when a magnetic material portion is included in body 40, at least a portion of coil antenna 10 and at least a portion of coil antenna 20 are preferably provided on a surface or outside of the magnetic material portion.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17182136:1-L3",
+            "index": 3,
+            "text": "a plate comprising at least a part of the housing and comprising a material through which at least a part of the magnetic field generated by the conductive pattern can pass",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "180"
+                },
+                "quote": "Magnetic material layer 46 may be arranged in the outermost layer including second main surface 42.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "22"
+                },
+                "quote": "22. The antenna device according to claim 2, wherein the body includes a magnetic material region; and at least a portion of the coil conductor of the first coil antenna and at least a portion of the coil conductor of the second coil antenna are provided on a …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "175"
+                },
+                "quote": "In the configuration in FIG. 26, magnetic material layer 46 functions as a magnetic shielding layer, thus further reducing magnetic flux leaking to second main surface 42.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "Preferably, the body includes a magnetic material region. At least a portion of the coil conductor of the first coil antenna and at least a portion of the coil conductor of the second coil antenna are provided on a surface or outside of the magnetic material …",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "183"
+                },
+                "quote": "The coil conductor of first coil antenna 10A includes a plurality of first conductor portions 12 located closer to first main surface 41 than magnetic material layer 46, a plurality of second conductor portions 15 located closer to second main surface 42 than …",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17182136:1-L4",
+            "index": 4,
+            "text": "a control circuit configured to transmit at least one piece of payment information to an external device using the conductive pattern,",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "135"
+                },
+                "quote": "FIG. 13 is an external view showing an example in which an antenna device having the structure in FIG. 1 is applied to an RFID tag. In the case of an antenna device 2 shown in FIG.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17182136:1-L5",
+            "index": 5,
+            "text": "wherein the antenna unit comprising the conductive pattern comprises: a first coil having a first plurality of turns that passes through the antenna unit in directions substantially perpendicular to one surface of the plate",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "98"
+                },
+                "quote": "Coil conductor 16 of first coil antenna 10 includes a plurality of conductor wires 12 located on a surface of first substrate layer 50, a plurality of conductor wires 15 located on a surface of third substrate layer 52, a plurality of conductor wires 13 …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "183"
+                },
+                "quote": "The coil conductor of first coil antenna 10A includes a plurality of first conductor portions 12 located closer to first main surface 41 than magnetic material layer 46, a plurality of second conductor portions 15 located closer to second main surface 42 than …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "99"
+                },
+                "quote": "Second coil antenna 20 is a planar coil preferably formed by winding a conductor wire into a coil shape including a plurality of turns. Second coil antenna 20 is provided on first substrate layer 50, that is, on first main surface 41 of body 40 in FIG. 1.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "2"
+                },
+                "quote": "2. An antenna device comprising: a body including first and second main surfaces opposed to each other and one or more side surfaces connected to the first and second main surfaces; a first coil antenna including a coil conductor provided at least one of …",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "18"
+                },
+                "quote": "18. An antenna device comprising: first and second bodies each including first and second main surfaces opposed to each other and one or more side surfaces connected to the one and second main surfaces, each of the second main surfaces being attached to a …",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17182136:1-L6",
+            "index": 6,
+            "text": "and a second coil having a second plurality of turns that is substantially parallel to the one surface of the plate, and",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "99"
+                },
+                "quote": "Second coil antenna 20 is a planar coil preferably formed by winding a conductor wire into a coil shape including a plurality of turns. Second coil antenna 20 is provided on first substrate layer 50, that is, on first main surface 41 of body 40 in FIG. 1.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "139"
+                },
+                "quote": "In the case shown in FIG. 14, a second coil antenna 20A includes two layers of planar coils 23 and 24 stacked inside body 40.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "16"
+                },
+                "quote": "Preferably, the body is a structure including a plurality of insulating layers stacked in a direction intersecting the first and second main surfaces.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "180"
+                },
+                "quote": "Magnetic material layer 46 may be arranged in the outermost layer including second main surface 42.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17182136:1-L7",
+            "index": 7,
+            "text": "a shielding structure comprising a shielding material disposed inside the first coil or below the second coil.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "175"
+                },
+                "quote": "In the configuration in FIG. 26, magnetic material layer 46 functions as a magnetic shielding layer, thus further reducing magnetic flux leaking to second main surface 42.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "179"
+                },
+                "quote": "The arrangement of first and second coil antennas is not limited to the arrangement shown in FIG. 27. More generally, the following arrangement can be employed.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "187"
+                },
+                "quote": "The arrangement of first to third coil antennas is not limited to the arrangement shown in FIG. 28. More generally, the following arrangement can be used.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "180"
+                },
+                "quote": "Magnetic material layer 46 may be arranged in the outermost layer including second main surface 42.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20140035793A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "Preferably, the body includes a magnetic material region. At least a portion of the coil conductor of the first coil antenna and at least a portion of the coil conductor of the second coil antenna are provided on a surface or outside of the magnetic material …",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP18940764:1",
+        "text": "1. A method for planning sample points for surveying and mapping, comprising:\nobtaining a photographing parameter of a photographing device carried by an unmanned aerial vehicle for surveying and mapping, the photographing parameter comprising a single-photo photographing area of the unmanned aerial vehicle for surveying and mapping at a set flight altitude;\ndetermining a preset relative position relationship between each two photographing points in a combined photographing point set according to a preset photo overlap degree index and the single-photo photographing area, each photographing point corresponding to one single-photo photographing area; and\nmapping, according to information of the plot to be surveyed and mapped and the preset relative position relationship between each two photographing points in the combined photographing point set, each photographing point in the combined photographing point set to the plot to be surveyed and mapped, to serve as the sample points for surveying and mapping surveyed by the unmanned aerial vehicle for surveying and mapping at the set flight altitude in the plot to be surveyed and mapped.",
+        "limitations": [
+          {
+            "id": "EP18940764:1-L1",
+            "index": 1,
+            "text": "1. A method for planning sample points for surveying and mapping, comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP18940764:1-L2",
+            "index": 2,
+            "text": "obtaining a photographing parameter of a photographing device carried by an unmanned aerial vehicle for surveying and mapping, the photographing parameter comprising a single-photo photographing area of the unmanned aerial vehicle for surveying and mapping at a set flight altitude",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "25"
+                },
+                "quote": "Having obtained building parameters 305, at block 310 computing device 124 is configured to obtain flight parameters for unmanned aerial vehicle 116 and imaging parameters for unmanned aerial vehicle 116.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "29"
+                },
+                "quote": "As with the flight parameters, computing device 124 can obtain flight parameters at block 310 by receiving the flight parameters as input data from an input device such as keyboard 254.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "13"
+                },
+                "quote": "13. A method of generating a map for a building with an unmanned aerial vehicle carrying at least one imaging device, the method comprising: obtaining, at a computing device connected to the unmanned aerial vehicle, building parameters defining a portion of …",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "31"
+                },
+                "quote": "The intermediate parameters retrieved by computing device 124 include a distance from the surface to be mapped (i.e. an altitude above roof 108, or a horizontal distance from wall 112), a speed of travel for vehicle 116, a fraction (e.g.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP18940764:1-L3",
+            "index": 3,
+            "text": "determining a preset relative position relationship between each two photographing points in a combined photographing point set according to a preset photo overlap degree index and the single-photo photographing area, each photographing point corresponding to one single-photo photographing area",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "31"
+                },
+                "quote": "The intermediate parameters retrieved by computing device 124 include a distance from the surface to be mapped (i.e. an altitude above roof 108, or a horizontal distance from wall 112), a speed of travel for vehicle 116, a fraction (e.g.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP18940764:1-L4",
+            "index": 4,
+            "text": "mapping, according to information of the plot to be surveyed and mapped and the preset relative position relationship between each two photographing points in the combined photographing point set, each photographing point in the combined photographing point set to the plot to be surveyed and mapped, to serve as the sample points for surveying and mapping surveyed by the unmanned aerial vehicle for surveying and mapping at the set flight altitude in the plot to be surveyed and mapped.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "13"
+                },
+                "quote": "13. A method of generating a map for a building with an unmanned aerial vehicle carrying at least one imaging device, the method comprising: obtaining, at a computing device connected to the unmanned aerial vehicle, building parameters defining a portion of …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20170221241A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "29"
+                },
+                "quote": "As with the flight parameters, computing device 124 can obtain flight parameters at block 310 by receiving the flight parameters as input data from an input device such as keyboard 254.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP17894952:1",
+        "text": "1. An information processing device comprising:\na request receiving unit that receives a transmission request for a web page from a terminal device; and\na page data transmitting unit that transmits, to the terminal device, web page data to display the entire web page in response to the transmission request,\nwherein the page data transmitting unit transmits the web page data containing a program that causes the terminal device to achieve:\na completion determination function to determine whether or not reading of predetermined data necessary to display up to a specific part in the web page has been completed after a browser of the terminal device starts reading the web page data; and\nan intermediate movement function to move a position of a browser screen to a specific scroll position which is a position where the specific part is contained in the browser screen in response to the determination by the completion determination function that the reading has been completed.",
+        "limitations": [
+          {
+            "id": "EP17894952:1-L1",
+            "index": 1,
+            "text": "1. An information processing device comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP17894952:1-L2",
+            "index": 2,
+            "text": "a request receiving unit that receives a transmission request for a web page from a terminal device",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "55"
+                },
+                "quote": "Process 800 begins with operation 802, where initial data blocks for presentation to a user are received form a data source such as the first view of a web page in a web browser application. Processing continues to operation 804 from operation 802.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "18"
+                },
+                "quote": "Referring to FIG. 1, a conceptual diagram is illustrated for presentation of data in a web application between a server and a client.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "56"
+                },
+                "quote": "At operation 804, the received initial data block(s) are presented to the user by the web application. Processing moves to operation 806 from operation 804.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "23"
+                },
+                "quote": "Example webpage 208 is presented by a typical web browser user interface. The user interface includes the Uniform Resource Locator (URL) 212 of the presented webpage, menu commands 218, and operational icons 216.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17894952:1-L3",
+            "index": 3,
+            "text": "a page data transmitting unit that transmits, to the terminal device, web page data to display the entire web page in response to the transmission request,",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "18"
+                },
+                "quote": "Referring to FIG. 1, a conceptual diagram is illustrated for presentation of data in a web application between a server and a client.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "55"
+                },
+                "quote": "Process 800 begins with operation 802, where initial data blocks for presentation to a user are received form a data source such as the first view of a web page in a web browser application. Processing continues to operation 804 from operation 802.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "2"
+                },
+                "quote": "In a practical environment, the web application may attempt to download the whole data upon selection of a link to the data by the user before presenting it in its user interface.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "49"
+                },
+                "quote": "Client application 722 may be any application presenting a user with data from another source in virtual list view like a web browsing application.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17894952:1-L4",
+            "index": 4,
+            "text": "wherein the page data transmitting unit transmits the web page data containing a program that causes the terminal device to achieve:",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "55"
+                },
+                "quote": "Process 800 begins with operation 802, where initial data blocks for presentation to a user are received form a data source such as the first view of a web page in a web browser application. Processing continues to operation 804 from operation 802.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "18"
+                },
+                "quote": "Referring to FIG. 1, a conceptual diagram is illustrated for presentation of data in a web application between a server and a client.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "56"
+                },
+                "quote": "At operation 804, the received initial data block(s) are presented to the user by the web application. Processing moves to operation 806 from operation 804.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17894952:1-L5",
+            "index": 5,
+            "text": "a completion determination function to determine whether or not reading of predetermined data necessary to display up to a specific part in the web page has been completed after a browser of the terminal device starts reading the web page data",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "2"
+                },
+                "quote": "In a practical environment, the web application may attempt to download the whole data upon selection of a link to the data by the user before presenting it in its user interface.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "55"
+                },
+                "quote": "Process 800 begins with operation 802, where initial data blocks for presentation to a user are received form a data source such as the first view of a web page in a web browser application. Processing continues to operation 804 from operation 802.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "3"
+                },
+                "quote": "3. The method of claim 1, wherein the number of blocks preceding and following the block to be presented is determined based on at least one from a set of: an available communication bandwidth, a type of data, a user preference, the scrolling speed, a size of …",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "34"
+                },
+                "quote": "Embodiments are not limited to downloading three sequential blocks of data, however.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "49"
+                },
+                "quote": "Client application 722 may be any application presenting a user with data from another source in virtual list view like a web browsing application.",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP17894952:1-L6",
+            "index": 6,
+            "text": "an intermediate movement function to move a position of a browser screen to a specific scroll position which is a position where the specific part is contained in the browser screen in response to the determination by the completion determination function that the reading has been completed.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "60"
+                },
+                "quote": "At decision operation 814, a determination is made whether the scrolling has slowed down below the predefined threshold. If the scrolling is still above the threshold, processing returns to operation 812 for continued skipping of data being scrolled through.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "23"
+                },
+                "quote": "Example webpage 208 is presented by a typical web browser user interface. The user interface includes the Uniform Resource Locator (URL) 212 of the presented webpage, menu commands 218, and operational icons 216.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "59"
+                },
+                "quote": "If the scrolling is faster than the threshold, processing continues to operation 812 from decision operation 808, where the scrolled through data blocks are skipped (not downloaded to the client).",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "26"
+                },
+                "quote": "In a web browsing application according to embodiments, the virtual list view is composed of two main parts: the scrollbar 310 and the view port 314.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20090106687A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "14"
+                },
+                "quote": "14. The system of claim 13, wherein the client application is further configured to: enable the user to place a marker at a selected location on a scroll bar for indicating a position of a data row for subsequent viewing.",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP19217992:1",
+        "text": "1. An electronic device comprising:\na backlight;\na color filter comprising a plurality of pixels that are disposed in front of the backlight and repeat at a first spacing along a first axis; and\na lenticular layer that is disposed in front of the color filter and comprises a first surface, which is substantially flat along the first axis, and a second surface, which defines a lenticularly patterned cross section along the first axis,\nwherein the lenticularly patterned cross section comprises a plurality of lens elements that repeat at a second spacing and direct light from the backlight in two or more directions.",
+        "limitations": [
+          {
+            "id": "EP19217992:1-L1",
+            "index": 1,
+            "text": "1. An electronic device comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP19217992:1-L2",
+            "index": 2,
+            "text": "a color filter comprising a plurality of pixels that are disposed in front of the backlight and repeat at a first spacing along a first axis",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "FIG. 3 is a schematic plan view of part of a row of display elements in the colour matrix LCD panel 11.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "9"
+                },
+                "quote": "9. A display device according to claim 8, wherein the sub-pixels or pixels are arrayed in rows and columns; the lenticular elements are arranged substantially parallel with the columns, such that groups of the sub-pixels or pixels along a row are arranged in …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "15"
+                },
+                "quote": "Preferably the display panel comprises sub-pixels or pixels are arrayed in rows and columns; the directing means comprises lenticular elements arranged substantially parallel with the columns, such that groups of the sub-pixels or pixels along a row are …",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "28"
+                },
+                "quote": "The autostereoscopic display 10 comprises a conventional active colour matrix liquid crystal display (AMLCD) panel 11 used as a spatial light modulator and having a planar array of display elements 12 arranged in aligned rows and columns perpendicular to one …",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP19217992:1-L3",
+            "index": 3,
+            "text": "a lenticular layer that is disposed in front of the color filter and comprises a first surface, which is substantially flat along the first axis, and a second surface, which defines a lenticularly patterned cross section along the first axis,",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "9"
+                },
+                "quote": "9. A display device according to claim 8, wherein the sub-pixels or pixels are arrayed in rows and columns; the lenticular elements are arranged substantially parallel with the columns, such that groups of the sub-pixels or pixels along a row are arranged in …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "15"
+                },
+                "quote": "Preferably the display panel comprises sub-pixels or pixels are arrayed in rows and columns; the directing means comprises lenticular elements arranged substantially parallel with the columns, such that groups of the sub-pixels or pixels along a row are …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "4"
+                },
+                "quote": "A well known form of the output light directing means is a lenticular sheet overlying the display panel.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "29"
+                },
+                "quote": "Overlying the output side of the display panel 11, there is disposed a lenticular sheet 15 providing an array of elongate, parallel, lenticular elements 16.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "8"
+                },
+                "quote": "8. A display device according to claim 5, wherein the directing means is a lenticular sheet and the directing elements are lenticular elements.",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP19217992:1-L4",
+            "index": 4,
+            "text": "wherein the lenticularly patterned cross section comprises a plurality of lens elements that repeat at a second spacing and direct light from the backlight in two or more directions.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "85"
+                },
+                "quote": "In the above embodiments, a lenticular sheet comprising lenticular elements is used as a light directing means. However, in other embodiments, any other appropriate directing means may be used.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "9"
+                },
+                "quote": "9. A display device according to claim 8, wherein the sub-pixels or pixels are arrayed in rows and columns; the lenticular elements are arranged substantially parallel with the columns, such that groups of the sub-pixels or pixels along a row are arranged in …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "15"
+                },
+                "quote": "Preferably the display panel comprises sub-pixels or pixels are arrayed in rows and columns; the directing means comprises lenticular elements arranged substantially parallel with the columns, such that groups of the sub-pixels or pixels along a row are …",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "8"
+                },
+                "quote": "8. A display device according to claim 5, wherein the directing means is a lenticular sheet and the directing elements are lenticular elements.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20060203336A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "4"
+                },
+                "quote": "A well known form of the output light directing means is a lenticular sheet overlying the display panel.",
+                "rank": 5,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    },
+    {
+      "version": "mw-locator/0.1.0",
+      "synthetic": false,
+      "claim": {
+        "id": "EP21838887:1",
+        "text": "1. An electronic device comprising:\nat least one light-emitting part;\nat least one camera disposed to be spaced apart from the at least one light-emitting part;\na cover housing which comprises a first portion formed such that at least a part of the at least one light-emitting part is inserted and a second portion formed such that at least a part of the at least one camera is inserted, and is disposed to be able to substantially cover the at least one light-emitting part and the at least one camera;\na cover member disposed on the cover housing;\nan adhesive member disposed between the cover member and the cover housing such that the cover member is attached to the cover housing; and\na protrusion formed on the cover housing so as to protrude toward the cover member at a position adjacent to the adhesive member.",
+        "limitations": [
+          {
+            "id": "EP21838887:1-L1",
+            "index": 1,
+            "text": "1. An electronic device comprising:",
+            "status": "UNRESOLVED_LIMITATION",
+            "passages": []
+          },
+          {
+            "id": "EP21838887:1-L2",
+            "index": 2,
+            "text": "at least one light-emitting part",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "6"
+                },
+                "quote": "6. The portable electronic device as recited in claim 1, wherein the I/O assembly further comprises a light blocking trim enclosing the first camera module, the second camera module, and the strobe module, and the light blocking trim is configured to block …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "The I/O assembly can include an opaque structural element that can serve as an enclosure to enclose and optically isolate the camera modules and the strobe module. In one case, the enclosure can be referred to as a trim.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP21838887:1-L3",
+            "index": 3,
+            "text": "at least one camera disposed to be spaced apart from the at least one light-emitting part",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "6"
+                },
+                "quote": "6. The portable electronic device as recited in claim 1, wherein the I/O assembly further comprises a light blocking trim enclosing the first camera module, the second camera module, and the strobe module, and the light blocking trim is configured to block …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "32"
+                },
+                "quote": "The I/O assembly can include an opaque structural element that can serve as an enclosure to enclose and optically isolate the camera modules and the strobe module. In one case, the enclosure can be referred to as a trim.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "61"
+                },
+                "quote": "Lip 516 can be inserted into first opening 412 of camera cover glass 232. Underneath lip 516 can be an internal chamber 524 which can be enclosed by internal wall 522 of trim 230. A strobe window 228 can be positioned in internal chamber 524.",
+                "rank": 3,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "46"
+                },
+                "quote": "Because camera module housing 222 can have a relatively large surface area 234, first camera module 112 and second camera module 114 can be spaced apart by a relatively large distance.",
+                "rank": 4,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP21838887:1-L4",
+            "index": 4,
+            "text": "a cover housing which comprises a first portion formed such that at least a part of the at least one light-emitting part is inserted and a second portion formed such that at least a part of the at least one camera is inserted, and is disposed to be able to substantially cover the at least one light-emitting part and the at least one camera",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "8"
+                },
+                "quote": "8. The portable electronic device as recited in claim 7, wherein a first portion of the camera cover glass is coated with an opaque material that blocks light from passing through the camera cover glass, and wherein a second portion of the camera cover glass …",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "16"
+                },
+                "quote": "16. The portable electronic device as recited in claim 11, wherein the I/O assembly is covered by a camera cover glass, a first portion of the camera cover glass is coated with an opaque material that blocks light from passing through the camera cover glass, …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP21838887:1-L5",
+            "index": 5,
+            "text": "a cover member disposed on the cover housing",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "52"
+                },
+                "quote": "From inside of interior surface 218 of rear cover glass 108, camera module housing 222 can engage with a retaining member such as a cowling 250. Cowling 250 can be formed by a thin piece of metal or plastic so that cowling 250 can be semi-flexible.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "claim",
+                  "id": "16"
+                },
+                "quote": "16. The portable electronic device as recited in claim 11, wherein the I/O assembly is covered by a camera cover glass, a first portion of the camera cover glass is coated with an opaque material that blocks light from passing through the camera cover glass, …",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP21838887:1-L6",
+            "index": 6,
+            "text": "an adhesive member disposed between the cover member and the cover housing such that the cover member is attached to the cover housing",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "52"
+                },
+                "quote": "From inside of interior surface 218 of rear cover glass 108, camera module housing 222 can engage with a retaining member such as a cowling 250. Cowling 250 can be formed by a thin piece of metal or plastic so that cowling 250 can be semi-flexible.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "53"
+                },
+                "quote": "In addition, trim 230 can be secured to a brace piece 252, which can be a structural element that can have an opening 254 having a size and shape that is complementary to camera module housing 222 so that camera module housing 222 can fit through.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          },
+          {
+            "id": "EP21838887:1-L7",
+            "index": 7,
+            "text": "a protrusion formed on the cover housing so as to protrude toward the cover member at a position adjacent to the adhesive member.",
+            "status": "RESOLVED_CANDIDATE",
+            "passages": [
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "52"
+                },
+                "quote": "From inside of interior surface 218 of rear cover glass 108, camera module housing 222 can engage with a retaining member such as a cowling 250. Cowling 250 can be formed by a thin piece of metal or plastic so that cowling 250 can be semi-flexible.",
+                "rank": 1,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              },
+              {
+                "doc_id": "US20190082083A1",
+                "locator": {
+                  "kind": "paragraph",
+                  "id": "33"
+                },
+                "quote": "Also, architecture for securing an I/O assembly to the enclosure of a portable electronic device is described.",
+                "rank": 2,
+                "source_dataset": "FiNE-Patents TRAIN (boschresearch/fine-patents, commit 33b4fc8a)",
+                "licence": "CC BY 4.0, Bosch Research, attribution required"
+              }
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "method_version": "engine2-rexp6-p-all-examiners; limitation list = dense top five within the claim result",
+        "run_date": "2026-12-06",
+        "legal_clearance_issued": false
+      }
+    }
+  ]
+}
