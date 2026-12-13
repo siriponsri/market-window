@@ -122,3 +122,5 @@ Cards write files directly into this working tree without git; the planner revie
 5. BigQuery: at most 3 live jobs, each under 10 GB billed, 25 GB total, dry-run first (D53 A02). Results stay local (A06).
 - **Owner filled .env (D52) and asked to prepare G3 for a long run on 30 Nov.** Running: MW-KEYCHECK (Codex: tools/providers/check.py, redacted smoke test of OpenRouter, Typhoon, BigQuery dry-run, Gemini model list; spend ledger) and MW-G3-PREP (Astra: docs/plan/G3-PLAN.md, G3-APPROVALS.md, G3-QUESTIONS.md with a session-limit-aware schedule). After both: planner reviews, owner answers approvals, then Codex tooling for G3 data.
 - **Next on resume:** G3 (modules) as paired cards (Claude UI, Codex back end and tests); then G4 (AI pillars; request the OpenRouter key then).
+
+See [D106 pilot 01b](docs/receipts/D106-PILOT-01B.md) for the scoped visual pass and outstanding keyboard and Scout checks.

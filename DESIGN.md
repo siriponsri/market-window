@@ -84,7 +84,7 @@ typography:
 rounded:
   control: "3px"
   panel: "4px"
-  chip: "14px"
+  chip: "0px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -117,10 +117,10 @@ components:
     textColor: "{colors.heading}"
     padding: "11px 16px"
   chip:
-    backgroundColor: "{colors.neutral-bg}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.chip}"
-    padding: "4px 12px"
+    padding: "3px 0"
   tag-observed:
     backgroundColor: "{colors.observed-bg}"
     textColor: "{colors.observed}"
@@ -146,7 +146,7 @@ Source of truth for tokens: the frontmatter above. Runtime copy: `docs/design/pr
 
 **Creative North Star: "The Dated Ledger"**
 
-Market Window reads like a regulator's register that happens to be interactive. Every value is dated, every figure points to a source, every gap is drawn rather than hidden. The look is the incumbent one the owner prefers: a solid navy bar, off-white page, white panels with a hairline border, navy headings, small chips and inline numbered references. The refinement removes density, not identity. One bar replaces three stacked banners. One answer card leads each page. Detail moves behind a drawer, a details control or a second screen.
+Market Window reads like a regulator's register that happens to be interactive. Every value is dated, every figure points to a source, every gap is drawn rather than hidden. The look is the incumbent one the owner prefers: a solid navy bar, off-white page, white panels with a hairline border, navy headings, plain status labels and inline numbered references. The refinement removes density, not identity. One bar replaces three stacked banners. One answer card leads each page. Detail moves behind a drawer, a details control or a second screen.
 
 The mode is Operate: scanability, consistency and trust outrank expression. Personality lives in precise details: tabular numerals, hatched uncovered intervals, a facts box instead of metric tiles, state that always carries an icon and a word. There is no gradient, glow, glass or illustration.
 
@@ -193,7 +193,7 @@ A restrained palette of tinted neutrals, one navy, one blue for interaction, and
 - **Title** (700, 1.125rem, 1.3): panel titles and key values in a facts box.
 - **Body** (400, 1rem, 1.55): reading text, capped near 62 to 72ch.
 - **Secondary** (400, 0.9375rem, 1.5): table cells, navigation, buttons.
-- **Label** (600, 0.8125rem, 1.4): captions, chip and tag text, axis labels, metadata. Never below 0.8125rem.
+- **Label** (600, 0.8125rem, 1.4): captions, status and tag text, axis labels, metadata. Never below 0.8125rem.
 
 ### Thai typography rules
 - Root size 17px when `lang="th"` (16px for English). Line height 1.7 for body, 1.4 for headings, so tone marks and stacked vowels are never clipped.
@@ -230,7 +230,7 @@ Flat by default. Depth is tonal: Page, Paper and Raised Paper, separated by 1px 
 
 ## Shapes
 
-Small, formal corners: 3px on controls and tags, 4px on panels, 14px on chips (pills carry state, not structure). Borders are full 1px outlines. The incumbent's one-sided accent bars (a 4px amber left border on the disclaimer, a 3px inset stripe on the selected queue row) are retired: use a full border, a tint, or a leading icon.
+Small, formal corners: 3px on controls and tags, 4px on panels. Status labels have no enclosing shape. Borders are full 1px outlines. The incumbent's one-sided accent bars (a 4px amber left border on the disclaimer, a 3px inset stripe on the selected queue row) are retired: use a full border, a tint, or a leading icon.
 
 ## Components
 
@@ -241,7 +241,7 @@ Small, formal corners: 3px on controls and tags, 4px on panels, 14px on chips (p
 - **Focus:** 2px Reference Blue outline, 2px offset (white on navy surfaces).
 
 ### Chips and tags
-- **Chip** (pill, 14px): neutral state or scope, e.g. "Inside review budget" (navy fill) and "Sample data".
+- **Status label** uses plain text with an optional leading icon. Use ink for ordinary states and amber for gaps. Keep the meaning explicit in the text.
 - **Tag** (3px): the role of a figure (Model output, Observed, Gap, Assumption) or the state of a row. Every tag has an icon where state matters and a word always.
 
 ### Module rail
@@ -251,7 +251,7 @@ Nine places in three groups (Overview; Market, Product Scout, Competitor, Scient
 Paper surface, 1px hairline, 4px radius. Head on Raised Paper with a 1.125rem title and a muted meta line. No nested panels.
 
 ### Launch window card (signature)
-Two dates of equal weight in Figure size: the last supported forecast date on the left and the team's launch target on the right, with an amber dashed pill between them naming the uncovered duration. Below, a track on a shared time axis: navy for the supported span, amber hatching for the uncovered span, tick marks with direct labels. A sentence states that nothing is forecast for the hatched period. A screen-reader table repeats every date.
+Two dates of equal weight in Figure size: the last supported forecast date on the left and the team's launch target on the right, with an amber text label between them naming the uncovered duration. Below, a track on a shared time axis: navy for the supported span, amber hatching for the uncovered span, tick marks with direct labels. A sentence states that nothing is forecast for the hatched period. A screen-reader table repeats every date.
 
 ### Facts box
 Ruled definition rows, not tiles: label with a muted sub-label, value in Title size, then a role tag and a citation. A 2px navy rule opens it. Borrowed from the drug facts box format.

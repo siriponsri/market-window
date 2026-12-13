@@ -114,10 +114,10 @@ h1 { font-size: var(--t-2xl); line-height: 1.15; font-weight: 700; color: var(--
 .btn-2 { background: var(--surface); color: var(--head); box-shadow: inset 0 0 0 1.5px var(--ctl); }
 .btn-2:hover, :root[data-theme="dark"] .btn-2:hover { background: var(--select); color: var(--head); }
 .btn-sm { min-height: 32px; padding: 0 10px; font-size: var(--t-xs); }
-.chip { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-xs); font-weight: 700; padding: 4px 12px; border-radius: 14px; background: var(--neutral-bg); color: var(--ink); line-height: 1.5; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-xs); font-weight: 600; padding: 3px 0; color: var(--ink); line-height: 1.6; }
 .chip .icon { width: 14px; height: 14px; }
-.chip-navy { background: var(--accent-fill); color: var(--on-accent); }
-.chip-gap { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-line); }
+.chip-navy { font-weight: 700; }
+.chip-gap { color: var(--amber); font-weight: 700; }
 .tag { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-xs); font-weight: 700; line-height: 1.4; padding: 4px 10px; border-radius: var(--r-control); }
 .tag .icon { width: 14px; height: 14px; }
 .tag-model { background: var(--select); color: var(--link); }
@@ -414,7 +414,8 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 .fc h4 { font-size: var(--t-md); margin: var(--s3) 0 var(--s2); }
 .fc-edition, .fc-how, .fc-basis, .fc-key, .fc-sc, .fc-actions { display: grid; gap: var(--s3); min-width: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); }
 .fc-edition h3, .fc-how h3, .fc-basis h3, .fc-key h3, .fc-sc h3, .fc-actions h3 { margin: 0; }
-.fc-formula { margin: 0; padding: var(--s3) var(--s4); border-left: 3px solid var(--accent-fill); background: var(--select); color: var(--ink); font-weight: 700; font-size: var(--t-md); overflow-wrap: anywhere; max-width: 72ch; }
+.fc-formula-term { display: inline-block; max-width: 100%; }
+.fc-formula { margin: 0; padding: var(--s3) var(--s4); background: var(--select); color: var(--ink); font-weight: 700; font-size: var(--t-md); overflow-wrap: normal; text-wrap: balance; max-width: 72ch; }
 .fc-how p { margin: 0; max-width: 72ch; overflow-wrap: anywhere; }
 .fc-counts { padding-top: var(--s3); border-top: 1px solid var(--line); }
 .fc-key-list { display: grid; gap: var(--s2); }

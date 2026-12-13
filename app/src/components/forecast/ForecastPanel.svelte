@@ -121,7 +121,7 @@
       {:else}
         <div class="fc-how" data-testid="fc-how">
           <h3>{tr("fcHowTitle")}</h3>
-          <p class="fc-formula" data-testid="fc-formula">{tr("fcHowFormula")}</p>
+          <p class="fc-formula" data-testid="fc-formula">{#each tr("fcHowFormula").split(/ (?=[×=] )/) as term, i}{#if i > 0}{" "}{/if}<span class="fc-formula-term">{term}</span>{/each}</p>
           <p>{tr("fcHowBody")}</p>
           <p class="small">{tr("fcHowNote")}</p>
         </div>
