@@ -145,6 +145,26 @@
       failed: "FTO Workspace could not be read.",
       loading: "Loading FTO Workspace",
       errorFor: "Could not apply the action",
+      leadTitle: "Scope and counsel review",
+      leadScope: "Scope: {drug}, {n} rows. Intended act: {act}. Territory: {territory}.",
+      leadDrugUnknown: "this product",
+      leadEvidence: "Evidence edition {id}, as of {d}.",
+      leadEarlier: "Showing an earlier snapshot as of {d}. Evidence edition {id}.",
+      counselLabel: "Counsel and referral",
+      counselReferral: "Counsel review needed. The Thai record row is unresolved and a referral is ready for export. Referral owner: {who}. Nothing has been sent yet.",
+      counselPreviewOpen: "Referral preview is open. Referral owner: {who}. Nothing has been sent yet.",
+      counselNoReferral: "Counsel review needed. The Thai record row is unresolved, and no referral task is open for this row. Assigned owner: {who}.",
+      counselUnresolved: "{n} rows are unresolved and need counsel review.",
+      counselReopened: "No row is marked unresolved. {n} rows reopened after a source changed and need a new verification.",
+      counselOpen: "No row is marked unresolved. {n} rows still wait on a lookup or matching evidence.",
+      counselDone: "No row is marked unresolved. All {n} rows are verified or locked for the scope shown. Counsel still decides freedom to operate.",
+      counselNote: "Qualified counsel determines freedom to operate. This page records review state and never states a legal conclusion.",
+      incompatibleState: "Evidence state: incompatible",
+      incompatTitle: "Incompatible evidence",
+      incompatBody: "{n} rows were rejected as support for this scope. The table gives the reason for each row.",
+      incompatStateLabel: "State: rejected as support.",
+      reviewReopened: "Review reopened rows",
+      statusCode: "Recorded code",
     },
     th: {
       title: "พื้นที่ทำงาน FTO",
@@ -280,6 +300,26 @@
       failed: "ไม่สามารถอ่านพื้นที่ทำงาน FTO ได้",
       loading: "กำลังโหลดพื้นที่ทำงาน FTO",
       errorFor: "ดำเนินการไม่สำเร็จ",
+      leadTitle: "ขอบเขตและการตรวจโดยที่ปรึกษากฎหมาย",
+      leadScope: "ขอบเขต: {drug} จำนวน {n} แถว การกระทำที่ตั้งใจ: {act} ดินแดน: {territory}",
+      leadDrugUnknown: "ผลิตภัณฑ์นี้",
+      leadEvidence: "รุ่นหลักฐาน {id} ณ วันที่ {d}",
+      leadEarlier: "กำลังแสดงภาพรวมก่อนหน้า ณ วันที่ {d} รุ่นหลักฐาน {id}",
+      counselLabel: "ที่ปรึกษากฎหมายและการส่งต่อ",
+      counselReferral: "ต้องให้ที่ปรึกษากฎหมายตรวจ: แถวระเบียนของไทยยังไม่ได้ข้อสรุป และใบส่งต่อพร้อมส่งออกแล้ว ผู้รับผิดชอบใบส่งต่อ: {who} ยังไม่ได้ส่งออกไปที่ใด",
+      counselPreviewOpen: "เปิดตัวอย่างใบส่งต่อแล้ว ผู้รับผิดชอบใบส่งต่อ: {who} ยังไม่ได้ส่งออกไปที่ใด",
+      counselNoReferral: "ต้องให้ที่ปรึกษากฎหมายตรวจ: แถวระเบียนของไทยยังไม่ได้ข้อสรุป และไม่มีงานส่งต่อที่เปิดอยู่สำหรับแถวนี้ ผู้รับผิดชอบ: {who}",
+      counselUnresolved: "มี {n} แถวที่ยังไม่ได้ข้อสรุปและต้องให้ที่ปรึกษากฎหมายตรวจ",
+      counselReopened: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป มี {n} แถวที่เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยนและต้องยืนยันใหม่",
+      counselOpen: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป ยังมี {n} แถวที่รอการค้นหาหรือหลักฐานที่ตรงกัน",
+      counselDone: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป ทั้ง {n} แถวได้รับการยืนยันหรือล็อกแล้วตามขอบเขตที่แสดง ที่ปรึกษากฎหมายยังเป็นผู้ตัดสินเรื่อง FTO",
+      counselNote: "ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO) หน้านี้บันทึกสถานะการตรวจและไม่ระบุข้อสรุปทางกฎหมายใด",
+      incompatibleState: "สถานะหลักฐาน: เข้ากันไม่ได้",
+      incompatTitle: "หลักฐานที่เข้ากันไม่ได้",
+      incompatBody: "มี {n} แถวที่ไม่รับเป็นหลักฐานสนับสนุนขอบเขตนี้ เหตุผลของแต่ละแถวอยู่ในตาราง",
+      incompatStateLabel: "สถานะ: ไม่รับเป็นหลักฐานสนับสนุน",
+      reviewReopened: "ตรวจแถวที่เปิดซ้ำ",
+      statusCode: "รหัสที่บันทึก",
     },
   };
   const t = $derived(S[lang]);
@@ -376,7 +416,20 @@
       case "parent-missing": return { text: t.statusParent, tone: "gap" };
       case "unresolved": return { text: t.statusUnresolved, tone: "outline" };
       case "unreviewed": return { text: t.statusUnreviewed, tone: "plain" };
-      default: return { text: statusOf(r) || t.statusOther, tone: "plain" };
+      default: return { text: t.statusOther, tone: "plain" };
+    }
+  }
+  // Primary reading uses plain localized words. The verbatim code stays in a secondary line.
+  function plainStatus(code: string): string {
+    switch (code) {
+      case "verified": return t.statusVerified;
+      case "locked": return t.statusLocked;
+      case "reopened": return t.statusReopened;
+      case "rejected": return t.statusRejected;
+      case "parent-missing": return t.statusParent;
+      case "unresolved": return t.statusUnresolved;
+      case "unreviewed": return t.statusUnreviewed;
+      default: return t.statusOther;
     }
   }
   const nextText = (r: ProjectedRow) => {
@@ -495,6 +548,42 @@
   const isRejected = (r: ProjectedRow) => statusOf(r) === "rejected" || (r.kind === "scopeCheck" && nonEmpty(r.evidenceRoute) !== null && r.evidenceRoute !== r.route);
   const emphasis = (r: ProjectedRow) => (reopened.some((x) => x.id === r.id) ? "reopened" : "");
 
+  const unresolvedRows = $derived(rows.filter((r) => statusOf(r) === "unresolved"));
+  const incompatibleRows = $derived(rows.filter(isRejected));
+  const scopeActList = $derived([...new Set(rows.map((r) => (str(r.intendedAct) === "manufacture" ? t.act_manufacture : str(r.intendedAct))).filter(Boolean))]);
+  const scopeTerritoryList = $derived([...new Set(rows.map((r) => word(str(r.territory))).filter(Boolean))]);
+  const scopeActText = $derived(scopeActList.join(lang === "th" ? " และ " : " and "));
+  const scopeTerritoryText = $derived(scopeTerritoryList.join(lang === "th" ? " และ " : " and "));
+  const scopeDrug = $derived(drugId || str(rows.find((r) => str(r.drugId))?.drugId));
+  const thaiOwner = $derived(thaiRow ? roleName(str(taskOf(thaiRow)?.owner) || str(thaiRow.owner)) : "");
+  const referralOwner = $derived(referral ? roleName(str(((referral.data.task ?? {}) as { owner?: unknown }).owner)) : "");
+  const exportAvailable = $derived(!!thaiRow && canExport(thaiRow));
+  const primaryExport = $derived(!referral && !earlier && exportAvailable);
+  const primaryReset = $derived(!referral && earlier);
+  const primaryApply = $derived(!referral && !earlier && !exportAvailable && reopened.length === 0);
+  const primaryReopened = $derived(!referral && !earlier && !exportAvailable && reopened.length > 0);
+  const counselState = $derived.by(() => {
+    if (unresolvedRows.length > 0) {
+      if (referral && unresolvedRows.some((r) => r.id === referral?.rowId)) return fill(t.counselPreviewOpen, { who: referralOwner });
+      if (thaiRow && canExport(thaiRow)) return fill(t.counselReferral, { who: thaiOwner });
+      if (thaiRow) return fill(t.counselNoReferral, { who: thaiOwner });
+      return fill(t.counselUnresolved, { n: unresolvedRows.length });
+    }
+    if (reopened.length > 0) return fill(t.counselReopened, { n: reopened.length });
+    if (doneCount === rows.length) return fill(t.counselDone, { n: rows.length });
+    return fill(t.counselOpen, { n: openCount });
+  });
+  function incompatReason(r: ProjectedRow): string {
+    const ev = nonEmpty(r.evidenceRoute);
+    if (ev !== null) return fill(t.rejBody, { form: word(str(r.form)), route: word(str(r.route)), ev: word(ev) });
+    return t.reasonRejected;
+  }
+  let reopenHead: HTMLElement | undefined = $state();
+  function focusReopened() {
+    reopenHead?.scrollIntoView({ block: "center" });
+    reopenHead?.focus({ preventScroll: true });
+  }
+
   $effect(() => {
     document.title = `${t.title} | Market Window`;
     return () => {
@@ -514,6 +603,45 @@
 {/if}
 {#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 
+{#if view && view.status !== "available"}
+  <div class="notice" role="status" data-testid="fto-evidence-status">
+    <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
+    <div>
+      {#if view.status === "incompatible"}<strong class="block">{t.incompatibleState}</strong>{/if}
+      <span>{view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}</span>
+    </div>
+  </div>
+{/if}
+
+{#if model.status === "ready" && view && (view.status === "available" || view.status === "partial") && rows.length > 0}
+  <section class="lead" aria-labelledby="fto-lead-h" data-testid="fto-lead">
+    <h2 id="fto-lead-h">{t.leadTitle}</h2>
+    <p class="lead-scope" data-testid="fto-lead-scope">
+      {fill(t.leadScope, { drug: scopeDrug || t.leadDrugUnknown, n: rows.length, act: scopeActText || t.notApplicable, territory: scopeTerritoryText || t.notApplicable })}
+      {#if earlier}{fill(t.leadEarlier, { d: day(applied), id: str(view.edition.id) })}{:else}{fill(t.leadEvidence, { id: str(view.edition.id), d: day(str(view.edition.asOf)) })}{/if}
+    </p>
+    <p class="lead-counsel" data-testid="fto-lead-counsel"><strong>{t.counselLabel}:</strong> {counselState}</p>
+    <p class="lead-note">{t.counselNote}</p>
+    {#if incompatibleRows.length}
+      <div class="lead-warn" role="status" data-testid="fto-incompatible-evidence">
+        <p class="lead-warn-title"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg><strong>{t.incompatTitle}</strong></p>
+        <p>{fill(t.incompatBody, { n: incompatibleRows.length })}</p>
+        <ul class="plainlist">
+          {#each incompatibleRows as r (r.id)}
+            <li><b lang="en">{str(r.feature)}</b><span class="block">{t.incompatStateLabel} {incompatReason(r)}</span></li>
+          {/each}
+        </ul>
+      </div>
+    {/if}
+    {#if thaiRow && canExport(thaiRow)}
+      <p class="lead-next"><button type="button" class="btn" class:btn-2={!primaryExport} onclick={(e) => exportRow(thaiRow, e.currentTarget as HTMLElement)} disabled={busy !== null} data-testid="export-thai">{t.referralShortcut}</button></p>
+    {/if}
+    {#if primaryReopened}
+      <p class="lead-next"><button type="button" class="btn" onclick={focusReopened} data-testid="fto-review-reopened">{t.reviewReopened}</button></p>
+    {/if}
+  </section>
+{/if}
+
 {#if onscope}
   <section class="panel scope mt" aria-labelledby="fto-scope-h" data-testid="fto-scope">
     <div class="panel-head"><h2 id="fto-scope-h">{t.scopeTitle}</h2></div>
@@ -522,8 +650,8 @@
       <form class="scoperow mt" onsubmit={(e) => { e.preventDefault(); applyDate(); }}>
         <label for="fto-scope-date">{t.scopeLabel}</label>
         <input id="fto-scope-date" type="text" inputmode="numeric" autocomplete="off" placeholder="2026-11-29" bind:value={dateInput} aria-describedby="fto-scope-hint fto-scope-err" aria-invalid={dateError ? "true" : undefined} />
-        <button type="submit" class="btn btn-2 btn-sm" data-testid="fto-scope-apply">{t.scopeApply}</button>
-        <button type="button" class="btn btn-sm" onclick={resetDate} disabled={!earlier} data-testid="fto-scope-reset">{t.scopeReset}</button>
+        <button type="submit" class="btn btn-sm" class:btn-2={!primaryApply} data-testid="fto-scope-apply">{t.scopeApply}</button>
+        <button type="button" class="btn btn-sm" class:btn-2={!primaryReset} onclick={resetDate} disabled={!earlier} data-testid="fto-scope-reset">{t.scopeReset}</button>
       </form>
       <p class="small" id="fto-scope-hint">{t.scopeHint}</p>
       <p class="field-msg" id="fto-scope-err" role="alert">{dateError}</p>
@@ -541,13 +669,6 @@
     <p>{model.reason === "no-reader" ? t.noReader : `${t.failed} ${model.message}`}</p>
   </div>
 {:else}
-  {#if view && view.status !== "available"}
-    <p class="notice" role="status">
-      <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
-    </p>
-  {/if}
-
   {#if view && (view.status === "available" || view.status === "partial")}
     {#if rows.length === 0}
       <p class="empty panel mt" data-testid="fto-empty">{t.empty}</p>
@@ -562,15 +683,13 @@
             <div><dt>{t.factOpen}<span class="sub">{t.factOpenSub}</span></dt><dd class="fig">{openCount}</dd></div>
             <div><dt>{t.factReopen}<span class="sub">{t.factReopenSub}</span></dt><dd class="fig" data-testid="fact-reopened">{reopened.length}</dd></div>
           </dl>
-          {#if thaiRow && canExport(thaiRow)}
-            <p class="mt"><button type="button" class="btn btn-2" onclick={(e) => exportRow(thaiRow, e.currentTarget as HTMLElement)} disabled={busy !== null} data-testid="export-thai">{t.referralShortcut}</button></p>
-          {/if}
         </div>
       </section>
 
       {#if reopened.length}
         <section class="reopen mt" aria-labelledby="fto-re-h" data-testid="reopened-strip">
-          <h2 id="fto-re-h"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.reopenTitle}</h2>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <h2 id="fto-re-h" tabindex="-1" bind:this={reopenHead}><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.reopenTitle}</h2>
           <p>{fill(t.reopenBody, { n: rows.length - reopened.length })}</p>
           <ul class="plainlist">{#each reopened as r (r.id)}<li><b lang="en">{str(r.feature)}</b>, <span class="small">{t.edition}: <span lang="en">{str(r.evidenceEdition)}</span></span></li>{/each}</ul>
         </section>
@@ -631,6 +750,7 @@
                   <td data-label={t.colStatus}>
                     <span class="tag st-{st.tone}" data-testid="row-status">{#if st.tone === "ok"}<svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{:else if st.tone === "gap"}<svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{:else if st.tone === "navy"}<svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{/if}{st.text}</span>
                     <span class="small block">{dsText(str(r.datedStatus))}, {t.dated} {str(r.statusDate) ? day(str(r.statusDate)) : "-"}</span>
+                    {#if statusOf(r)}<span class="small block code-line">{t.statusCode}: <code lang="en">{statusOf(r)}</code></span>{/if}
                     <span class="small block">{t.edition}: <span lang="en">{str(r.evidenceEdition)}</span></span>
                   </td>
                   <td data-label={t.colReviewer}>
@@ -648,8 +768,8 @@
                     </label>
                     <span class="btns">
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || statusOf(r) === "locked"} onclick={() => run(r, "assign")} data-act="assign">{t.assign}</button>
-                      <button type="button" class="btn btn-sm" disabled={busy !== null || earlier || !canVerify(r)} aria-describedby={vr ? `vr-${r.id}` : undefined} onclick={() => run(r, "verify")} data-act="verify">{t.verify}</button>
-                      <button type="button" class="btn btn-sm" disabled={busy !== null || earlier || !canLock(r)} aria-describedby={lockDescribedBy(r, lr, vr)} onclick={() => run(r, "lock")} data-act="lock">{t.lock}</button>
+                      <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || !canVerify(r)} aria-describedby={vr ? `vr-${r.id}` : undefined} onclick={() => run(r, "verify")} data-act="verify">{t.verify}</button>
+                      <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || !canLock(r)} aria-describedby={lockDescribedBy(r, lr, vr)} onclick={() => run(r, "lock")} data-act="lock">{t.lock}</button>
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || !canExport(r)} aria-describedby={!canExport(r) ? `er-${r.id}` : undefined} onclick={(e) => exportRow(r, e.currentTarget as HTMLElement)} data-act="export">{t.exportReferral}</button>
                     </span>
                     {#if vr && !canVerify(r)}<span class="small block why" id="vr-{r.id}" data-testid="verify-reason">{vr}</span>{/if}
@@ -697,15 +817,15 @@
               <span><b>{t.refUnresolved}:</b> {taskText(str(refTask.label), refTask.labelKey)}<br /><b>{t.refOwner}:</b> {roleName(str(refTask.owner))}</span></p>
             <dl class="kv mt">
               <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(referral.data.drugId)}</span>, {word(str(referral.data.territory))}, {str(referral.data.intendedAct) === "manufacture" ? t.act_manufacture : str(referral.data.intendedAct)}, {word(str(referral.data.form))}, {word(str(referral.data.route))}, <span lang="en">{str(referral.data.feature)}</span></dd>
-              <dt>{t.refStatus}</dt><dd>{str(referral.data.status)}, {str(referral.data.statusDate) ? day(str(referral.data.statusDate)) : "-"}</dd>
+              <dt>{t.refStatus}</dt><dd>{plainStatus(str(referral.data.status))}, {str(referral.data.statusDate) ? day(str(referral.data.statusDate)) : "-"}{#if str(referral.data.status)}<span class="small block code-line">{t.statusCode}: <code lang="en">{str(referral.data.status)}</code></span>{/if}</dd>
               <dt>{t.refEvidence}</dt><dd lang="en">{str(referral.data.evidenceEdition)}</dd>
               {#if referral.data.synthetic === true}<dt></dt><dd><span class="tag st-neutral">{t.refSynthetic}</span></dd>{/if}
               <dt>{t.refSources}</dt>
               <dd>{#if refSources.length}<ul class="plainlist">{#each refSources as s (s.sourceId)}<li lang="en">{s.sourceId}, {s.locator.length > 90 ? s.locator.slice(0, 90) + "..." : s.locator}</li>{/each}</ul>{:else}-{/if}</dd>
             </dl>
             <p class="mt btns">
-              <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
-              <button type="button" class="btn btn-sm" onclick={closeReferral}>{t.refClose}</button>
+              <button type="button" class="btn btn-sm" onclick={copyReferral}>{t.refCopy}</button>
+              <button type="button" class="btn btn-2 btn-sm" onclick={closeReferral}>{t.refClose}</button>
               <span class="small" role="status" aria-live="polite">{copied}</span>
             </p>
           </div>
@@ -749,51 +869,74 @@
   .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
-  .legal-note, .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); font-weight: 600; }
+  .small { font-size: var(--t-md); }
+  .btn-sm { min-height: 40px; padding: 0 12px; font-size: var(--t-md); }
+  .tag { font-size: var(--t-md); }
+  .chip { font-size: var(--t-md); }
+  .field-msg { font-size: var(--t-md); }
+  .hash { font-size: var(--t-xs); }
+  .lead { margin-top: var(--s4); padding: var(--s4) 0; border-top: 2px solid var(--head); border-bottom: 1px solid var(--line); display: grid; gap: var(--s2); }
+  .lead h2 { font-size: var(--t-lg); color: var(--head); }
+.lead .btn { font-size: max(16px, var(--t-md)); }
+  .lead p { max-width: 78ch; }
+  .lead-scope { font-size: var(--t-md); color: var(--ink); }
+  .lead-counsel { font-size: var(--t-lg); color: var(--head); font-weight: 600; }
+  .lead-note { color: var(--muted); font-size: var(--t-md); }
+  .lead-next { margin-top: var(--s1); }
+  .lead-warn { display: grid; gap: var(--s2); padding: var(--s3) var(--s4); border: 1px solid var(--amber-line); border-radius: var(--r-panel); background: var(--amber-bg); color: var(--ink); max-width: 80ch; }
+  .lead-warn-title { display: flex; gap: var(--s2); align-items: center; color: var(--amber); }
+  .lead-warn .plainlist { margin: 0; padding-left: 20px; }
+  .code-line { color: var(--muted); }
+  .code-line code { font-size: var(--t-md); }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); max-width: 80ch; }
+  .notice .icon { flex: none; margin-top: 3px; }
+  .legal-note, .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-md); font-weight: 600; }
   .legal-note .icon, .sep .icon { flex: none; margin-top: 3px; }
   .answer { margin-top: var(--s5); }
   .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
   .st-plain { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
   .st-neutral { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
   .st-ok { background: var(--green-bg); color: var(--green); }
-  .st-navy { background: var(--accent-fill); color: var(--on-accent); }
+  .st-navy { background: var(--select); color: var(--head); box-shadow: inset 0 0 0 1px var(--ctl); }
   .st-outline { background: var(--surface); color: var(--head); box-shadow: inset 0 0 0 1.5px var(--ctl); }
-  .plainlist li { padding: 2px 0; overflow-wrap: anywhere; }
-  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
+  .plainlist li { padding: 2px 0; overflow-wrap: break-word; }
+  .cov { font-size: var(--t-md); color: var(--head); margin-top: var(--s3); }
   .basis code { font-size: var(--t-xs); }
-  .cite { white-space: nowrap; }
+  .cite { white-space: nowrap; font-size: var(--t-md); min-height: 36px; line-height: 36px; padding: 0 6px; }
 
   .fb { margin-top: var(--s4); border-top: 2px solid var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
   .fb > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
-  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-sm); min-width: 0; overflow-wrap: anywhere; }
-  .fb .sub { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
+  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-md); min-width: 0; overflow-wrap: break-word; }
+  .fb .sub { display: block; font-size: var(--t-md); font-weight: 400; color: var(--muted); }
   .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
 
   .scoperow { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
-  .scoperow label { font-weight: 700; font-size: var(--t-sm); }
-  .scoperow input { min-width: 0; width: 12ch; }
+  .scoperow label { font-weight: 700; font-size: var(--t-md); }
+  .scoperow input { min-width: 0; width: 12ch; min-height: 40px; font-size: var(--t-md); }
   .reopen { padding: var(--s3) var(--s4); border: 1.5px solid var(--amber-line); border-radius: var(--r-panel); background: var(--amber-bg); color: var(--ink); display: grid; gap: var(--s2); }
   .reopen h2 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
 
   .ftotab { min-width: 980px; }
+  table th, table td { font-size: var(--t-md); }
+  table th { font-weight: 700; text-align: center; }
+  table .hash { text-align: center; }
   .ftotab td { min-width: 0; }
   .claimcell { min-width: 200px; }
   .actcell { min-width: 230px; display: table-cell; }
-  .quote { margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-sm); color: var(--ink); }
+  .quote { margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-md); color: var(--ink); }
   .rolepick { display: block; margin: 6px 0; }
-  .rolepick select { width: 100%; min-height: 32px; font-size: var(--t-xs); }
+  .rolepick select { width: 100%; min-height: 40px; font-size: var(--t-md); }
   .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .why { color: var(--amber); font-weight: 600; margin-top: 4px; }
+  .why { color: var(--amber); font-weight: 600; font-size: var(--t-md); margin-top: 4px; }
   tr.reopened td { background: var(--amber-bg); }
   .detail td { padding: 0 var(--s4) var(--s3); border-bottom: 1px solid var(--line); }
   .rej { display: grid; gap: var(--s2); padding: var(--s3); border: 1.5px dashed var(--amber-line); border-radius: var(--r-control); background: var(--surface); }
-  .rej h3 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-sm); color: var(--amber); }
+  .rej h3 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
   .srcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
-  .srccard { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: anywhere; }
-  .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-sm); }
-  .kv dt { color: var(--muted); font-size: var(--t-xs); font-weight: 600; padding-top: 2px; }
-  .kv dd { overflow-wrap: anywhere; min-width: 0; }
+  .srccard { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: break-word; }
+  .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-md); }
+  .kv dt { color: var(--muted); font-size: var(--t-md); font-weight: 600; padding-top: 2px; }
+  .kv dd { overflow-wrap: break-word; min-width: 0; }
 
   @media (max-width: 760px) { .fb { grid-template-columns: minmax(0, 1fr); } .kv { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
@@ -802,7 +945,7 @@
     .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
     .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
     .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 700; color: var(--muted); }
     .detail td::before { content: none; }
     .actcell { display: block; }
   }
