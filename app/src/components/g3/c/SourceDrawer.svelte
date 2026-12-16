@@ -45,6 +45,11 @@
     en: {
       title: "Source",
       close: "Close",
+      sourceRecord: "Source record",
+      orangeBook: "FDA Orange Book",
+      chembl: "ChEMBL",
+      sourceId: "Source ID",
+      traceValue: "Recorded value",
       edition: "Edition",
       locator: "Locator",
       hash: "SHA-256",
@@ -74,6 +79,11 @@
     th: {
       title: "แหล่งข้อมูล",
       close: "ปิด",
+      sourceRecord: "ระเบียนแหล่งข้อมูล",
+      orangeBook: "FDA Orange Book",
+      chembl: "ChEMBL",
+      sourceId: "รหัสแหล่งข้อมูล",
+      traceValue: "ค่าที่บันทึกไว้",
       edition: "รุ่น",
       locator: "ตำแหน่งอ้างอิง",
       hash: "SHA-256",
@@ -128,7 +138,14 @@
     const up = (s.coverageState ?? "").toUpperCase().replace(/_/g, "-");
     return up === "UNAVAILABLE" ? "SOURCE-UNAVAILABLE" : up === "NOT-RUN" ? "NOT_RUN" : up;
   };
-  const covText = (s: RichSource) => (s.coverageState ? (t.cov[covKey(s)] ?? s.coverageState) : t.covNone);
+  const humanEnum = (v: string) => {
+    const spaced = v.replace(/[_-]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim();
+    if (!spaced) return v;
+    const lower = spaced.toLowerCase();
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  };
+  const covText = (s: RichSource) => (s.coverageState ? (t.cov[covKey(s)] ?? humanEnum(s.coverageState)) : t.covNone);
+  const sourceLabel = (s: RichSource) => (isOrangeBook(s) ? t.orangeBook : isChembl(s) ? t.chembl : t.sourceRecord);
 </script>
 
 <svelte:window onkeydown={onKey} />
@@ -147,19 +164,24 @@
         <section class="entry" aria-label={entry.label}>
           {#if entries.length > 1}<h3>{entry.label}</h3>{/if}
           {#if entry.sources.length === 0}
-            <p class="small">{t.none}</p>
+            <p class="detail-empty">{t.none}</p>
           {:else}
             {#each entry.sources as s, j (j)}
               <dl>
-                <dt>{t.title}</dt><dd lang="en">{s.sourceId}{#if s.synthetic}<span class="tag tag-model syn">{t.synthetic}</span>{/if}</dd>
+                <dt>{t.title}</dt>
+                <dd>
+                  <span>{sourceLabel(s)}</span>
+                  {#if s.synthetic}<span class="status-note">{t.synthetic}</span>{/if}
+                  <span class="trace"><span class="trace-label">{t.sourceId}:</span> <span lang="en">{s.sourceId}</span></span>
+                </dd>
                 <dt>{t.edition}</dt><dd lang="en">{s.edition}</dd>
                 <dt>{t.locator}</dt><dd class="hash" lang="en">{s.locator}</dd>
                 <dt>{t.hash}</dt><dd class="hash">{s.sha256}</dd>
-                {#if s.digestScope}<dt>{t.hashScope}</dt><dd lang="en">{s.digestScope}</dd>{/if}
+                {#if s.digestScope}<dt>{t.hashScope}</dt><dd><span lang="en">{humanEnum(s.digestScope)}</span><span class="trace"><span class="trace-label">{t.traceValue}:</span> <span lang="en">{s.digestScope}</span></span></dd>{/if}
                 {#if s.issuer}<dt>{t.issuer}</dt><dd lang="en">{s.issuer}</dd>{/if}
                 {#if s.publicDate}<dt>{t.publicDate}</dt><dd>{day(s.publicDate)}</dd>{/if}
                 {#if s.capturedAt ?? s.retrievedAt}<dt>{t.captured}</dt><dd>{day((s.capturedAt ?? s.retrievedAt)!)}</dd>{/if}
-                <dt>{t.coverage}</dt><dd>{covText(s)}</dd>
+                <dt>{t.coverage}</dt><dd>{covText(s)}{#if s.coverageState}<span class="trace"><span class="trace-label">{t.traceValue}:</span> <span lang="en">{s.coverageState}</span></span>{/if}</dd>
                 <dt>{t.link}</dt>
                 <dd>{#if s.url}<ExtLink href={s.url}>{s.url.replace(/^https:\/\//, "")}</ExtLink>{:else}{t.noLink}{/if}</dd>
                 <dt>{t.rights}</dt>
@@ -178,18 +200,23 @@
           {/if}
         </section>
       {/each}
-      <p class="small mt">{t.note}</p>
+      <p class="note-text mt">{t.note}</p>
     </div>
   {/if}
 </aside>
 
 <style>
-  .what { font-weight: 700; color: var(--head); font-size: var(--t-sm); overflow-wrap: anywhere; margin-bottom: var(--s3); }
+  .what { font-weight: 700; color: var(--head); font-size: var(--t-md); line-height: 1.5; overflow-wrap: break-word; margin-bottom: var(--s3); max-width: 80ch; }
   .entry { display: grid; gap: var(--s3); padding-bottom: var(--s3); }
   .entry + .entry { border-top: 1px solid var(--line); padding-top: var(--s3); }
+  .entry dl { font-size: var(--t-md); line-height: 1.55; grid-template-columns: minmax(0, 1fr); }
   .entry dl + dl { border-top: 1px dashed var(--line); padding-top: var(--s3); margin-top: var(--s2); }
-  h3 { font-size: var(--t-sm); color: var(--head); overflow-wrap: anywhere; }
-  .syn { margin-left: var(--s2); }
+  h3 { font-size: var(--t-md); line-height: 1.45; color: var(--head); overflow-wrap: anywhere; }
+  .detail-empty { margin: 0; font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); }
+  .note-text { margin: var(--s4) 0 0; font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); max-width: 80ch; }
+  .status-note { font-size: var(--t-md); font-weight: 600; color: var(--amber); margin-left: var(--s2); }
+  .trace { display: block; margin-top: 2px; font-size: var(--t-md); line-height: 1.45; color: var(--muted); overflow-wrap: break-word; }
+  .trace-label { font-weight: 600; }
   .links { display: flex; flex-wrap: wrap; gap: 2px var(--s3); margin-top: 4px; }
   :global(html[lang="th"]) .g3c-drawer dd, :global(html[lang="th"]) .g3c-drawer dt { line-height: 1.6; }
 </style>

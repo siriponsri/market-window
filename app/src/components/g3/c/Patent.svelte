@@ -14,10 +14,20 @@
       answerTitle: "What is recorded",
       answerMeta: "Records, not conclusions",
       answerSentence: "Every lead below starts from a US grant. The Thai step is a lookup that has not been settled: the national registers were blocked or not searched, so no Thai patent number, status or registration is shown.",
+      scopeSummary: "This view holds {leads} {leadNoun} across {cases} {caseNoun}, as of {date}, edition {ed}.",
+      leadOne: "US grant lead",
+      leadMany: "US grant leads",
+      caseOne: "case",
+      caseMany: "cases",
+      scopeThaiOpen: "Thai lookups unresolved: {open} of {total}. No Thai patent number, patent status or registration is shown.",
+      scopeThaiNoLookup: "No Thai member lookup is recorded for this case.",
+      scopeEmpty: "As of {date}, edition {ed}, no patent row is recorded for this evidence date.",
+      dataStatus: "Data status",
       boundary: "Decision support only. Qualified counsel determines freedom to operate. Listed dates are as published and are not a statement of when any right ends.",
       fixtureChip: "Fixture rows present (synthetic), not live coverage",
       replayChip: "Pinned development replay, scoped. Registry searches blocked or not submitted",
       back: "Back to the dossier",
+      caseLabel: "Case",
       factLeads: "US grant leads",
       factLeadsSub: "distinct US publications listed",
       factCases: "Cases",
@@ -45,6 +55,7 @@
       woNone: "None recorded",
       others: "Other indexed members",
       othersNone: "None recorded",
+      familyDetail: "Family details",
       assignee: "Recorded assignee",
       assigneeNone: "Not recorded in the pinned evidence",
       constraints: "Listed constraints",
@@ -83,6 +94,7 @@
       colSource: "Source",
       revTitle: "Listed date and editions",
       revMeta: "A superseding edition changes the timeline",
+      editionDetail: "Edition detail and source",
       revNote: "Choose an edition to read its row. The earlier edition keeps its original date, labelled by edition.",
       revChoose: "Edition shown",
       revCurrent: "Current edition",
@@ -121,10 +133,20 @@
       answerTitle: "สิ่งที่บันทึกไว้",
       answerMeta: "เป็นบันทึก ไม่ใช่ข้อสรุป",
       answerSentence: "ทุกรายการด้านล่างเริ่มจากสิทธิบัตรที่สหรัฐฯ ออกให้ ขั้นของไทยเป็นการค้นหาที่ยังไม่ได้ข้อสรุป เพราะทะเบียนของชาติถูกปิดกั้นหรือยังไม่ได้ค้น จึงไม่แสดงเลขสิทธิบัตร สถานะ หรือการขึ้นทะเบียนของไทย",
+      scopeSummary: "มุมมองนี้มีสิทธิบัตรสหรัฐฯ ที่เป็นจุดเริ่มต้น {leads} {leadNoun} ใน {cases} {caseNoun} ณ วันที่ {date} รุ่น {ed}",
+      leadOne: "รายการ",
+      leadMany: "รายการ",
+      caseOne: "กรณี",
+      caseMany: "กรณี",
+      scopeThaiOpen: "การค้นหาในไทยที่ยังไม่ได้ข้อสรุป: {open} จาก {total} รายการ ไม่แสดงเลขสิทธิบัตร สถานะสิทธิบัตร หรือการขึ้นทะเบียนของไทย",
+      scopeThaiNoLookup: "ไม่มีการบันทึกการค้นหาสมาชิกในไทยสำหรับกรณีนี้",
+      scopeEmpty: "ณ วันที่ {date} รุ่น {ed} ไม่มีแถวสิทธิบัตรที่บันทึกไว้สำหรับวันที่หลักฐานนี้",
+      dataStatus: "สถานะข้อมูล",
       boundary: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ วันที่ที่แสดงเป็นไปตามที่เผยแพร่ ไม่ใช่การระบุว่าสิทธิใดสิ้นสุดเมื่อใด",
       fixtureChip: "มีแถวตัวอย่างสมมติ ไม่ใช่ความครอบคลุมจริง",
       replayChip: "ชุดย้อนรอยสำหรับพัฒนาที่ตรึงไว้ เฉพาะขอบเขตที่กำหนด การค้นทะเบียนถูกปิดกั้นหรือยังไม่ได้ส่งค้น",
       back: "กลับไปแฟ้มข้อมูลยา",
+      caseLabel: "กรณี",
       factLeads: "สิทธิบัตรสหรัฐฯ ที่เป็นจุดเริ่มต้น",
       factLeadsSub: "นับเอกสารเผยแพร่ของสหรัฐฯ ที่ไม่ซ้ำกัน",
       factCases: "กรณี",
@@ -152,6 +174,7 @@
       woNone: "ไม่มีที่บันทึกไว้",
       others: "สมาชิกอื่นที่จัดทำดัชนีไว้",
       othersNone: "ไม่มีที่บันทึกไว้",
+      familyDetail: "รายละเอียดตระกูลสิทธิบัตร",
       assignee: "ผู้รับโอนที่บันทึกไว้",
       assigneeNone: "ไม่ได้บันทึกไว้ในหลักฐานที่ตรึงไว้",
       constraints: "ข้อจำกัดที่ขึ้นบัญชีไว้",
@@ -190,6 +213,7 @@
       colSource: "แหล่งที่มา",
       revTitle: "วันที่ขึ้นบัญชีและรุ่นข้อมูล",
       revMeta: "รุ่นที่แทนที่ทำให้ไทม์ไลน์เปลี่ยน",
+      editionDetail: "รายละเอียดรุ่นข้อมูลและแหล่งที่มา",
       revNote: "เลือกรุ่นเพื่ออ่านแถวของรุ่นนั้น รุ่นก่อนหน้ายังคงวันที่เดิมไว้ พร้อมระบุรุ่น",
       revChoose: "รุ่นที่แสดง",
       revCurrent: "รุ่นปัจจุบัน",
@@ -322,14 +346,8 @@
 
 <h1>{t.title}</h1>
 <p class="lede mt">{t.lede}</p>
-{#if drugId || view}
-  <p class="chips">
-    {#if drugId}<span class="chip" lang="en">{drugId}</span>{/if}
-    {#if view}
-      {#if syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
-      {#if replaySeen}<span class="chip chip-gap">{t.replayChip}</span>{/if}
-    {/if}
-  </p>
+{#if drugId}
+  <p class="case-line"><span class="case-label">{t.caseLabel}</span> <span class="hash" lang="en">{drugId}</span></p>
 {/if}
 {#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 
@@ -343,28 +361,63 @@
   {#if view && view.status !== "available"}
     <p class="notice" role="status">
       <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
+      {#if lang === "th" && view.status === "incompatible"}
+        <span>รุ่นข้อมูลที่ติดตั้งไม่เข้ากับชุดข้อมูลหลัก <span class="keep-word">มุมมอง</span>นี้จึงปิดไว้</span>
+      {:else}
+        {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
+      {/if}
     </p>
   {/if}
 
   {#if view && (view.status === "available" || view.status === "partial")}
-    {#if rows.length === 0}
-      <p class="empty panel mt" data-testid="patent-empty">{t.empty}</p>
-    {:else}
-      <section class="panel answer" aria-labelledby="pt-ans-h">
-        <div class="panel-head"><h2 id="pt-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
-        <div class="panel-body">
-          <p>{t.answerSentence}</p>
+    <section class="panel answer" aria-labelledby="pt-ans-h">
+      <div class="panel-head"><h2 id="pt-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
+      <div class="panel-body">
+        <p class="scope-lead">
+          {#if rows.length === 0}
+            {fill(t.scopeEmpty, { date: day(str(view.edition.asOf)), ed: str(view.edition.id) })}
+          {:else}
+            {fill(t.scopeSummary, { leads: grants.length, cases: cases.length, leadNoun: grants.length === 1 ? t.leadOne : t.leadMany, caseNoun: cases.length === 1 ? t.caseOne : t.caseMany, date: day(str(view.edition.asOf)), ed: str(view.edition.id) })}
+          {/if}
+        </p>
+        {#if rows.length > 0}
+          {#if lookups.length === 0}
+            <p class="finding">{t.scopeThaiNoLookup}</p>
+          {:else}
+            <p class="finding">{fill(t.scopeThaiOpen, { open: unresolvedCount, total: lookups.length })}</p>
+          {/if}
+          <p class="answer-copy">{t.answerSentence}</p>
+        {/if}
+        {#if syntheticSeen || replaySeen}
+          <div class="source-status" role="note">
+            <span class="status-key">{t.dataStatus}</span>
+            {#if syntheticSeen}<p class="status-line">{t.fixtureChip}</p>{/if}
+            {#if replaySeen}<p class="status-line">{t.replayChip}</p>{/if}
+          </div>
+        {/if}
+        {#if rows.length > 0}
           <dl class="fb" data-testid="patent-facts">
             <div><dt>{t.factLeads}<span class="sub">{t.factLeadsSub}</span></dt><dd class="fig" data-testid="fact-leads">{grants.length}</dd></div>
             <div><dt>{t.factCases}<span class="sub">{t.factCasesSub}</span></dt><dd class="fig" data-testid="fact-cases">{cases.length}</dd></div>
             <div><dt>{t.factOpen}<span class="sub">{t.factOpenSub}</span></dt><dd class="fig" data-testid="fact-open">{unresolvedCount}</dd></div>
             <div><dt>{t.factTh}<span class="sub">{t.factThSub}</span></dt><dd class="fig" data-testid="fact-th">{thNumbers}</dd></div>
           </dl>
-          <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>
+        {:else}
+          <p class="empty mt" data-testid="patent-empty">{t.empty}</p>
+        {/if}
+        <div class="next-action">
+          <h3>{t.tasksTitle}</h3>
+          {#if view.openTasks.length === 0}
+            <p>{t.noTasks}</p>
+          {:else}
+            <ul class="plainlist tasklist">{#each view.openTasks as tk (tk.id)}<li lang="en">{tk.label}{#if tk.owner} ({tk.owner}){/if}</li>{/each}</ul>
+          {/if}
         </div>
-      </section>
+        <p class="boundary"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>
+      </div>
+    </section>
 
+    {#if rows.length > 0}
       {#if revisions.length}
         <section class="panel mt5" aria-labelledby="pt-rev-h">
           <div class="panel-head"><h2 id="pt-rev-h">{t.revTitle}</h2><span class="panel-meta">{t.revMeta}</span></div>
@@ -378,26 +431,31 @@
               {@const shownDate = which === "earlier" && sup ? prior : cur}
               {@const shownEd = which === "earlier" && sup ? priorEd : curEd}
               <div class="rev" data-testid="revision">
-                <p class="small">{t.revNote}</p>
-                {#if sup}
-                  <fieldset class="seg-f">
-                    <legend>{t.revChoose}</legend>
-                    <label class:on={which === "current"}><input type="radio" name="pt-ed-{r.id}" value="current" checked={which === "current"} onchange={() => (which = "current")} />{t.revCurrent}: <span lang="en">{curEd}</span></label>
-                    <label class:on={which === "earlier"}><input type="radio" name="pt-ed-{r.id}" value="earlier" checked={which === "earlier"} onchange={() => (which = "earlier")} />{t.revEarlier}: <span lang="en">{priorEd}</span></label>
-                  </fieldset>
-                {:else}
-                  <p class="small">{t.revNoPrior}</p>
-                {/if}
                 <div class="revrow" aria-live="polite">
-                  <p class="small">{fill(t.revRowFor, { ed: shownEd })}</p>
+                  <p class="row-label">{fill(t.revRowFor, { ed: shownEd })}</p>
                   <p class="bigdate" data-testid="listed-date" data-edition={shownEd}>{day(shownDate)}</p>
-                  <p class="small">{t.revDateRole}: <span lang="en">{str(r.dateRole)}</span>. <span lang="en" class="hash">{str(r.drugId)}</span>
-                    {#if r.synthetic === true}<span class="tag st-neutral">{t.revSynthetic}</span>{/if}</p>
+                  <p class="meta-line">{t.revDateRole}: <span lang="en">{str(r.dateRole)}</span>. <span lang="en" class="hash">{str(r.drugId)}</span>
+                    {#if r.synthetic === true}<span class="status-plain">{t.revSynthetic}</span>{/if}</p>
                   {#if sup}<p class="chg" data-testid="revision-change"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{fill(t.revChange, { a: day(prior), ea: priorEd, b: day(cur), eb: curEd })}</p>{/if}
-                  {#if revSources(r, which).length}
-                    <button type="button" class="cite" aria-label={fill(t.sourceFor, { what: fill(t.revRowFor, { ed: shownEd }) })} onclick={(e) => openEntries(e, fill(t.revRowFor, { ed: shownEd }), [{ label: shownEd, sources: revSources(r, which) }])}>{t.source}</button>
-                  {/if}
                 </div>
+                <details class="disclosure">
+                  <summary>{t.editionDetail}</summary>
+                  <div class="disclosure-body">
+                    <p class="detail-text">{t.revNote}</p>
+                    {#if sup}
+                      <fieldset class="seg-f">
+                        <legend>{t.revChoose}</legend>
+                        <label class:on={which === "current"}><input type="radio" name="pt-ed-{r.id}" value="current" checked={which === "current"} onchange={() => (which = "current")} />{t.revCurrent}: <span lang="en">{curEd}</span></label>
+                        <label class:on={which === "earlier"}><input type="radio" name="pt-ed-{r.id}" value="earlier" checked={which === "earlier"} onchange={() => (which = "earlier")} />{t.revEarlier}: <span lang="en">{priorEd}</span></label>
+                      </fieldset>
+                    {:else}
+                      <p class="detail-text">{t.revNoPrior}</p>
+                    {/if}
+                    {#if revSources(r, which).length}
+                      <div><button type="button" class="cite" aria-label={fill(t.sourceFor, { what: fill(t.revRowFor, { ed: shownEd }) })} onclick={(e) => openEntries(e, fill(t.revRowFor, { ed: shownEd }), [{ label: shownEd, sources: revSources(r, which) }])}>{t.source}</button></div>
+                    {/if}
+                  </div>
+                </details>
               </div>
             {/each}
           </div>
@@ -429,26 +487,31 @@
                       <span class="arrow" aria-hidden="true">&rarr;</span>
                       <div class="step">
                         <h3>{t.stepFamily}</h3>
-                        <dl class="kv">
-                          <dt>{t.leadId}</dt><dd class="hash" lang="en">{fam.leadId || "-"}</dd>
-                          <dt>{t.familyId}</dt><dd>{fam.familyId ?? t.familyIdNone}</dd>
-                          <dt>{t.priority}</dt><dd lang="en">{fam.priorityLinks.length ? fam.priorityLinks.join(", ") : t.noPriority}<span class="small block">{t.priorityDate}</span></dd>
-                          <dt>{t.wo}</dt><dd lang="en">{fam.wo.length ? fam.wo.join(", ") : t.woNone}</dd>
-                          <dt>{t.others}</dt><dd lang="en">{fam.others.length ? fam.others.join(", ") : t.othersNone}</dd>
-                        </dl>
+                        <p class="lead-ref"><span class="field-label">{t.leadId}</span> <span class="hash strong" lang="en">{fam.leadId || "-"}</span></p>
+                        <details class="disclosure family-detail">
+                          <summary>{t.familyDetail}</summary>
+                          <div class="disclosure-body">
+                            <dl class="kv">
+                              <dt>{t.familyId}</dt><dd>{fam.familyId ?? t.familyIdNone}</dd>
+                              <dt>{t.priority}</dt><dd lang="en">{fam.priorityLinks.length ? fam.priorityLinks.join(", ") : t.noPriority}<span class="detail-sub block">{t.priorityDate}</span></dd>
+                              <dt>{t.wo}</dt><dd lang="en">{fam.wo.length ? fam.wo.join(", ") : t.woNone}</dd>
+                              <dt>{t.others}</dt><dd lang="en">{fam.others.length ? fam.others.join(", ") : t.othersNone}</dd>
+                            </dl>
+                          </div>
+                        </details>
                       </div>
                       <span class="arrow" aria-hidden="true">&rarr;</span>
                       <div class="step thai">
                         <h3>{t.stepThai}</h3>
                         {#if lk}
-                          <p><span class="tag st-gap" data-testid="thai-unresolved"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.thaiUnresolved}</span></p>
+                          <p class="status-line"><span class="status-plain status-warn" data-testid="thai-unresolved">{t.thaiUnresolved}</span></p>
                           <dl class="kv">
                             <dt>{t.thaiNumber}</dt><dd data-testid="thai-number">{nonEmpty(lk.publicationNumber) ?? t.thaiNumberNone}</dd>
                             <dt>{t.thaiPatent}</dt><dd>{lk.patentStatus === "unresolved" ? t.unresolved : str(lk.patentStatus) || t.unresolved}</dd>
                             <dt>{t.thaiReg}</dt><dd>{lk.registrationStatus === "unresolved" ? t.unresolved : str(lk.registrationStatus) || t.unresolved}</dd>
                           </dl>
                         {:else}
-                          <p class="small">{t.thaiNoLookup}</p>
+                          <p class="detail-text">{t.thaiNoLookup}</p>
                         {/if}
                       </div>
                       <div class="lead-foot">
@@ -468,7 +531,7 @@
                   {@const sc = scopeOf(c.lookup)}
                   <div class="scope">
                     <h3>{t.scope}</h3>
-                    <p class="small">{t.searchScopeNote}</p>
+                    <p class="detail-text">{t.searchScopeNote}</p>
                     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                     <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: `${t.scope} ${c.drugId}` })}>
                       <table>
@@ -479,7 +542,7 @@
                             <tr>
                               <td lang="en">{s.issuer}</td>
                               <td lang="en" class="q">{s.query}</td>
-                              <td><span class="tag {isBlocked(s.disposition) ? 'st-gap' : 'st-neutral'}">{isBlocked(s.disposition) ? t.blocked : t.other}</span><span class="small block" lang="en">{s.disposition}</span></td>
+                              <td><span class="status-plain {isBlocked(s.disposition) ? 'status-warn' : ''}">{isBlocked(s.disposition) ? t.blocked : t.other}</span><span class="trace-line" lang="en">{s.disposition}</span></td>
                               <td>{#if sourcesFor([s.sourceId], allSources).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: s.issuer })} onclick={(e) => openEntries(e, `${s.issuer}, ${c.drugId}`, [{ label: s.issuer, sources: sourcesFor([s.sourceId], allSources) }])}>{t.source}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}</td>
                             </tr>
                           {/each}
@@ -514,7 +577,7 @@
                     <td data-label={t.colFamily}><span lang="en">{fam.priorityLinks.length ? fam.priorityLinks.join(", ") : t.noPriority}</span><span class="small block">{t.familyId}: {fam.familyId ?? t.familyIdNone}</span></td>
                     <td data-label={t.colAssignee}>{nonEmpty(g.recordedAssignee) ?? t.assigneeNone}</td>
                     <td data-label={t.colConstraints}>{#if cons.length}<span lang="en">{cons.map((k) => k.number).join(", ")}</span><span class="small block">{cons.reduce((n, k) => n + k.rows, 0)}</span>{:else}{t.constraintsNone}{/if}</td>
-                    <td data-label={t.colThai}>{#if lk}<span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.thaiUnresolved}</span>{:else}<span class="small">{t.thaiNoLookup}</span>{/if}</td>
+                    <td data-label={t.colThai}>{#if lk}<span class="status-plain status-warn">{t.thaiUnresolved}</span>{:else}<span class="status-muted">{t.thaiNoLookup}</span>{/if}</td>
                     <td data-label={t.colSource}>{#if hasSource(g)}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${str(g.publicationNumber)} (${t.tableTitle})` })} onclick={(e) => openEntries(e, str(g.publicationNumber), grantEntries(g))}>{t.source}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}</td>
                   </tr>
                 {/each}
@@ -551,13 +614,7 @@
 
     <details class="more basis mt">
       <summary>{t.basisTitle}</summary>
-      <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
-      <h3 class="cov">{t.tasksTitle}</h3>
-      {#if view.openTasks.length === 0}
-        <p class="small">{t.noTasks}</p>
-      {:else}
-        <ul class="plainlist">{#each view.openTasks as tk (tk.id)}<li lang="en">{tk.label}{#if tk.owner} ({tk.owner}){/if}</li>{/each}</ul>
-      {/if}
+      <p class="detail-text">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
       {#if allSources.length === 0}
         <p class="small">{t.noSources}</p>
       {:else}
@@ -585,57 +642,99 @@
   .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 10px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); line-height: 1.5; max-width: 85ch; }
+  .notice .icon { flex: none; margin-top: 3px; }
+  .keep-word { white-space: nowrap; }
+  .case-line { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s1); font-size: var(--t-md); line-height: 1.45; color: var(--ink-2); }
+  .case-label { font-weight: 700; color: var(--ink); }
   .answer { margin-top: var(--s5); }
-  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); }
-  .sep .icon { flex: none; margin-top: 3px; }
-  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-  .st-neutral { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
-  .plainlist li { padding: 2px 0; overflow-wrap: anywhere; }
-  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
+  .scope-lead { margin: 0; font-size: var(--t-lg); line-height: 1.5; font-weight: 700; color: var(--head); max-width: 85ch; overflow-wrap: break-word; }
+  .finding { margin: var(--s3) 0 0; font-size: var(--t-lg); line-height: 1.5; font-weight: 700; color: var(--amber); max-width: 85ch; }
+  .answer-copy { margin: var(--s2) 0 0; font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); max-width: 85ch; }
+  .source-status { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); display: grid; gap: 2px; max-width: 85ch; }
+  .status-key { font-size: var(--t-md); line-height: 1.45; font-weight: 700; color: var(--ink); }
+  .status-line { margin: 0; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); }
+  .status-plain { font-size: var(--t-md); line-height: 1.45; font-weight: 600; color: var(--ink-2); }
+  .status-warn { color: var(--amber); font-weight: 700; }
+  .status-muted { font-size: var(--t-md); line-height: 1.45; color: var(--muted); }
+  .trace-line { display: block; font-size: var(--t-md); line-height: 1.45; color: var(--muted); overflow-wrap: break-word; }
+  .disclosure { margin-top: var(--s2); padding-top: var(--s1); border-top: 1px solid var(--line); min-width: 0; }
+  .disclosure > summary { cursor: pointer; min-height: 40px; padding: 6px 0; color: var(--link); font-size: var(--t-md); line-height: 1.45; font-weight: 600; }
+  .disclosure > summary:hover { color: var(--head); }
+  .disclosure-body { display: grid; gap: var(--s3); padding: var(--s1) 0 var(--s2); min-width: 0; }
+  .detail-text { margin: 0; font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); max-width: 85ch; }
+  .detail-sub { display: block; font-size: var(--t-md); line-height: 1.45; color: var(--muted); }
+  .family-detail { margin-top: 0; }
+  .basis > summary { cursor: pointer; min-height: 40px; padding: 6px 0; color: var(--link); font-size: var(--t-md); line-height: 1.45; font-weight: 600; }
+  .basis > summary:hover { color: var(--head); }
   .basis code { font-size: var(--t-xs); }
-  .cite { white-space: nowrap; }
+  .basis table { font-size: var(--t-md); }
+  .plainlist li { padding: 2px 0; overflow-wrap: anywhere; }
+  .cite { white-space: nowrap; font-size: var(--t-md); }
   .stackb { display: grid; gap: var(--s4); }
+  .rows, .scope table { font-size: var(--t-md); }
   .rows td { min-width: 0; }
-  .q { max-width: 36ch; }
+  .q { min-width: 230px; max-width: 36ch; }
   .nw { white-space: nowrap; }
 
-  .fb { margin-top: var(--s4); border-top: 2px solid var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
+  .fb { margin: var(--s4) 0 0; border-top: 2px solid var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
   .fb > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
-  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-sm); min-width: 0; overflow-wrap: anywhere; }
-  .fb .sub { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
-  .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-md); line-height: 1.45; min-width: 0; overflow-wrap: break-word; }
+  .fb dd { margin: 0; }
+  .fb .sub { display: block; font-size: var(--t-md); line-height: 1.4; font-weight: 400; color: var(--muted); }
+  .fb .fig { font-size: var(--t-xl); line-height: 1.1; font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+  .next-action { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); display: grid; gap: 4px; max-width: 85ch; }
+  .next-action h3 { margin: 0; font-size: var(--t-md); line-height: 1.45; font-weight: 700; color: var(--head); }
+  .next-action p { margin: 0; font-size: var(--t-md); line-height: 1.5; color: var(--ink); }
+  .tasklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: var(--t-md); line-height: 1.5; font-weight: 600; color: var(--ink); }
+  .boundary { margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; gap: var(--s2); align-items: flex-start; max-width: 85ch; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); }
+  .boundary .icon { flex: none; margin-top: 3px; }
 
-  .rev { display: grid; gap: var(--s3); }
-  .seg-f { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); min-width: 0; }
-  .seg-f legend { font-size: var(--t-xs); font-weight: 700; color: var(--muted); padding: 0 0 var(--s2); }
-  .seg-f label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1.5px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); font-size: var(--t-sm); font-weight: 600; cursor: pointer; }
-  .seg-f label.on { background: var(--select); border-color: var(--link); color: var(--head); }
-  .seg-f input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  .revrow { display: grid; gap: var(--s2); justify-items: start; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); }
-  .bigdate { font-size: var(--t-xl); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
-  .chg { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--t-sm); font-weight: 600; color: var(--amber); }
+  .rev { display: grid; gap: var(--s2); }
+  .rev + .rev { border-top: 1px solid var(--line); padding-top: var(--s3); }
+  .revrow { display: grid; gap: var(--s2); justify-items: start; min-width: 0; }
+  .row-label { margin: 0; font-size: var(--t-md); line-height: 1.45; font-weight: 600; color: var(--muted); }
+  .bigdate { margin: 0; font-size: var(--t-xl); line-height: 1.2; font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+  .meta-line { margin: 0; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); overflow-wrap: break-word; }
+  .chg { margin: 0; display: flex; gap: var(--s2); align-items: flex-start; max-width: 85ch; font-size: var(--t-md); line-height: 1.5; font-weight: 600; color: var(--amber); }
   .chg .icon { flex: none; margin-top: 3px; }
+  .seg-f { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); min-width: 0; }
+  .seg-f legend { font-size: var(--t-md); line-height: 1.45; font-weight: 700; color: var(--ink-2); padding: 0 0 var(--s2); }
+  .seg-f label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); font-size: var(--t-md); line-height: 1.4; font-weight: 600; cursor: pointer; }
+  .seg-f label.on { background: var(--select); border-color: var(--link); color: var(--head); }
+  .seg-f label:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+  .seg-f input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .seg-f input { accent-color: var(--link); }
 
   .case { border: 1px solid var(--line); border-radius: var(--r-control); min-width: 0; }
-  .case > summary { cursor: pointer; padding: 10px var(--s3); font-weight: 700; color: var(--head); min-height: 36px; overflow-wrap: anywhere; }
-  .case[open] > summary { border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .case > summary { cursor: pointer; padding: 10px var(--s3); font-size: var(--t-md); line-height: 1.45; font-weight: 700; color: var(--head); min-height: 44px; overflow-wrap: break-word; }
+  .case[open] > summary { border-bottom: 1px solid var(--line); }
+  .case > summary:focus-visible, .disclosure > summary:focus-visible, .basis > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
   .leads { list-style: none; padding: var(--s3); margin: 0; display: grid; gap: var(--s4); }
   .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr); gap: var(--s2); align-items: start; padding-bottom: var(--s4); border-bottom: 1px dashed var(--line); }
   .lead:last-child { border-bottom: 0; padding-bottom: 0; }
-  .step { display: grid; gap: var(--s2); align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); }
-  .step.thai { border: 1.5px dashed var(--amber-line); background: var(--surface); }
-  .step h3 { font-size: var(--t-sm); color: var(--head); }
+  .step { display: grid; gap: var(--s2); align-content: start; min-width: 0; padding: var(--s1) 0 0; border: 0; border-top: 1px solid var(--line); background: transparent; }
+  .step.thai { padding: var(--s3); border: 0; border-radius: var(--r-control); background: var(--surface-2); }
+  .step h3 { margin: 0; font-size: var(--t-md); line-height: 1.45; font-weight: 700; color: var(--head); }
+  .lead-ref { margin: 0; display: grid; gap: 2px; font-size: var(--t-md); line-height: 1.45; color: var(--ink); min-width: 0; }
+  .field-label { color: var(--muted); font-weight: 600; }
+  .lead-ref .strong { font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
   .arrow { align-self: center; color: var(--muted); font-weight: 700; }
-  .lead-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); align-items: flex-start; font-size: var(--t-sm); }
-  .cons { min-width: 0; flex: 1 1 320px; overflow-wrap: anywhere; }
-  .consl { display: grid; gap: 2px; margin-top: 4px; font-size: var(--t-xs); color: var(--ink-2); }
-  .kv { display: grid; grid-template-columns: minmax(84px, 36%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-sm); }
-  .kv dt { color: var(--muted); font-size: var(--t-xs); font-weight: 600; padding-top: 2px; }
-  .kv dd { overflow-wrap: anywhere; min-width: 0; }
+  .lead-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); align-items: flex-start; font-size: var(--t-md); line-height: 1.5; }
+  .lead-foot p { margin: 0; }
+  .cons { min-width: 0; flex: 1 1 320px; overflow-wrap: break-word; }
+  .consl { display: grid; gap: 2px; margin-top: 4px; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); }
+  .kv { display: grid; grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-md); line-height: 1.5; }
+  .kv dt { color: var(--muted); font-size: var(--t-md); line-height: 1.45; font-weight: 600; padding-top: 0; margin: 0; }
+  .kv dd { overflow-wrap: anywhere; min-width: 0; margin: 0; }
   .kv .strong { font-weight: 700; color: var(--head); }
   .scope { display: grid; gap: var(--s2); padding: 0 var(--s3) var(--s3); }
-  .scope h3 { font-size: var(--t-sm); color: var(--head); }
+  .scope h3 { margin: 0; font-size: var(--t-md); line-height: 1.45; color: var(--head); }
+  .scope td, .scope th { vertical-align: top; }
+  .rows th, .rows td, .scope table th, .scope table td, .basis table th, .basis table td:not(.hash) { font-size: var(--t-md); }
+  .rows .small, .scope .small { font-size: var(--t-md); }
+  @media (min-width: 641px) { .rows { min-width: 1250px; } }
+  @media (max-width: 1500px) { .kv { grid-template-columns: minmax(0, 1fr); } }
 
   @media (max-width: 1100px) {
     .lead { grid-template-columns: minmax(0, 1fr); }
@@ -643,11 +742,12 @@
   }
   @media (max-width: 760px) { .fb { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
+    .scope table { min-width: 700px; }
     .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
     .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
     .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); line-height: 1.45; font-weight: 700; color: var(--muted); }
     .kv { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
