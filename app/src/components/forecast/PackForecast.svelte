@@ -160,11 +160,8 @@
 </script>
 
 <div class="pk" data-testid="pk-root">
-  {#if packs.length === 0}
-    <div class="state rp-state" role="alert" data-testid="pk-none">
-      <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkNoPacks")}</h3>
-    </div>
-  {:else}
+  {#snippet picker()}
+  {#if packs.length > 0}
     <div class="pk-pick">
       <label for="pk-select">{tr("pkPickerLabel")}</label>
       <select id="pk-select" bind:value={selectedId} data-testid="pk-select">
@@ -178,12 +175,11 @@
       </select>
     </div>
   {/if}
+  {/snippet}
 
-  {#if issues.length > 0}
-    <div class="state rp-state" role="note" data-testid="pk-issues">
-      <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkIssuesTitle")}</h3>
-      <p>{tr("pkIssuesBody")}</p>
-      <ul class="plainlist">{#each issues as issue (issue.id)}<li lang="en"><code>{issue.id}</code>: {issue.reason}</li>{/each}</ul>
+  {#if packs.length === 0}
+    <div class="state rp-state" role="alert" data-testid="pk-none">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkNoPacks")}</h3>
     </div>
   {/if}
 
@@ -192,27 +188,24 @@
       <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkLoadError")}</h3>
       <p lang="en">{loaded.error}</p>
     </div>
+    {@render picker()}
   {:else if summary}
     {@const fan = loaded.pack.fan}
     {@const pers = fan.persistence}
-    <p class="pk-notthai asof rp-notice" role="note" data-testid="pk-notthai">
-      <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      <span><b>{tr("pkNotThai")}</b>. {tr("pkNotThaiBody")}</span>
-    </p>
-
-    {#if summary.selectionGroup === "intermittent"}
-      <p class="pk-intermittent asof rp-notice" role="note" data-testid="pk-intermittent">
-        <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-        <span>{tr("pkIntermittent")}</span>
+    <!-- One distinct data-status line: the active NHS pack and its limit, next to the first finding. -->
+    <div class="data-status pk-status" role="note" data-testid="pk-data-status">
+      <p class="ds-line">
+        <b class="ds-label">{tr("dsLabel")}</b>
+        <span class="ds-value">{tr("dsNhsReal", { name: fan.series.vmp_name, u: summary.unit })}</span>
       </p>
-    {/if}
-
-    <dl class="loc-meta pk-facts" data-testid="pk-facts">
-      <div><dt>{tr("pkUnit")}</dt><dd lang="en" data-testid="pk-unit">{summary.unit}</dd></div>
-      <div><dt>{tr("pkIssue")}</dt><dd data-testid="pk-issue">{day(loaded.pack.record.issue_date)}</dd></div>
-      <div><dt>{tr("pkDataTo")}</dt><dd>{monthLabel(summary.latestObservedMonth)}</dd></div>
-      <div><dt>{tr("pkGroupLabel")}</dt><dd>{tr(groupKey(summary.selectionGroup))}</dd></div>
-    </dl>
+      <p class="ds-limit">
+        <b class="ds-limit-label">{tr("dsLimitLabel")}</b>
+        <span data-testid="pk-notthai"><b>{tr("pkNotThai")}</b>. {tr("pkNotThaiBody")}</span>
+      </p>
+      {#if summary.selectionGroup === "intermittent"}
+        <p class="ds-limit" data-testid="pk-intermittent">{tr("pkIntermittent")}</p>
+      {/if}
+    </div>
 
     <figure class="pk-fig" data-testid="pk-chart">
       <figcaption>
@@ -324,6 +317,14 @@
         </div>
       </details>
     </figure>
+    {@render picker()}
+
+    <dl class="loc-meta pk-facts" data-testid="pk-facts">
+      <div><dt>{tr("pkUnit")}</dt><dd lang="en" data-testid="pk-unit">{summary.unit}</dd></div>
+      <div><dt>{tr("pkIssue")}</dt><dd data-testid="pk-issue">{day(loaded.pack.record.issue_date)}</dd></div>
+      <div><dt>{tr("pkDataTo")}</dt><dd>{monthLabel(summary.latestObservedMonth)}</dd></div>
+      <div><dt>{tr("pkGroupLabel")}</dt><dd>{tr(groupKey(summary.selectionGroup))}</dd></div>
+    </dl>
 
     <section class="pk-pers" aria-labelledby="pk-pers-h" data-testid="pk-persistence">
       <h3 id="pk-pers-h">{tr("pkPersTitle", { y: yearLabel(parts(pers.window_start).y) })}</h3>
@@ -368,4 +369,83 @@
       </div>
     </section>
   {/if}
+
+  {#if issues.length > 0}
+    <!-- Demoted secondary note: packs that failed the checks, kept reachable without competing with the active pack. -->
+    <div class="pk-issues-note" role="note" data-testid="pk-issues">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkIssuesTitle")}</h3>
+      <p>{tr("pkIssuesBody")}</p>
+      <ul class="plainlist">{#each issues as issue (issue.id)}<li lang="en"><code>{issue.id}</code>: {issue.reason}</li>{/each}</ul>
+    </div>
+  {/if}
 </div>
+
+<style>
+  /* One distinct data-status line for the active NHS pack and its limit. */
+  .data-status {
+    margin: 0 0 var(--s4);
+    padding: var(--s3) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+  .data-status p {
+    margin: 0;
+  }
+  .data-status p + p {
+    margin-top: var(--s1);
+  }
+  .ds-label,
+  .ds-limit-label {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ds-value {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .ds-limit {
+    color: var(--ink-2);
+  }
+
+  /* Demoted secondary note for packs left out of the chart. */
+  .pk-issues-note {
+    margin: var(--s5) 0 0;
+    padding-top: var(--s3);
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+  .pk-issues-note h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0 0 var(--s1);
+    color: var(--ink-2);
+    font-size: var(--t-md);
+    font-weight: 600;
+  }
+  .pk-issues-note p {
+    margin: 0 0 var(--s1);
+  }
+  .pk-issues-note ul {
+    margin: 0;
+  }
+  .pk-issues-note code {
+    font-size: var(--t-md);
+  }
+
+  /* Minimum 16 px for findings, warnings, actions and substantive detail. */
+  .pk .small,
+  .pk .tag,
+  .pk .btn,
+  .pk-nottested {
+    font-size: var(--t-md);
+  }
+  .pk-nottested {
+    line-height: 1.5;
+  }
+</style>

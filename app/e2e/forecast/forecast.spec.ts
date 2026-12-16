@@ -25,6 +25,8 @@ async function expectResultsWithheld(page: Page, state: "STALE" | "INVALID", rea
   for (const id of ["fc-value", "fc-field", "fc-basis", "fc-scenarios", "fc-sources", "fc-actions"]) {
     await expect(page.getByTestId(id)).toHaveCount(0);
   }
+  await page.getByTestId("fc-diagnostics").locator("summary").click();
+  if (!(await page.getByTestId("fc-diagnostics").evaluate((el) => (el as HTMLDetailsElement).open))) await page.getByTestId("fc-diagnostics").locator("summary").click();
   await expect(page.getByTestId("fc-clearance")).toHaveText("No");
 
   await page.getByTestId("fc-locator-link").click();
@@ -115,6 +117,7 @@ test("explains the calculation and lists scenarios, sources, actions and the edi
 
 test("links to the evidence locator of the same edition and back", async ({ page }) => {
   await open(page);
+  await page.getByTestId("fc-diagnostics").locator("summary").click();
   await page.getByTestId("fc-locator-link").click();
   await expect(page.getByTestId("loc-claim")).toBeVisible();
   expect(new URL(page.url()).hash).toBe(`#/drug/${DRUG}/locator`);
@@ -125,10 +128,12 @@ test("links to the evidence locator of the same edition and back", async ({ page
 
 test("withholds every value, in both views, when the binding is stale", async ({ page }) => {
   await open(page);
+  await page.getByTestId("fc-diagnostics").locator("summary").click();
   await page.getByTestId("fc-stale-demo").click();
   await expectResultsWithheld(page, "STALE", "differs from the live case in packetSha256");
   await page.getByRole("link", { name: "Back to demand and share at launch" }).click();
   await page.getByTestId("fc-demo-toggle").click();
+  await page.getByTestId("fc-diagnostics").locator("summary").click();
   await page.getByTestId("fc-stale-demo").click();
   await expect(page.getByTestId("fc-value")).toHaveCount(25);
 });
@@ -191,6 +196,7 @@ for (const lang of ["en", "th"]) {
 
 test("axe passes on the stale state too", async ({ page }) => {
   await open(page);
+  await page.getByTestId("fc-diagnostics").locator("summary").click();
   await page.getByTestId("fc-stale-demo").click();
   await expect(page.getByTestId("fc-withheld")).toBeVisible();
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).include('[data-testid="fc-panel"]').analyze();
@@ -216,4 +222,47 @@ test("the locator metadata labels leave no one or two word line (Thai)", async (
   await page.evaluate(() => document.fonts.ready);
   expect(await shortHeadingLines(page, '[data-testid="loc-pack"] dt, [data-testid="loc-pack"] dd')).toEqual([]);
   await expect(page.getByTestId("loc-clearance")).toHaveText("ไม่ได้ออก");
+});
+
+
+test("printing opens diagnostics and restores the reader state", async ({ page }) => {
+  await open(page);
+  const diagnostics = page.getByTestId("fc-diagnostics");
+  await expect(diagnostics).not.toHaveAttribute("open", "");
+  await page.emulateMedia({ media: "print" });
+  await expect(diagnostics).toHaveAttribute("open", "");
+  await expect(page.getByTestId("fc-edition-id")).toBeVisible();
+  await page.emulateMedia({ media: "screen" });
+  await expect(diagnostics).not.toHaveAttribute("open", "");
+});
+
+for (const lang of ["en", "th"]) {
+  test(`real dataset status and first finding in the 390 px first view, ${lang}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path(lang));
+    await expect(page.getByTestId("pk-data-status")).toBeVisible();
+    await expect(page.getByTestId("fc-notice")).toHaveCount(1);
+    await expect(page.getByTestId("pk-caption")).toContainText("NHSBSA");
+    await page.locator("#fc-h").evaluate((el) => el.scrollIntoView({ block: "start" }));
+    const status = await page.getByTestId("pk-data-status").boundingBox();
+    const finding = await page.getByTestId("pk-chart").locator("h3").boundingBox();
+    const footer = await page.locator("footer.legal").boundingBox();
+    const notice = await page.getByTestId("fc-notice").boundingBox();
+    expect(status!.y).toBeGreaterThanOrEqual(0);
+    expect(status!.y + status!.height).toBeLessThanOrEqual(footer!.y);
+    expect(finding!.y).toBeGreaterThanOrEqual(0);
+    expect(finding!.y + finding!.height).toBeLessThanOrEqual(footer!.y);
+    expect(finding!.y + finding!.height).toBeLessThan(notice!.y);
+  });
+}
+
+test("keyboard switches to the labelled synthetic edition", async ({ page }) => {
+  await page.goto(path());
+  const toggle = page.getByTestId("fc-demo-toggle");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("fc-data-status")).toContainText("Synthetic");
+  await expect(page.getByTestId("fc-notice")).toHaveCount(1);
+  await page.getByTestId("fc-diagnostics").locator("summary").click();
+  await expect(page.getByTestId("fc-edition-id")).toHaveText("SYNTHETIC-EDITION-1");
 });

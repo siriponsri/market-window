@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { flushSync } from "svelte";
   import { formatDay } from "../../lib/dates.ts";
   import { drugHash, tr, ui } from "../../lib/state.svelte.ts";
   import type { Key } from "../../lib/i18n.ts";
@@ -45,34 +46,81 @@
   const horizonText = $derived(record ? (record.validated_horizon_years === 0 ? tr("fcHorizonNone") : tr("fcHorizonYears", { n: record.validated_horizon_years })) : "");
   const day = (iso: string) => formatDay(iso, ui.lang);
   const KEYS: ValueKind[] = ["measured", "calibrated_distribution", "scenario", "unavailable"];
+  let open = $state(false);
+  let printing = $state(false);
+  let prePrintOpen = false;
+  function setPrinting(next: boolean) {
+    if (printing === next) return;
+    printing = next;
+    if (next) {
+      prePrintOpen = open;
+      if (!open) {
+        open = true;
+        flushSync();
+      }
+    } else {
+      open = prePrintOpen;
+      prePrintOpen = false;
+    }
+  }
+  $effect(() => {
+    const media = window.matchMedia("print");
+    // Reading the already-matching media here keeps the first render complete without calling
+    // flushSync from inside the effect.
+    if (media.matches) {
+      printing = true;
+      prePrintOpen = false;
+      open = true;
+    }
+    const before = () => setPrinting(true);
+    const after = () => setPrinting(false);
+    const change = (e: MediaQueryListEvent) => setPrinting(e.matches);
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    media.addEventListener("change", change);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+      media.removeEventListener("change", change);
+    };
+  });
 </script>
 
 <section class="panel fc" aria-labelledby="fc-h" data-testid="fc-panel" data-binding={bindState ?? "error"}>
   <div class="panel-head">
     <h2 id="fc-h">{demo ? tr("fcTitle") : tr("pkTitle")}</h2>
-    {#if demo && edition?.synthetic}<span class="tag tag-gap" data-testid="fc-synthetic-tag">SYNTHETIC</span>{/if}
   </div>
   <div class="panel-body fc-body">
-    <div class="pk-demo">
-      <button type="button" class="btn btn-2 btn-sm" aria-pressed={demo} onclick={() => (demo = !demo)} data-testid="fc-demo-toggle">
-        {demo ? tr("pkDemoOff") : tr("pkDemoOn")}
-      </button>
-      <span class="small">{tr("pkDemoHint")}</span>
-    </div>
+    {#snippet notice()}
     <p class="fc-lede">{demo ? tr("fcLede") : tr("pkLede")}</p>
-    <p class="asof rp-notice" role="note" data-testid="fc-notice">
+    <p class="asof rp-notice fc-legal" role="note" data-testid="fc-notice">
       <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      <span>{tr("fcNotice")}</span>
+      <span><b class="fc-legal-label">{tr("legalLabel")}</b> <span>{tr("fcNotice")}</span></span>
     </p>
+    {/snippet}
+
     {#if !demo}
       <PackForecast />
+      {@render notice()}
+      <!-- Secondary switch, placed after the real-pack finding. -->
+      <div class="pk-demo fc-switch">
+        <button type="button" class="btn btn-2 btn-sm" aria-pressed={demo} aria-describedby="fc-demo-hint" onclick={() => (demo = !demo)} data-testid="fc-demo-toggle">
+          {demo ? tr("pkDemoOff") : tr("pkDemoOn")}
+        </button>
+        <span class="small" id="fc-demo-hint">{tr("pkDemoHint")}</span>
+      </div>
     {:else}
-    {#if edition?.synthetic}
-      <p class="asof rp-notice" role="note" data-testid="fc-synthetic">
-        <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-        <span>{tr("fcSyntheticNotice")}</span>
-      </p>
-    {/if}
+      <!-- The active dataset and its limit, in plain words, next to the first finding and before any diagnostics. -->
+      <div class="data-status fc-status" role="note" data-testid="fc-data-status">
+        {#if ready && record && edition && edition.synthetic}
+          <p class="ds-line"><b class="ds-label">{tr("dsLabel")}</b> <span class="ds-value" data-testid="fc-synthetic-tag">{tr("dsSynthetic")}</span></p>
+          <p class="ds-limit" data-testid="fc-synthetic">{tr("fcSyntheticNotice")}</p>
+        {:else if ready && record && edition}
+          <p class="ds-line"><b class="ds-label">{tr("dsLabel")}</b> <span class="ds-value">{tr("dsFixture")}</span></p>
+        {:else}
+          <p class="ds-line"><b class="ds-label">{tr("dsLabel")}</b> <span class="ds-value">{tr("dsMissing")}</span></p>
+        {/if}
+      </div>
 
     {#if !ready || !record || !edition}
       <div class="state rp-state" role="alert" data-testid="fc-error">
@@ -80,79 +128,19 @@
         {#if bundle.ok === false}<ul class="plainlist">{#each bundle.errors as error}<li><code lang="en">{error}</code></li>{/each}</ul>{/if}
       </div>
     {:else}
-      <!-- The dossier edition this panel and the evidence locator both belong to. -->
-      <div class="fc-edition" data-testid="fc-edition">
-        <h3>{tr("fcEditionTitle")}</h3>
-        <dl class="loc-meta">
-          <div><dt>{tr("fcEdition")}</dt><dd lang="en" data-testid="fc-edition-id">{edition.edition_id}</dd></div>
-          <div><dt>{tr("fcAsOf")}</dt><dd>{day(edition.as_of)}</dd></div>
-          <div><dt>{tr("fcBinding")}</dt><dd data-testid="fc-binding">
-            <span class="tag" class:tag-observed={bindState === "current"} class:tag-gap={bindState !== "current"}>
-              <svg class="icon" aria-hidden="true"><use href={bindState === "current" ? "#i-check" : "#i-warn"} /></svg>{tr(`fcBind_${bindState}` as Key)}
-            </span></dd></div>
-          <div><dt>{tr("fcClearance")}</dt><dd data-testid="fc-clearance">{tr("locNo")}</dd></div>
-          <div><dt>{tr("fcModel")}</dt><dd lang="en">{edition.model_manifest.id} {edition.model_manifest.version}</dd></div>
-        </dl>
-        <dl class="loc-meta fc-counts" data-testid="fc-counts">
-          <div><dt>{tr("fcCountSources")}</dt><dd>{edition.sources.length}</dd></div>
-          <div><dt>{tr("fcCountForecasts")}</dt><dd>{edition.forecasts.length}</dd></div>
-          <div><dt>{tr("fcCountScenarios")}</dt><dd>{edition.scenario_ids.length}</dd></div>
-          <div><dt>{tr("fcCountSets")}</dt><dd>{edition.locator_sets.length}</dd></div>
-          <div><dt>{tr("fcCountUnresolved")}</dt><dd>{edition.unresolved_rows.length}</dd></div>
-          <div><dt>{tr("fcCountActions")}</dt><dd>{edition.verifier_actions.length}</dd></div>
-        </dl>
-        <div class="chips">
-          <a class="btn btn-2 btn-sm" href={drugHash(drugId, "locator")} onclick={() => (locSource.which = "synthetic")} data-testid="fc-locator-link">{tr("fcLocatorLink")}</a>
-          {#if edition.synthetic}
-            <button type="button" class="btn btn-2 btn-sm" aria-pressed={preview.stale} onclick={() => (preview.stale = !preview.stale)} data-testid="fc-stale-demo">
-              {preview.stale ? tr("fcStaleReset") : tr("fcStaleDemo")}
-            </button>
-          {/if}
-        </div>
-      </div>
-
       {#if ready.binding.state !== "current"}
         <div class="state rp-state fc-withheld" role="alert" data-testid="fc-withheld">
           <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("fcWithheldTitle")}</h3>
           <p>{tr("fcWithheldBody")}</p>
           <h4>{tr("fcReasonsTitle")}</h4>
           <ul class="plainlist">{#each ready.binding.reasons as reason}<li lang="en">{reason}</li>{/each}</ul>
+          {#if edition.synthetic}
+            <button type="button" class="btn btn-2 btn-sm" aria-pressed={preview.stale} onclick={() => (preview.stale = !preview.stale)} data-testid="fc-stale-demo">
+              {preview.stale ? tr("fcStaleReset") : tr("fcStaleDemo")}
+            </button>
+          {/if}
         </div>
       {:else}
-        <div class="fc-how" data-testid="fc-how">
-          <h3>{tr("fcHowTitle")}</h3>
-          <p class="fc-formula" data-testid="fc-formula">{#each tr("fcHowFormula").split(/ (?=[×=] )/) as term, i}{#if i > 0}{" "}{/if}<span class="fc-formula-term">{term}</span>{/each}</p>
-          <p>{tr("fcHowBody")}</p>
-          <p class="small">{tr("fcHowNote")}</p>
-        </div>
-
-        <div class="fc-basis">
-          <h3>{tr("fcBasisTitle")}</h3>
-          <dl class="loc-meta" data-testid="fc-basis">
-            <div><dt>{tr("fcIssue")}</dt><dd>{day(record.issue_date)}</dd></div>
-            <div><dt>{tr("fcPlanned")}</dt><dd lang="en">{record.launch.planned_period}</dd></div>
-            <div><dt>{tr("fcModelled")}</dt><dd lang="en" data-testid="fc-modelled">{record.launch.modelled_period}</dd></div>
-            <div><dt>{tr("fcObserved")}</dt><dd data-testid="fc-observed">{record.launch.observed_entry_date ? day(record.launch.observed_entry_date) : tr("fcNotObserved")}</dd></div>
-            <div><dt>{tr("fcChannel")}</dt><dd lang="en">{record.channel}</dd></div>
-            <div><dt>{tr("fcUnit")}</dt><dd lang="en">{record.unit}</dd></div>
-            <div><dt>{tr("fcPriceBasis")}</dt><dd lang="en">{record.price_basis}</dd></div>
-            <div><dt>{tr("fcCurrency")}</dt><dd lang="en">{record.currency}, {record.price_vintage}</dd></div>
-            <div><dt>{tr("fcSupplier")}</dt><dd lang="en">{record.supplier_definition}</dd></div>
-            <div><dt>{tr("fcHorizon")}</dt><dd data-testid="fc-horizon">{horizonText}</dd></div>
-            <div><dt>{tr("fcBaselines")}</dt><dd lang="en">{record.baseline_ids.join(", ")}</dd></div>
-          </dl>
-        </div>
-
-        <div class="fc-key" data-testid="fc-key">
-          <h3>{tr("fcKeyTitle")}</h3>
-          <ul class="plainlist fc-key-list">
-            {#each KEYS as k}
-              <li><span class="tag {KIND_CLASS[k]}"><svg class="icon" aria-hidden="true"><use href="#{KIND_ICON[k]}" /></svg>{kindLabel(k)}</span> <span class="small">{tr(`fcD_${k}` as Key)}</span></li>
-            {/each}
-          </ul>
-          <p class="small">{tr("fcHorizonNote")}</p>
-        </div>
-
         {#each FIELDS as name (name)}
           {@const field = record.fields.find((f) => f.name === name)!}
           <section class="fc-field" aria-labelledby="fc-f-{name}" data-testid="fc-field" data-field={name}>
@@ -189,6 +177,85 @@
             </ol>
           </section>
         {/each}
+      {/if}
+
+      {@render notice()}
+      <!-- Secondary switch, placed after the first finding. -->
+      <div class="pk-demo fc-switch">
+        <button type="button" class="btn btn-2 btn-sm" aria-pressed={demo} aria-describedby="fc-demo-hint" onclick={() => (demo = !demo)} data-testid="fc-demo-toggle">
+          {demo ? tr("pkDemoOff") : tr("pkDemoOn")}
+        </button>
+        <span class="small" id="fc-demo-hint">{tr("pkDemoHint")}</span>
+      </div>
+
+      <!-- Edition and binding diagnostics, closed by default. The withheld and missing states stay above, outside this disclosure. -->
+      <details class="fc-diag" data-testid="fc-diagnostics" bind:open={open}>
+        <summary>{tr("fcDiagSummary")}</summary>
+        <div class="fc-edition" data-testid="fc-edition">
+          <h3>{tr("fcEditionTitle")}</h3>
+          <dl class="loc-meta">
+            <div><dt>{tr("fcEdition")}</dt><dd lang="en" data-testid="fc-edition-id">{edition.edition_id}</dd></div>
+            <div><dt>{tr("fcAsOf")}</dt><dd>{day(edition.as_of)}</dd></div>
+            <div><dt>{tr("fcBinding")}</dt><dd data-testid="fc-binding">
+              <span class="tag" class:tag-observed={bindState === "current"} class:tag-gap={bindState !== "current"}>
+                <svg class="icon" aria-hidden="true"><use href={bindState === "current" ? "#i-check" : "#i-warn"} /></svg>{tr(`fcBind_${bindState}` as Key)}
+              </span></dd></div>
+            <div><dt>{tr("fcClearance")}</dt><dd data-testid="fc-clearance">{tr("locNo")}</dd></div>
+            <div><dt>{tr("fcModel")}</dt><dd lang="en">{edition.model_manifest.id} {edition.model_manifest.version}</dd></div>
+          </dl>
+          <dl class="loc-meta fc-counts" data-testid="fc-counts">
+            <div><dt>{tr("fcCountSources")}</dt><dd>{edition.sources.length}</dd></div>
+            <div><dt>{tr("fcCountForecasts")}</dt><dd>{edition.forecasts.length}</dd></div>
+            <div><dt>{tr("fcCountScenarios")}</dt><dd>{edition.scenario_ids.length}</dd></div>
+            <div><dt>{tr("fcCountSets")}</dt><dd>{edition.locator_sets.length}</dd></div>
+            <div><dt>{tr("fcCountUnresolved")}</dt><dd>{edition.unresolved_rows.length}</dd></div>
+            <div><dt>{tr("fcCountActions")}</dt><dd>{edition.verifier_actions.length}</dd></div>
+          </dl>
+          <div class="chips">
+            <a class="btn btn-2 btn-sm" href={drugHash(drugId, "locator")} onclick={() => (locSource.which = "synthetic")} data-testid="fc-locator-link">{tr("fcLocatorLink")}</a>
+            {#if edition.synthetic && ready.binding.state === "current"}
+              <button type="button" class="btn btn-2 btn-sm" aria-pressed={preview.stale} onclick={() => (preview.stale = !preview.stale)} data-testid="fc-stale-demo">
+                {preview.stale ? tr("fcStaleReset") : tr("fcStaleDemo")}
+              </button>
+            {/if}
+          </div>
+        </div>
+      </details>
+
+      {#if ready.binding.state === "current"}
+        <div class="fc-how" data-testid="fc-how">
+          <h3>{tr("fcHowTitle")}</h3>
+          <p class="fc-formula" data-testid="fc-formula">{#each tr("fcHowFormula").split(/ (?=[×=] )/) as term, i}{#if i > 0}{" "}{/if}<span class="fc-formula-term">{term}</span>{/each}</p>
+          <p>{tr("fcHowBody")}</p>
+          <p class="small">{tr("fcHowNote")}</p>
+        </div>
+
+        <div class="fc-basis">
+          <h3>{tr("fcBasisTitle")}</h3>
+          <dl class="loc-meta" data-testid="fc-basis">
+            <div><dt>{tr("fcIssue")}</dt><dd>{day(record.issue_date)}</dd></div>
+            <div><dt>{tr("fcPlanned")}</dt><dd lang="en">{record.launch.planned_period}</dd></div>
+            <div><dt>{tr("fcModelled")}</dt><dd lang="en" data-testid="fc-modelled">{record.launch.modelled_period}</dd></div>
+            <div><dt>{tr("fcObserved")}</dt><dd data-testid="fc-observed">{record.launch.observed_entry_date ? day(record.launch.observed_entry_date) : tr("fcNotObserved")}</dd></div>
+            <div><dt>{tr("fcChannel")}</dt><dd lang="en">{record.channel}</dd></div>
+            <div><dt>{tr("fcUnit")}</dt><dd lang="en">{record.unit}</dd></div>
+            <div><dt>{tr("fcPriceBasis")}</dt><dd lang="en">{record.price_basis}</dd></div>
+            <div><dt>{tr("fcCurrency")}</dt><dd lang="en">{record.currency}, {record.price_vintage}</dd></div>
+            <div><dt>{tr("fcSupplier")}</dt><dd lang="en">{record.supplier_definition}</dd></div>
+            <div><dt>{tr("fcHorizon")}</dt><dd data-testid="fc-horizon">{horizonText}</dd></div>
+            <div><dt>{tr("fcBaselines")}</dt><dd lang="en">{record.baseline_ids.join(", ")}</dd></div>
+          </dl>
+        </div>
+
+        <div class="fc-key" data-testid="fc-key">
+          <h3>{tr("fcKeyTitle")}</h3>
+          <ul class="plainlist fc-key-list">
+            {#each KEYS as k}
+              <li><span class="tag {KIND_CLASS[k]}"><svg class="icon" aria-hidden="true"><use href="#{KIND_ICON[k]}" /></svg>{kindLabel(k)}</span> <span class="small">{tr(`fcD_${k}` as Key)}</span></li>
+            {/each}
+          </ul>
+          <p class="small">{tr("fcHorizonNote")}</p>
+        </div>
 
         <div class="fc-sc">
           <h3>{tr("fcScenariosTitle")}</h3>
@@ -219,3 +286,87 @@
     {/if}
   </div>
 </section>
+
+<style>
+  /* One plainly labelled legal notice. */
+  .fc-legal {
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+  .fc-legal-label {
+    font-weight: 700;
+  }
+
+  /* One distinct data-status line for the active dataset and its limit. */
+  .data-status {
+    margin: 0 0 var(--s4);
+    padding: var(--s3) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+  .data-status p {
+    margin: 0;
+  }
+  .data-status p + p {
+    margin-top: var(--s1);
+  }
+  .ds-label {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ds-value {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .ds-limit {
+    color: var(--ink-2);
+  }
+
+  /* Secondary synthetic switch, placed after the finding. */
+  .fc-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2) var(--s4);
+    margin: var(--s5) 0 0;
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+  .fc-switch .small {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+
+  /* Edition and binding diagnostics, closed by default. */
+  .fc-diag {
+    margin: var(--s5) 0 0;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line);
+  }
+  .fc-diag > summary {
+    padding: var(--s2) 0;
+    color: var(--ink);
+    font-size: var(--t-md);
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .fc-diag > summary:hover {
+    color: var(--link);
+  }
+  .fc-diag[open] > summary {
+    margin-bottom: var(--s3);
+  }
+
+  /* Minimum 16 px for findings, warnings, actions and substantive detail. */
+  .fc-body .small,
+  .fc-body .tag,
+  .fc-body .btn {
+    font-size: var(--t-md);
+  }
+</style>

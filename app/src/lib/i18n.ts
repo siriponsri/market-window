@@ -7,6 +7,14 @@ import type { Lang } from "./dates.ts";
 type Entry = { en: string; th: string };
 
 export const STRINGS = {
+  legalLabel: { en: "Legal notice:", th: "ประกาศทางกฎหมาย:" },
+  dsLabel: { en: "Data status:", th: "สถานะข้อมูล:" },
+  dsSynthetic: { en: "Synthetic example, not real data", th: "ตัวอย่างสังเคราะห์ ไม่ใช่ข้อมูลจริง" },
+  dsFixture: { en: "Local fixture example, not real data", th: "ตัวอย่างข้อมูลทดสอบในเครื่อง ไม่ใช่ข้อมูลจริง" },
+  dsMissing: { en: "Missing data: the forecast record could not be read", th: "ข้อมูลขาดหาย: อ่านข้อมูลการพยากรณ์ไม่ได้" },
+  dsNhsReal: { en: "Real NHS pack, NHSBSA Finalised SCMD, {name}, unit {u}.", th: "ชุดข้อมูลจริงของ NHS, NHSBSA Finalised SCMD, {name}, หน่วย {u}" },
+  dsLimitLabel: { en: "Limit:", th: "ข้อจำกัด:" },
+  fcDiagSummary: { en: "Edition and binding details", th: "รายละเอียดรุ่นข้อมูลและการผูกกับกรณี" },
   erDisclosure: {
     en: "General benchmark: how the evidence engine was tested",
     th: "ผลทดสอบทั่วไปของเครื่องมือค้นหลักฐาน",
