@@ -6,7 +6,7 @@
   import { drugHash, tr, ui, closeResearchTrace } from "../../lib/state.svelte.ts";
   import type { Key } from "../../lib/i18n.ts";
   import type { Binding, Pane, ResearchApi } from "../../lib/research/index.ts";
-  import { actionsOf, NO_EDITION, paneView, traceNumber, type Action, type View } from "./model.ts";
+  import { actionsOf, NO_EDITION, paneView, type Action, type View } from "./model.ts";
   import { checkedPane, loadFixture, type FixtureKind } from "./fixtures.ts";
   import { groupTitle, questionText } from "./labels.ts";
   import TraceDrawer from "./TraceDrawer.svelte";
@@ -43,7 +43,25 @@
   const STEP = 100;
   const FULL = 60;
   let limits = $state<Record<number, number>>({});
+  // Print media can already match when the component mounts (navigating with print preview open).
+  // Reading matches here, not only in the change listener, keeps the first render complete.
   let printing = $state(false);
+  let prePrintLimits: Record<number, number> | null = null;
+  // One idempotent setter for every print transition (media change, beforeprint, afterprint). On
+  // open it snapshots the current screen limits and flushes so the full view exists before the
+  // browser captures the print. On close it restores the pre-print limits, which also restores the
+  // truncation notices derived from them. Repeated events with the same state change nothing.
+  function setPrinting(next: boolean) {
+    if (printing === next) return;
+    printing = next;
+    if (next) {
+      prePrintLimits = { ...limits };
+      flushSync();
+    } else if (prePrintLimits) {
+      limits = prePrintLimits;
+      prePrintLimits = null;
+    }
+  }
   const total = (group: View["groups"][number]) => group.items.length;
   const limitOf = (i: number, group: View["groups"][number]) =>
     printing || total(group) <= FULL ? total(group) : Math.min(limits[i] ?? WINDOW, total(group));
@@ -72,9 +90,10 @@
   // Print and print preview open every group first. beforeprint fires for Ctrl+P and window.print().
   $effect(() => {
     const media = window.matchMedia("print");
-    const open = () => { printing = true; flushSync(); };
-    const close = () => { printing = false; };
-    const change = (e: MediaQueryListEvent) => { printing = e.matches; };
+    printing = media.matches;
+    const open = () => setPrinting(true);
+    const close = () => setPrinting(false);
+    const change = (e: MediaQueryListEvent) => setPrinting(e.matches);
     window.addEventListener("beforeprint", open);
     window.addEventListener("afterprint", close);
     media.addEventListener("change", change);
@@ -150,7 +169,19 @@
     const owner = header.missingOwners?.[key];
     return owner ? tr("rpMissingOwner", { owner }) : tr("rpMissingNoOwner");
   }
-  const number = (pane: Pane, traceId: string) => traceNumber(pane, traceId);
+  // Citation (trace) numbers: the pane's trace list is indexed once per loaded pane instead of a
+  // linear findIndex per card and row. First occurrence wins (published order preserved) and a
+  // missing trace stays null, matching the previous traceNumber behaviour.
+  const numbers = $derived.by(() => {
+    const map = new Map<string, number>();
+    if (loaded.status === "ready") {
+      (loaded.pane.traces ?? []).forEach((t, i) => {
+        if (!map.has(t.id)) map.set(t.id, i + 1);
+      });
+    }
+    return map;
+  });
+  const number = (pane: Pane, traceId: string): number | null => (loaded.status === "ready" && pane === loaded.pane ? numbers.get(traceId) ?? null : null);
   // Each evidence group is a named region. Groups can share a kind and endpoint, so a repeated name
   // gets its position appended and every landmark name stays unique (axe landmark-unique).
   function groupLabel(groups: View["groups"], i: number): string {

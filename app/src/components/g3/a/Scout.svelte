@@ -281,8 +281,12 @@
   const href = (id: string) => `#/drug/${encodeURIComponent(id)}`;
 </script>
 
+{#snippet protectWords(text: string)}
+  {#each text.split(/(ความเหมาะสม|เผยแพร่|น้ำหนัก|ตรวจสอบ|ขอบบน|upper bound)/) as part, i}{#if i % 2}<span class="keep">{part}</span>{:else}{part}{/if}{/each}
+{/snippet}
+
 <h1>{t.title}</h1>
-<p class="lede mt">{t.lede}</p>
+<p class="lede mt">{@render protectWords(t.lede)}</p>
 {#if view?.rows.some((r) => r.synthetic)}<p class="chips"><span class="chip">{t.synthetic}</span></p>{/if}
 {#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
 
@@ -350,7 +354,7 @@
               <thead>
                 <tr>
                   <th scope="col">{t.colDrug}</th>
-                  <th scope="col">{t.colRank}</th>
+                  <th scope="col"><span class="keep">{t.colRank}</span></th>
                   <th scope="col">{t.colM3}</th>
                   <th scope="col">{t.colScore}</th>
                   <th scope="col">{t.colParts}</th>
@@ -360,7 +364,7 @@
                 {#each rows as r (r.id)}
                   <tr data-testid="scout-row" data-state={r.state}>
                     <td data-label={t.colDrug}>
-                      {#if r.drugId}<a class="drug" lang="en" href={href(r.drugId)}>{r.name}</a>{:else}<span lang="en">{r.name}</span>{/if}
+                      {#if r.drugId}<a class="drug" lang="en" href={href(r.drugId)}>{#each r.name.split(/(\S+\s+\d+)$/) as part, i}{#if i === 1}<span class="name-end">{part}</span>{:else}{part}{/if}{/each}</a>{:else}<span lang="en">{r.name}</span>{/if}
                       {#if r.locator}<span class="small block" lang="en">{r.locator}</span>{/if}
                     </td>
                     <td data-label={t.colRank}>
@@ -368,7 +372,7 @@
                       <span class="small block">{tieText(r)}</span>
                     </td>
                     <td data-label={t.colM3}>
-                      {#if r.m3 !== null}<b>{pct(r.m3)}</b><span class="small block">{t.m3Note}</span>{:else}<span>{t.unknown}</span>{/if}
+                      {#if r.m3 !== null}<b>{pct(r.m3)}</b><span class="small block">{@render protectWords(t.m3Note)}</span>{:else}<span>{t.unknown}</span>{/if}
                     </td>
                     <td data-label={t.colScore}>
                       <b data-testid="scout-score">{scoreText(r)}</b>
@@ -387,12 +391,12 @@
                           {#if hi > lo}<span class="unk" style="left:{lo}%;width:{hi - lo}%"></span>{/if}
                         </div>
                       {/if}
-                      {#if r.state === "needs_evidence"}<span class="small block">{t.barUnknown}</span>{/if}
+                      {#if r.state === "needs_evidence"}<span class="small block">{@render protectWords(t.barUnknown)}</span>{/if}
                       {#if r.state === "no_composite"}<span class="small block">{r.reason || t.noCompositeAmbiguous}</span>{/if}
                     </td>
                     <td data-label={t.colParts}>
                       <ul class="parts">
-                        <li>W {r.wUndefined ? t.undefinedW : partText(r.W)}</li>
+                        <li class:wrap-w={r.wUndefined}>W {r.wUndefined ? t.undefinedW : partText(r.W)}</li>
                         <li>T {partText(r.T)}</li>
                         <li>F {partText(r.F)}</li>
                       </ul>
@@ -414,13 +418,13 @@
         <li>{t.basisTie}</li>
       </ul>
       {#if view}
-        <p class="small">{t.edition}: <code>{view.edition.id}</code>. {t.asOf}: <code>{view.edition.asOf}</code>. {t.weightsLogged}: <code>{applied ? `${applied.W} / ${applied.T} / ${applied.F}` : `${DEFAULTS.W} / ${DEFAULTS.T} / ${DEFAULTS.F}`}</code></p>
+        <p class="small">{t.edition}: <code>{view.edition.id}</code>. {t.asOf}: <code>{view.edition.asOf}</code>. <span class="keep">{t.weightsLogged}</span>: <code>{applied ? `${applied.W} / ${applied.T} / ${applied.F}` : `${DEFAULTS.W} / ${DEFAULTS.T} / ${DEFAULTS.F}`}</code></p>
         {#if view.sources.length === 0}
           <p class="small">{t.noSources}</p>
         {:else}
           <div class="twrap">
             <table>
-              <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
+              <thead><tr><th scope="col"><span class="keep">{t.sourceHead}</span></th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator)}
                   <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
@@ -448,6 +452,10 @@
   .acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
   .block { display: block; }
   .rows td { min-width: 0; }
+  @media (min-width: 641px) {
+    .rows td:first-child { min-width: 7.5rem; }
+  }
+  .rows .small.block { text-wrap: balance; }
   .st-ok { background: var(--green-bg); color: var(--green); margin-left: var(--s1); }
   .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); margin-left: var(--s1); }
   .st-none { background: var(--red-bg); color: var(--red); margin-left: var(--s1); }
@@ -455,7 +463,9 @@
   .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); }
   .bar .unk { position: absolute; top: 0; bottom: 0; border: 1px solid var(--amber-line); background: repeating-linear-gradient(135deg, var(--amber-line) 0 2px, var(--amber-bg) 2px 6px); }
   .parts li { padding: 1px 0; white-space: nowrap; }
-  :global(html[lang="th"]) .parts li { white-space: normal; }
+  .parts li.wrap-w { white-space: normal; }
+  .name-end { display: inline-block; max-width: 100%; }
+  .keep { white-space: nowrap; }
   .basislist { display: grid; gap: var(--s2); margin-top: var(--s2); max-width: 80ch; font-size: var(--t-sm); color: var(--ink-2); list-style: disc; padding-left: var(--s5); }
   .basis code { font-size: var(--t-xs); }
 

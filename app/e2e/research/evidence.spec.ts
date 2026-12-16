@@ -275,52 +275,101 @@ for (const lang of languages) {
   });
 }
 
-test("WF005 print media and beforeprint open all groups and afterprint restores the window", async ({ page }) => {
-  await openPane(page, url("WF005"));
-  await expect(page.getByTestId("rp-header")).toContainText("WF005");
+function wf005PrintView(page: Page) {
   const cards = page.getByTestId("rp-item");
   const rows = page.getByTestId("rp-audit-row");
   const auditNote = page.locator(".rp-audit-note");
-  const largeGroups = [95, 107, 1048].map((total) => {
+  const groups = [95, 107, 1048].map((total) => {
     const formatted = total.toLocaleString("en-US");
-    return { total, cards: page.getByRole("region").filter({
-      has: page.locator(".rp-more").filter({ hasText: new RegExp(`Showing \\d[\\d,]* of ${formatted} fields in this group\\.`) }),
-    }).getByTestId("rp-item") };
+    return page.getByRole("region").filter({
+      has: page.locator(".rp-more").filter({ hasText: new RegExp("Showing \\d[\\d,]* of " + formatted + " fields in this group\\.") }),
+    });
   });
 
-  async function expectCounts(printing: boolean) {
-    await expect(cards).toHaveCount(printing ? 1414 : 224);
-    await expect(rows).toHaveCount(printing ? 1414 : 224);
-    for (const group of largeGroups) await expect(group.cards).toHaveCount(printing ? group.total : 20);
+  async function expectCounts(total: number, groupCounts: number[]) {
+    await expect(cards).toHaveCount(total, { timeout: 5_000 });
+    await expect(rows).toHaveCount(total, { timeout: 5_000 });
+    for (const [index, group] of groups.entries()) {
+      await expect(group.getByTestId("rp-item")).toHaveCount(groupCounts[index], { timeout: 5_000 });
+    }
   }
 
-  await expectCounts(false);
-  await expect(auditNote).toContainText("224 of 1,414 fields are listed");
-  await expect(page.getByText("260 of the fields not shown have a withheld value.", { exact: false })).toBeVisible();
+  async function expectPrint() {
+    await expectCounts(1414, [95, 107, 1048]);
+    await expect(cards.last()).toBeVisible();
+    await expect(rows.last()).toBeVisible();
+    await expect(auditNote).toHaveCount(0);
+  }
 
+  return { auditNote, groups, expectCounts, expectPrint };
+}
+
+test("WF005 print media opens every group and returning to screen restores the default window", async ({ page }) => {
+  await openPane(page, url("WF005"));
+  await expect(page.getByTestId("rp-header")).toContainText("WF005");
+  const view = wf005PrintView(page);
+  const withheldNotice = page.getByText("260 of the fields not shown have a withheld value.", { exact: false });
+
+  await view.expectCounts(224, [20, 20, 20]);
+  await expect(view.auditNote).toContainText("224 of 1,414 fields are listed");
+  await expect(withheldNotice).toBeVisible();
+
+  const started = performance.now();
   await page.emulateMedia({ media: "print" });
-  await expectCounts(true);
-  await expect(cards.last()).toBeVisible();
-  await expect(rows.last()).toBeVisible();
+  await view.expectPrint();
+  console.log("WF005 media entry: 1414 cards / 1414 rows in %d ms", Math.round(performance.now() - started));
   await expect(page.locator(".rp-more").first()).toBeHidden();
-  await expect(auditNote).toHaveCount(0);
 
   await page.emulateMedia({ media: "screen" });
-  // Chromium does not reliably dispatch the print media change on the return to screen.
+  // Chromium does not reliably dispatch the print media change on return to screen.
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-  await expectCounts(false);
-  await expect(auditNote).toBeVisible();
+  await view.expectCounts(224, [20, 20, 20]);
+  await expect(view.auditNote).toContainText("224 of 1,414 fields are listed");
+  await expect(withheldNotice).toBeVisible();
+});
 
-  // Exercise the print-dialog event separately, with the media query still on screen.
-  const countDuringBeforePrint = await page.evaluate(() => {
-    window.dispatchEvent(new Event("beforeprint"));
-    return document.querySelectorAll('[data-testid="rp-audit-row"]').length;
-  });
-  expect(countDuringBeforePrint).toBe(1414);
-  await expectCounts(true);
-  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-  await expectCounts(false);
-  await expect(auditNote).toContainText("224 of 1,414 fields are listed");
+test("WF005 beforeprint expands synchronously and repeated afterprint restores the expanded screen window", async ({ page }) => {
+  await openPane(page, url("WF005"));
+  const view = wf005PrintView(page);
+  const largeGroup = view.groups[2];
+  await largeGroup.getByRole("button", { name: "Show 100 more fields", exact: true }).press("Enter");
+  await view.expectCounts(324, [20, 20, 120]);
+  const notice = largeGroup.getByRole("status");
+  await expect(notice).toContainText("Showing 120 of 1,048 fields in this group.");
+  await expect(view.auditNote).toContainText("324 of 1,414 fields are listed");
+  const screenNotice = (await notice.innerText()).trim();
+
+  for (const cycle of [1, 2]) {
+    const afterDispatch = await page.evaluate(() => {
+      const started = performance.now();
+      window.dispatchEvent(new Event("beforeprint"));
+      const dispatchMs = Math.round(performance.now() - started);
+      return {
+        cards: document.querySelectorAll('[data-testid="rp-item"]').length,
+        rows: document.querySelectorAll('[data-testid="rp-audit-row"]').length,
+        dispatchMs,
+      };
+    });
+    console.log("WF005 beforeprint cycle %d: %j", cycle, afterDispatch);
+    expect(afterDispatch).toMatchObject({ cards: 1414, rows: 1414 });
+    await view.expectPrint();
+
+    const restoreStarted = performance.now();
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await view.expectCounts(324, [20, 20, 120]);
+    await expect(notice).toHaveText(screenNotice);
+    await expect(view.auditNote).toContainText("324 of 1,414 fields are listed");
+    console.log("WF005 afterprint cycle %d: 324 cards / 324 rows in %d ms", cycle, Math.round(performance.now() - restoreStarted));
+  }
+});
+
+test("WF005 fresh navigation with print media active shows every field", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  const started = performance.now();
+  await openPane(page, url("WF005"));
+  const view = wf005PrintView(page);
+  await view.expectPrint();
+  console.log("WF005 fresh print navigation: 1414 cards / 1414 rows in %d ms", Math.round(performance.now() - started));
 });
 
 // Feed synthetic or reader-derived responses into the built fixture module. The real

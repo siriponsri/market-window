@@ -38,6 +38,19 @@
   });
 
   const inDossier = $derived(route.current.name === "drug");
+  function observeFooterHeight(node: HTMLElement) {
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--footer-h", node.offsetHeight + "px");
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(node, { box: "border-box" });
+    return {
+      destroy() {
+        observer.disconnect();
+        root.style.removeProperty("--footer-h");
+      },
+    };
+  }
 </script>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -89,7 +102,7 @@
   </main>
 </div>
 <Drawer />
-<footer class="legal">
+<footer class="legal" use:observeFooterHeight>
   <p><b>{tr("legal")}</b></p>
   {#if route.current.name === "replay" || route.current.name === "replayCase"}
     <p>{tr("legalReplay")}</p>
