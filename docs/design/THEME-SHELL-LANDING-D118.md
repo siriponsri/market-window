@@ -96,3 +96,13 @@ Batch L1 (the static landing clean-up) is withdrawn in favour of L2.
 ## 5. Executors
 
 Executors follow D114. OpenCode Go's DeepSeek model left the catalog on 17 December 2026. Until the owner confirms which OpenCode model the Go plan covers, front-end batches run on Codex. Integration, tests and visual QA run in a separate executor thread from the author.
+
+## 6. Icons: Font Awesome Free (owner, 17 December 2026)
+
+The owner suggested Font Awesome (https://github.com/FortAwesome/Font-Awesome). Use the Free set only: icons under CC BY 4.0, font files under SIL OFL 1.1, code under MIT. Rules:
+
+- Import only the individual SVG icons in use, inlined or as a local sprite. Never load the Font Awesome kit script, a CDN or the full webfont, because the app loads nothing external.
+- Icons appear only where they add meaning: navigation, steps, links and status next to a word. They are never the only carrier of a state, and decorative icons stay out.
+- Size icons with the text (1em) and give each an accessible label, or mark it `aria-hidden` when visible text sits beside it.
+- Keep one icon family across the app and the landing site. Replace the hand-drawn sprite in `App.svelte` during batch D1, keeping the product logo.
+- Credit Font Awesome Free (CC BY 4.0) in the app's about or licence notice and in the site footer, and record the version and licence in the tool-intake note.
