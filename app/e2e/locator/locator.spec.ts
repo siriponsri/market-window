@@ -29,6 +29,7 @@ test("renders the claim, its limitations and ranked passages with locators", asy
   await expect(first.getByTestId("loc-passage").first()).toContainText("Rank 1");
   await expect(first.getByTestId("loc-passage").first()).toContainText("SYNTHETIC-DOC-A");
   await expect(first.getByTestId("loc-locator").first()).toHaveText("[0007]");
+  await expect(first.locator("blockquote").first()).toHaveText("SYNTHETIC PLACEHOLDER. The sample tablet holds a fictional active compound in each unit.");
   await expect(first.getByTestId("loc-passage").nth(1)).toContainText("Rank 2");
   await expect(page.getByTestId("loc-clearance")).toHaveText("No");
   await expect(page.getByTestId("loc-pack")).toContainText("SYNTHETIC-METHOD-0.0");
@@ -120,6 +121,9 @@ for (const lang of ["en", "th"]) {
 
 test("the default view is the real sample with its CC BY attribution and no synthetic notice", async ({ page }) => {
   await open(page, "en", "light", "real");
+  await expect(page.getByTestId("loc-notice")).toHaveCount(1);
+  await expect(page.getByTestId("loc-split")).toHaveText("TRAIN");
+  expect(await page.locator(".loc-entry").evaluate((entry) => Boolean(entry.nextElementSibling?.matches('[data-testid="loc-notice"]')))).toBe(true);
   await expect(page.getByTestId("loc-source-real")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("loc-synthetic")).toHaveCount(0);
   await expect(page.getByTestId("loc-real")).toContainText("Real sample");
@@ -153,8 +157,10 @@ test("choosing another real claim changes the claim, and the source buttons swit
   await expect.poll(async () => page.getByTestId("loc-claim").innerText()).not.toBe(before);
   await expect(page.getByTestId("loc-limitation").first()).toBeVisible();
   await page.getByTestId("loc-source-synthetic").click();
+  await expect(page.getByTestId("loc-source-synthetic")).toBeFocused();
   await expect(page.getByTestId("loc-synthetic")).toBeVisible();
   await page.getByTestId("loc-source-real").click();
+  await expect(page.getByTestId("loc-source-real")).toBeFocused();
   await expect(page.getByTestId("loc-real")).toBeVisible();
 });
 

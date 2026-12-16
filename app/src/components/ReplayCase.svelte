@@ -71,6 +71,15 @@
 
   const classKey = { miss: "classMiss", catch: "classCatch", false_alarm: "classFalse" } as const satisfies Record<string, Key>;
   const classText = { miss: "classMissText", catch: "classCatchText", false_alarm: "classFalseText" } as const satisfies Record<string, Key>;
+  const revealState = $derived(
+    reveal?.status === "ready"
+      ? tr("replayStatusRevealed", { date: formatDay(reveal.view.window_end, ui.lang) })
+      : reveal?.status === "loading"
+        ? tr("replayStatusLoading")
+        : reveal?.status === "error"
+          ? tr("replayStatusError")
+          : tr("replayStatusHidden"),
+  );
 </script>
 
 {#snippet cite(c: ReplayCitation, asOf: string | null)}
@@ -95,112 +104,328 @@
   {@const date = formatDay(asOf, ui.lang)}
   {@const products = view.citations[0]}
   {@const patent = view.citations[1]}
-  <div data-testid="replay-case">
+  <div data-testid="replay-case" class="rp-case">
     <nav class="crumb" aria-label={tr("crumbLabel")}>
       <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={replayHash()}>{tr("replayCrumb")}</a><span aria-hidden="true">/</span><span lang="en">{view.display_name}</span>
     </nav>
-    <h1 lang="en">{view.display_name}</h1>
-    <p class="asof" data-testid="replay-banner">{tr("replayBanner", { date })}</p>
-    <p class="meta">
-      <span>{tr("replayMetaAsOf")} <b>{date}</b></span>
-      <span>{tr("replayMetaWindow")} <b>{tr("replayMetaWindowValue", { m: view.summary.window_months })}</b></span>
-      <span>{tr("replayMetaMarket")} <b>{tr("replayMetaMarketValue")}</b></span>
-    </p>
-    <p class="printonly" data-testid="replay-print-note">
-      {reveal?.status === "ready" ? tr("printRevealed", { date }) : tr("printHidden", { date })}
-    </p>
 
-    <div class="grid-2">
-      <div class="stack">
-        <section class="panel" aria-labelledby="rp-h">
+    <header class="rp-header">
+      <h1 lang="en">{view.display_name}</h1>
+      <p class="rp-banner" data-testid="replay-banner">{tr("replayBanner", { date })}</p>
+      <p class="rp-status">
+        <span class="rp-status-date">{tr("replayMetaAsOf")} <b>{date}</b></span>
+        <span class="rp-status-state" data-testid="replay-state">{revealState}</span>
+      </p>
+      <p class="meta rp-meta">
+        <span>{tr("replayMetaWindow")} <b>{tr("replayMetaWindowValue", { m: view.summary.window_months })}</b></span>
+        <span>{tr("replayMetaMarket")} <b>{tr("replayMetaMarketValue")}</b></span>
+      </p>
+      <p class="printonly" data-testid="replay-print-note">
+        {reveal?.status === "ready" ? tr("printRevealed", { date }) : tr("printHidden", { date })}
+      </p>
+    </header>
+
+    <section class="panel rp-decision" aria-labelledby="rd-h">
+      <div class="panel-head">
+        <h2 id="rd-h">{tr("replayDecideTitle")}</h2>
+      </div>
+      <div class="panel-body rp-decision-body">
+        <fieldset class="decide rp-decide">
+          <legend>{tr("replayDecideLegend", { date })}</legend>
+          <label><input type="radio" name="decision" value="fto" data-testid="replay-decide-fto" bind:group={decision} disabled={reveal?.status === "ready"} />{tr("replayDecideFto")}</label>
+          <label><input type="radio" name="decision" value="later" data-testid="replay-decide-later" bind:group={decision} disabled={reveal?.status === "ready"} />{tr("replayDecideLater")}</label>
+        </fieldset>
+        <div class="rp-action">
+          {#if reveal?.status === "ready"}
+            <p class="rp-action-ready">{tr("replayAfterReveal")}</p>
+          {:else}
+            <button
+              type="button"
+              class="btn rp-reveal-btn"
+              data-testid="replay-reveal"
+              disabled={!decision || reveal?.status === "loading"}
+              aria-describedby="reveal-hint"
+              onclick={doReveal}>{reveal?.status === "loading" ? tr("replayRevealing") : tr("replayReveal")}</button>
+            <p class="rp-hint" id="reveal-hint">{decision ? tr("replayRevealReady") : tr("replayRevealWait")}</p>
+          {/if}
+          {#if reveal?.status === "error"}
+            <p class="field-msg rp-error" role="alert">{tr("replayRevealFailed")} <code>{reveal.message}</code></p>
+          {/if}
+          <p class="rp-note">{tr("replayDecideHint")}</p>
+          <p class="sr-only" role="status">{reveal?.status === "ready" ? tr("replayOutcomeLoaded") : ""}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rp-chronology">
+      <section class="panel rp-record" aria-labelledby="rp-h">
+        <div class="panel-head">
+          <h2 id="rp-h">{tr("replayPublicTitle", { date })}</h2>
+          <span class="panel-meta">{tr("replayPublicMeta", { date: formatDay(products.source.published_on, ui.lang) })}</span>
+        </div>
+        <div class="panel-body">
+          <dl class="facts">
+            <div class="row">
+              <dt>{tr("replayProducts")}</dt>
+              <dd class="plain">
+                <ul class="plainlist" lang="en">{#each view.listed_products as p (p)}<li>{p}</li>{/each}</ul>
+              </dd>
+              <dd class="who"><span class="rp-role">{tr("roleObserved")}</span>{@render cite(products, asOf)}</dd>
+            </div>
+            <div class="row">
+              <dt>{tr("replayPatent")}</dt>
+              <dd class="plain" lang="en">US {view.listed_us_patent}</dd>
+              <dd class="who"><span class="rp-role">{tr("roleObserved")}</span>{@render cite(patent, asOf)}</dd>
+            </div>
+          </dl>
+          <p class="rp-note mt">{tr("replayPublicNote")}</p>
+        </div>
+      </section>
+
+      {#if reveal?.status === "ready"}
+        {@const r = reveal.view}
+        {@const queued = r.development_rank <= r.development_queue_size}
+        <section class="panel outcome rp-outcome" data-testid="replay-outcome" aria-labelledby="ro-h">
           <div class="panel-head">
-            <h2 id="rp-h">{tr("replayPublicTitle", { date })}</h2>
-            <span class="panel-meta">{tr("replayPublicMeta", { date: formatDay(products.source.published_on, ui.lang) })}</span>
+            <h2 id="ro-h" tabindex="-1" bind:this={outcomeHeading}>{tr("replayOutcomeTitle")}</h2>
+            <span class="panel-meta">{tr("replayOutcomeMeta", { from: date, to: formatDay(r.window_end, ui.lang) })}</span>
           </div>
           <div class="panel-body">
-            <dl class="facts">
+            <p class="verdict rp-verdict"><span class="rp-verdict-class" data-testid="replay-class">{tr(classKey[r.classification])}</span> <span class="rp-verdict-text">{tr(classText[r.classification])}</span></p>
+            <dl class="facts mt">
               <div class="row">
-                <dt>{tr("replayProducts")}</dt>
-                <dd class="plain">
-                  <ul class="plainlist" lang="en">{#each view.listed_products as p (p)}<li>{p}</li>{/each}</ul>
-                </dd>
-                <dd class="who"><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{tr("roleObserved")}</span>{@render cite(products, asOf)}</dd>
+                <dt>{tr("replayRankLabel")}<small>{queued ? tr("replayInQueue") : tr("replayOutQueue")}</small></dt>
+                <dd class="plain">{tr("replayRankValue", { r: r.development_rank, n: r.development_queue_size })}</dd>
+                <dd class="who"></dd>
               </div>
               <div class="row">
-                <dt>{tr("replayPatent")}</dt>
-                <dd class="plain" lang="en">US {view.listed_us_patent}</dd>
-                <dd class="who"><span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{tr("roleObserved")}</span>{@render cite(patent, asOf)}</dd>
+                <dt>{tr("replayApprovalLabel")}</dt>
+                <dd class="plain">
+                  {#if r.first_final_anda_date}{formatDay(r.first_final_anda_date, ui.lang)}{:else}{tr("replayNoApproval", { from: date, to: formatDay(r.window_end, ui.lang) })}{/if}
+                </dd>
+                <dd class="who"></dd>
+              </div>
+              <div class="row">
+                <dt>{tr("replayYouChose")}</dt>
+                <dd class="plain">{decision === "fto" ? tr("replayDecideFto") : tr("replayDecideLater")}</dd>
+                <dd class="who"></dd>
               </div>
             </dl>
-            <p class="small mt">{tr("replayPublicNote")}</p>
+            <p class="rp-note mt">{tr("replayCaveat")}</p>
+            <h3 class="mt">{tr("replayLaterSources")}</h3>
+            <p class="mt rp-later-cites">{#each r.citations as c (c.n)}{@render cite(c, null)}{/each}</p>
+            <button type="button" class="btn btn-2 rp-hide mt noprint" onclick={hide}>{tr("replayHide")}</button>
           </div>
         </section>
-
-        {#if reveal?.status === "ready"}
-          {@const r = reveal.view}
-          {@const queued = r.development_rank <= r.development_queue_size}
-          <section class="panel outcome" data-testid="replay-outcome" aria-labelledby="ro-h">
-            <div class="panel-head">
-              <h2 id="ro-h" tabindex="-1" bind:this={outcomeHeading}>{tr("replayOutcomeTitle")}</h2>
-              <span class="panel-meta">{tr("replayOutcomeMeta", { from: date, to: formatDay(r.window_end, ui.lang) })}</span>
-            </div>
-            <div class="panel-body">
-              <p class="verdict"><span class="chip chip-navy" data-testid="replay-class">{tr(classKey[r.classification])}</span> {tr(classText[r.classification])}</p>
-              <dl class="facts mt">
-                <div class="row">
-                  <dt>{tr("replayRankLabel")}<small>{queued ? tr("replayInQueue") : tr("replayOutQueue")}</small></dt>
-                  <dd class="plain">{tr("replayRankValue", { r: r.development_rank, n: r.development_queue_size })}</dd>
-                  <dd class="who"></dd>
-                </div>
-                <div class="row">
-                  <dt>{tr("replayApprovalLabel")}</dt>
-                  <dd class="plain">
-                    {#if r.first_final_anda_date}{formatDay(r.first_final_anda_date, ui.lang)}{:else}{tr("replayNoApproval", { from: date, to: formatDay(r.window_end, ui.lang) })}{/if}
-                  </dd>
-                  <dd class="who"></dd>
-                </div>
-                <div class="row">
-                  <dt>{tr("replayYouChose")}</dt>
-                  <dd class="plain">{decision === "fto" ? tr("replayDecideFto") : tr("replayDecideLater")}</dd>
-                  <dd class="who"></dd>
-                </div>
-              </dl>
-              <p class="small mt">{tr("replayCaveat")}</p>
-              <h3 class="mt">{tr("replayLaterSources")}</h3>
-              <p class="mt">{#each r.citations as c (c.n)}{@render cite(c, null)}{/each}</p>
-              <button type="button" class="btn btn-2 btn-sm mt noprint" onclick={hide}>{tr("replayHide")}</button>
-            </div>
-          </section>
-        {/if}
-      </div>
-
-      <div class="stack noprint">
-        <section class="panel" aria-labelledby="rd-h">
-          <div class="panel-head"><h2 id="rd-h">{tr("replayDecideTitle")}</h2></div>
-          <div class="panel-body">
-            <fieldset class="decide">
-              <legend>{tr("replayDecideLegend", { date })}</legend>
-              <label><input type="radio" name="decision" value="fto" data-testid="replay-decide-fto" bind:group={decision} disabled={reveal?.status === "ready"} />{tr("replayDecideFto")}</label>
-              <label><input type="radio" name="decision" value="later" data-testid="replay-decide-later" bind:group={decision} disabled={reveal?.status === "ready"} />{tr("replayDecideLater")}</label>
-            </fieldset>
-            <p class="small mt">{tr("replayDecideHint")}</p>
-            {#if reveal?.status !== "ready"}
-              <button
-                type="button"
-                class="btn mt"
-                data-testid="replay-reveal"
-                disabled={!decision || reveal?.status === "loading"}
-                aria-describedby="reveal-hint"
-                onclick={doReveal}>{reveal?.status === "loading" ? tr("replayRevealing") : tr("replayReveal")}</button>
-              <p class="small mt" id="reveal-hint">{decision ? tr("replayRevealReady") : tr("replayRevealWait")}</p>
-            {/if}
-            {#if reveal?.status === "error"}
-              <p class="field-msg" role="alert">{tr("replayRevealFailed")} <code>{reveal.message}</code></p>
-            {/if}
-            <p class="sr-only" role="status">{reveal?.status === "ready" ? tr("replayOutcomeLoaded") : ""}</p>
-          </div>
-        </section>
-      </div>
+      {/if}
     </div>
   </div>
 {/if}
+
+<style>
+  .rp-case {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: var(--s4) var(--s4) var(--s7);
+  }
+
+  .rp-header {
+    margin-bottom: var(--s5);
+  }
+
+  .rp-header h1 {
+    margin: var(--s2) 0 var(--s3);
+  }
+
+  .rp-banner {
+    margin: 0;
+    font-size: var(--t-md);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .rp-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s2) var(--s4);
+    margin: var(--s2) 0;
+    font-size: var(--t-md);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .rp-status-date {
+    font-weight: 600;
+  }
+
+  .rp-status-state {
+    color: var(--ink-2);
+  }
+
+  .rp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    margin: var(--s2) 0 0;
+    font-size: var(--t-md);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .rp-meta b {
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .rp-decision {
+    margin-bottom: var(--s5);
+    border-radius: var(--r-panel);
+  }
+
+  .rp-decision-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+    gap: var(--s4) var(--s6);
+    align-items: start;
+  }
+
+  .rp-decide {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--t-md);
+  }
+
+  .rp-decide legend {
+    margin-bottom: var(--s2);
+    padding: 0;
+    font-size: var(--t-md);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .rp-decide label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s2);
+    font-size: var(--t-md);
+    line-height: 1.45;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .rp-decide input {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--accent-fill);
+  }
+
+  .rp-action {
+    display: grid;
+    gap: var(--s2);
+    align-content: start;
+  }
+
+  .rp-action .btn {
+    justify-self: start;
+    min-height: 44px;
+    font-size: var(--t-md);
+  }
+
+  .rp-reveal-btn {
+    font-weight: 700;
+  }
+
+  .rp-hint,
+  .rp-note,
+  .rp-action-ready,
+  .rp-error {
+    margin: 0;
+    font-size: var(--t-md);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .rp-action-ready {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .rp-error {
+    color: var(--red);
+  }
+
+  .rp-note.mt {
+    margin-top: var(--s4);
+  }
+
+  .rp-chronology {
+    display: grid;
+    gap: var(--s5);
+  }
+
+  .rp-chronology > .panel {
+    border-radius: var(--r-panel);
+  }
+
+  .rp-role {
+    display: inline-block;
+    margin-right: var(--s2);
+    font-size: var(--t-md);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .rp-verdict {
+    margin: 0;
+    font-size: var(--t-lg);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .rp-verdict-class {
+    margin-right: 0.25em;
+    font-weight: 700;
+  }
+
+  .rp-later-cites {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s1);
+  }
+
+  .rp-hide {
+    min-height: 44px;
+    font-size: var(--t-md);
+  }
+
+  .rp-action .btn:focus-visible,
+  .rp-hide:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 720px) {
+    .rp-case {
+      padding: var(--s3) var(--s3) var(--s7);
+    }
+
+    .rp-decision-body {
+      grid-template-columns: 1fr;
+      gap: var(--s4);
+    }
+
+    .rp-action .btn {
+      justify-self: stretch;
+      width: 100%;
+    }
+  }
+</style>

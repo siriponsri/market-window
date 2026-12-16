@@ -315,6 +315,11 @@ export const STRINGS = {
   replayUnavailable: { en: "Historical replay is not available in this build.", th: "รุ่นนี้ยังไม่มีการเล่นซ้ำย้อนหลัง" },
   replayCrumb: { en: "Historical replay", th: "เล่นซ้ำย้อนหลัง" },
   replayMetaAsOf: { en: "As of", th: "ณ วันที่" },
+  replayStatusHidden: { en: "Outcome hidden until you reveal it", th: "ผลลัพธ์ยังซ่อนอยู่จนกว่าจะเปิดเผย" },
+  replayStatusLoading: { en: "Revealing the outcome", th: "กำลังเปิดเผยผลลัพธ์" },
+  replayStatusRevealed: { en: "Outcome revealed through {date}", th: "เปิดเผยผลลัพธ์ถึง {date}" },
+  replayStatusError: { en: "Reveal failed, outcome still hidden", th: "เปิดเผยไม่สำเร็จ ผลลัพธ์ยังซ่อนอยู่" },
+  replayAfterReveal: { en: "Outcome revealed below. Hide it to choose again.", th: "เปิดเผยผลลัพธ์ด้านล่างแล้ว ซ่อนผลลัพธ์เพื่อเลือกใหม่" },
   replayMetaWindow: { en: "Decision window", th: "ช่วงตัดสินใจ" },
   replayMetaWindowValue: { en: "{m} months from the as-of date", th: "{m} เดือนนับจากวันที่ย้อนไป" },
   replayMetaMarket: { en: "Market", th: "ตลาด" },
@@ -558,6 +563,10 @@ export const STRINGS = {
 
   // evidence locator (mw-locator/0.1.0)
   modLocator: { en: "Evidence locator", th: "ตัวชี้ตำแหน่งหลักฐาน" },
+  locEntryTitle: { en: "Claim entry", th: "เลือกข้อกล่าวอ้าง" },
+  locScopeReal: { en: "Examples from the FiNE-Patents training split", th: "ตัวอย่างจากชุดฝึก FiNE-Patents" },
+  locScopeSynthetic: { en: "A synthetic case example for this dossier", th: "ตัวอย่างเคสสังเคราะห์สำหรับเอกสารชุดนี้" },
+  locScopeSplit: { en: "Dataset split", th: "ชุดข้อมูล" },
   locTitle: { en: "Evidence locator for the claim limitations", th: "ตัวชี้ตำแหน่งหลักฐานสำหรับองค์ประกอบของข้อถือสิทธิ" },
   locLede: {
     en: "Each claim is split into limitations. For each one, the top candidate passages from cited prior art are listed with their locators, so a reviewer can open the source and read it in context.",

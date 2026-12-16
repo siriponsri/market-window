@@ -90,6 +90,8 @@ for (const [i, item] of cases.entries()) {
     const defaultLocators = [defaultRow.products_evidence.locator, defaultRow.patent_evidence.locator];
     const decision = current(page).getByRole("radio", { name: i === 1 ? "Not now" : "Send to FTO review", exact: true });
     await assertClosed(page, allTokens);
+    await expect(page.getByTestId("replay-state")).toContainText("Outcome hidden until you reveal it");
+    await expect(page.locator(".rp-status-date")).toContainText("As of");
     expect(reads).toEqual([]);
     const defaultPrint = await printText(page);
     expect(defaultPrint).toContain(item.name);
@@ -115,6 +117,7 @@ for (const [i, item] of cases.entries()) {
     expect(reads).toEqual([]);
     await fresh(page).click();
     await expect(outcome(page)).toBeVisible();
+    await expect(page.getByTestId("replay-state")).toContainText("Outcome revealed through");
     await expect(outcome(page)).toContainText(new RegExp(item.label, "i"));
     await expect(outcome(page)).toContainText(String(reveal.development_rank));
     await expect(outcome(page)).toContainText(String(reveal.development_queue_size));
