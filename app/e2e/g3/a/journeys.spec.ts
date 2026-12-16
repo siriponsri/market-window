@@ -6,6 +6,42 @@ const sentinel = "MW_PRIVATE_PORTFOLIO_904261";
 const studioDrug = process.env.MW_E2E_FULL === "1" ? "U:NDU3J18APO" : "FICTIONAL SAMPLE 1";
 const dossier = "#/drug/" + encodeURIComponent(studioDrug);
 
+for (const lang of ["en", "th"]) {
+  test(`Portfolio paste displays a conflicting presentation, invalid and valid row (${lang})`, async ({ page }) => {
+    await page.goto(`/?lang=${lang}#/portfolio`);
+    await page.locator("details.paste summary").click();
+    // The default roster has unique names; a mismatched presentation is its supported ambiguous case.
+    await page.locator("#pf-paste").fill('ingredient,form\nFICTIONAL SAMPLE 1,unlisted form\n"bad"quote,issue\nFICTIONAL SAMPLE 2,\n');
+    await page.locator(".import-submit").click();
+    const rows = page.getByTestId("portfolio-row");
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(0)).toHaveAttribute("data-status", "ambiguous");
+    await expect(rows.nth(0)).toContainText(lang === "th" ? "รูปแบบยา ทางให้ยา หรือความแรงขัดกับรายการในรายชื่อ" : "The form, route or strength conflicts with the roster presentation.");
+    await expect(rows.nth(0).getByRole("radio")).toHaveCount(1);
+    await expect(rows.nth(0).getByRole("button").first()).toBeVisible();
+    await expect(rows.nth(1)).toHaveAttribute("data-status", "parse_error");
+    await expect(rows.nth(1)).toContainText(lang === "th" ? "อ่านบรรทัดนี้เป็นระเบียน CSV หนึ่งรายการไม่ได้" : "The line could not be read as one CSV record.");
+    await expect(rows.nth(2)).toHaveAttribute("data-status", "known");
+    await expect(rows.nth(2)).toContainText("FICTIONAL SAMPLE 2");
+  });
+}
+
+test("Portfolio groups a localized file input and pasted preview with local-only notice", async ({ page }) => {
+  await page.goto("/?lang=th#/portfolio");
+  await expect(page.getByTestId("portfolio-empty")).toBeVisible();
+  await expect(page.locator("label[for=pf-file]")).toHaveText("นำเข้าไฟล์พอร์ตโฟลิโอ");
+  await expect(page.locator("#pf-file")).toHaveAttribute("type", "file");
+  await expect(page.locator("details.format")).not.toHaveAttribute("open", "");
+  await expect(page.getByText(/ไม่ส่งออกผ่านเครือข่าย/)).toBeVisible();
+  await page.locator("details.paste summary").click();
+  await page.locator("#pf-paste").fill('ingredient,note\nFICTIONAL SAMPLE 1,example\nmissing,unmatched\n"bad"quote,issue\n');
+  await page.locator(".import-submit").click();
+  const rows = page.getByTestId("portfolio-row");
+  await expect(rows).toHaveCount(3);
+  expect(await rows.evaluateAll(nodes => nodes.map(node => node.getAttribute("data-status")))).toEqual(["known", "unmatched", "parse_error"]);
+  await expect(page.getByText(/ไม่ส่งออกผ่านเครือข่าย/)).toBeVisible();
+});
+
 test("imports Thai CSV, keeps the original rows on reopen and clears all local copies", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url() + (request.postData() ?? "")));

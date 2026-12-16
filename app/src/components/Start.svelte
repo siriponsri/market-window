@@ -48,20 +48,6 @@
   <p class="small" id="q-hint">{tr("searchHint")}</p>
 </div>
 
-<p class="promo small mt"><a href={replayHash()}>{tr("replayPromoLink")}</a>. {tr("replayPromo")}</p>
-
-<section class="panel own-list mt" aria-labelledby="tools-h">
-  <div class="panel-head"><h2 id="tools-h">{tr("startToolsTitle")}</h2></div>
-  <div class="panel-body own-body">
-    <p>{tr("startToolsBody")}</p>
-    <div class="own-actions">
-      <a class="btn" href={portfolioHash()}>{tr("startToolsImport")}</a>
-      <a class="btn btn-2" href="#/scout">{tr("startToolsScout")}</a>
-    </div>
-    <p class="small"><a href="#/patent">{tr("startToolsPatent")}</a></p>
-  </div>
-</section>
-
 <section class="results" aria-live="polite">
   {#if failure}
     <p class="field-msg" role="alert">{failure}</p>
@@ -114,8 +100,23 @@
   {/if}
 </section>
 
+<section class="secondary mt" aria-labelledby="tools-h">
+  <h2 id="tools-h" class="secondary-title">{tr("startToolsTitle")}</h2>
+  <p class="secondary-note">{tr("startToolsBody")}</p>
+  <ul class="secondary-links">
+    <li><a href={portfolioHash()}>{tr("startToolsImport")}</a></li>
+    <li><a href="#/scout">{tr("startToolsScout")}</a></li>
+    <li><a href="#/patent">{tr("startToolsPatent")}</a></li>
+    <li><a href={replayHash()}>{tr("replayPromoLink")}</a><span>. {tr("replayPromo")}</span></li>
+  </ul>
+</section>
+
 <style>
-  .own-list { max-width: 720px; margin-top: var(--s5); }
-  .own-body { display: grid; gap: var(--s3); }
-  .own-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .secondary { max-width: 720px; margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
+  .secondary-title { margin: 0; font-size: var(--t-md); font-weight: 700; color: var(--head); }
+  .secondary-note { margin: var(--s2) 0 0; font-size: var(--t-md); color: var(--ink-2); max-width: 62ch; }
+  .secondary-links { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); font-size: var(--t-md); }
+  .secondary-links li { margin: 0; }
+  .secondary-links a { font-weight: 600; }
+  .secondary-links span { color: var(--ink-2); }
 </style>

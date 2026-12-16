@@ -14,6 +14,7 @@
       localNote: "Imports are kept in local storage. They are not sent over the network, added to the public pack or shared.",
       importTitle: "Import a CSV file",
       importMeta: "UTF-8, first line is the header",
+      importAction: "Import a portfolio file",
       fileLabel: "CSV file",
       pasteSummary: "Paste CSV text instead",
       pasteLabel: "CSV text",
@@ -86,6 +87,7 @@
       localNote: "ข้อมูลนำเข้าเก็บไว้ในที่เก็บข้อมูลของเครื่อง ไม่ส่งออกผ่านเครือข่าย ไม่รวมในชุดข้อมูลสาธารณะ และไม่แบ่งปัน",
       importTitle: "นำเข้าไฟล์ CSV",
       importMeta: "UTF-8 บรรทัดแรกเป็นหัวคอลัมน์",
+      importAction: "นำเข้าไฟล์พอร์ตโฟลิโอ",
       fileLabel: "ไฟล์ CSV",
       pasteSummary: "วางข้อความ CSV แทน",
       pasteLabel: "ข้อความ CSV",
@@ -297,7 +299,7 @@
   <span class="chip chip-navy"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{t.local}</span>
   {#if view?.rows.some((r) => r.synthetic)}<span class="chip">{t.synthetic}</span>{/if}
 </p>
-<p class="small mt">{t.localNote}</p>
+<p class="local-note mt">{t.localNote}</p>
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -315,25 +317,33 @@
 
   {#if !view || view.status === "available" || view.status === "partial"}
     <div class="g3-grid">
-      <section class="panel" aria-labelledby="imp-h">
-        <div class="panel-head"><h2 id="imp-h">{t.importTitle}</h2><span class="panel-meta">{t.importMeta}</span></div>
+      <section class="panel import-panel" aria-labelledby="imp-h">
+        <div class="panel-head"><h2 id="imp-h">{t.importTitle}</h2></div>
         <div class="panel-body form">
-          <div class="field">
-            <label for="pf-file">{t.fileLabel}</label>
-            <input id="pf-file" type="file" accept=".csv,text/csv" disabled={busy} onchange={onFile} />
+          <div class="import-entry">
+            <input id="pf-file" class="file-input" type="file" accept=".csv,text/csv" disabled={busy} onchange={onFile} />
+            <label for="pf-file" class="btn import-action" class:is-disabled={busy} aria-disabled={busy ? "true" : undefined}>{t.importAction}</label>
           </div>
-          <details class="more">
-            <summary>{t.pasteSummary}</summary>
-            <label class="sr-only" for="pf-paste">{t.pasteLabel}</label>
-            <textarea id="pf-paste" rows="5" spellcheck="false" bind:value={pasted}></textarea>
-            <button type="button" class="btn btn-sm" disabled={busy} onclick={() => sendCsv(pasted)}>{t.importButton}</button>
-          </details>
           {#if fileError}<p class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{fileError}</p>{/if}
-          <p class="small"><b>{t.formatTitle}.</b> {t.formatBody}</p>
+          <details class="more paste">
+            <summary>{t.pasteSummary}</summary>
+            <div class="paste-body">
+              <label for="pf-paste">{t.pasteLabel}</label>
+              <textarea id="pf-paste" rows="5" spellcheck="false" bind:value={pasted}></textarea>
+              <button type="button" class="btn btn-2 import-submit" disabled={busy} onclick={() => sendCsv(pasted)}>{t.importButton}</button>
+            </div>
+          </details>
+          <details class="more format">
+            <summary>{t.formatTitle}</summary>
+            <div class="format-body">
+              <p>{t.importMeta}</p>
+              <p>{t.formatBody}</p>
+            </div>
+          </details>
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="pv-h">
+      <section class="panel preview-panel" aria-labelledby="pv-h">
         <div class="panel-head">
           <h2 id="pv-h">{t.previewTitle}</h2>
           {#if rows.length}<span class="panel-meta">{fill(t.previewMeta, { n: rows.length })}</span>{/if}
@@ -450,13 +460,29 @@
 <style>
   .twrap { overflow-x: auto; }
   .g3-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--s5); margin-top: var(--s5); align-items: start; }
+  .local-note { max-width: 72ch; font-size: var(--t-md); color: var(--ink-2); }
   .form { display: grid; gap: var(--s3); }
-  .field { display: grid; gap: 6px; }
-  .field label { font-size: var(--t-sm); font-weight: 700; color: var(--head); }
-  input[type="file"] { font-size: var(--t-sm); max-width: 100%; }
-  textarea { width: 100%; margin: var(--s2) 0; padding: 8px 10px; border: 1.5px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: 400 var(--t-xs)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; resize: vertical; }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .import-entry { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+  .file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .import-action { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px var(--s4); font-size: var(--t-md); font-weight: 700; line-height: 1.3; text-align: center; cursor: pointer; text-decoration: none; }
+  .import-action.is-disabled { opacity: .6; cursor: not-allowed; pointer-events: none; }
+  .file-input:focus-visible + .import-action { outline: 2px solid var(--link); outline-offset: 2px; }
+  .form summary { padding: var(--s2) 0; font-size: var(--t-md); font-weight: 600; line-height: 1.4; color: var(--link); cursor: pointer; }
+  .form summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .paste-body { display: grid; gap: var(--s2); padding: var(--s2) 0 var(--s1); }
+  .paste-body label { font-size: var(--t-md); font-weight: 700; color: var(--head); }
+  textarea { width: 100%; margin: 0; padding: 8px 10px; border: 1.5px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: 400 var(--t-md)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; resize: vertical; }
+  .import-submit { justify-self: start; min-height: 44px; padding: 8px var(--s4); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .format-body { display: grid; gap: var(--s2); padding: var(--s2) 0 var(--s1); max-width: 62ch; font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); }
+  .format-body p { margin: 0; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); max-width: 80ch; }
   .pad { padding: var(--s3) var(--s4) 0; }
+  .field-msg, .empty { font-size: var(--t-md); }
+  .panel-meta { font-size: var(--t-md); }
+  .small { font-size: var(--t-md); }
+  .chip { font-size: var(--t-md); }
+  .tag { font-size: var(--t-md); }
+  .btn-sm { min-height: 40px; padding: 8px 12px; font-size: var(--t-md); line-height: 1.3; }
   .counts { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
   .st-known { background: var(--green-bg); color: var(--green); }
   .st-duplicate { background: var(--neutral-bg); color: var(--ink); }
@@ -464,13 +490,13 @@
   .st-unmatched, .st-parse_error { background: var(--red-bg); color: var(--red); }
   .st-res { background: var(--select); color: var(--head); margin-left: var(--s1); }
   td p + p { margin-top: 2px; }
-  .orig { display: block; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-control); padding: 4px 8px; font: 400 var(--t-xs)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 36ch; }
+  .orig { display: block; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-control); padding: 4px 8px; font: 400 var(--t-md)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 36ch; }
   .rows td { min-width: 0; }
   .rows .tag { white-space: nowrap; }
   .rows td:nth-child(3) { min-width: 118px; }
   .acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
   .correct { display: grid; gap: 4px; max-width: 34ch; }
-  .correct label { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+  .correct label { font-size: var(--t-md); font-weight: 600; color: var(--ink-2); }
   .correct input { width: 100%; }
   .remove { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
   .confirm { display: grid; gap: var(--s2); max-width: 62ch; }
@@ -483,7 +509,7 @@
     .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
     .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
     .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 700; color: var(--muted); }
     .rows td.c-num { text-align: left; }
     .orig { max-width: none; }
     .correct { max-width: none; }
