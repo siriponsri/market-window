@@ -86,18 +86,48 @@
         ? tr("insideFoot", { date: formatDay(last, ui.lang) })
         : tr("noneFoot", { date: formatDay(last, ui.lang) }),
   );
+
+  // Thai compounds must not break mid-word (owner rule 1). The lede carries the compound "เป้าหมาย",
+  // which Thai line breaking may split at 390 px. The i18n strings stay untouched: the rendered lede is
+  // split around the compound here and each occurrence is wrapped so it can only wrap as a whole word.
+  const LEDE_COMPOUND = "เป้าหมาย";
+  type LedeSeg = { text: string; keep: boolean };
+  const ledeSegs: LedeSeg[] = $derived.by(() => {
+    if (ui.lang !== "th" || !lede.includes(LEDE_COMPOUND)) return [{ text: lede, keep: false }];
+    const parts = lede.split(LEDE_COMPOUND);
+    const segs: LedeSeg[] = [];
+    parts.forEach((text, i) => {
+      if (i > 0) segs.push({ text: LEDE_COMPOUND, keep: true });
+      segs.push({ text, keep: false });
+    });
+    return segs;
+  });
+
+  // The polite status region reuses the visible comparison string, so what is announced is
+  // exactly what the gap note shows (inside pill for within-span dates, gap pill with the
+  // same duration text otherwise).
+  const comparison = $derived(
+    kind === "gap" ? tr("gapPill", { d: gapText }) : kind === "inside" ? tr("insidePill") : "",
+  );
+
+  // The timeline lives in a native disclosure. It opens by itself when a target is accepted
+  // and closes when the target is cleared. Setting the open property moves no focus, and the
+  // user can close it again: this effect only reruns when the target state changes.
+  let timeline = $state<HTMLDetailsElement>();
+  $effect(() => {
+    if (timeline) timeline.open = shown;
+  });
 </script>
 
-<section class="panel" aria-labelledby="w-h">
+<section class="panel launch-action" aria-labelledby="w-h">
   <div class="panel-head"><h2 id="w-h">{tr("windowTitle")}</h2><span class="panel-meta">{tr("windowMeta")}</span></div>
   <div class="panel-body">
-    <p class="lede">{lede}</p>
     <div class="dates">
       <div class="date">
         <p class="k">{tr("lastSupported")}</p>
         <p class="v" data-testid="last-supported">{formatDay(last, ui.lang)}</p>
       </div>
-      <div class="gapslot">
+      <div class="gapslot" class:shown={shown}>
         {#if kind === "gap"}
           <span class="gapnote" data-testid="gap-pill">{tr("gapPill", { d: gapText })}</span>
         {:else if kind === "inside"}
@@ -128,7 +158,16 @@
       {#if kind === "before"}<svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("targetBeforeOrigin", { date: formatDay(origin, ui.lang) })}
       {:else if kind === "invalid"}<svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("targetInvalid")}{/if}
     </p>
+    <!-- Persistent polite region, mounted with the page. It announces the comparison text
+         whenever an accepted target changes it, reusing the visible comparison string. -->
+    <p class="sr-only" role="status" data-testid="date-status">{comparison}</p>
+  </div>
+</section>
 
+<div class="launch-context">
+  <p class="lede">{#each ledeSegs as seg}{#if seg.keep}<span class="keep-th">{seg.text}</span>{:else}{seg.text}{/if}{/each}</p>
+  <details class="timeline" data-testid="timeline" bind:this={timeline}>
+    <summary>{tr("datesTable")}</summary>
     <div class="track" role="img" aria-label={ariaLabel} bind:clientWidth={W} style:height={`${trackH}px`}>
       <div class="axis" style:top={`${AXIS_TOP}px`}></div>
       <div class="sup" style:top={`${AXIS_TOP}px`} style:width={`${at(last) * 100}%`}></div>
@@ -153,5 +192,5 @@
       </tbody>
     </table>
     <p class="track-foot">{foot}</p>
-  </div>
-</section>
+  </details>
+</div>

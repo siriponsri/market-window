@@ -546,3 +546,77 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 .er-row[data-kind="reference"] .er-fill { background: repeating-linear-gradient(135deg, var(--accent-fill) 0 4px, transparent 4px 8px); }
 .er-tag { justify-self: start; grid-column: 1 / -1; }
 .er-limit { font-weight: 400; }
+
+/* Overview first viewport (batch O2). Every rule is scoped to .dossier-overview, added on the
+   Overview container in Dossier.svelte, so no other view is restyled. Type tokens only. */
+/* The case name is a contextual H1; the 24-month decision is the single focal heading, so the
+   decision H2 outweighs it and one neutral scale order is kept at every width. */
+.dossier-overview h1 { font-size: var(--t-lg); }
+.dossier-overview [data-testid="decision"] h2 { font-size: var(--t-xl); }
+/* Decision scope text is substantive, not metadata: body size, never below it. */
+.dossier-overview .scope { font-size: var(--t-md); color: var(--muted); }
+/* Decision-side warnings and the date action label are substantive text too (owner rules:
+   16 px minimum for warnings, actions and decision text). */
+.dossier-overview .field-msg { font-size: var(--t-md); }
+.dossier-overview .target-form > label { font-size: var(--t-md); }
+/* Thai compounds in the lede wrap only as whole words; the span carries one protected compound. */
+.dossier-overview .keep-th { white-space: nowrap; }
+/* Compact vertical rhythm inside the Overview only, so the single native date action sits in the
+   first viewport above the fixed footer at 390 px. Spacing only: no type is shrunk, and the
+   global scroll-padding and --footer-h clearance rules stay untouched. */
+@media (max-width: 640px) {
+  .dossier-overview .panel-head { padding: 8px var(--s3); }
+  .dossier-overview .panel-body { padding: var(--s3); }
+  .dossier-overview .dates { margin-top: var(--s3); }
+  .dossier-overview .target-form { margin-top: var(--s2); }
+  .dossier-overview .track { margin-top: var(--s4); }
+  .dossier-overview .field-msg { margin-top: var(--s1); }
+}
+
+/* Retry MW-O2-INT, item 1: Overview two-column layout. Scoped to .dossier-overview; existing
+   spacing tokens only, no type is resized. Mobile reads decision finding and scope, then the
+   date action, then the lead and timeline; from 900 px the action sits beside the finding. */
+.dossier-overview .ov-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.dossier-overview .launch-context { min-width: 0; }
+.dossier-overview .timeline { margin-top: var(--s3); }
+.dossier-overview .timeline summary { cursor: pointer; font-weight: 600; color: var(--link); min-height: 24px; }
+@media (min-width: 900px) {
+  .dossier-overview .ov-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); }
+  .dossier-overview .launch-context { grid-column: 1 / -1; }
+}
+
+/* Retry MW-O2C (third attempt): compact Overview date facts at widths below 900 px. Scoped to
+   .dossier-overview .launch-action; tokens only, no substantive type is shrunk. Each date fact
+   is a single key and value row at body size, the gap note is an inline text line, and the
+   vertical gaps use the small spacing tokens so the full date label and input end above the
+   fixed footer at 390 px in Thai. The desktop layout from 900 px up is unchanged. */
+@media (max-width: 899.98px) {
+  .dossier-overview .launch-action .panel-head { padding: var(--s2) var(--s3); }
+  .dossier-overview .launch-action .panel-body { padding: var(--s3); }
+  .dossier-overview .launch-action .dates {
+    display: flex; flex-direction: column; align-items: stretch;
+    gap: var(--s2); margin-top: var(--s2);
+  }
+  .dossier-overview .launch-action .dates .date {
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    gap: 0 var(--s2); min-width: 0; text-align: left;
+  }
+  .dossier-overview .launch-action .dates .date:first-child { order: 1; }
+  .dossier-overview .launch-action .dates .date.r { order: 2; text-align: left; }
+  .dossier-overview .launch-action .dates .date .k { flex: none; }
+  .dossier-overview .launch-action .dates .date .v {
+    min-width: 0; margin-top: 0; font-size: var(--t-md); font-weight: 700;
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
+  .dossier-overview .launch-action .dates .date .v.unset { color: var(--muted); font-weight: 600; }
+  .dossier-overview .launch-action .gapslot { order: 3; min-width: 0; }
+  .dossier-overview .launch-action .gapslot:not(.shown) { display: none; }
+  .dossier-overview .launch-action .gapnote,
+  .dossier-overview .launch-action .gapnote.inside {
+    display: inline; max-width: none; padding: 0; border: 0; border-radius: 0;
+    background: none; font-size: var(--t-md); font-weight: 700; text-align: left;
+  }
+  .dossier-overview .launch-action .gapnote { color: var(--amber); }
+  .dossier-overview .launch-action .gapnote.inside { color: var(--green); }
+  .dossier-overview .launch-action .target-form { margin-top: var(--s2); }
+}
