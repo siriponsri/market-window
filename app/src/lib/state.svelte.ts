@@ -130,7 +130,22 @@ export function setTarget(target: string): void {
   const r = route.current;
   if (r.name !== "drug") return;
   route.current = { ...r, target };
-  history.replaceState(null, "", drugHash(r.id, r.module, target));
+  history.replaceState(history.state, "", drugHash(r.id, r.module, target));
+}
+
+// ---- one-shot destination focus after an intentional Overview drill-down ----
+type OverviewFocus = { id: string; module: string };
+let overviewFocus: OverviewFocus | null = null;
+
+export function armOverviewFocus(id: string, module: string): void {
+  overviewFocus = { id, module };
+}
+
+export function consumeOverviewFocus(id: string, module: string): boolean {
+  const pending = overviewFocus;
+  if (pending === null) return false;
+  overviewFocus = null;
+  return pending.id === id && pending.module === module;
 }
 
 // ---- evidence drawer: Esc and Close return focus to the citation that opened it ----

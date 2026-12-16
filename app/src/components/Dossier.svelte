@@ -1,36 +1,79 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import type { Backend, DossierView } from "../lib/backend.ts";
   import { nameOf } from "../lib/label.ts";
   import { formatDay } from "../lib/dates.ts";
-  import { openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
+  import { armOverviewFocus, drugHash, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
 
   let { backend, id, target }: { backend: Backend; id: string; target: string } = $props();
 
   type Load = { status: "loading" } | { status: "ready"; view: DossierView } | { status: "missing" } | { status: "error"; message: string };
-  let state = $state<Load>({ status: "loading" });
+  type OverviewReturn = { id: string; target: string; open: string[]; scrollY: number; opener: string };
+  let loadState = $state<Load>({ status: "loading" });
   let seq = 0;
+  let overviewEl = $state<HTMLDivElement>();
 
   // A derived value only changes when the ID does, so typing a target never reloads the dossier.
   const wanted = $derived(id);
 
+  async function restoreOverview(drugId: string, isCurrent: () => boolean): Promise<void> {
+    await tick();
+    if (!isCurrent()) return;
+    const saved = history.state?.ovReturn as OverviewReturn | undefined;
+    if (!saved || saved.id !== drugId) return;
+    const root = overviewEl;
+    if (!root) return;
+    const open = new Set(Array.isArray(saved.open) ? saved.open : []);
+    for (const details of root.querySelectorAll<HTMLDetailsElement>("details[data-testid]")) {
+      const testid = details.dataset.testid;
+      details.open = testid ? open.has(testid) : false;
+    }
+    window.scrollTo({ top: saved.scrollY, behavior: "instant" });
+    const opener = [...root.querySelectorAll<HTMLElement>("a[data-testid]")].find(
+      (link) => link.dataset.testid === saved.opener,
+    );
+    opener?.focus({ preventScroll: true });
+  }
+
+  function rememberReturn(event: MouseEvent, opener: string, module: "market" | "patent" | "fto"): void {
+    if (event.defaultPrevented) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const root = overviewEl;
+    if (!root) return;
+    const open = [...root.querySelectorAll<HTMLDetailsElement>("details[data-testid]")]
+      .filter((details) => details.open)
+      .map((details) => details.dataset.testid)
+      .filter((value): value is string => Boolean(value));
+    const ovReturn: OverviewReturn = { id, target, open, scrollY: window.scrollY, opener };
+    history.replaceState({ ...history.state, ovReturn }, "", location.href);
+    armOverviewFocus(id, module);
+  }
+
   $effect(() => {
     const mine = ++seq;
+    let alive = true;
     const drugId = wanted;
-    state = { status: "loading" };
+    loadState = { status: "loading" };
     backend
       .dossier(drugId)
       .then((view) => {
-        if (mine === seq) state = view ? { status: "ready", view } : { status: "missing" };
+        if (!alive || mine !== seq) return;
+        loadState = view ? { status: "ready", view } : { status: "missing" };
+        if (view) void restoreOverview(drugId, () => alive && mine === seq);
       })
       .catch((error) => {
-        if (mine === seq) state = { status: "error", message: error instanceof Error ? error.message : String(error) };
+        if (!alive || mine !== seq) return;
+        loadState = { status: "error", message: error instanceof Error ? error.message : String(error) };
       });
+    return () => {
+      alive = false;
+    };
   });
 
   $effect(() => {
-    document.title = state.status === "ready" ? `${nameOf(state.view.drug)} | Market Window` : "Market Window";
+    document.title = loadState.status === "ready" ? `${nameOf(loadState.view.drug)} | Market Window` : "Market Window";
     return () => {
       document.title = "Market Window";
     };
@@ -40,18 +83,18 @@
   const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 </script>
 
-{#if state.status === "loading"}
+{#if loadState.status === "loading"}
   <div class="state" role="status"><h2>{tr("loading")}</h2></div>
-{:else if state.status === "missing"}
+{:else if loadState.status === "missing"}
   <div class="state"><h1>{tr("unknownDrug")}</h1><a class="btn btn-2" href="#/">{tr("backToSearch")}</a></div>
-{:else if state.status === "error"}
-  <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{state.message}</code></p></div>
+{:else if loadState.status === "error"}
+  <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{loadState.message}</code></p></div>
 {:else}
-  {@const view = state.view}
+  {@const view = loadState.view}
   {@const label = nameOf(view.drug)}
   {@const nameCite = view.citations.find((c) => c.n === view.drug.name_cite)}
   {@const lastHorizon = view.horizons[1]}
-  <div class="dossier-overview">
+  <div class="dossier-overview" bind:this={overviewEl}>
     <nav class="crumb" aria-label={tr("crumbLabel")}>
       <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span lang="en">{label}</span>
     </nav>
@@ -101,6 +144,24 @@
       <LaunchWindow {view} {target} onTarget={setTarget} />
     </div>
     <Facts {view} />
+
+    <section class="ov-evidence" aria-labelledby="ov-evidence-h">
+      <h2 id="ov-evidence-h">{tr("evidenceAssumptions")}</h2>
+      <p class="ov-evidence-links">
+        <a
+          href={drugHash(id, "market", target)}
+          data-testid="ov-link-market"
+          onclick={(event) => rememberReturn(event, "ov-link-market", "market")}>{tr("forecastInMarket")}</a>
+        <a
+          href={drugHash(id, "patent", target)}
+          data-testid="ov-link-patent"
+          onclick={(event) => rememberReturn(event, "ov-link-patent", "patent")}>{tr("modPatent")}</a>
+        <a
+          href={drugHash(id, "fto", target)}
+          data-testid="ov-link-fto"
+          onclick={(event) => rememberReturn(event, "ov-link-fto", "fto")}>{tr("ftoEvidence")}</a>
+      </p>
+    </section>
 
     <details class="more" data-testid="case-details">
       <summary>{tr("caseDetailsTitle")}</summary>
@@ -153,3 +214,19 @@
     </details>
   </div>
 {/if}
+
+<style>
+  .ov-evidence {
+    margin-top: var(--s5);
+  }
+  .ov-evidence-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    margin: var(--s2) 0 0;
+  }
+  .ov-evidence-links a {
+    font-size: max(1rem, 16px);
+    line-height: 1.5;
+  }
+</style>

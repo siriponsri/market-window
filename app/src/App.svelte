@@ -3,7 +3,7 @@
   import { createBackend, type Backend } from "./lib/backend.ts";
   import type { PackSummary } from "./lib/view.ts";
   import { formatDay } from "./lib/dates.ts";
-  import { route, syncRoute, tr, ui } from "./lib/state.svelte.ts";
+  import { consumeOverviewFocus, route, syncRoute, tr, ui } from "./lib/state.svelte.ts";
   import Topbar from "./components/Topbar.svelte";
   import Rail from "./components/Rail.svelte";
   import Start from "./components/Start.svelte";
@@ -38,6 +38,80 @@
   });
 
   const inDossier = $derived(route.current.name === "drug");
+
+  // Focus the destination heading once after an intentional drill-down from an Overview
+  // evidence link. Module headings can appear after their data loads, so wait with a
+  // MutationObserver and a short rAF poll, then fall back to #main after about 2 s.
+  $effect(() => {
+    const current = route.current;
+    if (pack.status !== "ready") return;
+    if (current.name !== "drug") {
+      consumeOverviewFocus("", "");
+      return;
+    }
+    if (!consumeOverviewFocus(current.id, current.module)) return;
+
+    const main = document.getElementById("main");
+    if (!main) return;
+
+    let finished = false;
+    let observer: MutationObserver | null = null;
+    let raf = 0;
+    let started = 0;
+
+    const stop = () => {
+      observer?.disconnect();
+      observer = null;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    const focusHeading = (): boolean => {
+      const heading = main.querySelector<HTMLElement>("h1");
+      if (!heading) return false;
+      if (!heading.hasAttribute("tabindex") && heading.tabIndex < 0) {
+        heading.setAttribute("tabindex", "-1");
+      }
+      heading.focus();
+      if (document.activeElement !== heading) return false;
+      finished = true;
+      stop();
+      return true;
+    };
+
+    const finishWithMain = () => {
+      if (finished) return;
+      finished = true;
+      stop();
+      main.focus();
+    };
+
+    if (focusHeading()) return;
+
+    started = performance.now();
+    observer = new MutationObserver(() => {
+      if (!finished) focusHeading();
+    });
+    observer.observe(main, { childList: true, subtree: true });
+
+    const poll = (now: number) => {
+      raf = 0;
+      if (finished) return;
+      if (focusHeading()) return;
+      if (now - started >= 2000) {
+        finishWithMain();
+        return;
+      }
+      raf = requestAnimationFrame(poll);
+    };
+    raf = requestAnimationFrame(poll);
+
+    return () => {
+      finished = true;
+      stop();
+    };
+  });
+
   function observeFooterHeight(node: HTMLElement) {
     const root = document.documentElement;
     const update = () => root.style.setProperty("--footer-h", node.offsetHeight + "px");
