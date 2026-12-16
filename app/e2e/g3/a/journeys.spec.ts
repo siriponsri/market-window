@@ -45,6 +45,11 @@ test("Scout retains the native rank when target and weights change", async ({ pa
   const rank = page.getByTestId("scout-rank");
   await expect(rank).toBeVisible();
   const native = await rank.textContent();
+  await expect(page.getByTestId("scout-weights")).not.toHaveAttribute("open", "");
+  await page.getByTestId("scout-weights").locator("summary").click();
+  await page.getByTestId("weight-W").fill("0.99");
+  await expect(page.getByRole("button", { name: /Apply/i })).toBeDisabled();
+  await expect(rank).toHaveText(native ?? "");
   await page.locator("#sc-target").fill("2027-06-01");
   await page.getByTestId("weight-W").fill("0.75");
   await page.getByTestId("weight-T").fill("0.10");
@@ -71,6 +76,8 @@ test("Scout displays the canonical confirmed and incomplete cases from the produ
 
 test("Studio retains the source inputs when a copy is edited and reopened", async ({ page }) => {
   await page.goto("/" + dossier + "/studio");
+  await expect(page.getByTestId("studio-editor")).not.toHaveAttribute("open", "");
+  await page.getByTestId("studio-editor").locator("summary").click();
   await expect(page.getByTestId("base-revenue")).toContainText(/100,000|100000/u);
   await expect(page.getByTestId("base-contribution")).toContainText(/40,000|40000/u);
   await expect(page.getByTestId("base-net")).toContainText(/15,000|15000/u);
@@ -78,14 +85,32 @@ test("Studio retains the source inputs when a copy is edited and reopened", asyn
   await expect(page.getByTestId("base-breakEven")).toContainText("625");
   const base = page.getByTestId("scenario-base");
   await base.getByRole("button", { name: /Copy/i }).click();
+  await expect(page.getByTestId("studio-editor")).toHaveAttribute("open", "");
+  await expect(page.getByTestId("studio-scenario-select")).toHaveValue("base-copy-1");
   const copy = page.getByTestId("scenario-base-copy-1");
   await expect(copy).toBeVisible();
   await page.getByTestId("base-copy-1-unitPrice").fill("105");
   await copy.getByRole("button", { name: /Calculate/i }).click();
   await expect(page.getByTestId("base-copy-1-revenue")).toContainText(/105,000|105000/u);
-  await page.reload();
-  await expect(page.getByTestId("base-copy-1-unitPrice")).toHaveValue("105");
+  await page.getByTestId("studio-scenario-select").selectOption("base");
   await expect(page.getByTestId("base-unitPrice")).toHaveValue("100");
+  await page.getByTestId("studio-scenario-select").selectOption("base-copy-1");
+  await expect(page.getByTestId("base-copy-1-unitPrice")).toHaveValue("105");
+  await expect(page.getByTestId("base-copy-1-revenue")).toContainText(/105,000|105000/u);
+  await page.reload();
+  await page.getByTestId("studio-editor").locator("summary").click();
+  await page.getByTestId("studio-scenario-select").selectOption("base-copy-1");
+  await expect(page.getByTestId("base-copy-1-unitPrice")).toHaveValue("105");
+  await page.getByTestId("studio-scenario-select").selectOption("base");
+  await expect(page.getByTestId("base-unitPrice")).toHaveValue("100");
+  await page.getByTestId("base-unitPrice").fill("-1");
+  await base.getByRole("button", { name: /Calculate/i }).click();
+  await expect(page.getByTestId("base-unitPrice")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByTestId("base-revenue")).not.toBeVisible();
+  await page.getByTestId("studio-scenario-select").selectOption("base-copy-1");
+  await page.getByTestId("studio-scenario-select").selectOption("base");
+  await expect(page.getByTestId("base-unitPrice")).toHaveValue("-1");
+  await expect(page.getByTestId("base-unitPrice")).toHaveAttribute("aria-invalid", "true");
 });
 
 for (const width of [390, 1280, 1440]) {

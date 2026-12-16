@@ -37,6 +37,8 @@
       fNet: "Contribution minus fixed cost minus investment",
       fRoi: "Net after investment divided by investment",
       fBreakEven: "(Fixed cost + investment) divided by unit contribution, rounded up",
+      editInputs: "Edit scenario inputs",
+      editScenario: "Scenario to edit",
       calculate: "Calculate",
       calculating: "Calculating",
       copy: "Copy scenario",
@@ -99,6 +101,8 @@
       fNet: "ส่วนเกินหลังต้นทุนผันแปร ลบ ต้นทุนคงที่ ลบ เงินลงทุน",
       fRoi: "ผลสุทธิหลังหักเงินลงทุน หารด้วยเงินลงทุน",
       fBreakEven: "(ต้นทุนคงที่ + เงินลงทุน) หารด้วยส่วนเกินต่อหน่วย ปัดขึ้น",
+      editInputs: "แก้ไขข้อมูลสมมติฐาน",
+      editScenario: "สถานการณ์ที่จะแก้ไข",
       calculate: "คำนวณ",
       calculating: "กำลังคำนวณ",
       copy: "คัดลอกสถานการณ์",
@@ -193,8 +197,11 @@
   const scenarios = $derived(
     (view ? view.rows.map(toScenario) : []).map((s) => (fresh[s.id] ? { ...s, result: fresh[s.id] } : s)),
   );
+  const active = $derived(scenarios.find((s) => s.id === selectedId) ?? scenarios[0]);
 
   let drafts = $state<Record<string, Partial<Record<InputKey | "currency" | "periodStart" | "periodEnd", string>>>>({});
+  let selectedId = $state("");
+  let editorOpen = $state(false);
   let busyId = $state("");
   let errors = $state<{ field: string; rowId: string; message: string }[]>([]);
   let notice = $state("");
@@ -208,7 +215,7 @@
 
   async function calculate(s: Scenario) {
     busyId = s.id;
-    errors = [];
+    errors = errors.filter((e) => e.rowId !== s.id);
     notice = "";
     try {
       const result = await onaction({
@@ -222,10 +229,10 @@
         if (back) fresh[s.id] = toScenario(back).result;
         delete drafts[s.id];
       } else {
-        errors = result.errors;
+        errors = [...errors, ...result.errors];
       }
     } catch (error) {
-      errors = [{ field: "", rowId: s.id, message: error instanceof Error ? error.message : String(error) }];
+      errors = [...errors, { field: "", rowId: s.id, message: error instanceof Error ? error.message : String(error) }];
     } finally {
       busyId = "";
     }
@@ -233,18 +240,19 @@
 
   async function copy(s: Scenario) {
     busyId = s.id;
-    errors = [];
+    errors = errors.filter((e) => e.rowId !== s.id);
     notice = "";
     try {
       const result = await onaction({ action: "copy", module: "studio", payload: { drugId: drugId || undefined, scenarioId: s.id } });
       if (result.ok) {
         const data = result.data as { id?: string } | null;
+        if (data?.id) selectedId = data.id;
         notice = fill(t.copied, { id: data?.id ?? "" });
       } else {
-        errors = result.errors;
+        errors = [...errors, ...result.errors];
       }
     } catch (error) {
-      errors = [{ field: "", rowId: s.id, message: error instanceof Error ? error.message : String(error) }];
+      errors = [...errors, { field: "", rowId: s.id, message: error instanceof Error ? error.message : String(error) }];
     } finally {
       busyId = "";
     }
@@ -298,7 +306,7 @@
 
 <h1>{t.title}</h1>
 <p class="lede mt">{t.lede}</p>
-<p class="chips">
+<p class="chips" data-testid="studio-status">
   <span class="chip chip-navy"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{t.private}</span>
   {#if view?.rows.some((r) => r.synthetic)}<span class="chip">{t.synthetic}</span>{/if}
 </p>
@@ -326,73 +334,6 @@
   {:else if scenarios.length === 0}
     <p class="empty" data-testid="studio-empty">{t.empty}</p>
   {:else if !view || view.status === "available" || view.status === "partial"}
-    <div class="scenarios">
-      {#each scenarios as s (s.id)}
-        <section class="panel" aria-labelledby="sc-{s.id}" data-testid="scenario-{s.id}">
-          <div class="panel-head">
-            <h2 id="sc-{s.id}">{kindName(s)}</h2>
-            <span class="panel-meta">{fill(t.version, { v: s.version })}, {s.currency}</span>
-          </div>
-          <div class="panel-body body">
-            <form class="assump" onsubmit={(e) => { e.preventDefault(); void calculate(s); }} novalidate>
-              <h3>{t.assumptions}</h3>
-              <div class="pair">
-                <div class="field">
-                  <label for="{s.id}-cur">{t.currency}</label>
-                  <input id="{s.id}-cur" type="text" maxlength="3" value={draft(s, "currency")} oninput={(e) => setDraft(s, "currency", e.currentTarget.value.toUpperCase())} aria-invalid={errorsFor(s, "currency").length > 0} />
-                </div>
-                <div class="field">
-                  <span class="lab">{t.unit}</span>
-                  <span class="ro" lang="en">{s.unit || "-"}</span>
-                </div>
-              </div>
-              <div class="pair">
-                <div class="field">
-                  <label for="{s.id}-ps">{t.periodStart}</label>
-                  <input id="{s.id}-ps" type="date" value={draft(s, "periodStart")} oninput={(e) => setDraft(s, "periodStart", e.currentTarget.value)} />
-                </div>
-                <div class="field">
-                  <label for="{s.id}-pe">{t.periodEnd}</label>
-                  <input id="{s.id}-pe" type="date" value={draft(s, "periodEnd")} oninput={(e) => setDraft(s, "periodEnd", e.currentTarget.value)} />
-                </div>
-              </div>
-              {#each INPUTS as k (k)}
-                <div class="field">
-                  <label for="{s.id}-{k}">{labels[k]()}</label>
-                  <input id="{s.id}-{k}" type="text" inputmode="decimal" autocomplete="off" value={draft(s, k)} oninput={(e) => setDraft(s, k, e.currentTarget.value)} aria-invalid={errorsFor(s, k).length > 0} aria-describedby={errorsFor(s, k).length ? `${s.id}-${k}-e` : undefined} data-testid="{s.id}-{k}" />
-                  {#each errorsFor(s, k) as e}<p class="field-msg" id="{s.id}-{k}-e" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
-                </div>
-              {/each}
-              {#each errorsFor(s, "currency") as e}<p class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
-              {#each generalErrors(s) as e}<p class="field-msg" role="alert" data-testid="studio-error"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.field ? `${e.field}: ` : ""}{e.message}</p>{/each}
-              <div class="acts">
-                <button type="submit" class="btn" disabled={busyId !== ""}>{busyId === s.id ? t.calculating : t.calculate}</button>
-                <button type="button" class="btn btn-2" disabled={busyId !== ""} onclick={() => copy(s)}>{t.copy}</button>
-              </div>
-              {#if dirty(s)}<p class="small" role="status">{t.edited}</p>{/if}
-            </form>
-
-            <div class="out">
-              <h3>{t.results}</h3>
-              {#if s.result.blocked}
-                <p class="tag st-gap block"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.blocked}</p>
-                <p class="small">{s.result.blockReason || t.blockedBody}</p>
-              {:else}
-                <dl class="facts compact">
-                  {#each measures as m (m.key)}
-                    <div class="row" data-testid="{s.id}-{m.key}">
-                      <dt>{m.label}<small>{m.formula}</small></dt>
-                      <dd class:soft={m.key === "roi" && s.result.roiState === "undefined" || m.key === "breakEven" && s.result.breakEvenState === "unreachable"}>{m.text(s)}</dd>
-                    </div>
-                  {/each}
-                </dl>
-              {/if}
-            </div>
-          </div>
-        </section>
-      {/each}
-    </div>
-
     <section class="panel mt cmp" aria-labelledby="cmp-h">
       <div class="panel-head"><h2 id="cmp-h">{t.compareTitle}</h2><span class="panel-meta">{t.compareMeta}</span></div>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -409,13 +350,92 @@
             {#each measures as m (m.key)}
               <tr>
                 <th scope="row">{m.label}</th>
-                {#each scenarios as s (s.id)}<td class="c-num">{s.result.blocked ? t.blocked : m.text(s)}</td>{/each}
+                {#each scenarios as s (s.id)}<td class="c-num">{s.result.blocked || errors.some((e) => e.rowId === s.id) ? t.blocked : m.text(s)}</td>{/each}
               </tr>
             {/each}
           </tbody>
         </table>
       </div>
     </section>
+
+    {#if active}
+      {@const s = active}
+      <details class="editor mt" data-testid="studio-editor" bind:open={editorOpen}>
+        <summary data-testid="studio-edit-action">{t.editInputs}</summary>
+        <div class="editor-body">
+          <div class="field sel-field">
+            <label for="edit-scenario">{t.editScenario}</label>
+            <select id="edit-scenario" data-testid="studio-scenario-select" value={s.id} onchange={(e) => (selectedId = e.currentTarget.value)}>
+              {#each scenarios as opt (opt.id)}
+                <option value={opt.id}>{kindName(opt)} ({fill(t.version, { v: opt.version })})</option>
+              {/each}
+            </select>
+          </div>
+          <section class="panel" aria-labelledby="sc-{s.id}" data-testid="scenario-{s.id}">
+            <div class="panel-head">
+              <h2 id="sc-{s.id}">{kindName(s)}</h2>
+              <span class="panel-meta">{fill(t.version, { v: s.version })}, {s.currency}</span>
+            </div>
+            <div class="panel-body body">
+              <form class="assump" onsubmit={(e) => { e.preventDefault(); void calculate(s); }} novalidate>
+                <h3>{t.assumptions}</h3>
+                <div class="pair">
+                  <div class="field">
+                    <label for="{s.id}-cur">{t.currency}</label>
+                    <input id="{s.id}-cur" type="text" maxlength="3" value={draft(s, "currency")} oninput={(e) => setDraft(s, "currency", e.currentTarget.value.toUpperCase())} aria-invalid={errorsFor(s, "currency").length > 0} />
+                  </div>
+                  <div class="field">
+                    <span class="lab">{t.unit}</span>
+                    <span class="ro" lang="en">{s.unit || "-"}</span>
+                  </div>
+                </div>
+                <div class="pair">
+                  <div class="field">
+                    <label for="{s.id}-ps">{t.periodStart}</label>
+                    <input id="{s.id}-ps" type="date" value={draft(s, "periodStart")} oninput={(e) => setDraft(s, "periodStart", e.currentTarget.value)} />
+                  </div>
+                  <div class="field">
+                    <label for="{s.id}-pe">{t.periodEnd}</label>
+                    <input id="{s.id}-pe" type="date" value={draft(s, "periodEnd")} oninput={(e) => setDraft(s, "periodEnd", e.currentTarget.value)} />
+                  </div>
+                </div>
+                {#each INPUTS as k (k)}
+                  <div class="field">
+                    <label for="{s.id}-{k}">{labels[k]()}</label>
+                    <input id="{s.id}-{k}" type="text" inputmode="decimal" autocomplete="off" value={draft(s, k)} oninput={(e) => setDraft(s, k, e.currentTarget.value)} aria-invalid={errorsFor(s, k).length > 0} aria-describedby={errorsFor(s, k).length ? `${s.id}-${k}-e` : undefined} data-testid="{s.id}-{k}" />
+                    {#each errorsFor(s, k) as e}<p class="field-msg" id="{s.id}-{k}-e" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
+                  </div>
+                {/each}
+                {#each errorsFor(s, "currency") as e}<p class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
+                {#each generalErrors(s) as e}<p class="field-msg" role="alert" data-testid="studio-error"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.field ? `${e.field}: ` : ""}{e.message}</p>{/each}
+                <div class="acts">
+                  <button type="submit" class="btn" disabled={busyId !== ""}>{busyId === s.id ? t.calculating : t.calculate}</button>
+                  <button type="button" class="btn btn-2" disabled={busyId !== ""} onclick={() => copy(s)}>{t.copy}</button>
+                </div>
+                {#if dirty(s)}<p class="small" role="status">{t.edited}</p>{/if}
+              </form>
+
+              <div class="out">
+                <h3>{t.results}</h3>
+                {#if s.result.blocked || errors.some((e) => e.rowId === s.id)}
+                  <p class="tag st-gap block"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.blocked}</p>
+                  <p class="small">{s.result.blockReason || t.blockedBody}</p>
+                {:else}
+                  <dl class="facts compact">
+                    {#each measures as m (m.key)}
+                      <div class="row" data-testid="{s.id}-{m.key}">
+                        <dt>{m.label}<small>{m.formula}</small></dt>
+                        <dd class:soft={m.key === "roi" && s.result.roiState === "undefined" || m.key === "breakEven" && s.result.breakEvenState === "unreachable"}>{m.text(s)}</dd>
+                      </div>
+                    {/each}
+                  </dl>
+                {/if}
+              </div>
+            </div>
+          </section>
+        </div>
+      </details>
+    {/if}
 
     {#if view}
       <details class="more mt">
@@ -441,27 +461,50 @@
 {/if}
 
 <style>
-  .twrap { overflow-x: auto; }
-  .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s5); align-items: start; }
-  .body { display: grid; gap: var(--s5); }
-  h3 { font-size: var(--t-sm); font-weight: 700; color: var(--head); margin-bottom: var(--s2); }
+  .twrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; }
+  .chips .chip { font-size: var(--t-md); }
+  .chips .chip .icon { width: 16px; height: 16px; }
+  .small { font-size: var(--t-md); line-height: 1.5; }
+  .cmp { margin-top: var(--s5); }
+  .cmp table { width: 100%; border-collapse: collapse; }
+  .cmp th, .cmp td { font-size: var(--t-md); }
+  .cmp th.c-num, .cmp td.c-num { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+  .cmp th[scope="row"] { font-size: var(--t-md); font-weight: 600; color: var(--ink-2); padding: 10px; border-bottom: 1px solid var(--line); padding-left: var(--s4); text-align: left; }
+  .editor { margin-top: var(--s4); }
+  .editor > summary { width: fit-content; max-width: 100%; min-height: 44px; padding: 10px var(--s4); font-size: var(--t-md); font-weight: 700; line-height: 1.4; color: var(--ink); background: var(--surface); border: 1px solid var(--ctl); border-radius: var(--r-control); cursor: pointer; list-style-position: inside; }
+  .editor > summary:hover { background: var(--select); border-color: var(--link); }
+  .editor[open] > summary { background: var(--select); border-color: var(--link); }
+  .editor > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .editor-body { display: grid; gap: var(--s4); margin-top: var(--s4); }
+  .sel-field { max-width: 440px; }
+  .sel-field select { width: 100%; min-height: 44px; font: inherit; font-size: var(--t-md); color: var(--ink); background: var(--surface); border: 1px solid var(--ctl); border-radius: var(--r-control); padding: 8px var(--s3); }
+  .sel-field select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  h3 { font-size: var(--t-lg); font-weight: 700; color: var(--head); margin-bottom: var(--s2); }
   .assump { display: grid; gap: var(--s3); }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .field { display: grid; gap: 4px; min-width: 0; }
-  .field label, .field .lab { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
-  .field input { width: 100%; font-variant-numeric: tabular-nums; }
-  .ro { min-height: 36px; display: flex; align-items: center; font-size: var(--t-sm); }
+  .field label, .field .lab { font-size: var(--t-md); font-weight: 600; color: var(--ink-2); }
+  .field input { width: 100%; min-height: 44px; font-size: var(--t-md); font-variant-numeric: tabular-nums; }
+  .ro { min-height: 44px; display: flex; align-items: center; font-size: var(--t-md); }
+  .field-msg { font-size: var(--t-md); }
+  .panel-meta { font-size: var(--t-md); }
   .acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .out { border-top: 1px solid var(--line); padding-top: var(--s4); }
+  .acts .btn { min-height: 44px; font-size: var(--t-md); }
+  .out { border-left: 1px solid var(--line); padding-left: var(--s5); }
   .facts.compact .row { grid-template-columns: minmax(0, 1fr) auto; }
-  .facts.compact dd { font-size: var(--t-md); text-align: right; overflow-wrap: anywhere; }
-  .facts.compact dd.soft { font-weight: 600; font-size: var(--t-sm); color: var(--amber); }
-  .block { display: inline-flex; }
+  .facts.compact dt small { font-size: var(--t-md); }
+  .facts.compact dd { font-size: var(--t-md); text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .facts.compact dd.soft { font-weight: 600; font-size: var(--t-md); color: var(--amber); }
+  .block { display: inline-flex; font-size: var(--t-md); }
   .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-  .ok { display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
-  .cmp th[scope="row"] { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); padding: 10px; border-bottom: 1px solid var(--line); padding-left: var(--s4); }
+  .ok { display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); max-width: 80ch; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); max-width: 80ch; }
 
-  @media (max-width: 1180px) { .scenarios { grid-template-columns: minmax(0, 1fr); } .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  @media (max-width: 760px) { .body { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .out { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: var(--s4); }
+  }
+  @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 </style>
