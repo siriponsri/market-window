@@ -33,6 +33,12 @@
 
   const view = $derived<View | null>(loaded.status === "ready" ? paneView(loaded.pane) : null);
   const actions = $derived<Action[]>(view ? actionsOf(view.groups) : []);
+  const recordedCount = $derived(view?.items.length ?? 0);
+  const withheldCount = $derived(view?.items.filter((item) => item.withheld).length ?? 0);
+  const groupCount = $derived(view?.groups.length ?? 0);
+  const primaryAction = $derived(actions[0] ?? null);
+  const otherActions = $derived(actions.slice(1));
+  const caseLabel = $derived(view?.header?.binding.caseId ?? id);
 
   // A group can hold over a thousand fields (the S3 diagnostic arms). Rendering every card and audit
   // row costs thousands of citation buttons and DOM nodes. A group of up to FULL fields renders in
@@ -209,23 +215,74 @@
     <span>{tr("rpMetaState")} <b>{tr(STATE_KEY[pane.state])}</b></span>
   </p>
 
-  {#if loaded.fixture}
-    <p class="asof rp-notice" role="note" data-testid="rp-fixture">
-      <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
-      <span>{tr("rpFixtureNotice")}</span>
-    </p>
-    <div class="chips rp-noprint" role="group" aria-label={tr("rpFixtureNotice")}>
-      <button type="button" class="btn btn-2 btn-sm" aria-pressed={fixtureKind === "current"} onclick={() => (fixtureKind = "current")}>{tr("rpFixtureCurrent")}</button>
-      <button type="button" class="btn btn-2 btn-sm" aria-pressed={fixtureKind === "stale"} onclick={() => (fixtureKind = "stale")}>{tr("rpFixtureStale")}</button>
+  <section class="rp-case-status" data-testid="rp-case-status" aria-labelledby="rp-case-status-h">
+    <div class="rp-status-head">
+      <p class="rp-status-case">{tr("rpCase")} <span lang="en">{caseLabel}</span></p>
+      <h2 id="rp-case-status-h">{tr("rpCaseStatusTitle")}</h2>
     </div>
-  {/if}
 
-  {#if view?.stale}
-    <p class="asof rp-notice" role="note" data-testid="rp-stale">
-      <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
-      <span><b>{tr("rpStaleTitle")}</b> {tr("rpStaleBody")}</span>
-    </p>
-  {/if}
+    {#if loaded.fixture}
+      <p class="asof rp-notice rp-status-notice" role="note" data-testid="rp-fixture">
+        <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
+        <span>{tr("rpFixtureNotice")}</span>
+      </p>
+      <div class="chips rp-noprint rp-status-fixture" role="group" aria-label={tr("rpFixtureNotice")}>
+        <button type="button" class="btn btn-2 btn-sm" aria-pressed={fixtureKind === "current"} onclick={() => (fixtureKind = "current")}>{tr("rpFixtureCurrent")}</button>
+        <button type="button" class="btn btn-2 btn-sm" aria-pressed={fixtureKind === "stale"} onclick={() => (fixtureKind = "stale")}>{tr("rpFixtureStale")}</button>
+      </div>
+    {/if}
+
+    {#if view?.stale}
+      <p class="asof rp-notice rp-status-notice" role="note" data-testid="rp-stale">
+        <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
+        <span><b>{tr("rpStaleTitle")}</b> {tr("rpStaleBody")}</span>
+      </p>
+    {/if}
+
+    <div class="rp-status-grid">
+      <div class="rp-status-evidence">
+        {#if view && view.items.length > 0}
+          <dl class="rp-counts">
+            <div class="rp-count">
+              <dt>{tr("rpFieldsRecorded")}</dt>
+              <dd>{fmt(recordedCount)}</dd>
+            </div>
+            <div class="rp-count">
+              <dt>{tr("rpGroups")}</dt>
+              <dd>{fmt(groupCount)}</dd>
+            </div>
+            <div class="rp-count">
+              <dt>{tr("rpWithheldFields")}</dt>
+              <dd>{fmt(withheldCount)}</dd>
+            </div>
+          </dl>
+          {#if withheldCount > 0}
+            <p class="rp-status-note">{tr("rpWithheldNote")}</p>
+          {/if}
+        {:else if pane.state === "unavailable" || pane.state === "incompatible"}
+          <p class="rp-status-summary">{tr("rpCaseStatusUnavailable")}</p>
+        {:else}
+          <p class="rp-status-summary">{tr("rpCaseStatusNoFields")}</p>
+        {/if}
+      </div>
+
+      <aside class="rp-next" aria-labelledby="rp-next-h">
+        <h3 id="rp-next-h">{tr("rpCaseNextAction")}</h3>
+        {#if primaryAction}
+          <p class="rp-next-question"><b>{questionText(primaryAction)}</b></p>
+          {#if primaryAction.item}
+            {@const item = primaryAction.item}
+            {#if primaryAction.owner}<span class="rp-next-owner">{tr("rpOwner", { owner: primaryAction.owner })}</span>{:else}<span class="rp-next-owner">{tr("rpOwnerNone")}</span>{/if}
+            <div class="rp-next-cite">
+              <CiteButton fieldId={item.field.id} label={item.field.label} trace={item.trace} number={number(pane, item.field.traceId)} />
+            </div>
+          {/if}
+        {:else}
+          <p class="rp-next-question">{tr("rpActionsEmpty")}</p>
+        {/if}
+      </aside>
+    </div>
+  </section>
 
   <EngineResultsCard />
 
@@ -321,9 +378,11 @@
           <div class="panel-head"><h2 id="rp-act-h">{tr("rpActionsTitle")}</h2><span class="panel-meta">{tr("rpActionsMeta")}</span></div>
           {#if actions.length === 0}
             <p class="empty">{tr("rpActionsEmpty")}</p>
+          {:else if otherActions.length === 0}
+            <p class="empty">{tr("rpActionsNoOthers")}</p>
           {:else}
             <ul class="rp-actions">
-              {#each actions as action (action.item?.field.id ?? action.kind)}
+              {#each otherActions as action (action.item?.field.id ?? action.kind)}
                 <li>
                   <b>{questionText(action)}</b>
                   {#if action.item}
@@ -341,3 +400,170 @@
 {/if}
 
 <TraceDrawer />
+
+<style>
+  .rp-case-status {
+    margin: var(--s4) 0;
+    padding: var(--s5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    letter-spacing: 0;
+  }
+  .rp-status-head {
+    margin: 0 0 var(--s4);
+  }
+  .rp-status-case {
+    margin: 0 0 var(--s1);
+    color: var(--muted);
+    font-size: var(--t-md);
+    line-height: 1.45;
+  }
+  .rp-case-status h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--t-xl);
+    line-height: 1.4;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
+  .rp-status-notice {
+    margin: var(--s3) 0 0;
+    font-size: var(--t-md);
+  }
+  .rp-status-fixture {
+    margin: var(--s2) 0 0;
+  }
+  .rp-case-status .btn-sm,
+  .rp-more .btn-sm {
+    min-height: 40px;
+    font-size: var(--t-md);
+  }
+  .rp-status-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+    gap: var(--s4) var(--s5);
+    align-items: start;
+    margin-top: var(--s4);
+  }
+  .rp-status-evidence,
+  .rp-next {
+    min-width: 0;
+  }
+  .rp-counts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3) var(--s4);
+    margin: 0;
+  }
+  .rp-count {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s2);
+  }
+  .rp-count + .rp-count {
+    padding-left: var(--s4);
+    border-left: 1px solid var(--line);
+  }
+  .rp-count dt {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-md);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .rp-count dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--t-md);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .rp-status-note,
+  .rp-status-summary {
+    margin: var(--s3) 0 0;
+    color: var(--ink-2);
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+  .rp-next {
+    padding: var(--s4);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+  }
+  .rp-next h3 {
+    margin: 0 0 var(--s2);
+    color: var(--ink);
+    font-size: var(--t-md);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .rp-next-question {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--t-md);
+    line-height: 1.5;
+  }
+  .rp-next-owner {
+    display: block;
+    margin-top: var(--s2);
+    color: var(--muted);
+    font-size: var(--t-md);
+    line-height: 1.45;
+  }
+  .rp-next-cite {
+    margin-top: var(--s2);
+  }
+  .rp-next-cite :global(.cite),
+  .rp-actions :global(.cite) {
+    min-width: 28px;
+    min-height: 32px;
+    font-size: var(--t-md);
+    line-height: 32px;
+  }
+  .rp-more .small,
+  .rp-audit-note {
+    font-size: var(--t-md);
+  }
+  @media (max-width: 760px) {
+    .rp-case-status {
+      padding: var(--s4);
+    }
+    .rp-status-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 620px) {
+    .rp-counts {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .rp-count {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s3);
+      padding: var(--s2) 0;
+    }
+    .rp-count + .rp-count {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .rp-count dd {
+      margin: 0;
+    }
+  }
+  @media print {
+    .rp-case-status,
+    .rp-next {
+      break-inside: avoid;
+    }
+  }
+</style>

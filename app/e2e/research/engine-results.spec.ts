@@ -11,6 +11,7 @@ const card = (page: import("@playwright/test").Page) => page.getByTestId("er-car
 
 test("shows the measured results, the external references and the honest limit (English)", async ({ page }) => {
   await openPane(page, url());
+    await page.getByTestId("er-disclosure").locator("summary").click();
   await expect(card(page).getByRole("heading", { level: 2 })).toContainText("Engine 2 measured results");
   await expect(card(page)).toContainText("932 claims");
   await expect(card(page)).toContainText("10 Dec 2026");
@@ -39,6 +40,7 @@ test("shows the measured results, the external references and the honest limit (
 
 test("explains the result in plain Thai first, with the same numbers", async ({ page }) => {
   await openPane(page, url(undefined, undefined, "th"));
+    await page.getByTestId("er-disclosure").locator("summary").click();
   await expect(card(page).getByRole("heading", { level: 2 })).toContainText("ผลการวัดของ Engine 2");
   await expect(page.getByTestId("er-plain")).toContainText("F1 ระดับข้อถือสิทธิแบบเข้มงวด");
   await expect(page.getByTestId("er-gain")).toContainText("20.54");
@@ -52,15 +54,18 @@ for (const lang of ["en", "th"] as const) {
   test(`no horizontal scroll and no short heading or label lines at 390 px, ${lang}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openPane(page, url(undefined, undefined, lang));
+    await page.getByTestId("er-disclosure").locator("summary").click();
+    await page.screenshot({ path: info.outputPath(`engine-results-first-view-390-${lang}.png`) });
+    await card(page).screenshot({ path: info.outputPath(`engine-results-390-${lang}.png`) });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     expect(await problems(page)).toEqual([]);
     expect(await shortHeadingLines(page, '[data-testid="er-card"] h2, [data-testid="er-card"] .er-name, [data-testid="er-card"] .er-tag')).toEqual([]);
-    await card(page).screenshot({ path: info.outputPath(`engine-results-390-${lang}.png`) });
   });
 
   for (const theme of ["light", "dark"] as const) {
     test(`axe WCAG 2.2 AA with the card, ${lang} ${theme}`, async ({ page }) => {
       await openPane(page, url(undefined, undefined, lang, theme));
+    await page.getByTestId("er-disclosure").locator("summary").click();
       const results = await new AxeBuilder({ page }).include('[data-testid="er-card"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       const summary = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
       expect(summary, summary.join("\n")).toEqual([]);

@@ -7,6 +7,47 @@ import type { Lang } from "./dates.ts";
 type Entry = { en: string; th: string };
 
 export const STRINGS = {
+  erDisclosure: {
+    en: "General benchmark: how the evidence engine was tested",
+    th: "ผลทดสอบทั่วไปของเครื่องมือค้นหลักฐาน",
+  },
+  rpActionsNoOthers: {
+    en: "No other open actions for this evidence.",
+    th: "ไม่มีเรื่องอื่นที่ต้องทำต่อสำหรับหลักฐานชุดนี้",
+  },
+  rpCaseNextAction: {
+    en: "Next action for this case",
+    th: "สิ่งที่ต้องทำต่อสำหรับกรณีนี้",
+  },
+  rpCaseStatusNoFields: {
+    en: "No evidence fields are recorded for this case.",
+    th: "ยังไม่มีการบันทึกรายการหลักฐานสำหรับกรณีนี้",
+  },
+  rpCaseStatusTitle: {
+    en: "Case evidence status",
+    th: "สถานะหลักฐานของกรณีนี้",
+  },
+  rpCaseStatusUnavailable: {
+    en: "This edition does not provide evidence fields for this case.",
+    th: "ฉบับนี้ไม่มีรายการหลักฐานสำหรับกรณีนี้",
+  },
+  rpFieldsRecorded: {
+    en: "Recorded fields",
+    th: "รายการที่บันทึก",
+  },
+  rpGroups: {
+    en: "Groups",
+    th: "กลุ่ม",
+  },
+  rpWithheldFields: {
+    en: "Withheld",
+    th: "งดแสดง",
+  },
+  rpWithheldNote: {
+    en: "Withheld values are marked in the evidence list.",
+    th: "ค่าที่งดแสดงจะทำเครื่องหมายไว้ในรายการหลักฐาน",
+  },
+
   skip: { en: "Skip to content", th: "ข้ามไปยังเนื้อหา" },
   legal: {
     en: "Decision support only. Qualified counsel determines freedom to operate.",
