@@ -11,6 +11,7 @@
       invariant: "Changing the weights or the target never changes the released rank or the model estimate (M3). It only changes the preference score beside them.",
       controlsTitle: "Weights and target",
       controlsMeta: "Your inputs, logged with the edition",
+      adjustWeights: "Adjust preference weights",
       wLabel: "W: position in the released ranking",
       tLabel: "T: procurement match",
       fLabel: "F: capability match",
@@ -80,6 +81,7 @@
       invariant: "การเปลี่ยนน้ำหนักหรือวันเป้าหมายไม่เปลี่ยนอันดับที่เผยแพร่หรือค่าประมาณของแบบจำลอง (M3) เปลี่ยนเฉพาะคะแนนความเหมาะสมที่อยู่ข้างกัน",
       controlsTitle: "น้ำหนักและวันเป้าหมาย",
       controlsMeta: "ค่าที่คุณกำหนด บันทึกพร้อมรุ่นข้อมูล",
+      adjustWeights: "ปรับน้ำหนักความสำคัญ",
       wLabel: "W: ตำแหน่งในอันดับที่เผยแพร่",
       tLabel: "T: ความตรงด้านการจัดซื้อ",
       fLabel: "F: ความตรงด้านศักยภาพการผลิต",
@@ -292,7 +294,7 @@
 
 <p class="invariant mt" data-testid="scout-invariant">
   <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
-  <span>{t.invariant}</span>
+  <span>{@render protectWords(t.invariant)}</span>
 </p>
 
 {#if model.status === "loading"}
@@ -311,38 +313,6 @@
 
   {#if !view || view.status === "available" || view.status === "partial"}
     <div class="g3-grid">
-      <section class="panel" aria-labelledby="sc-ctl-h">
-        <div class="panel-head"><h2 id="sc-ctl-h">{t.controlsTitle}</h2><span class="panel-meta">{t.controlsMeta}</span></div>
-        <form class="panel-body form" onsubmit={(e) => { e.preventDefault(); if (sumValid) void apply(); }} novalidate>
-          {#each [["W", t.wLabel, t.wHint], ["T", t.tLabel, t.tHint], ["F", t.fLabel, t.fHint]] as [key, label, hint] (key)}
-            {@const k = key as "W" | "T" | "F"}
-            <div class="field">
-              <label for="w-{k}">{label}</label>
-              <input id="w-{k}" type="text" inputmode="decimal" autocomplete="off" bind:value={weights[k]} aria-invalid={!weightOk(weights[k])} aria-describedby="wh-{k}" data-testid="weight-{k}" />
-              <p class="small" id="wh-{k}">{hint}</p>
-              {#if !weightOk(weights[k])}<p class="field-msg"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.weightBad}</p>{/if}
-            </div>
-          {/each}
-          <p class="sum" class:bad={allOk && !sumValid} role="status" data-testid="weight-sum">
-            <b>{t.sum}: {sumText}</b>
-            {#if allOk}<span>{sumValid ? t.sumOk : fill(t.sumBad, { s: sumText })}</span>{/if}
-          </p>
-          <div class="field">
-            <label for="sc-target">{t.targetLabel}</label>
-            <input id="sc-target" type="date" bind:value={targetDate} aria-describedby="sc-target-h" />
-            <p class="small" id="sc-target-h">{t.targetHint}</p>
-          </div>
-          {#each errors as e}
-            <p class="field-msg" role="alert" data-testid="scout-error"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.field ? `${e.field}: ` : ""}{e.message}</p>
-          {/each}
-          <div class="acts">
-            <button type="submit" class="btn" disabled={busy || !sumValid}>{busy ? t.applying : t.apply}</button>
-            <button type="button" class="btn btn-2" disabled={busy} onclick={reset}>{t.reset}</button>
-          </div>
-          {#if applied}<p class="small">{fill(t.lastRun, { w: applied.W, t: applied.T, f: applied.F })}</p>{/if}
-        </form>
-      </section>
-
       <section class="panel" aria-labelledby="sc-res-h">
         <div class="panel-head"><h2 id="sc-res-h">{t.resultsTitle}</h2><span class="panel-meta">{t.resultsMeta}</span></div>
         {#if rows.length === 0}
@@ -354,9 +324,9 @@
               <thead>
                 <tr>
                   <th scope="col">{t.colDrug}</th>
-                  <th scope="col"><span class="keep">{t.colRank}</span></th>
-                  <th scope="col">{t.colM3}</th>
-                  <th scope="col">{t.colScore}</th>
+                  <th scope="col" class="num"><span class="keep">{t.colRank}</span></th>
+                  <th scope="col" class="num">{t.colM3}</th>
+                  <th scope="col" class="num">{t.colScore}</th>
                   <th scope="col">{t.colParts}</th>
                 </tr>
               </thead>
@@ -367,21 +337,21 @@
                       {#if r.drugId}<a class="drug" lang="en" href={href(r.drugId)}>{#each r.name.split(/(\S+\s+\d+)$/) as part, i}{#if i === 1}<span class="name-end">{part}</span>{:else}{part}{/if}{/each}</a>{:else}<span lang="en">{r.name}</span>{/if}
                       {#if r.locator}<span class="small block" lang="en">{r.locator}</span>{/if}
                     </td>
-                    <td data-label={t.colRank}>
+                    <td class="num" data-label={t.colRank}>
                       {#if r.rank !== null && r.rosterSize !== null}<b data-testid="scout-rank">{fill(t.rankValue, { r: r.rank, n: r.rosterSize })}</b>{:else}<span>-</span>{/if}
                       <span class="small block">{tieText(r)}</span>
                     </td>
-                    <td data-label={t.colM3}>
+                    <td class="num" data-label={t.colM3}>
                       {#if r.m3 !== null}<b>{pct(r.m3)}</b><span class="small block">{@render protectWords(t.m3Note)}</span>{:else}<span>{t.unknown}</span>{/if}
                     </td>
-                    <td data-label={t.colScore}>
+                    <td class="num" data-label={t.colScore}>
                       <b data-testid="scout-score">{scoreText(r)}</b>
                       {#if r.state === "needs_evidence"}
-                        <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.needsEvidence}</span>
+                        <span class="status st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.needsEvidence}</span>
                       {:else if r.state === "no_composite"}
-                        <span class="tag st-none"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{t.noComposite}</span>
+                        <span class="status st-none"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{t.noComposite}</span>
                       {:else}
-                        <span class="tag st-ok"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{t.complete}</span>
+                        <span class="status st-ok"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{t.complete}</span>
                       {/if}
                       {#if r.state !== "no_composite" && (r.points !== null || (r.lower !== null && r.upper !== null))}
                         {@const lo = r.state === "needs_evidence" && r.lower !== null ? r.lower : (r.points ?? 0)}
@@ -408,6 +378,41 @@
           </div>
         {/if}
       </section>
+
+      <details class="weights" data-testid="scout-weights">
+        <summary>{t.adjustWeights}</summary>
+        <div class="weights-body">
+          <div class="weights-head"><h2 id="sc-ctl-h">{t.controlsTitle}</h2><span class="weights-meta">{t.controlsMeta}</span></div>
+          <form class="form" onsubmit={(e) => { e.preventDefault(); if (sumValid) void apply(); }} novalidate>
+            {#each [["W", t.wLabel, t.wHint], ["T", t.tLabel, t.tHint], ["F", t.fLabel, t.fHint]] as [key, label, hint] (key)}
+              {@const k = key as "W" | "T" | "F"}
+              <div class="field">
+                <label for="w-{k}">{label}</label>
+                <input id="w-{k}" type="text" inputmode="decimal" autocomplete="off" bind:value={weights[k]} aria-invalid={!weightOk(weights[k])} aria-describedby="wh-{k}" data-testid="weight-{k}" />
+                <p class="small" id="wh-{k}">{hint}</p>
+                {#if !weightOk(weights[k])}<p class="field-msg"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.weightBad}</p>{/if}
+              </div>
+            {/each}
+            <p class="sum" class:bad={allOk && !sumValid} role="status" data-testid="weight-sum">
+              <b>{t.sum}: {sumText}</b>
+              {#if allOk}<span>{sumValid ? t.sumOk : fill(t.sumBad, { s: sumText })}</span>{/if}
+            </p>
+            <div class="field">
+              <label for="sc-target">{t.targetLabel}</label>
+              <input id="sc-target" type="date" bind:value={targetDate} aria-describedby="sc-target-h" />
+              <p class="small" id="sc-target-h">{t.targetHint}</p>
+            </div>
+            {#each errors as e}
+              <p class="field-msg" role="alert" data-testid="scout-error"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.field ? `${e.field}: ` : ""}{e.message}</p>
+            {/each}
+            <div class="acts">
+              <button type="submit" class="btn" disabled={busy || !sumValid}>{busy ? t.applying : t.apply}</button>
+              <button type="button" class="btn btn-2" disabled={busy} onclick={reset}>{t.reset}</button>
+            </div>
+            {#if applied}<p class="small">{fill(t.lastRun, { w: applied.W, t: applied.T, f: applied.F })}</p>{/if}
+          </form>
+        </div>
+      </details>
     </div>
 
     <details class="more basis mt">
@@ -440,25 +445,41 @@
 
 <style>
   .twrap { overflow-x: auto; }
-  .g3-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--s5); margin-top: var(--s5); align-items: start; }
-  .invariant { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); font-weight: 600; }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .g3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-top: var(--s5); align-items: start; }
+  .invariant { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-md); font-weight: 600; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); max-width: 80ch; }
   .form { display: grid; gap: var(--s3); }
   .field { display: grid; gap: 4px; }
-  .field label { font-size: var(--t-sm); font-weight: 700; color: var(--head); }
+  .field label { font-size: var(--t-md); font-weight: 700; color: var(--head); }
   .field input[type="text"], .field input[type="date"] { width: 100%; max-width: 220px; font-variant-numeric: tabular-nums; }
-  .sum { display: flex; flex-wrap: wrap; gap: 2px var(--s3); align-items: baseline; padding: 8px 12px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); border-radius: var(--r-control); font-size: var(--t-sm); }
+  .field-msg { font-size: var(--t-md); }
+  .sum { display: flex; flex-wrap: wrap; gap: 2px var(--s3); align-items: baseline; padding: 8px 12px; border: 1px solid var(--green); background: var(--green-bg); color: var(--green); border-radius: var(--r-control); font-size: var(--t-md); }
   .sum.bad { border-color: var(--red); background: var(--red-bg); color: var(--red); }
   .acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .small { font-size: var(--t-md); }
   .block { display: block; }
+  .weights { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  .weights > summary { min-height: 44px; padding: var(--s3) var(--s4); font-size: var(--t-md); font-weight: 700; color: var(--head); cursor: pointer; }
+  .weights > summary:hover { background: var(--surface-2); }
+  .weights > summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+  .weights[open] > summary { border-bottom: 1px solid var(--line); }
+  .weights-body { display: grid; gap: var(--s3); padding: var(--s4); }
+  .weights-head { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: baseline; justify-content: space-between; }
+  .weights-head h2 { margin: 0; font-size: var(--t-lg); color: var(--head); }
+  .weights-meta { color: var(--muted); font-size: var(--t-md); }
+  .rows th { text-align: left; }
+  .rows th.num, .rows td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .rows td.num .bar { margin-left: auto; }
   .rows td { min-width: 0; }
   @media (min-width: 641px) {
     .rows td:first-child { min-width: 7.5rem; }
   }
   .rows .small.block { text-wrap: balance; }
-  .st-ok { background: var(--green-bg); color: var(--green); margin-left: var(--s1); }
-  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); margin-left: var(--s1); }
-  .st-none { background: var(--red-bg); color: var(--red); margin-left: var(--s1); }
+  .status { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--t-md); font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+  .status .icon { width: 16px; height: 16px; flex: none; }
+  .st-ok { color: var(--green); }
+  .st-gap { color: var(--amber); }
+  .st-none { color: var(--red); }
   .bar { position: relative; height: 10px; margin-top: 6px; background: var(--neutral-bg); border-radius: 2px; min-width: 96px; max-width: 220px; overflow: hidden; }
   .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); }
   .bar .unk { position: absolute; top: 0; bottom: 0; border: 1px solid var(--amber-line); background: repeating-linear-gradient(135deg, var(--amber-line) 0 2px, var(--amber-bg) 2px 6px); }
@@ -466,15 +487,16 @@
   .parts li.wrap-w { white-space: normal; }
   .name-end { display: inline-block; max-width: 100%; }
   .keep { white-space: nowrap; }
-  .basislist { display: grid; gap: var(--s2); margin-top: var(--s2); max-width: 80ch; font-size: var(--t-sm); color: var(--ink-2); list-style: disc; padding-left: var(--s5); }
+  .basislist { display: grid; gap: var(--s2); margin-top: var(--s2); max-width: 80ch; font-size: var(--t-md); color: var(--ink-2); list-style: disc; padding-left: var(--s5); }
   .basis code { font-size: var(--t-xs); }
 
-  @media (max-width: 1180px) { .g3-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
     .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
     .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows td.num { text-align: left; }
+    .rows td.num .bar { margin-left: 0; }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 600; color: var(--muted); }
   }
 </style>
