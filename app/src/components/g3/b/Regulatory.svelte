@@ -3,7 +3,7 @@
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
+  import { coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId, onaction, territory, evidenceCutoff, release }: ViewProps = $props();
 
@@ -11,6 +11,15 @@
     en: {
       title: "Regulatory",
       lede: "What each authority has published for this drug, kept under that authority. A US draft, a Singapore registration, a Thai candidate and regional guidance are separate rows and never stand in for one another.",
+      howToRead: "How to read this view",
+      summaryTitle: "Coverage and active source",
+      dataStatus: "Data status",
+      summaryDate: "Date",
+      coversHead: "What it covers",
+      summaryCovers: "Covers {rows} regulatory records, one row per authority document.",
+      jurisdictionHead: "Jurisdictions in this scope",
+      recordCount: "{n} recorded",
+      noRecordScope: "Unavailable: no record in this scope",
       answerTitle: "How to read these rows",
       answerMeta: "Records, not conclusions",
       answerSentence: "Each row states what one authority published, with its edition and status. A row from one country says nothing about another. Thai registration and any bioequivalence waiver stay open review tasks until Thai evidence is attached.",
@@ -96,6 +105,15 @@
     th: {
       title: "กฎระเบียบ",
       lede: "สิ่งที่แต่ละหน่วยงานเผยแพร่เกี่ยวกับยานี้ จัดเก็บภายใต้หน่วยงานนั้น ร่างของสหรัฐฯ การขึ้นทะเบียนของสิงคโปร์ รายการผู้สมัครของไทย และแนวทางระดับภูมิภาค เป็นแถวแยกกัน และไม่ใช้แทนกันได้",
+      howToRead: "วิธีอ่านหน้านี้",
+      summaryTitle: "ความครอบคลุมและแหล่งข้อมูลที่ใช้",
+      dataStatus: "สถานะข้อมูล",
+      summaryDate: "วันที่",
+      coversHead: "สิ่งที่แหล่งข้อมูลบันทึก",
+      summaryCovers: "ครอบคลุมบันทึกด้านกฎระเบียบ {rows} รายการ หนึ่งแถวต่อหนึ่งเอกสารของหน่วยงาน",
+      jurisdictionHead: "เขตอำนาจในขอบเขตนี้",
+      recordCount: "บันทึกไว้ {n} รายการ",
+      noRecordScope: "ไม่พร้อมใช้งาน: ไม่มีบันทึกในขอบเขตนี้",
       answerTitle: "วิธีอ่านแถวเหล่านี้",
       answerMeta: "เป็นบันทึก ไม่ใช่ข้อสรุป",
       answerSentence: "แต่ละแถวระบุสิ่งที่หน่วยงานหนึ่งเผยแพร่ พร้อมรุ่นและสถานะ แถวของประเทศหนึ่งไม่ได้บอกอะไรเกี่ยวกับอีกประเทศหนึ่ง การขึ้นทะเบียนในไทยและการยกเว้นการศึกษาชีวสมมูลยังเป็นงานตรวจสอบที่เปิดอยู่ จนกว่าจะแนบหลักฐานของไทย",
@@ -242,6 +260,17 @@
   const nationalRows = $derived(regs.filter((r) => r.country === "SG" || r.country === "TH"));
   const otherRows = $derived(regs.filter((r) => !usRows.includes(r) && !regionalRows.includes(r) && !nationalRows.includes(r)));
 
+  const jurisdictionOrder = ["US", "TH", "SG", "ASEAN"];
+  const jurisdictionRows = $derived.by(() => {
+    const counts = new Map<string, number>();
+    for (const r of regs) {
+      const key = isRegional(r) ? "ASEAN" : r.country;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    const extra = [...counts.keys()].filter((k) => !jurisdictionOrder.includes(k));
+    return [...jurisdictionOrder, ...extra].map((key) => ({ key, name: countryName(key), count: counts.get(key) ?? 0 }));
+  });
+
   let selected = $state<string | null>(null);
   const rowEls = $state<Record<string, HTMLElement | undefined>>({});
   function pick(id: string) {
@@ -255,6 +284,9 @@
     drawer = { heading: `${label}, ${r.edition}`, entries: [{ label, sources: r.sources }], trigger: event.currentTarget as HTMLElement };
   }
   const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || regs.some((r) => r.sources.some((s) => s.synthetic)));
+  const activeSources = $derived(view?.sources ?? []);
+  const sourceNames = $derived([...new Set(activeSources.map((s) => `${s.sourceId} (${s.edition})`))].join(", "));
+  const coverageNotes = $derived([...new Set(activeSources.map((s) => coverageLabel(lang, s as RichSource)).filter((x): x is string => Boolean(x)))].join(", "));
 
   // Referral preview: the host passes the verified territory, evidence date and edition. Nothing here is sent anywhere.
   interface RefRow { id?: string; country?: string; authority?: string; kind?: string; status?: string; edition?: string }
@@ -326,12 +358,9 @@
 </script>
 
 <h1>{t.title}</h1>
-<p class="lede mt">{t.lede}</p>
-{#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
-    <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
-  <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
-
-{#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
+{#if drugId}
+  <p class="scope-line"><span class="ident" lang="en">{drugId}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
+{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -340,144 +369,159 @@
     <p>{model.reason === "no-reader" ? t.noReader : `${t.failed} ${model.message}`}</p>
   </div>
 {:else}
-  {#if view && view.status !== "available"}
-    <p class="notice" role="status">
-      <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
-    </p>
-  {/if}
+  {#if view}
+    <section class="status-block" aria-labelledby="rg-status-h">
+      <div class="status-head"><h2 id="rg-status-h">{t.summaryTitle}</h2><span class="status-meta">{t.answerMeta}</span></div>
+      {#if view.status !== "available"}
+        <p class="status-warn" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
+          <span>{view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}</span>
+        </p>
+      {/if}
+      {#if view.status === "available" || view.status === "partial"}
+        <p class="status-line"><span class="status-key">{t.dataStatus}:</span> <span class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
+        <dl class="src-summary">
+          <div><dt>{t.sourceHead}</dt><dd class="ident" lang="en">{sourceNames || t.noSources}</dd></div>
+          <div><dt>{t.summaryDate}</dt><dd><span class="num">{view.edition.asOf ? day(view.edition.asOf) : "-"}</span></dd></div>
+          <div><dt>{t.coverageHead}</dt><dd>{coverageNotes || t.coverageNone}</dd></div>
+          <div><dt>{t.coversHead}</dt><dd>{fill(t.summaryCovers, { rows: regs.length })}</dd></div>
+          <div><dt>{t.jurisdictionHead}</dt><dd><ul class="jur-list">{#each jurisdictionRows as j (j.key)}<li><span>{j.name}</span>: {j.count > 0 ? fill(t.recordCount, { n: j.count }) : t.noRecordScope}</li>{/each}</ul></dd></div>
+        </dl>
+      {/if}
+    </section>
 
-  {#if !view || view.status === "available" || view.status === "partial"}
-    {#if regs.length === 0}
-      <p class="empty panel mt" data-testid="regulatory-empty">{t.empty}</p>
-    {:else}
-      <section class="panel answer" aria-labelledby="rg-ans-h">
-        <div class="panel-head"><h2 id="rg-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
-        <div class="panel-body">
+    {#if view.status === "available" || view.status === "partial"}
+      <p class="qualification"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>
+
+      <details class="more howto">
+        <summary>{t.howToRead}</summary>
+        <div class="howto-body">
+          <p>{t.lede}</p>
           <p>{t.answerSentence}</p>
-          <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>
         </div>
-      </section>
+      </details>
 
-      <section class="panel mt5" aria-labelledby="rg-map-h">
-        <div class="panel-head"><h2 id="rg-map-h">{t.mapTitle}</h2><span class="panel-meta">{t.mapMeta}</span></div>
-        <div class="panel-body">
-          <p class="small">{t.mapNote}</p>
-          <div class="map" data-testid="regulatory-map">
-            {#if usRows.length}
-              <div class="grp us">
-                {#each usRows as r (r.id)}{@render tile(r)}{/each}
-              </div>
+      {#if regs.length === 0}
+        <p class="empty panel mt" data-testid="regulatory-empty">{t.empty}</p>
+      {:else}
+        <section class="panel mt5" aria-labelledby="rg-map-h">
+          <div class="panel-head"><h2 id="rg-map-h">{t.mapTitle}</h2><span class="panel-meta">{t.mapMeta}</span></div>
+          <div class="panel-body">
+            <p class="small">{t.mapNote}</p>
+            <div class="map" data-testid="regulatory-map">
+              {#if usRows.length}
+                <div class="grp us">
+                  {#each usRows as r (r.id)}{@render tile(r)}{/each}
+                </div>
+              {/if}
+              {#if regionalRows.length || nationalRows.length}
+                <div class="grp region">
+                  {#if regionalRows.length}
+                    <p class="gh">{t.mapRegional}</p>
+                    <div class="tiles">{#each regionalRows as r (r.id)}{@render tile(r)}{/each}</div>
+                  {/if}
+                  {#if nationalRows.length}
+                    <p class="gh">{t.mapNational}</p>
+                    <div class="tiles">{#each nationalRows as r (r.id)}{@render tile(r)}{/each}</div>
+                  {/if}
+                </div>
+              {/if}
+              {#if otherRows.length}
+                <div class="grp other"><p class="gh">{t.mapOther}</p><div class="tiles">{#each otherRows as r (r.id)}{@render tile(r)}{/each}</div></div>
+              {/if}
+            </div>
+          </div>
+        </section>
+
+        <section class="panel mt5" aria-labelledby="rg-tab-h">
+          <div class="panel-head"><h2 id="rg-tab-h">{t.tableTitle}</h2><span class="panel-meta">{t.tableMeta}</span></div>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div class="twrap" tabindex="0" role="region" aria-label={region(t.tableTitle)}>
+            <table class="rows" data-testid="regulatory-table">
+              <caption class="sr-only">{t.tableTitle}</caption>
+              <thead><tr><th scope="col">{t.colJur}</th><th scope="col">{t.colDoc}</th><th scope="col">{t.colStatus}</th><th scope="col">{t.colForm}</th><th scope="col">{t.colReview}</th><th scope="col">{t.colSource}</th></tr></thead>
+              <tbody>
+                {#each regs as r (r.id)}
+                  {@const st = statusOf(r)}
+                  {@const rv = reviews(r)}
+                  {@const task = taskFor(r.id)}
+                  <tr data-row={r.id} data-country={r.country} class:sel={selected === r.id} aria-current={selected === r.id ? "true" : undefined} bind:this={rowEls[r.id]}>
+                    <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span class="ident" lang="en">{r.authority}</span></span></td>
+                    <td data-label={t.colDoc}>{kindName(r.kind)}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
+                    <td data-label={t.colStatus}>
+                      {#if st.tone === "draft"}
+                        <span class="status-text st-gap" data-testid="status-draft"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
+                        <span class="small block">{t.stDraftNote}</span>
+                      {:else if st.tone === "ok"}
+                        <span class="status-text st-ok"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{st.text}</span>
+                      {:else if st.tone === "gap"}
+                        <span class="status-text st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
+                      {:else}
+                        <span class="status-text st-neutral">{st.text}</span>
+                      {/if}
+                    </td>
+                    <td data-label={t.colForm}>{word(r.form)}, {word(r.route)}</td>
+                    <td data-label={t.colReview}>
+                      {#if rv.length === 0}
+                        <span class="small">{t.noneOpen}</span>
+                      {:else}
+                        <ul class="plainlist">
+                          {#each rv as x, i (i)}
+                            <li>
+                              {#if x.unresolved}<span class="status-text st-gap" data-testid="unresolved"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{x.text}</span>{:else}{x.text}{/if}
+                              {#if x.sub}<span class="small block">{x.sub}</span>{/if}
+                            </li>
+                          {/each}
+                        </ul>
+                        {#if task}<span class="small block">{t.reviewTask}: <span lang="en">{task.label}</span></span>{/if}
+                      {/if}
+                    </td>
+                    <td data-label={t.colSource}>
+                      {#if r.sources.length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${r.authority} ${kindName(r.kind)}` })} onclick={(e) => openSource(e, r)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
+                    </td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel mt5" aria-labelledby="rg-ref-h" data-testid="referral-section">
+          <div class="panel-head"><h2 id="rg-ref-h" tabindex="-1" bind:this={referralHead}>{t.refTitle}</h2><span class="panel-meta">{t.refMeta}</span></div>
+          <div class="panel-body">
+            <p class="legal-note"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.refDisclaimer}</span></p>
+            <p class="small mt">{t.refHelp}</p>
+            {#if canPreview}
+              <p class="mt btns"><button type="button" class="btn btn-2 btn-sm" onclick={previewReferral} disabled={refBusy} data-testid="export-referral">{t.refButton}</button></p>
+            {:else}
+              <p class="small mt" data-testid="referral-blocked">{t.refBlocked}</p>
             {/if}
-            {#if regionalRows.length || nationalRows.length}
-              <div class="grp region">
-                {#if regionalRows.length}
-                  <p class="gh">{t.mapRegional}</p>
-                  <div class="tiles">{#each regionalRows as r (r.id)}{@render tile(r)}{/each}</div>
-                {/if}
-                {#if nationalRows.length}
-                  <p class="gh">{t.mapNational}</p>
-                  <div class="tiles">{#each nationalRows as r (r.id)}{@render tile(r)}{/each}</div>
-                {/if}
+            {#if refError}<p class="field-msg mt" role="alert">{refError}</p>{/if}
+            {#if referral}
+              <div class="refbox mt" data-testid="referral-preview">
+                <dl class="kv">
+                  <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(drugId)}</span>, {territory ? (territory === "ALL" ? "ALL" : countryName(territory)) : ""}</dd>
+                  <dt>{t.refCutoff}</dt><dd>{str(referral.data.cutoff) ? day(str(referral.data.cutoff)) : "-"}</dd>
+                  <dt>{t.refEdition}</dt><dd lang="en">{str((referral.data.edition as { id?: unknown } | undefined)?.id) || "-"}</dd>
+                  <dt>{t.refRows}</dt>
+                  <dd>{#if referral.rows.length}<ul class="plainlist">{#each referral.rows as r, i (i)}<li>{countryName(str(r.country))}, <span class="ident" lang="en">{str(r.authority)}</span>, {kindName(str(r.kind))}, {str(r.status)}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                  <dt>{t.refTasks}</dt>
+                  <dd>{#if referral.tasks.length}<ul class="plainlist">{#each referral.tasks as x (x.id)}<li lang="en">{x.label}{#if x.owner} ({x.owner}){/if}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                  <dt>{t.refSources}</dt>
+                  <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li class="ident" lang="en">{s.sourceId}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                </dl>
+                <p class="mt btns">
+                  <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
+                  <button type="button" class="btn btn-sm" onclick={closeReferral}>{t.refClose}</button>
+                  <span class="small" role="status" aria-live="polite">{copied}</span>
+                </p>
               </div>
-            {/if}
-            {#if otherRows.length}
-              <div class="grp other"><p class="gh">{t.mapOther}</p><div class="tiles">{#each otherRows as r (r.id)}{@render tile(r)}{/each}</div></div>
             {/if}
           </div>
-        </div>
-      </section>
+        </section>
+      {/if}
 
-      <section class="panel mt5" aria-labelledby="rg-tab-h">
-        <div class="panel-head"><h2 id="rg-tab-h">{t.tableTitle}</h2><span class="panel-meta">{t.tableMeta}</span></div>
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <div class="twrap" tabindex="0" role="region" aria-label={region(t.tableTitle)}>
-          <table class="rows" data-testid="regulatory-table">
-            <caption class="sr-only">{t.tableTitle}</caption>
-            <thead><tr><th scope="col">{t.colJur}</th><th scope="col">{t.colDoc}</th><th scope="col">{t.colStatus}</th><th scope="col">{t.colForm}</th><th scope="col">{t.colReview}</th><th scope="col">{t.colSource}</th></tr></thead>
-            <tbody>
-              {#each regs as r (r.id)}
-                {@const st = statusOf(r)}
-                {@const rv = reviews(r)}
-                {@const task = taskFor(r.id)}
-                <tr data-row={r.id} data-country={r.country} class:sel={selected === r.id} aria-current={selected === r.id ? "true" : undefined} bind:this={rowEls[r.id]}>
-                  <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span lang="en">{r.authority}</span></span></td>
-                  <td data-label={t.colDoc}>{kindName(r.kind)}<span class="small block">{t.edition}: <span lang="en">{r.edition}</span></span></td>
-                  <td data-label={t.colStatus}>
-                    {#if st.tone === "draft"}
-                      <span class="tag st-gap" data-testid="status-draft"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
-                      <span class="small block">{t.stDraftNote}</span>
-                    {:else if st.tone === "ok"}
-                      <span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{st.text}</span>
-                    {:else if st.tone === "gap"}
-                      <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
-                    {:else}
-                      <span class="tag st-neutral">{st.text}</span>
-                    {/if}
-                  </td>
-                  <td data-label={t.colForm}>{word(r.form)}, {word(r.route)}</td>
-                  <td data-label={t.colReview}>
-                    {#if rv.length === 0}
-                      <span class="small">{t.noneOpen}</span>
-                    {:else}
-                      <ul class="plainlist">
-                        {#each rv as x, i (i)}
-                          <li>
-                            {#if x.unresolved}<span class="tag st-gap" data-testid="unresolved"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{x.text}</span>{:else}{x.text}{/if}
-                            {#if x.sub}<span class="small block">{x.sub}</span>{/if}
-                          </li>
-                        {/each}
-                      </ul>
-                      {#if task}<span class="small block">{t.reviewTask}: <span lang="en">{task.label}</span></span>{/if}
-                    {/if}
-                  </td>
-                  <td data-label={t.colSource}>
-                    {#if r.sources.length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${r.authority} ${kindName(r.kind)}` })} onclick={(e) => openSource(e, r)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
-                  </td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section class="panel mt5" aria-labelledby="rg-ref-h" data-testid="referral-section">
-        <div class="panel-head"><h2 id="rg-ref-h" tabindex="-1" bind:this={referralHead}>{t.refTitle}</h2><span class="panel-meta">{t.refMeta}</span></div>
-        <div class="panel-body">
-          <p class="legal-note"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.refDisclaimer}</span></p>
-          <p class="small mt">{t.refHelp}</p>
-          {#if canPreview}
-            <p class="mt btns"><button type="button" class="btn btn-2" onclick={previewReferral} disabled={refBusy} data-testid="export-referral">{t.refButton}</button></p>
-          {:else}
-            <p class="small mt" data-testid="referral-blocked">{t.refBlocked}</p>
-          {/if}
-          {#if refError}<p class="field-msg mt" role="alert">{refError}</p>{/if}
-          {#if referral}
-            <div class="refbox mt" data-testid="referral-preview">
-              <dl class="kv">
-                <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(drugId)}</span>, {territory ? (territory === "ALL" ? "ALL" : countryName(territory)) : ""}</dd>
-                <dt>{t.refCutoff}</dt><dd>{str(referral.data.cutoff) ? day(str(referral.data.cutoff)) : "-"}</dd>
-                <dt>{t.refEdition}</dt><dd lang="en">{str((referral.data.edition as { id?: unknown } | undefined)?.id) || "-"}</dd>
-                <dt>{t.refRows}</dt>
-                <dd>{#if referral.rows.length}<ul class="plainlist">{#each referral.rows as r, i (i)}<li>{countryName(str(r.country))}, <span lang="en">{str(r.authority)}</span>, {kindName(str(r.kind))}, {str(r.status)}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
-                <dt>{t.refTasks}</dt>
-                <dd>{#if referral.tasks.length}<ul class="plainlist">{#each referral.tasks as x (x.id)}<li lang="en">{x.label}{#if x.owner} ({x.owner}){/if}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
-                <dt>{t.refSources}</dt>
-                <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li lang="en">{s.sourceId}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
-              </dl>
-              <p class="mt btns">
-                <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
-                <button type="button" class="btn btn-sm" onclick={closeReferral}>{t.refClose}</button>
-                <span class="small" role="status" aria-live="polite">{copied}</span>
-              </p>
-            </div>
-          {/if}
-        </div>
-      </section>
-    {/if}
-
-    <details class="more basis mt">
-      <summary>{t.basisTitle}</summary>
-      {#if view}
+      <details class="more basis mt">
+        <summary>{t.basisTitle}</summary>
         <p class="small">{t.edition2}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
         <h3 class="cov">{t.tasksTitle}</h3>
         {#if view.openTasks.length === 0}
@@ -490,18 +534,18 @@
         {:else}
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <div class="twrap" tabindex="0" role="region" aria-label={region(t.basisTitle)}>
-            <table>
+            <table class="rows">
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td data-label={t.sourceHead} class="source-id" lang="en">{s.sourceId} ({s.edition})</td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
           </div>
         {/if}
-      {/if}
-    </details>
+      </details>
+    {/if}
   {/if}
 {/if}
 
@@ -512,7 +556,8 @@
     <span class="tc">{countryName(r.country)}</span>
     <span class="ta" lang="en">{r.authority}</span>
     <span class="tk">{kindName(r.kind)}</span>
-    <span class="tag {st.tone === 'ok' ? 'tag-observed' : st.tone === 'neutral' ? 'st-neutral' : 'st-gap'}">{st.text}</span>
+    <span class="status-text {st.tone === 'ok' ? 'st-ok' : st.tone === 'neutral' ? 'st-neutral' : 'st-gap'}">{st.text}</span>
+    {#if selected === r.id}<span class="selected-note">{t.selected}</span>{/if}
     {#each rv as x, i (i)}<span class="tu"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{x.text}</span>{/each}
   </button>
 {/snippet}
@@ -520,52 +565,99 @@
 <SourceDrawer open={drawer !== null} {lang} heading={drawer?.heading ?? ""} entries={drawer?.entries ?? []} trigger={drawer?.trigger ?? null} onclose={() => (drawer = null)} />
 
 <style>
+  .scope-line { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); font-size: var(--t-md); }
+  .ident { overflow-wrap: anywhere; }
+  .scope-line a { font-weight: 600; }
+  .scope-line a:focus-visible, details > summary:focus-visible, .cite:focus-visible, .tile:focus-visible, .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .small, .panel-meta, .empty, .state, .field-msg { font-size: var(--t-md); }
   .twrap { overflow-x: auto; }
   .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  .cite { white-space: nowrap; }
-  .legal-note { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); font-weight: 600; }
+  .cite { white-space: nowrap; min-height: 32px; font-size: var(--t-md); font-weight: 600; }
+  .btn-sm { min-height: 40px; font-size: var(--t-md); }
+  .block { display: block; }
+  .mt5 { margin-top: var(--s5); }
+
+  .status-block { margin-top: var(--s4); max-width: 88ch; padding: var(--s3) 0 var(--s4); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .status-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); }
+  .status-head h2 { margin: 0; font-size: var(--t-lg); color: var(--head); }
+  .status-meta { color: var(--muted); font-size: var(--t-md); }
+  .status-warn { display: flex; gap: var(--s2); align-items: flex-start; margin: var(--s3) 0 0; padding: var(--s2) 0; border-top: 1px solid var(--amber-line); border-bottom: 1px solid var(--amber-line); color: var(--amber); font-size: var(--t-md); font-weight: 700; }
+  .status-warn .icon { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+  .status-line { margin: var(--s3) 0 0; font-size: var(--t-md); }
+  .status-key { font-weight: 700; color: var(--head); }
+  .chip-gap { color: var(--amber); font-weight: 700; }
+  .src-summary { margin: var(--s2) 0 0; font-size: var(--t-md); }
+  .src-summary > div { display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: var(--s4); padding: 6px 0; border-top: 1px solid var(--line); }
+  .src-summary > div:first-child { border-top: 0; }
+  .src-summary dt { margin: 0; font-weight: 600; color: var(--muted); }
+  .src-summary dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+  .num { font-variant-numeric: tabular-nums; }
+  .jur-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px var(--s4); }
+  .jur-list li { padding: 0; }
+  @media (max-width: 560px) {
+    .src-summary > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+
+  .qualification { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; margin: var(--s3) 0 0; padding: var(--s2) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: var(--t-md); font-weight: 600; }
+  .qualification .icon { flex: none; margin-top: 3px; width: 18px; height: 18px; }
+  .howto { margin-top: var(--s3); max-width: 88ch; }
+  .howto > summary, .basis > summary { cursor: pointer; min-height: 32px; font-size: var(--t-md); font-weight: 600; color: var(--head); }
+  .howto-body { padding-top: var(--s2); max-width: 80ch; }
+  .howto-body p { margin: 0 0 var(--s2); font-size: var(--t-md); }
+
+  .legal-note { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; margin: 0; padding: var(--s2) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: var(--t-md); font-weight: 600; }
   .legal-note .icon { flex: none; margin-top: 3px; }
   .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .refbox { border-top: 1px solid var(--line); padding-top: var(--s3); }
-  .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-sm); }
-  .kv dt { color: var(--muted); font-size: var(--t-xs); font-weight: 600; padding-top: 2px; }
+  .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-md); }
+  .kv dt { color: var(--muted); font-size: var(--t-md); font-weight: 600; padding-top: 2px; }
   .kv dd { overflow-wrap: anywhere; min-width: 0; }
   @media (max-width: 560px) { .kv { grid-template-columns: minmax(0, 1fr); } }
-  .block { display: block; }
-  .mt5 { margin-top: var(--s5); }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
-  .answer { margin-top: var(--s5); }
-  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); }
-  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-  .st-neutral { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
-  .plainlist li { padding: 2px 0; overflow-wrap: anywhere; }
-  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
-  .rows td { min-width: 0; }
+
+  .status-text { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-md); font-weight: 600; line-height: 1.45; }
+  .status-text .icon { flex: none; width: 16px; height: 16px; }
+  .st-gap { color: var(--amber); }
+  .st-ok { color: var(--green); }
+  .st-neutral { color: var(--ink-2); }
+  .plainlist li { padding: 2px 0; overflow-wrap: break-word; }
+  .cov { font-size: var(--t-md); color: var(--head); margin-top: var(--s3); }
+
+  table.rows { width: 100%; border-collapse: collapse; font-size: var(--t-md); }
+  table.rows thead th { padding: 8px 10px; text-align: left; vertical-align: bottom; font-weight: 700; color: var(--head); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  table.rows tbody td { padding: 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.rows tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+  .rows td { min-width: 0; overflow-wrap: break-word; }
+  .source-id, .locator, .hash { overflow-wrap: anywhere; }
+  .hash { font-size: var(--t-xs); }
   tr.sel td { background: var(--select); }
-  .basis code { font-size: var(--t-xs); }
+  .basis code { font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .basis table.rows th, .basis table.rows td { font-size: var(--t-md); }
+  .basis table.rows th { text-align: center; font-weight: 700; }
+  .basis table.rows td.hash { font-size: var(--t-xs); }
 
   .map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s4); margin-top: var(--s3); align-items: start; }
   .grp { display: grid; gap: var(--s2); min-width: 0; }
   .grp.region { border: 1.5px dashed var(--ctl); border-radius: var(--r-panel); padding: var(--s3); }
   .grp.other { grid-column: 1 / -1; }
-  .gh { font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+  .gh { font-size: var(--t-md); font-weight: 700; color: var(--muted); margin: 0; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s2); }
-  .tile { display: grid; gap: 4px; align-content: start; justify-items: start; text-align: left; min-width: 0; padding: var(--s3); border: 1.5px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); cursor: pointer; font-size: var(--t-sm); }
+  .tile { display: grid; gap: 4px; align-content: start; justify-items: start; text-align: left; min-width: 0; padding: var(--s3); border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); cursor: pointer; font-family: inherit; font-size: var(--t-md); }
   .tile:hover { background: var(--surface-2); }
   .tile.on { background: var(--select); border-color: var(--link); }
-  .tc { font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
-  .ta { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
-  .tk { font-size: var(--t-xs); color: var(--muted); }
-  .tu { display: flex; gap: 6px; align-items: flex-start; font-size: var(--t-xs); font-weight: 600; color: var(--amber); }
-  .tu .icon { width: 14px; height: 14px; margin-top: 3px; }
+  .tc { font-weight: 700; color: var(--head); overflow-wrap: break-word; }
+  .ta { font-size: var(--t-md); font-weight: 600; color: var(--ink-2); overflow-wrap: break-word; }
+  .tk { font-size: var(--t-md); color: var(--muted); }
+  .selected-note { font-size: var(--t-md); font-weight: 700; color: var(--link); }
+  .tu { display: flex; gap: 6px; align-items: flex-start; font-size: var(--t-md); font-weight: 600; color: var(--amber); }
+  .tu .icon { flex: none; width: 16px; height: 16px; margin-top: 3px; }
 
   @media (max-width: 900px) { .map { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
-    .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
-    .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows tbody tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+    .rows tbody td, table.rows tbody tr:last-child td { border: 0; padding: 4px var(--s4); }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 600; color: var(--muted); }
     tr.sel td { background: transparent; }
     tr.sel { background: var(--select); }
   }

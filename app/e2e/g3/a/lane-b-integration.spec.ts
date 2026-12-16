@@ -1,7 +1,75 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const fixtureDossier = "/#/drug/" + encodeURIComponent("FICTIONAL SAMPLE 1");
+
+// Synthetic, independently repinned fixture: remove Singapore regulatory entries only.
+// The production verifier still checks the complete synthetic hash chain.
+for (const lang of ["en", "th"] as const) {
+  test(`B1 synthetic missing Singapore stays bounded (${lang})`, async ({ page, request }) => {
+    test.skip(process.env.MW_E2E_FULL === "1", "Synthetic fixture requires the fictional dossier.");
+    const original = JSON.parse(readFileSync("pins.json", "utf8")).g3 as string;
+    const base = `/g3/${original}`;
+    const read = async (name: string) => (await request.get(`${base}/${name}`)).json();
+    const modules = await read("b/modules.json");
+    const before = modules.entries.length;
+    modules.entries = modules.entries.filter((e: { module: string; drugId: string; row: { country: string } }) =>
+      !(e.module === "regulatory" && e.drugId === "FICTIONAL SAMPLE 1" && e.row.country === "SG"));
+    expect(modules.entries.length).toBeLessThan(before);
+    const hash = (body: string) => createHash("sha256").update(body).digest("hex");
+    const memberBody = JSON.stringify(modules);
+    const lane = await read("b/manifest.json");
+    lane.members["modules.json"] = { sha256: hash(memberBody), size_bytes: Buffer.byteLength(memberBody) };
+    const laneBody = JSON.stringify(lane);
+    const root = await read("manifest.json");
+    root.lanes.b = { sha256: hash(laneBody), size_bytes: Buffer.byteLength(laneBody) };
+    const rootBody = JSON.stringify(root);
+    const syntheticPin = hash(rootBody);
+    await page.route("**/assets/*.js", async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replaceAll(original, syntheticPin);
+      await route.fulfill({ response, body });
+    });
+    await page.route(`**/g3/${syntheticPin}/**`, async route => {
+      const url = route.request().url();
+      const suffix = url.split(`/g3/${syntheticPin}/`)[1];
+      const body = suffix === "manifest.json" ? rootBody : suffix === "b/manifest.json" ? laneBody :
+        suffix === "b/modules.json" ? memberBody : undefined;
+      if (body !== undefined) await route.fulfill({ status: 200, contentType: "application/json", body });
+      else await route.fulfill({ response: await route.fetch({ url: url.replace(syntheticPin, original) }) });
+    });
+    await page.goto(`/?lang=${lang}${fixtureDossier.slice(1)}/regulatory`);
+    if (lang === "th") await page.getByRole("button", { name: "ไทย" }).click();
+    await expect(page.getByTestId("regulatory-table")).toBeVisible();
+    await expect(page.getByTestId("regulatory-table").locator('[data-country="SG"]')).toHaveCount(0);
+    await expect(page.locator("main .jur-list li").filter({ hasText: lang === "en" ? "Singapore" : "สิงคโปร์" }))
+      .toContainText(lang === "en" ? "Unavailable: no record in this scope" : "ไม่พร้อมใช้งาน: ไม่มีบันทึกในขอบเขตนี้");
+    await expect(page.locator("main")).toContainText(lang === "en" ? "not legal advice" : "ไม่ใช่คำแนะนำทางกฎหมาย");
+  });
+}
+
+// Synthetic corruption of a staged lane member exercises the integrity failure path.
+for (const lang of ["en", "th"] as const) {
+  for (const module of ["competitor", "regulatory"] as const) {
+    test(`B1 incompatible ${module} closes the view (${lang})`, async ({ page }) => {
+      test.skip(process.env.MW_E2E_FULL === "1", "Synthetic fixture requires the fictional dossier.");
+      await page.route("**/g3/**/b/modules.json", async route => {
+        const response = await route.fetch();
+        const json = await response.json();
+        json.syntheticIntegrityFailure = true;
+        await route.fulfill({ response, json });
+      });
+      await page.goto(`${fixtureDossier}/${module}?lang=${lang}`);
+      if (lang === "th") await page.getByRole("button", { name: "ไทย" }).click();
+      await expect(page.getByRole("main")).toContainText(lang === "en"
+        ? "The installed edition is not compatible with the base pack, so the view stays closed."
+        : "รุ่นข้อมูลที่ติดตั้งไม่เข้ากับชุดข้อมูลหลัก มุมมองนี้จึงปิดไว้");
+      await expect(page.getByTestId(module === "competitor" ? "competitor-presentations" : "regulatory-table")).toHaveCount(0);
+    });
+  }
+}
 const routes = {
   market: { en: "Market", th: "ตลาด", table: "market-awards", locator: "/market/awards/2" },
   competitor: { en: "Competitor", th: "คู่แข่ง", table: "competitor-presentations", locator: "/competitor/presentations/0" },
@@ -62,6 +130,29 @@ async function checkBounds(page: Page) {
 
 test.describe("G3B production reader with the staged fictional dossier", () => {
   test.skip(process.env.MW_E2E_FULL === "1", "These route values use the staged five-drug fictional fixture.");
+
+  for (const lang of ["en", "th"] as const) {
+    test(`B1 source paths and regulatory boundary at mobile width (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      for (const route of ["competitor", "regulatory"] as const) {
+        await page.goto(`/?lang=${lang}${fixtureDossier.slice(1)}/${route}`);
+        await expect(page.getByTestId(routes[route].table)).toBeVisible();
+        await expect(page.locator("main .status-block")).toContainText(lang === "th" ? "แหล่งที่มา" : "Source");
+        if (route === "regulatory") {
+          await expect(page.locator("main")).toContainText(lang === "th" ? "ไม่ใช่คำแนะนำทางกฎหมาย" : "not legal advice");
+        } else {
+          await expect(page.getByTestId("count-presentations")).toHaveCSS("text-align", "right");
+        }
+        const basis = page.locator("main details.basis");
+        await basis.locator("summary").click();
+        await expect(basis.locator("td.source-id").first()).toBeVisible();
+        const locator = basis.locator("td.locator").first();
+        await locator.evaluate(el => { el.textContent = "synthetic-long-identifier-".repeat(12); });
+        expect(await locator.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        await checkBounds(page);
+      }
+    });
+  }
 
   test("Market separates gaps, a reported zero and the unallocated Thai tender", async ({ page }) => {
     await page.goto(fixtureDossier);

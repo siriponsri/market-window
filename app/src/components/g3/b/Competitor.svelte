@@ -3,7 +3,7 @@
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
-  import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
+  import { coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId }: ViewProps = $props();
 
@@ -11,6 +11,12 @@
     en: {
       title: "Competitor",
       lede: "Who holds, makes, sponsors and was recorded against each presentation, kept by role. A company can appear in several roles, and each role is counted on its own. Names stay as the source wrote them.",
+      howToRead: "How to read this view",
+      summaryTitle: "Coverage and active source",
+      dataStatus: "Data status",
+      summaryDate: "Date",
+      coversHead: "What it covers",
+      summaryCovers: "Covers {pres} presentations and {roles} role records in this view.",
       answerTitle: "Roles recorded for this drug",
       answerMeta: "Counted by role, never merged",
       answerSentence: "Presentations, holders and manufacturers are counted from separate rows. A trial sponsor is a pipeline lead, not a holder.",
@@ -96,6 +102,12 @@
     th: {
       title: "คู่แข่ง",
       lede: "ใครเป็นผู้ถือทะเบียน ผู้ผลิต ผู้สนับสนุนการทดลอง และผู้ถูกบันทึกไว้กับแต่ละรูปแบบผลิตภัณฑ์ แยกตามบทบาท บริษัทหนึ่งอาจมีหลายบทบาท และนับแต่ละบทบาทแยกกัน ชื่อคงตามที่แหล่งข้อมูลเขียนไว้",
+      howToRead: "วิธีอ่านหน้านี้",
+      summaryTitle: "ความครอบคลุมและแหล่งข้อมูลที่ใช้",
+      dataStatus: "สถานะข้อมูล",
+      summaryDate: "วันที่",
+      coversHead: "สิ่งที่แหล่งข้อมูลบันทึก",
+      summaryCovers: "ครอบคลุมรูปแบบผลิตภัณฑ์ {pres} รายการ และบันทึกบทบาท {roles} รายการในมุมมองนี้",
       answerTitle: "บทบาทที่บันทึกไว้สำหรับยานี้",
       answerMeta: "นับตามบทบาท ไม่รวมกัน",
       answerSentence: "รูปแบบผลิตภัณฑ์ ผู้ถือทะเบียน และผู้ผลิต นับจากแถวที่แยกกัน ผู้สนับสนุนการทดลองคือผู้นำในไปป์ไลน์ ไม่ใช่ผู้ถือทะเบียน",
@@ -229,6 +241,10 @@
   const listed = (key: string) => roles.filter((r) => roleKey(r) === key && (key === "sponsor" ? r.kind === "pipeline-lead" : r.kind === "company-role")).length;
   const count = (key: string) => supplied?.[key] ?? (key === "presentations" ? pres.length : listed(key));
 
+  const activeSources = $derived(view?.sources ?? []);
+  const sourceNames = $derived([...new Set(activeSources.map((s) => `${s.sourceId} (${s.edition})`))].join(", "));
+  const coverageNotes = $derived([...new Set(activeSources.map((s) => coverageLabel(lang, s as RichSource)).filter((x): x is string => Boolean(x)))].join(", "));
+
   const presLabel = (id: string) => {
     const p = pres.find((x) => x.id === id);
     return p ? `${p.strength} ${word(p.form)}` : id;
@@ -250,12 +266,9 @@
 </script>
 
 <h1>{t.title}</h1>
-<p class="lede mt">{t.lede}</p>
-{#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
-    <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
-  <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
-
-{#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
+{#if drugId}
+  <p class="scope-line"><span class="ident" lang="en">{drugId}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
+{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -264,131 +277,79 @@
     <p>{model.reason === "no-reader" ? t.noReader : `${t.failed} ${model.message}`}</p>
   </div>
 {:else}
-  {#if view && view.status !== "available"}
-    <p class="notice" role="status">
-      <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
-    </p>
-  {/if}
+  {#if view}
+    <section class="status-block" aria-labelledby="cp-status-h">
+      <div class="status-head"><h2 id="cp-status-h">{t.summaryTitle}</h2></div>
+      {#if view.status !== "available"}
+        <p class="status-warn" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
+          <span>{view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}</span>
+        </p>
+      {/if}
+      {#if view.status === "available" || view.status === "partial"}
+        <p class="status-line"><span class="status-key">{t.dataStatus}:</span> <span class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
+        <dl class="src-summary">
+          <div><dt>{t.sourceHead}</dt><dd class="ident" lang="en">{sourceNames || t.noSources}</dd></div>
+          <div><dt>{t.summaryDate}</dt><dd><span class="num">{view.edition.asOf ? day(view.edition.asOf) : "-"}</span></dd></div>
+          <div><dt>{t.coverageHead}</dt><dd>{coverageNotes || t.coverageNone}</dd></div>
+          <div><dt>{t.coversHead}</dt><dd>{fill(t.summaryCovers, { pres: pres.length, roles: roles.length })}</dd></div>
+        </dl>
+      {/if}
+    </section>
 
-  {#if !view || view.status === "available" || view.status === "partial"}
-    {#if rows.length === 0}
-      <p class="empty panel mt" data-testid="competitor-empty">{t.empty}</p>
-    {:else}
-      <section class="panel answer" aria-labelledby="cp-ans-h">
-        <div class="panel-head"><h2 id="cp-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
-        <div class="panel-body">
+    {#if view.status === "available" || view.status === "partial"}
+      <details class="more howto">
+        <summary>{t.howToRead}</summary>
+        <div class="howto-body">
+          <p>{t.lede}</p>
           <p>{t.answerSentence}</p>
-          <dl class="facts mt" data-testid="competitor-counts">
-            <div class="row"><dt>{t.cPres}<small>{t.cPresSub}</small></dt><dd data-testid="count-presentations">{count("presentations")}</dd><dd class="who"></dd></div>
-            <div class="row"><dt>{t.cHolder}<small>{t.cHolderSub}</small></dt><dd data-testid="count-holder">{count("holder")}</dd><dd class="who"></dd></div>
-            <div class="row"><dt>{t.cMan}<small>{t.cManSub}</small></dt><dd data-testid="count-manufacturer">{count("manufacturer")}</dd><dd class="who"></dd></div>
-            <div class="row"><dt>{t.cLead}<small>{t.cLeadSub}</small></dt><dd data-testid="count-lead">{count("sponsor")}</dd><dd class="who"></dd></div>
-          </dl>
-          <p class="small mt">{t.otherRoles}: {t.cApplicant} <b data-testid="count-applicant">{count("applicant")}</b>, {t.cAssignee} <b data-testid="count-assignee">{count("recorded-assignee")}</b></p>
-          {#if !supplied}<p class="small mt" data-testid="counts-from-rows">{t.countsFromRows}</p>{/if}
         </div>
-      </section>
+      </details>
 
-      <section class="panel mt5" aria-labelledby="cp-pres-h">
-        <div class="panel-head"><h2 id="cp-pres-h">{t.presTitle}</h2><span class="panel-meta">{t.presMeta}</span></div>
-        {#if pres.length === 0}
-          <p class="empty">{t.emptyPres}</p>
-        {:else}
-          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-          <div class="twrap" tabindex="0" role="region" aria-label={region(t.presTitle)}>
-            <table class="rows" data-testid="competitor-presentations">
-              <caption class="sr-only">{t.presTitle}</caption>
-              <thead><tr><th scope="col">{t.colStrength}</th><th scope="col">{t.colFormRoute}</th><th scope="col">{t.colAuthority}</th><th scope="col">{t.colReg}</th><th scope="col">{t.colLaunch}</th><th scope="col">{t.colSource}</th></tr></thead>
-              <tbody>
-                {#each pres as p (p.id)}
-                  <tr>
-                    <td data-label={t.colStrength}><b lang="en">{p.strength}</b></td>
-                    <td data-label={t.colFormRoute}>{word(p.form)}, {word(p.route)}</td>
-                    <td data-label={t.colAuthority}><span lang="en">{p.authority}</span> ({countryName(p.country)})</td>
-                    <td data-label={t.colReg}>{p.reg ? day(p.reg) : "-"}</td>
-                    <td data-label={t.colLaunch}>
-                      {#if p.launch}
-                        <b>{day(p.launch)}</b>
-                      {:else}
-                        <span class="tag st-none" data-testid="no-launch"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{t.noLaunch}</span>
-                        <span class="small block">{t.noLaunchNote}</span>
-                      {/if}
-                    </td>
-                    <td data-label={t.colSource}>
-                      {#if sourcesOf(p.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${p.strength} ${p.form}` })} onclick={(e) => openSource(e, `${p.strength} ${p.form}`, p.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
-                    </td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
+      {#if rows.length === 0}
+        <p class="empty panel mt" data-testid="competitor-empty">{t.empty}</p>
+      {:else}
+        <section class="panel answer" aria-labelledby="cp-ans-h">
+          <div class="panel-head"><h2 id="cp-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
+          <div class="panel-body">
+            <dl class="facts mt" data-testid="competitor-counts">
+              <div class="row"><dt>{t.cPres}<small>{t.cPresSub}</small></dt><dd class="num" data-testid="count-presentations">{count("presentations")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.cHolder}<small>{t.cHolderSub}</small></dt><dd class="num" data-testid="count-holder">{count("holder")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.cMan}<small>{t.cManSub}</small></dt><dd class="num" data-testid="count-manufacturer">{count("manufacturer")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.cLead}<small>{t.cLeadSub}</small></dt><dd class="num" data-testid="count-lead">{count("sponsor")}</dd><dd class="who"></dd></div>
+            </dl>
+            <p class="small mt">{t.otherRoles}: {t.cApplicant} <b class="inline-num" data-testid="count-applicant">{count("applicant")}</b>, {t.cAssignee} <b class="inline-num" data-testid="count-assignee">{count("recorded-assignee")}</b></p>
+            {#if !supplied}<p class="small mt" data-testid="counts-from-rows">{t.countsFromRows}</p>{/if}
           </div>
-        {/if}
-      </section>
+        </section>
 
-      <section class="panel mt5" aria-labelledby="cp-roles-h">
-        <div class="panel-head"><h2 id="cp-roles-h">{t.rolesTitle}</h2><span class="panel-meta">{t.rolesMeta}</span></div>
-        {#if roles.length === 0}
-          <p class="empty">{t.emptyRoles}</p>
-        {:else}
-          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-          <div class="twrap" tabindex="0" role="region" aria-label={region(t.rolesTitle)}>
-            <table class="rows" data-testid="competitor-roles">
-              <caption class="sr-only">{t.rolesTitle}</caption>
-              <thead><tr><th scope="col">{t.colRole}</th><th scope="col">{t.colName}</th><th scope="col">{t.colCountry}</th><th scope="col">{t.colPres}</th><th scope="col">{t.colTrial}</th><th scope="col">{t.colSource}</th></tr></thead>
-              <tbody>
-                {#each sortedRoles as r (r.id)}
-                  <tr data-role={roleKey(r)}>
-                    <td data-label={t.colRole}><span class="tag {roleKey(r) === 'sponsor' ? 'tag-model' : 'st-role'}">{roleName(r)}</span></td>
-                    <td data-label={t.colName}><b lang={nameLang(r.name)}>{r.name}</b></td>
-                    <td data-label={t.colCountry}>{countryName(r.country)}</td>
-                    <td data-label={t.colPres}>
-                      {#if r.presIds.length}<ul class="plainlist">{#each r.presIds as id (id)}<li lang="en">{presLabel(id)}</li>{/each}</ul>{:else}<span class="small">{t.noLink}</span>{/if}
-                    </td>
-                    <td data-label={t.colTrial}>{#if r.trialId}<span lang="en">{r.trialId}</span>{:else}<span class="small">{t.noTrial}</span>{/if}</td>
-                    <td data-label={t.colSource}>
-                      {#if sourcesOf(r.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${roleName(r)} ${r.name}` })} onclick={(e) => openSource(e, `${roleName(r)}: ${r.name}`, r.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
-                    </td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
-          </div>
-        {/if}
-        <details class="more gloss">
-          <summary>{t.glossTitle}</summary>
-          <ul class="plainlist">
-            <li>{t.glossHolder}</li><li>{t.glossMan}</li><li>{t.glossApplicant}</li><li>{t.glossSponsor}</li><li>{t.glossAssignee}</li>
-          </ul>
-        </details>
-      </section>
-
-      <section class="panel mt5" aria-labelledby="cp-alias-h">
-        <div class="panel-head"><h2 id="cp-alias-h">{t.aliasTitle}</h2><span class="panel-meta">{t.aliasMeta}</span></div>
-        <div class="panel-body">
-          <p class="small">{t.aliasLead}</p>
-          {#if aliases.length === 0}
-            <p class="mt">{t.noAlias}</p>
+        <section class="panel mt5" aria-labelledby="cp-pres-h">
+          <div class="panel-head"><h2 id="cp-pres-h">{t.presTitle}</h2><span class="panel-meta">{t.presMeta}</span></div>
+          {#if pres.length === 0}
+            <p class="empty">{t.emptyPres}</p>
           {:else}
             <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-            <div class="twrap" tabindex="0" role="region" aria-label={region(t.aliasTitle)}>
-              <table class="rows" data-testid="competitor-aliases">
-                <caption class="sr-only">{t.aliasTitle}</caption>
-                <thead><tr><th scope="col">{t.colAsWritten}</th><th scope="col">{t.colProposed}</th><th scope="col">{t.colStatus}</th><th scope="col">{t.colSource}</th></tr></thead>
+            <div class="twrap" tabindex="0" role="region" aria-label={region(t.presTitle)}>
+              <table class="rows" data-testid="competitor-presentations">
+                <caption class="sr-only">{t.presTitle}</caption>
+                <thead><tr><th scope="col">{t.colStrength}</th><th scope="col">{t.colFormRoute}</th><th scope="col">{t.colAuthority}</th><th scope="col" class="num">{t.colReg}</th><th scope="col" class="num">{t.colLaunch}</th><th scope="col">{t.colSource}</th></tr></thead>
                 <tbody>
-                  {#each aliases as a (a.id)}
-                    {@const task = taskFor(a.id)}
+                  {#each pres as p (p.id)}
                     <tr>
-                      <td data-label={t.colAsWritten}><b lang={nameLang(a.name)}>{a.name}</b><span class="small block">{countryName(a.country)}</span></td>
-                      <td data-label={t.colProposed}><span lang={nameLang(a.candidate)}>{a.candidate}</span></td>
-                      <td data-label={t.colStatus}>
-                        <span class="tag st-gap" data-testid="alias-status"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.needsConfirm}</span>
-                        {#if task}<span class="small block">{t.reviewer}: <span lang="en">{task.label}</span></span>{/if}
-                        {#if task?.owner}<span class="small block">{t.reviewerOwner}</span>{/if}
-                        <span class="small block">{t.noActionYet}</span>
+                      <td data-label={t.colStrength}><b class="ident" lang="en">{p.strength}</b></td>
+                      <td data-label={t.colFormRoute}>{word(p.form)}, {word(p.route)}</td>
+                      <td data-label={t.colAuthority}><span lang="en">{p.authority}</span> ({countryName(p.country)})</td>
+                      <td data-label={t.colReg} class="num">{p.reg ? day(p.reg) : "-"}</td>
+                      <td data-label={t.colLaunch} class:num={p.launch !== null}>
+                        {#if p.launch}
+                          <b>{day(p.launch)}</b>
+                        {:else}
+                          <span class="status-text st-none" data-testid="no-launch"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{t.noLaunch}</span>
+                          <span class="small block">{t.noLaunchNote}</span>
+                        {/if}
                       </td>
                       <td data-label={t.colSource}>
-                        {#if sourcesOf(a.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: a.name })} onclick={(e) => openSource(e, a.name, a.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
+                        {#if sourcesOf(p.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${p.strength} ${p.form}` })} onclick={(e) => openSource(e, `${p.strength} ${p.form}`, p.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
                       </td>
                     </tr>
                   {/each}
@@ -396,56 +357,183 @@
               </table>
             </div>
           {/if}
-        </div>
-      </section>
-    {/if}
+        </section>
 
-    <details class="more basis mt">
-      <summary>{t.basisTitle}</summary>
-      {#if view}
+        <section class="panel mt5" aria-labelledby="cp-roles-h">
+          <div class="panel-head"><h2 id="cp-roles-h">{t.rolesTitle}</h2><span class="panel-meta">{t.rolesMeta}</span></div>
+          {#if roles.length === 0}
+            <p class="empty">{t.emptyRoles}</p>
+          {:else}
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={region(t.rolesTitle)}>
+              <table class="rows" data-testid="competitor-roles">
+                <caption class="sr-only">{t.rolesTitle}</caption>
+                <thead><tr><th scope="col">{t.colRole}</th><th scope="col">{t.colName}</th><th scope="col">{t.colCountry}</th><th scope="col">{t.colPres}</th><th scope="col">{t.colTrial}</th><th scope="col">{t.colSource}</th></tr></thead>
+                <tbody>
+                  {#each sortedRoles as r (r.id)}
+                    <tr data-role={roleKey(r)}>
+                      <td data-label={t.colRole}><span class="status-text role-text{roleKey(r) === 'sponsor' ? ' sponsor-role' : ''}">{roleName(r)}</span></td>
+                      <td data-label={t.colName}><b lang={nameLang(r.name)}>{r.name}</b></td>
+                      <td data-label={t.colCountry}>{countryName(r.country)}</td>
+                      <td data-label={t.colPres}>
+                        {#if r.presIds.length}<ul class="plainlist">{#each r.presIds as id (id)}<li class="ident" lang="en">{presLabel(id)}</li>{/each}</ul>{:else}<span class="small">{t.noLink}</span>{/if}
+                      </td>
+                      <td data-label={t.colTrial}>{#if r.trialId}<span class="ident" lang="en">{r.trialId}</span>{:else}<span class="small">{t.noTrial}</span>{/if}</td>
+                      <td data-label={t.colSource}>
+                        {#if sourcesOf(r.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${roleName(r)} ${r.name}` })} onclick={(e) => openSource(e, `${roleName(r)}: ${r.name}`, r.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
+                      </td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          {/if}
+          <details class="more gloss">
+            <summary>{t.glossTitle}</summary>
+            <ul class="plainlist">
+              <li>{t.glossHolder}</li><li>{t.glossMan}</li><li>{t.glossApplicant}</li><li>{t.glossSponsor}</li><li>{t.glossAssignee}</li>
+            </ul>
+          </details>
+        </section>
+
+        <section class="panel mt5" aria-labelledby="cp-alias-h">
+          <div class="panel-head"><h2 id="cp-alias-h">{t.aliasTitle}</h2><span class="panel-meta">{t.aliasMeta}</span></div>
+          <div class="panel-body">
+            <p class="small">{t.aliasLead}</p>
+            {#if aliases.length === 0}
+              <p class="mt">{t.noAlias}</p>
+            {:else}
+              <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+              <div class="twrap" tabindex="0" role="region" aria-label={region(t.aliasTitle)}>
+                <table class="rows" data-testid="competitor-aliases">
+                  <caption class="sr-only">{t.aliasTitle}</caption>
+                  <thead><tr><th scope="col">{t.colAsWritten}</th><th scope="col">{t.colProposed}</th><th scope="col">{t.colStatus}</th><th scope="col">{t.colSource}</th></tr></thead>
+                  <tbody>
+                    {#each aliases as a (a.id)}
+                      {@const task = taskFor(a.id)}
+                      <tr>
+                        <td data-label={t.colAsWritten}><b lang={nameLang(a.name)}>{a.name}</b><span class="small block">{countryName(a.country)}</span></td>
+                        <td data-label={t.colProposed}><span lang={nameLang(a.candidate)}>{a.candidate}</span></td>
+                        <td data-label={t.colStatus}>
+                          <span class="status-text st-gap" data-testid="alias-status"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.needsConfirm}</span>
+                          {#if task}<span class="small block">{t.reviewer}: <span lang="en">{task.label}</span></span>{/if}
+                          {#if task?.owner}<span class="small block">{t.reviewerOwner}</span>{/if}
+                          <span class="small block">{t.noActionYet}</span>
+                        </td>
+                        <td data-label={t.colSource}>
+                          {#if sourcesOf(a.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: a.name })} onclick={(e) => openSource(e, a.name, a.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
+                        </td>
+                      </tr>
+                    {/each}
+                  </tbody>
+                </table>
+              </div>
+            {/if}
+          </div>
+        </section>
+      {/if}
+
+      <details class="more basis mt">
+        <summary>{t.basisTitle}</summary>
         <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
         {#if view.sources.length === 0}
           <p class="small">{t.noSources}</p>
         {:else}
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <div class="twrap" tabindex="0" role="region" aria-label={region(t.basisTitle)}>
-            <table>
+            <table class="rows">
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td data-label={t.sourceHead} class="source-id" lang="en">{s.sourceId} ({s.edition})</td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
           </div>
         {/if}
-      {/if}
-    </details>
+      </details>
+    {/if}
   {/if}
 {/if}
 
 <SourceDrawer open={drawer !== null} {lang} heading={drawer?.heading ?? ""} entries={drawer?.entries ?? []} trigger={drawer?.trigger ?? null} onclose={() => (drawer = null)} />
 
 <style>
+  .scope-line { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); font-size: var(--t-md); }
+  .ident { overflow-wrap: anywhere; }
+  .scope-line a { font-weight: 600; }
+  .scope-line a:focus-visible, details > summary:focus-visible, .cite:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .small, .panel-meta, .empty, .state { font-size: var(--t-md); }
   .twrap { overflow-x: auto; }
   .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  .cite { white-space: nowrap; }
+  .cite { white-space: nowrap; min-height: 32px; font-size: var(--t-md); font-weight: 600; }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+
+  .status-block { margin-top: var(--s4); max-width: 88ch; padding: var(--s3) 0 var(--s4); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .status-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); }
+  .status-head h2 { margin: 0; font-size: var(--t-lg); color: var(--head); }
+  .status-warn { display: flex; gap: var(--s2); align-items: flex-start; margin: var(--s3) 0 0; padding: var(--s2) 0; border-top: 1px solid var(--amber-line); border-bottom: 1px solid var(--amber-line); color: var(--amber); font-size: var(--t-md); font-weight: 700; }
+  .status-warn .icon { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+  .status-line { margin: var(--s3) 0 0; font-size: var(--t-md); }
+  .status-key { font-weight: 700; color: var(--head); }
+  .chip-gap { color: var(--amber); font-weight: 700; }
+  .src-summary { margin: var(--s2) 0 0; font-size: var(--t-md); }
+  .src-summary > div { display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: var(--s4); padding: 6px 0; border-top: 1px solid var(--line); }
+  .src-summary > div:first-child { border-top: 0; }
+  .src-summary dt { margin: 0; font-weight: 600; color: var(--muted); }
+  .src-summary dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+  .num { font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) {
+    .src-summary > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+
+  .howto { margin-top: var(--s4); max-width: 88ch; }
+  .howto > summary, .gloss > summary, .basis > summary { cursor: pointer; min-height: 32px; font-size: var(--t-md); font-weight: 600; color: var(--head); }
+  .howto-body { padding-top: var(--s2); max-width: 80ch; }
+  .howto-body p { margin: 0 0 var(--s2); font-size: var(--t-md); }
+
   .answer { margin-top: var(--s5); }
-  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-  .st-none { background: var(--neutral-bg); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ctl); }
-  .st-role { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
-  .plainlist li { padding: 1px 0; overflow-wrap: anywhere; }
+  .facts { margin: var(--s3) 0 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .facts .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--s3); align-items: baseline; margin: 0; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .facts .row:last-child { border-bottom: 0; }
+  .facts dt { margin: 0; font-weight: 600; }
+  .facts dt small { display: block; font-size: var(--t-md); font-weight: 400; color: var(--muted); }
+  .facts dd { margin: 0; }
+  .facts dd.num { min-width: 3ch; text-align: right; font-size: var(--t-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .facts dd.who:empty { display: none; }
+  .inline-num { font-variant-numeric: tabular-nums; }
+
+  .status-text { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-md); font-weight: 600; line-height: 1.45; }
+  .status-text .icon { flex: none; width: 16px; height: 16px; }
+  .st-gap { color: var(--amber); }
+  .st-none { color: var(--ink-2); }
+  .role-text { color: var(--ink); }
+  .sponsor-role { color: var(--head); font-weight: 700; }
+  .plainlist li { padding: 1px 0; overflow-wrap: break-word; }
   .gloss { padding: 0 var(--s4) var(--s3); }
-  .rows td { min-width: 0; }
-  .basis code { font-size: var(--t-xs); }
+
+  table.rows { width: 100%; border-collapse: collapse; font-size: var(--t-md); }
+  table.rows thead th { padding: 8px 10px; text-align: left; vertical-align: bottom; font-weight: 700; color: var(--head); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  table.rows tbody td { padding: 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.rows tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+  table.rows thead th.num, table.rows tbody td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rows td { min-width: 0; overflow-wrap: break-word; }
+  .source-id, .locator, .hash { overflow-wrap: anywhere; }
+  .hash { font-size: var(--t-xs); }
+  .basis code { font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .basis table.rows th, .basis table.rows td { font-size: var(--t-md); }
+  .basis table.rows th { text-align: center; font-weight: 700; }
+  .basis table.rows td.hash { font-size: var(--t-xs); }
+
   @media (max-width: 640px) {
     .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
-    .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
-    .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows tbody tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+    .rows tbody td, table.rows tbody tr:last-child td { border: 0; padding: 4px var(--s4); }
+    .rows thead th.num, .rows tbody td.num { text-align: left; white-space: normal; }
+    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 600; color: var(--muted); }
+    .facts .row { grid-template-columns: minmax(0, 1fr) auto; }
+    .facts dd.who { display: none; }
   }
 </style>
