@@ -15,6 +15,15 @@
       answerMeta: "Records, not conclusions",
       answerSentence: "A salt and its base are separate molecule records linked by a parent reference. Each route has its own strength and its own linked trials. A trial with no posted results shows no efficacy estimate and becomes a task for R&D.",
       boundary: "Technical feasibility is an R&D task that needs the plant's own inputs. This page gives no verdict on it.",
+      howToRead: "How to read this view",
+      summaryDate: "Evidence date",
+      statusTitle: "Source status",
+      colStatusSource: "Source",
+      colStatusState: "Status",
+      colStatusDate: "Date",
+      statusSourceFixture: "Market Window fixture",
+      statusSourceOfficial: "ChEMBL 37",
+      statusSourceTrials: "ClinicalTrials.gov",
       fixtureChip: "Fixture rows present (synthetic), not live coverage",
       officialChip: "Captured from the official release, scoped sample",
       trialChip: "ClinicalTrials.gov member coverage: {state}",
@@ -147,6 +156,15 @@
       answerMeta: "เป็นบันทึก ไม่ใช่ข้อสรุป",
       answerSentence: "เกลือและเบสเป็นระเบียนโมเลกุลแยกกัน เชื่อมกันด้วยการอ้างอิงโมเลกุลแม่ แต่ละทางให้ยามีความแรงและการทดลองที่เชื่อมโยงของตนเอง การทดลองที่ไม่มีผลที่เผยแพร่จะไม่แสดงค่าประมาณประสิทธิผล และกลายเป็นงานของฝ่ายวิจัยและพัฒนา",
       boundary: "ความเป็นไปได้ทางเทคนิคเป็นงานของฝ่ายวิจัยและพัฒนา ซึ่งต้องใช้ข้อมูลของโรงงานเอง หน้านี้ไม่ได้ให้ข้อสรุปเรื่องนี้",
+      howToRead: "วิธีอ่านหน้านี้",
+      summaryDate: "วันที่หลักฐาน",
+      statusTitle: "สถานะแหล่งข้อมูล",
+      colStatusSource: "แหล่งข้อมูล",
+      colStatusState: "สถานะ",
+      colStatusDate: "วันที่",
+      statusSourceFixture: "ข้อมูลตัวอย่าง Market Window",
+      statusSourceOfficial: "ChEMBL 37",
+      statusSourceTrials: "ClinicalTrials.gov",
       fixtureChip: "มีแถวตัวอย่างสมมติ ไม่ใช่ความครอบคลุมจริง",
       officialChip: "เก็บจากรุ่นทางการ เฉพาะขอบเขตตัวอย่าง",
       trialChip: "ความครอบคลุมของ ClinicalTrials.gov: {state}",
@@ -292,7 +310,7 @@
     "technical-feasibility": { en: "Assess technical feasibility using local plant inputs", th: "ประเมินความเป็นไปได้ทางเทคนิคด้วยข้อมูลของโรงงาน" },
   };
 
-  // ---- derived records (projection only; every number below is a count of listed rows) ----
+  // Derived records (projection only; every number below is a count of listed rows).
   const view = $derived(model.status === "ready" ? model.view : null);
   const allSources = $derived((view?.sources ?? []) as RichSource[]);
   const rows = $derived<ProjectedRow[]>(view?.rows ?? []);
@@ -410,6 +428,49 @@
     }
     return [...map.values()];
   });
+  const coverageParts = $derived.by(() => {
+    const parts: string[] = [];
+    if (syntheticSeen) parts.push(t.covFixture);
+    if (officialSeen) parts.push(t.covOfficial);
+    if (parts.length === 0) {
+      const groupStates = groups.map((g) => g.coverage).filter((v) => v !== "");
+      if (groupStates.length > 0) parts.push(...groupStates);
+      else if (trialMember) parts.push(covText(trialMember.coverageState));
+      else parts.push(t.covNone);
+    }
+    return [...new Set(parts)];
+  });
+  const statusRows = $derived.by(() => {
+    if (!view) return [];
+    const asOf = day(view.edition.asOf);
+    const out: { key: string; source: string; status: string; date: string; testid: string | null }[] = [];
+    if (syntheticSeen) out.push({ key: "fixture", source: t.statusSourceFixture, status: t.fixtureChip, date: asOf, testid: null });
+    if (officialSeen) out.push({ key: "official", source: t.statusSourceOfficial, status: t.officialChip, date: asOf, testid: null });
+    if (trialMember) {
+      out.push({
+        key: "trials", source: t.statusSourceTrials, status: fill(t.trialChip, { state: covText(trialMember.coverageState) }),
+        date: day(trialMember.asOf), testid: "trial-coverage",
+      });
+    }
+    // Keep a source's exceptional coverage visible even when other sources exist.
+    for (const g of groups) {
+      if (![t.covPending, t.covUnavailable].includes(g.coverage)) continue;
+      const source = g.issuer || t.notRecorded;
+      const key = `coverage|${source}|${g.coverage}`;
+      if (!out.some((row) => row.key === key)) out.push({ key, source, status: g.coverage, date: asOf, testid: null });
+    }
+    if (out.length === 0) {
+      const seen = new Set<string>();
+      for (const g of groups) {
+        const source = g.issuer || t.notRecorded;
+        const key = `${source}|${g.coverage}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ key, source, status: g.coverage, date: asOf, testid: null });
+      }
+    }
+    return out;
+  });
 
   let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
   function openSource(event: Event, label: string, r: ProjectedRow) {
@@ -426,17 +487,11 @@
 </script>
 
 <h1>{t.title}</h1>
-<p class="lede mt">{t.lede}</p>
 {#if drugId}
-  <p class="chips">
-    <span class="chip" lang="en">{drugId}</span>
-    {#if view}
-      {#if syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
-      {#if officialSeen}<span class="chip">{t.officialChip}</span>{/if}
-      {#if trialMember}<span class="chip" class:chip-gap={trialMember.coverageState !== "CAPTURED-SCOPED"} data-testid="trial-coverage">{fill(t.trialChip, { state: covText(trialMember.coverageState) })}</span>{/if}
-    {/if}
-  </p>
-  <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
+  <div class="case-bar mt">
+    <p class="case-id"><code class="ident" lang="en">{drugId}</code></p>
+    <p class="small"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
+  </div>
 {/if}
 
 {#if model.status === "loading"}
@@ -449,7 +504,11 @@
   {#if view && view.status !== "available"}
     <p class="notice" role="status">
       <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
-      {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
+      {#if view.status === "incompatible" && lang === "th"}
+        <span>รุ่นข้อมูลที่ติดตั้งไม่เข้ากับชุดข้อมูลหลัก <span class="no-break">มุมมอง</span>นี้จึงปิดไว้</span>
+      {:else}
+        {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
+      {/if}
     </p>
   {/if}
 
@@ -462,7 +521,10 @@
       <section class="panel answer" aria-labelledby="sc-ans-h">
         <div class="panel-head"><h2 id="sc-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
         <div class="panel-body">
-          <p>{t.answerSentence}</p>
+          <dl class="rmeta">
+            <div><dt>{t.summaryDate}</dt><dd>{day(view.edition.asOf)}</dd></div>
+            <div><dt>{t.dsCoverage}</dt><dd>{coverageParts.join(" ")}</dd></div>
+          </dl>
           <dl class="fb" data-testid="scientific-facts">
             <div><dt>{t.factIdentities}<span class="sub">{t.factIdentitiesSub}</span></dt><dd class="fig">{idents.length}</dd></div>
             <div><dt>{t.factRoutes}<span class="sub">{t.factRoutesSub}</span></dt><dd class="fig">{routes.length}</dd></div>
@@ -472,6 +534,39 @@
           <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>
         </div>
       </section>
+
+      {#if statusRows.length > 0}
+        <section class="status-section mt" aria-labelledby="sc-status-h">
+          <h2 id="sc-status-h" class="subhead">{t.statusTitle}</h2>
+          <table class="status-table">
+            <caption class="sr-only">{t.statusTitle}</caption>
+            <thead><tr>
+              <th scope="col">{t.colStatusSource}</th><th scope="col">{t.colStatusState}</th><th scope="col">{t.colStatusDate}</th>
+            </tr></thead>
+            <tbody>
+              {#each statusRows as row (row.key)}
+                <tr>
+                  <td data-label={t.colStatusSource}>{row.source}</td>
+                  {#if row.testid}
+                    <td data-label={t.colStatusState} data-testid={row.testid}>{row.status}</td>
+                  {:else}
+                    <td data-label={t.colStatusState}>{row.status}</td>
+                  {/if}
+                  <td data-label={t.colStatusDate}>{row.date}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </section>
+      {/if}
+
+      <details class="more howto mt">
+        <summary>{t.howToRead}</summary>
+        <div class="howto-body">
+          <p>{t.lede}</p>
+          <p>{t.answerSentence}</p>
+        </div>
+      </details>
 
       <section class="panel mt5" aria-labelledby="sc-id-h">
         <div class="panel-head"><h2 id="sc-id-h">{t.identTitle}</h2><span class="panel-meta">{t.identMeta}</span></div>
@@ -484,8 +579,8 @@
                   {@const parent = parentOf(i)}
                   <article class="idcard" data-molecule={i.moleculeId} data-role={i.parentId ? "salt" : "base"}>
                     <p class="idtop">
-                      <span class="tag {i.parentId ? 'st-gap' : 'tag-model'}">{i.parentId ? t.roleSalt : t.roleBase}</span>
-                      {#if i.synthetic}<span class="tag st-neutral">{t.originFixture}</span>{/if}
+                      <span class="role-label">{i.parentId ? t.roleSalt : t.roleBase}</span>
+                      {#if i.synthetic}<span class="status">{t.originFixture}</span>{/if}
                     </p>
                     <h3 lang="en">{i.name}</h3>
                     <dl class="kv">
@@ -527,7 +622,7 @@
                     {@const linked = trialsAt(p)}
                     <article class="pres">
                       <p class="idtop">
-                        <span class="tag {p.synthetic === true ? 'st-neutral' : 'tag-observed'}">{originOf(p)}</span>
+                        <span class="status">{originOf(p)}</span>
                       </p>
                       <dl class="kv">
                         <dt>{t.strength}</dt><dd class="strong" lang="en">{str(p.strength) || t.notRecorded}</dd>
@@ -570,7 +665,7 @@
                 <caption class="sr-only">{fill(t.assaysFor, { name, id: g.moleculeId })}</caption>
                 <thead><tr>
                   <th scope="col">{t.colTarget}</th><th scope="col">{t.colAssay}</th><th scope="col">{t.colMeasure}</th>
-                  <th scope="col">{t.colValue}</th><th scope="col">{t.colDoc}</th><th scope="col">{t.colSource}</th>
+                  <th scope="col" class="num">{t.colValue}</th><th scope="col">{t.colDoc}</th><th scope="col">{t.colSource}</th>
                 </tr></thead>
                 <tbody>
                   {#each g.items.slice(0, n) as r (r.id)}
@@ -579,8 +674,8 @@
                       <td data-label={t.colTarget}><span lang="en">{str(r.target) || t.notRecorded}</span>{#if str(r.targetId)}<span class="small block hash" lang="en">{str(r.targetId)}</span>{/if}</td>
                       <td data-label={t.colAssay}><span class="hash" lang="en">{str(r.assayId) || t.notRecorded}</span><span class="small block">{t.assayType}: {str(r.assayType) ? typeName(str(r.assayType)) : t.notRecorded}</span></td>
                       <td data-label={t.colMeasure}><span lang="en">{str(r.standardType) || t.notRecorded}</span></td>
-                      <td data-label={t.colValue} class="val">
-                        {#if v.none}<span class="tag st-neutral" data-testid="assay-novalue">{v.text}</span>{:else}<b data-testid="assay-value" lang="en">{v.text}</b>{/if}
+                      <td data-label={t.colValue} class="val num">
+                        {#if v.none}<span class="status status-none" data-testid="assay-novalue">{v.text}</span>{:else}<b data-testid="assay-value" lang="en">{v.text}</b>{/if}
                       </td>
                       <td data-label={t.colDoc}><span class="hash" lang="en">{str(r.documentId) || t.notRecorded}</span></td>
                       <td data-label={t.colSource}>
@@ -626,14 +721,14 @@
                     <td data-label={t.colEndpoint}><span lang="en">{str(x.endpoint) || t.notRecorded}</span></td>
                     <td data-label={t.colResults}>
                       {#if res === "none"}
-                        <span class="tag st-gap" data-testid="no-results"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.noResults}</span>
+                        <span class="status status-warn" data-testid="no-results"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.noResults}</span>
                         <span class="small block">{t.noResultsSub}</span>
                         <span class="small block" data-testid="rd-task"><b>{t.rdTask}:</b> {rdText}</span>
                       {:else if res === "posted"}
-                        <span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{t.hasResults}</span>
+                        <span class="status status-observed"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{t.hasResults}</span>
                         <span class="small block">{t.hasResultsSub}</span>
                       {:else}
-                        <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.resultsUnknown}</span>
+                        <span class="status status-warn"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.resultsUnknown}</span>
                         <span class="small block">{t.noResultsSub}</span>
                       {/if}
                     </td>
@@ -683,10 +778,10 @@
         <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.basisTitle })}>
           <table>
             <caption class="sr-only">{t.basisTitle}</caption>
-            <thead><tr><th scope="col">{t.dsIssuer}</th><th scope="col">{t.dsEdition}</th><th scope="col">{t.dsCount}</th><th scope="col">{t.dsLicense}</th><th scope="col">{t.dsCoverage}</th></tr></thead>
+            <thead><tr><th scope="col">{t.dsIssuer}</th><th scope="col">{t.dsEdition}</th><th scope="col" class="num">{t.dsCount}</th><th scope="col">{t.dsLicense}</th><th scope="col">{t.dsCoverage}</th></tr></thead>
             <tbody>
               {#each groups as g (g.issuer + g.edition + g.coverage)}
-                <tr><td lang="en">{g.issuer || t.notRecorded}</td><td lang="en">{g.edition}</td><td class="c-num">{g.count}</td><td>{#if g.license}<span lang="en">{g.license}</span>{:else}{t.covNone}{/if}{#if g.terms} (<ExtLink href={g.terms}>{t.memberTerms}</ExtLink>){/if}</td><td>{g.coverage}</td></tr>
+                <tr><td lang="en">{g.issuer || t.notRecorded}</td><td lang="en">{g.edition}</td><td class="num">{g.count}</td><td>{#if g.license}<span lang="en">{g.license}</span>{:else}{t.covNone}{/if}{#if g.terms} (<ExtLink href={g.terms}>{t.memberTerms}</ExtLink>){/if}</td><td>{g.coverage}</td></tr>
               {/each}
             </tbody>
           </table>
@@ -703,52 +798,91 @@
   .twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .panel-meta { font-size: var(--t-md); }
+  .small { font-size: var(--t-md); }
+  .hash, code, .ident { overflow-wrap: anywhere; word-break: break-word; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 10px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-md); max-width: 80ch; }
+  .notice .icon { flex: none; margin-top: 3px; }
+  .no-break { white-space: nowrap; }
   .answer { margin-top: var(--s5); }
-  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); }
+  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 10px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-md); }
   .sep .icon { flex: none; margin-top: 3px; }
-  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-  .st-neutral { background: var(--neutral-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ctl); }
+  .case-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); padding: 0 0 var(--s3); border-bottom: 1px solid var(--line); }
+  .case-id { margin: 0; }
+  .case-id .ident { font-size: var(--t-lg); font-weight: 700; color: var(--head); }
+
+  /* Record summary: date and coverage above the ruled counts. */
+  .rmeta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s5); margin: 0 0 var(--s4); padding: 0 0 var(--s3); border-bottom: 1px solid var(--line); }
+  .rmeta > div { min-width: 0; }
+  .rmeta dt { font-size: var(--t-md); font-weight: 600; color: var(--muted); }
+  .rmeta dd { margin: 2px 0 0; font-size: var(--t-md); font-weight: 600; color: var(--head); }
+
+  .subhead { font-size: var(--t-lg); color: var(--head); margin: 0 0 var(--s2); }
+  .status-table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--head); border-bottom: 1px solid var(--line); }
+  table.status-table th, table.status-table td { padding: 10px 12px; text-align: left; vertical-align: top; font-size: var(--t-md); }
+  .status-table th { font-weight: 700; color: var(--head); border-bottom: 1px solid var(--line); }
+  .status-table td { border-bottom: 1px solid var(--line); }
+  .status-table tr:last-child td { border-bottom: 0; }
+  .status-table th:first-child, .status-table td:first-child { width: 28%; }
+  .status-table th:last-child, .status-table td:last-child { width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+  .howto summary { cursor: pointer; font-size: var(--t-md); font-weight: 700; color: var(--head); min-height: 32px; padding: 4px 0; }
+  .howto-body { max-width: 80ch; padding-top: var(--s2); display: grid; gap: var(--s2); }
+  .howto-body p { margin: 0; font-size: var(--t-md); }
+  .basis summary { font-size: var(--t-md); }
   .plainlist li { padding: 2px 0; overflow-wrap: anywhere; }
-  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
-  .basis code { font-size: var(--t-xs); }
-  .cite { white-space: nowrap; }
+  .cov { font-size: var(--t-md); color: var(--head); margin-top: var(--s3); }
+  .basis code { font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .cite { white-space: nowrap; font-size: var(--t-md); min-height: 32px; line-height: 32px; }
   .stackb { display: grid; gap: var(--s4); }
 
   /* Facts box: ruled definition rows opened by a 2px navy rule. */
   .fb { margin-top: var(--s4); border-top: 2px solid var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
   .fb > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
-  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-sm); min-width: 0; overflow-wrap: anywhere; }
-  .fb .sub { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
-  .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+  .fb dt { font-weight: 600; color: var(--ink); font-size: var(--t-md); min-width: 0; overflow-wrap: anywhere; }
+  .fb .sub { display: block; font-size: var(--t-md); font-weight: 400; color: var(--muted); }
+  .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; text-align: right; }
 
-  .gh { font-size: var(--t-xs); font-weight: 700; color: var(--muted); margin-bottom: var(--s2); }
+  .gh { font-size: var(--t-md); font-weight: 700; color: var(--muted); margin-bottom: var(--s2); }
   .idgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s3); }
   .idcard, .pres { display: grid; gap: var(--s2); align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); }
   .idcard h3 { font-size: var(--t-md); color: var(--head); overflow-wrap: anywhere; }
-  .idtop { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .idtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); }
+  .role-label { font-size: var(--t-md); font-weight: 700; color: var(--head); }
+  .status { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-md); font-weight: 600; line-height: 1.45; color: var(--ink); background: none; border: 0; border-radius: 0; padding: 0; }
+  .status .icon { width: 16px; height: 16px; flex: none; }
+  .status-warn { color: var(--amber); }
+  .status-observed { color: var(--green); }
+  .status-none { font-weight: 400; color: var(--muted); }
   .rel { max-width: 48ch; }
-  .kv { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-sm); }
-  .kv dt { color: var(--muted); font-size: var(--t-xs); font-weight: 600; padding-top: 2px; }
-  .kv dd { overflow-wrap: anywhere; min-width: 0; }
+  .kv { display: grid; grid-template-columns: minmax(110px, 36%) minmax(0, 1fr); gap: 6px var(--s3); font-size: var(--t-md); }
+  .kv dt { color: var(--muted); font-size: var(--t-md); font-weight: 600; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
   .kv .strong { font-weight: 700; color: var(--head); }
 
   .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s4); margin-top: var(--s3); align-items: start; }
   .route { display: grid; gap: var(--s3); min-width: 0; padding: var(--s3); border: 1.5px solid var(--ctl); border-radius: var(--r-panel); }
   .route h3 { font-size: var(--t-md); color: var(--head); }
 
-  .agroup h3 { font-size: var(--t-sm); color: var(--head); overflow-wrap: anywhere; }
+  .agroup h3 { font-size: var(--t-md); color: var(--head); overflow-wrap: anywhere; }
   .val { min-width: 130px; }
   .rows td { min-width: 0; }
+  .rows th.num, .rows td.num, table th.num, table td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  .pager .btn { font-size: var(--t-md); min-height: 36px; padding: 0 12px; }
 
-  @media (max-width: 760px) { .fb { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .fb, .rmeta { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
-    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
-    .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
-    .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+    .rows thead, .status-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .rows, .rows tbody, .rows tr, .rows td,
+    .status-table, .status-table tbody, .status-table tr, .status-table td { display: block; width: 100%; }
+    .rows tr, .status-table tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+    .rows td, .status-table td { border: 0; padding: 4px var(--s4); text-align: left; }
+    .status-table th:first-child, .status-table td:first-child,
+    .status-table th:last-child, .status-table td:last-child { width: 100%; white-space: normal; }
+    .rows th.num, .rows td.num, table th.num, table td.num { text-align: left; }
+    .rows td::before, .status-table td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 700; color: var(--muted); }
     .idgrid, .routes { grid-template-columns: minmax(0, 1fr); }
     .kv { grid-template-columns: minmax(0, 1fr); }
   }
