@@ -15,7 +15,7 @@
 
 {#snippet who(h: HorizonView)}
   <dd class="who">
-    <span class="tag tag-model"><svg class="icon" aria-hidden="true"><use href="#i-model"/></svg>{tr("tagModel")}</span>
+    <small>{tr("tagModel")}</small>
     <button
       type="button"
       class="cite"
@@ -27,29 +27,32 @@
 
 <section class="panel" aria-labelledby="k-h">
   <div class="panel-head">
-    <h2 id="k-h">{tr("factsTitle")}</h2>
+    <h2 id="k-h">{tr("factsDetailTitle")}</h2>
     <span class="panel-meta">{view.release.kind === "track_a" ? tr("factsMetaTrackA", { date: formatDay(view.window.cutoff, ui.lang) }) : tr("factsMetaFixture")}</span>
   </div>
   <div class="panel-body">
-    <dl class="facts">
-      {#each view.horizons as h (h.months)}
-        <div class="row" data-testid="estimate-{h.months}">
-          <dt>{tr("estimateLabel")}<small>{tr("estimateSub", { m: h.months })}</small></dt>
-          <dd>{percent(h.m3.calibrated)}</dd>
-          {@render who(h)}
-        </div>
-      {/each}
-      {#each view.horizons as h (h.months)}
-        <div class="row" data-testid="queue-{h.months}">
-          <dt>{tr("queueLabel", { m: h.months })}<small>{tr("queueSub", { c: h.capacity, n: h.roster_size })}</small></dt>
-          <dd>
-            {tr("rankValue", { r: h.rank, n: h.roster_size })}
-            <small>{budgetText(h)}</small>
-          </dd>
-          {@render who(h)}
-        </div>
-      {/each}
-    </dl>
+    <details class="more" data-testid="forecast-details">
+      <summary>{tr("forecastSummary")}</summary>
+      <dl class="facts">
+        {#each view.horizons as h (h.months)}
+          <div class="row" data-testid="estimate-{h.months}">
+            <dt>{tr("estimateLabel")}<small>{tr("estimateSub", { m: h.months })}</small></dt>
+            <dd>{percent(h.m3.calibrated)}</dd>
+            {@render who(h)}
+          </div>
+        {/each}
+        {#each view.horizons as h (h.months)}
+          <div class="row" data-testid="queue-{h.months}">
+            <dt>{tr("queueLabel", { m: h.months })}<small>{tr("queueSub", { c: h.capacity, n: h.roster_size })}</small></dt>
+            <dd>
+              {tr("rankValue", { r: h.rank, n: h.roster_size })}
+              <small>{budgetText(h)}</small>
+            </dd>
+            {@render who(h)}
+          </div>
+        {/each}
+      </dl>
+    </details>
     <details class="more">
       <summary>{tr("testedTitle")}</summary>
       <p>{tr("testedBody", { recall: REGISTERED.recall, precision: REGISTERED.precision, gain: REGISTERED.gain, ci: REGISTERED.gainCi })}</p>

@@ -107,6 +107,16 @@ export const STRINGS = {
   metaNone: { en: "none recorded", th: "ไม่มีบันทึก" },
   chipTrackA: { en: "Frozen forecast, outcomes pending", th: "พยากรณ์ที่ล็อกแล้ว ผลจริงยังไม่ออก" },
   chipFixture: { en: "Fictional replay data", th: "ข้อมูลเล่นซ้ำสมมติ" },
+  decisionFindingLabel: { en: "24-month model estimate", th: "ค่าประมาณใน 24 เดือน" },
+  decisionScope: { en: "First final US generic approval", th: "การอนุมัติยาสามัญขั้นสุดท้ายรายแรกในสหรัฐฯ" },
+  decisionLimit: {
+    en: "Cohort result, not validated for a single drug",
+    th: "ผลจากกลุ่มยา ยังไม่ตรวจสอบสำหรับยารายใดรายหนึ่ง",
+  },
+  decisionSources: { en: "Sources", th: "แหล่งข้อมูล" },
+  caseDetailsTitle: { en: "Case details", th: "รายละเอียดกรณี" },
+  factsDetailTitle: { en: "Forecast details", th: "รายละเอียดพยากรณ์" },
+  forecastSummary: { en: "Forecast rows and sources", th: "แถวผลพยากรณ์และแหล่งข้อมูล" },
 
   windowTitle: { en: "Launch window", th: "ช่วงเวลาเปิดตลาด" },
   windowMeta: { en: "Horizon 24 months", th: "ขอบเขต 24 เดือน" },

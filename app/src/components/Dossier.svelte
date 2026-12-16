@@ -35,6 +35,9 @@
       document.title = "Market Window";
     };
   });
+
+  // Same rounding as the Facts rows, so the two presentations cannot disagree.
+  const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 </script>
 
 {#if state.status === "loading"}
@@ -52,38 +55,94 @@
     <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span lang="en">{label}</span>
   </nav>
   <h1 lang="en">{label}</h1>
-  <p class="meta">
-    <span>{tr("metaOrigin")} <b>{formatDay(view.window.cutoff, ui.lang)}</b></span>
-    <span>{tr("metaRelease")} <b lang="en">{view.release.release_id} {view.release.release_version}</b></span>
-    <span>{tr("metaMarket")} <b>{tr("metaMarketValue")}</b></span>
-    <span>{tr("metaUnii")} <b data-testid="unii">{view.drug.active_moiety_unii.join(", ") || tr("metaNone")}</b></span>
-    <span>{tr("metaNda")} <b lang="en">{view.drug.nda_ids.join(", ") || tr("metaNone")}</b></span>
+  <p class="meta" data-testid="data-status">
+    <span>{view.release.kind === "track_a" ? tr("chipTrackA") : tr("chipFixture")}</span>
+    <span>{tr("metaMarketValue")}</span>
   </p>
-  {#if view.drug.aliases?.length}
-    <p class="aliases small" data-testid="aliases">
-      {tr("alsoKnown")}: <span lang="en">{view.drug.aliases.join(", ")}</span>{#if view.drug.alias_total > view.drug.aliases.length}, {tr("aliasMore", { n: view.drug.alias_total - view.drug.aliases.length })}{/if}
-      {#if nameCite}<button type="button" class="cite" aria-expanded={ui.drawer?.n === nameCite.n} aria-label={tr("nameCiteLabel", { n: nameCite.n })} onclick={(e) => openCite(nameCite, e.currentTarget)}>[{nameCite.n}]</button>{/if}
-    </p>
-  {:else if nameCite}
-    <p class="aliases small"><button type="button" class="cite" aria-label={tr("nameCiteLabel", { n: nameCite.n })} onclick={(e) => openCite(nameCite, e.currentTarget)}>{tr("nameSource")} [{nameCite.n}]</button></p>
-  {/if}
-  <div class="chips">
-    {#if lastHorizon.budget === "inside"}<span class="chip chip-navy">{tr("budgetInside")}</span>
-    {:else if lastHorizon.budget === "boundary"}<span class="chip">{tr("budgetBoundary")}</span>
-    {:else}<span class="chip">{tr("budgetOutside")}</span>{/if}
-    <span class="chip">{view.release.kind === "track_a" ? tr("chipTrackA") : tr("chipFixture")}</span>
-  </div>
 
-  <div class="grid-2">
-    <div class="stack">
-      <LaunchWindow {view} {target} onTarget={setTarget} />
-      <Facts {view} />
+  <section class="panel" aria-labelledby="d-h" data-testid="decision">
+    <div class="panel-head">
+      <h2 id="d-h">
+        {lastHorizon.budget === "inside" ? tr("budgetInside") : lastHorizon.budget === "boundary" ? tr("budgetBoundary") : tr("budgetOutside")}
+      </h2>
     </div>
-    <div class="stack">
-      <section class="panel" aria-labelledby="n-h">
-        <div class="panel-head"><h2 id="n-h">{tr("actionsTitle")}</h2><span class="panel-meta">{tr("actionsMeta")}</span></div>
-        <p class="empty">{tr("actionsBody")}</p>
-      </section>
+    <div class="panel-body">
+      <p data-testid="decision-finding">
+        {tr("decisionFindingLabel")}
+        <b>{percent(lastHorizon.m3.calibrated)}</b>
+      </p>
+      <p class="small">{tr("decisionScope")}</p>
+      <p data-testid="decision-rank">
+        {tr("rankValue", { r: lastHorizon.rank, n: lastHorizon.roster_size })}
+      </p>
+      <p class="small">
+        {tr("queueSub", { c: lastHorizon.capacity, n: lastHorizon.roster_size })}
+      </p>
+      <p class="small" data-testid="decision-limit">{tr("decisionLimit")}</p>
+      <p class="small">
+        {tr("decisionSources")}
+        {#each view.horizons as h (h.months)}
+          <button
+            type="button"
+            class="cite"
+            aria-expanded={ui.drawer?.n === h.cite}
+            aria-label={tr("citeLabel", { n: h.cite })}
+            onclick={(e) => openCite(view.citations.find((c) => c.n === h.cite)!, e.currentTarget)}>[{h.cite}]</button>
+        {/each}
+      </p>
     </div>
-  </div>
+  </section>
+
+  <LaunchWindow {view} {target} onTarget={setTarget} />
+  <Facts {view} />
+
+  <details class="more" data-testid="case-details">
+    <summary>{tr("caseDetailsTitle")}</summary>
+    <dl class="facts">
+      <div class="row">
+        <dt>{tr("metaOrigin")}</dt>
+        <dd>{formatDay(view.window.cutoff, ui.lang)}</dd>
+      </div>
+      <div class="row">
+        <dt>{tr("metaRelease")}</dt>
+        <dd lang="en">{view.release.release_id} {view.release.release_version}</dd>
+      </div>
+      <div class="row">
+        <dt>{tr("metaUnii")}</dt>
+        <dd data-testid="unii">{view.drug.active_moiety_unii.join(", ") || tr("metaNone")}</dd>
+      </div>
+      <div class="row">
+        <dt>{tr("metaNda")}</dt>
+        <dd lang="en">{view.drug.nda_ids.join(", ") || tr("metaNone")}</dd>
+      </div>
+      {#if view.drug.aliases?.length}
+        <div class="row" data-testid="aliases">
+          <dt>{tr("alsoKnown")}</dt>
+          <dd>
+            <span lang="en">{view.drug.aliases.join(", ")}</span>{#if view.drug.alias_total > view.drug.aliases.length}, {tr("aliasMore", { n: view.drug.alias_total - view.drug.aliases.length })}{/if}
+            {#if nameCite}
+              <button
+                type="button"
+                class="cite"
+                aria-expanded={ui.drawer?.n === nameCite.n}
+                aria-label={tr("nameCiteLabel", { n: nameCite.n })}
+                onclick={(e) => openCite(nameCite, e.currentTarget)}>[{nameCite.n}]</button>
+            {/if}
+          </dd>
+        </div>
+      {:else if nameCite}
+        <div class="row">
+          <dt>{tr("nameSource")}</dt>
+          <dd>
+            <button
+              type="button"
+              class="cite"
+              aria-expanded={ui.drawer?.n === nameCite.n}
+              aria-label={tr("nameCiteLabel", { n: nameCite.n })}
+              onclick={(e) => openCite(nameCite, e.currentTarget)}>[{nameCite.n}]</button>
+          </dd>
+        </div>
+      {/if}
+    </dl>
+  </details>
 {/if}

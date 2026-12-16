@@ -25,6 +25,7 @@ test("search, open a dossier, enter a target, switch language and theme", async 
   await first.click();
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  await page.getByTestId("forecast-details").locator("summary").click();
   for (const months of [12, 24]) {
     await expect(page.getByTestId(`estimate-${months}`)).toContainText(ESTIMATE_LABEL.en);
   }
@@ -74,7 +75,7 @@ test("deep link opens a dossier with its target and the registered values stay e
   await page.goto(FULL ? "/#/drug/AIR%20POLYMER%20TYPE%20A?target=2029-03-01" : "/#/drug/FICTIONAL%20SAMPLE%201?target=2016-04-01");
   await expect(page.getByTestId("target-shown")).toBeVisible();
   await page.getByText("How the model was tested").click();
-  const body = page.locator("details.more");
+  const body = page.locator("details.more").filter({ has: page.getByText("How the model was tested", { exact: true }) });
   await expect(body).toContainText("66.85%");
   await expect(body).toContainText("26.62%");
   await expect(body).toContainText("+20.37");
