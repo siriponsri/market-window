@@ -2,11 +2,12 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
+  import { drugHash, returnToOverview } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
   import ForecastPanel from "../../forecast/ForecastPanel.svelte";
   import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
-  let { model, lang, drugId }: ViewProps = $props();
+  let { model, lang, drugId, target = "" }: ViewProps = $props();
 
   const S = {
     en: {
@@ -482,7 +483,7 @@
 <p class="lede mt">{t.lede}</p>
 {#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
     <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
-  <p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+  <p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 
 {#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
 

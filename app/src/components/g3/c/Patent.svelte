@@ -2,9 +2,10 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
+  import { drugHash, returnToOverview } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
-  let { model, lang, drugId }: ViewProps = $props();
+  let { model, lang, drugId, target = "" }: ViewProps = $props();
 
   const S = {
     en: {
@@ -330,7 +331,7 @@
     {/if}
   </p>
 {/if}
-{#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>

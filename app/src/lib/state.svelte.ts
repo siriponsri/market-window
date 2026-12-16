@@ -145,7 +145,19 @@ export function consumeOverviewFocus(id: string, module: string): boolean {
   const pending = overviewFocus;
   if (pending === null) return false;
   overviewFocus = null;
-  return pending.id === id && pending.module === module;
+  if (pending.id !== id || pending.module !== module) return false;
+  // Mark this destination entry as opened from that Overview entry, so its inline back link can return to it.
+  history.replaceState({ ...history.state, ovFrom: id }, "", location.href);
+  return true;
+}
+
+/** An inline back link uses browser Back (not a new entry) when this destination was opened from that Overview entry. */
+export function returnToOverview(event: MouseEvent, id: string): void {
+  if (event.defaultPrevented) return;
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (history.state?.ovFrom !== id) return;
+  event.preventDefault();
+  history.back();
 }
 
 // ---- evidence drawer: Esc and Close return focus to the citation that opened it ----

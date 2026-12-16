@@ -2,10 +2,11 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
+  import { drugHash, returnToOverview } from "../../../lib/state.svelte.ts";
   import ExtLink from "../../ExtLink.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
-  let { model, lang, drugId, onaction, onscope, evidenceCutoff }: ViewProps = $props();
+  let { model, lang, drugId, target = "", onaction, onscope, evidenceCutoff }: ViewProps = $props();
 
   const DISCLAIMER = { en: "Decision support only. Qualified counsel determines freedom to operate.", th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)" };
 
@@ -511,7 +512,7 @@
     {#if view && syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
   </p>
 {/if}
-{#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 
 {#if onscope}
   <section class="panel scope mt" aria-labelledby="fto-scope-h" data-testid="fto-scope">

@@ -150,7 +150,7 @@
 {#if loaded.status === "loading"}
   <div class="state" role="status"><h2>{tr("loading")}</h2></div>
 {:else if loaded.status === "missing"}
-  <MissingView {name} {slug} {back} {backLabel} />
+  <MissingView {name} {slug} {back} {backLabel} {drugId} />
 {:else if loaded.status === "error"}
   <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{loaded.message}</code></p></div>
 {:else}

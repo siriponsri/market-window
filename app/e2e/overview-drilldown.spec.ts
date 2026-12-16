@@ -87,3 +87,51 @@ test('language and theme switches preserve route and target', async ({ page }) =
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => location.hash)).toBe(route);
 });
+
+for (const module of ['market', 'patent', 'fto'] as const) {
+  for (const method of ['inline', 'back'] as const) {
+    test(`${module}: ${method} restores Overview context`, async ({ page }) => {
+      await open(page);
+      const details = page.getByTestId('case-details');
+      await details.locator('summary').click();
+      const opener = page.getByTestId(`ov-link-${module}`);
+      await opener.click();
+      await expect(page).toHaveURL(new RegExp(`/${module}\\?target=${target}`));
+      const link = page.locator('main p.small.mt a').filter({ hasText: 'Back to the dossier' }).first();
+      await expect(link).toHaveAttribute('href', route);
+      if (method === 'inline') await link.click(); else await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`target=${target}`));
+      await expect(details).toHaveAttribute('open', '');
+      await expect(opener).toBeFocused();
+    });
+  }
+  test(`${module}: direct and modified returns use normal link`, async ({ page }) => {
+    await page.goto(`/?lang=en&theme=light#/drug/${drug}/${module}?target=${target}`);
+    const link = page.locator('main p.small.mt a').filter({ hasText: 'Back to the dossier' }).first();
+    await expect(link).toHaveAttribute('href', route);
+    for (const key of ['ctrlKey', 'metaKey']) {
+      const prevented = await link.evaluate((el, key) => !el.dispatchEvent(new MouseEvent('click', {bubbles:true,cancelable:true,[key]:true,button:0})), key);
+      expect(prevented).toBe(false);
+      await page.goto(`/?lang=en&theme=light#/drug/${drug}/${module}?target=${target}`);
+      await expect(link).toHaveAttribute('href', route);
+    }
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`target=${target}`));
+  });
+}
+
+test('market dataset selection survives source drawer and locale switch', async ({ page }) => {
+  await page.goto(`/?lang=en&theme=light#/drug/${drug}/market?target=${target}`);
+  const select = page.getByTestId('pk-select');
+  await expect(select.locator('option')).toHaveCount(12);
+  const value = await select.locator('option').nth(1).getAttribute('value');
+  await select.selectOption(value!);
+  await page.locator('main button.cite').first().click();
+  const drawer = page.getByRole('complementary', { name: 'Source' });
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole('button', { name: 'Close' }).click();
+  await expect(select).toHaveValue(value!);
+  await page.getByRole('button', { name: 'ไทย', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'th');
+  await expect(select).toHaveValue(value!);
+});
