@@ -816,3 +816,12 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
   .dossier-overview td,
   .dossier-overview li { orphans: 2; widows: 2; }
 }
+
+/* Thai prose never breaks inside a word. `overflow-wrap: anywhere` lowers min-content width,
+   so tables and flex items shrink and Chromium splits Thai words. For Thai pages, prose uses
+   break-word (only an overlong unbreakable string breaks). Identifiers, codes, hashes and the
+   Research evidence and audit cells keep `anywhere` because they hold long codes. */
+html[lang="th"] body :is(h1, .meta b, .cards a.card b, .caselist a.drug, .plainlist li),
+html[lang="th"] body td:not(.rp-audit td) {
+  overflow-wrap: break-word;
+}
