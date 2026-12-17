@@ -1,8 +1,9 @@
 <script lang="ts">
+  import PageHeader from "../../PageHeader.svelte";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, returnToOverview } from "../../../lib/state.svelte.ts";
+  import { drugHash, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import ExtLink from "../../ExtLink.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
@@ -592,7 +593,12 @@
   });
 </script>
 
-<h1>{t.title}</h1>
+<PageHeader title={t.title}>
+  {#snippet pretitle()}
+    {#if drugId}<nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span>{tr("railCase")}</span></nav>
+    {:else}<p>{tr("railWorkspace")}</p>{/if}
+  {/snippet}
+</PageHeader>
 <p class="lede mt">{t.lede}</p>
 <p class="legal-note mt" data-testid="fto-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{DISCLAIMER[lang]}</span></p>
 {#if drugId || (view && syntheticSeen)}
@@ -620,7 +626,7 @@
       {fill(t.leadScope, { drug: scopeDrug || t.leadDrugUnknown, n: rows.length, act: scopeActText || t.notApplicable, territory: scopeTerritoryText || t.notApplicable })}
       {#if earlier}{fill(t.leadEarlier, { d: day(applied), id: str(view.edition.id) })}{:else}{fill(t.leadEvidence, { id: str(view.edition.id), d: day(str(view.edition.asOf)) })}{/if}
     </p>
-    <p class="lead-counsel" data-testid="fto-lead-counsel"><strong>{t.counselLabel}:</strong> {counselState}</p>
+    <p class="lead-counsel" data-testid="fto-lead-counsel"><strong>{t.counselLabel}:</strong> {#each counselState.split('ข้อสรุป') as part, i}{#if i}<span class="keep-th">ข้อสรุป</span>{/if}{part}{/each}</p>
     <p class="lead-note">{t.counselNote}</p>
     {#if incompatibleRows.length}
       <div class="lead-warn" role="status" data-testid="fto-incompatible-evidence">
@@ -879,6 +885,9 @@
   .lead h2 { font-size: var(--t-lg); color: var(--head); }
 .lead .btn { font-size: max(16px, var(--t-md)); }
   .lead p { max-width: 78ch; }
+  .lead .lead-counsel { max-width: 90ch; }
+  .lead, td { overflow-wrap: normal; word-break: normal; }
+  .keep-th { white-space: nowrap; }
   .lead-scope { font-size: var(--t-md); color: var(--ink); }
   .lead-counsel { font-size: var(--t-lg); color: var(--head); font-weight: 600; }
   .lead-note { color: var(--muted); font-size: var(--t-md); }
@@ -933,7 +942,8 @@
   .rej { display: grid; gap: var(--s2); padding: var(--s3); border: 1.5px dashed var(--amber-line); border-radius: var(--r-control); background: var(--surface); }
   .rej h3 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
   .srcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
-  .srccard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: anywhere; }
+  .srccard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: normal; word-break: normal; }
+  .srccard a, .srccard code { overflow-wrap: anywhere; }
   .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-md); }
   .kv dt { color: var(--muted); font-size: var(--t-md); font-weight: 600; padding-top: 2px; }
   .kv dd { overflow-wrap: break-word; min-width: 0; }

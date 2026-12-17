@@ -4,6 +4,42 @@ import { readFileSync } from 'node:fs';
 
 test.describe('FTO owner rules', () => {
   test.skip(process.env.MW_E2E_G3C !== '1', 'Requires the admitted lane C pack');
+  for (const width of [390, 1366, 1920]) {
+    test(`Thai lead and table words stay on one line (${width})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/?lang=th#/drug/U%3AU188XYD42P/fto');
+      await expect(page.getByTestId('fto-lead')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const splits = await page.evaluate(() => {
+        const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
+        const issues: string[] = [];
+        for (const el of document.querySelectorAll('[data-testid="fto-lead"] p, [data-testid="fto-lead"] h2, main td, main th')) {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const chars: { node: Text; offset: number }[] = [];
+          let text = '';
+          while (walker.nextNode()) {
+            const node = walker.currentNode as Text;
+            for (let i = 0; i < node.length; i++) chars.push({ node, offset: i });
+            text += node.data;
+          }
+          for (const word of segmenter.segment(text)) {
+            if (!word.isWordLike || !/[\u0e00-\u0e7f]/u.test(word.segment)) continue;
+            const lines = new Set<number>();
+            for (let i = word.index; i < word.index + word.segment.length; i++) {
+              const { node, offset } = chars[i];
+              const range = document.createRange();
+              range.setStart(node, offset); range.setEnd(node, offset + 1);
+              const rect = range.getBoundingClientRect();
+              if (rect.width && rect.height) lines.add(Math.round(rect.top));
+            }
+            if (lines.size > 1) issues.push(word.segment);
+          }
+        }
+        return issues;
+      });
+      expect(splits).toEqual([]);
+    });
+  }
   for (const lang of ['en', 'th'] as const) {
     const url = `/?lang=${lang}#/drug/U%3AU188XYD42P/fto`;
     test(`lead, incompatible evidence, statuses and disclaimer (${lang})`, async ({ page }) => {

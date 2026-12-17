@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageHeader from "../../PageHeader.svelte";
+  import { tr } from "../../../lib/state.svelte.ts";
   import type { OpenTask, ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
@@ -265,7 +267,12 @@
   });
 </script>
 
-<h1>{t.title}</h1>
+<PageHeader title={t.title}>
+  {#snippet pretitle()}
+    {#if drugId}<nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span>{tr("railCase")}</span></nav>
+    {:else}<p>{tr("railMarketPatents")}</p>{/if}
+  {/snippet}
+</PageHeader>
 {#if drugId}
   <p class="scope-line"><span class="ident" lang="en">{drugId}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
 {/if}
