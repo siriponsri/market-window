@@ -128,6 +128,42 @@
 
   // Same rounding as the Facts rows, so the two presentations cannot disagree.
   const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
+
+  // D119 T2 next action: the fallback button renders only while the native date input ends
+  // below the footer top at the current viewport. Measured with getBoundingClientRect on mount
+  // of the ready view and on every window resize, as the card requires. Clicking is an in-page
+  // action: it moves focus to the input, which scrolls it into view (preventScroll stays false).
+  let ctaVisible = $state(false);
+
+  function measureTargetCta(): void {
+    const input = overviewEl?.querySelector<HTMLInputElement>('input[data-testid="target-input"]');
+    const footer = document.querySelector<HTMLElement>("footer.legal");
+    ctaVisible = Boolean(input && footer && input.getBoundingClientRect().bottom > footer.getBoundingClientRect().top);
+  }
+
+  function focusTargetInput(): void {
+    overviewEl?.querySelector<HTMLInputElement>('input[data-testid="target-input"]')?.focus({ preventScroll: false });
+  }
+
+  $effect(() => {
+    if (loadState.status !== "ready") return;
+    ui.lang;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      measureTargetCta();
+    };
+    // Measure after the view has mounted and laid out (fonts and images may still move the
+    // input, so the resize listener keeps the state honest afterwards).
+    raf = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure);
+    };
+  });
 </script>
 
 {#if loadState.status === "loading"}
@@ -176,13 +212,20 @@
             <b>{percent(lastHorizon.m3.calibrated)}</b>
           </p>
           <p class="scope">{tr("decisionScope")}</p>
-          <p data-testid="decision-rank">
+          <p class="small" data-testid="decision-rank">
             {tr("rankValue", { r: lastHorizon.rank, n: lastHorizon.roster_size })}
           </p>
           <p class="small">
             {tr("queueSub", { c: lastHorizon.capacity, n: lastHorizon.roster_size })}
           </p>
-          <p class="small" data-testid="decision-limit">{tr("decisionLimit")}</p>
+          <p class="small" data-testid="decision-limit">{#if ui.lang === "th"}{tr("decisionLimit").split("ตรวจสอบ")[0]}<span class="keep-word">ตรวจสอบ</span>{tr("decisionLimit").split("ตรวจสอบ")[1]}{:else}{tr("decisionLimit")}{/if}</p>
+          {#if ctaVisible}
+            <button
+              type="button"
+              class="btn btn-2 btn-sm target-cta"
+              data-testid="target-cta"
+              onclick={focusTargetInput}>{tr("setTargetCta")}</button>
+          {/if}
           <p class="small">
             {tr("decisionSources")}
             {#each view.horizons as h (h.months)}

@@ -191,8 +191,8 @@
 <footer class="legal" use:observeFooterHeight>
   <p><b>{tr("legal")}</b></p>
   {#if route.current.name === "replay" || route.current.name === "replayCase"}
-    <p>{tr("legalReplay")}</p>
+    <p class="legal-data">{tr("legalReplay")}</p>
   {:else if pack.status === "ready"}
-    <p>{tr("legalData", { n: pack.summary.roster_size, date: formatDay(pack.summary.cutoff, ui.lang) })}</p>
+    <p class="legal-data">{tr("legalData", { n: pack.summary.roster_size, date: formatDay(pack.summary.cutoff, ui.lang) })}</p>
   {/if}
 </footer>

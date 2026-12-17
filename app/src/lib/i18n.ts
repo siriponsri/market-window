@@ -192,6 +192,8 @@ export const STRINGS = {
   },
   lastSupported: { en: "Last supported US forecast date", th: "วันสุดท้ายที่พยากรณ์สหรัฐฯ รองรับ" },
   targetLabel: { en: "Team launch target", th: "เป้าหมายเปิดตลาดของทีม" },
+  rankBudgetLine: { en: "Rank {r} of {n}, inside the budget of {c}", th: "อันดับ {r} จาก {n} รายการ, อยู่ใน\u2060งบที่รองรับ {c} รายการ" },
+  setTargetCta: { en: "Set launch target date", th: "ตั้งวัน\u2060เป้าหมายเปิด\u2060ตลาด" },
   targetNotSet: { en: "Not set", th: "ยังไม่ได้ตั้ง" },
   targetInput: { en: "Launch target date", th: "วันเป้าหมายเปิดตลาด" },
   targetHint: {

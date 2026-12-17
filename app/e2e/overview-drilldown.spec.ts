@@ -3,6 +3,24 @@ import { test, expect, type Page } from '@playwright/test';
 const drug = 'FICTIONAL%20SAMPLE%201';
 const target = '2016-01-02';
 const route = `#/drug/${drug}?target=${target}`;
+test('next action appears only when needed and focuses the date input', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/?lang=th&theme=light${route}`);
+  const input = page.getByTestId('target-input');
+  const cta = page.getByTestId('target-cta');
+  await expect(cta).toBeVisible();
+  const button = await cta.boundingBox();
+  const footer = await page.locator('footer.legal').boundingBox();
+  const inputBox = await input.boundingBox();
+  expect(inputBox!.y + inputBox!.height).toBeGreaterThan(footer!.y);
+  expect(button!.y + button!.height).toBeLessThanOrEqual(footer!.y);
+  await cta.click();
+  await expect(input).toBeFocused();
+  await expect(cta).toHaveCount(0);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(cta).toHaveCount(0);
+});
 async function open(page: Page) {
   await page.goto(`/?lang=en&theme=light${route}`);
   await expect(page.getByTestId('ov-link-market')).toBeVisible();
