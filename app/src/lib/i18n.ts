@@ -814,7 +814,7 @@ export const STRINGS = {
     th: "เดือนที่ 31–36 เป็นฉากทัศน์เพื่อประกอบการพิจารณา แถบลายเฉียงคือช่วงตามข้อสมมติที่ไม่มีผลทดสอบความครอบคลุม",
   },
   pkKeyMedian: { en: "Line: median, the middle forecast", th: "เส้น: ค่ากลาง คือค่าพยากรณ์ตรงกลาง" },
-  pkKeyBands: { en: "Navy bands, darker to lighter: 50%, 80% and 95% ranges, tested months only", th: "แถบสีกรมท่าเข้มไปจาง: ช่วง 50%, 80% และ 95% เฉพาะเดือนที่ตรวจสอบแล้ว" },
+  pkKeyBands: { en: "Coral bands, darker to lighter: 50%, 80% and 95% ranges, tested months only", th: "แถบสีคอรัลเข้มไปจาง: ช่วง 50%, 80% และ 95% เฉพาะเดือนที่ตรวจสอบแล้ว" },
   pkKeyElapsed: {
     en: "Grey band: months already over on the issue date. Dashed box: the month underway. Values here are still model output, not recorded data.",
     th: "แถบสีเทา: เดือนที่ผ่านไปแล้ว ณ วันที่ออกรุ่น กรอบเส้นประ: เดือนที่กำลังดำเนินอยู่ ค่าในช่วงนี้ยังเป็นผลจากแบบจำลอง ไม่ใช่ข้อมูลที่บันทึกจริง",

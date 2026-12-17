@@ -128,7 +128,7 @@
 </script>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-  <symbol id="i-logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="10" fill="#0b2545"/><path d="M24 14H58L72 28V82H24Z" fill="#fff"/><path d="M58 14V28H72Z" fill="#c9d6ea"/><rect x="45" y="25" width="14" height="47" fill="#0b5cad" opacity=".16"/><path d="M32 72H64" stroke="#0b2545" stroke-width="2" stroke-linecap="round" opacity=".35"/><polyline points="32,64 40,58 50,46 58,51 64,40" fill="none" stroke="#0b2545" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-logo" viewBox="0 0 96 96"><rect width="96" height="96" rx="10" fill="#EE5340"/><path d="M24 14H58L72 28V82H24Z" fill="#fff"/><path d="M58 14V28H72Z" fill="#EBDFF2"/><rect x="45" y="25" width="14" height="47" fill="#B23E30" opacity=".16"/><path d="M32 72H64" stroke="#1F2328" stroke-width="2" stroke-linecap="round" opacity=".35"/><polyline points="32,64 40,58 50,46 58,51 64,40" fill="none" stroke="#1F2328" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></symbol>
