@@ -113,10 +113,21 @@
       loading: "Loading Market",
       scroll: "Chart, scrolls sideways on narrow screens",
       noRowSource: "No source",
+      packsTitle: "Packs at a glance",
+      packsMeta: "One row per pack",
+      colPack: "Pack",
+      colMeasureUnit: "Measure and unit",
+      colLatest: "Latest observed value",
+      colDirection: "Direction",
+      colStatus: "Data status",
+      dirRise: "rising",
+      dirFall: "falling",
+      dirFlat: "flat",
+      pickPack: "Show this pack",
     },
     th: {
       title: "ตลาด",
-      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตัวที่อยู่ด้านล่างแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
+      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตลาดที่อยู่ด้านล่างแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
       forecastTitle: "การพยากรณ์ของ NHS England",
       thaiAbsent: "ไม่มีหลักฐานของไทยในมุมมองนี้ ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย",
       observedSummary: "ข้อมูลที่แหล่งข้อมูลรายงาน",
@@ -216,6 +227,17 @@
       loading: "กำลังโหลดข้อมูลตลาด",
       scroll: "แผนภูมิ เลื่อนไปด้านข้างได้บนหน้าจอแคบ",
       noRowSource: "ไม่มีแหล่งที่มา",
+      packsTitle: "ภาพรวมแพ็กข้อมูล",
+      packsMeta: "หนึ่งแถวต่อหนึ่งแพ็กข้อมูล",
+      colPack: "แพ็กข้อมูล",
+      colMeasureUnit: "ตัวชี้วัดและหน่วย",
+      colLatest: "ค่าที่สังเกตล่าสุด",
+      colDirection: "ทิศทาง",
+      colStatus: "สถานะข้อมูล",
+      dirRise: "สูงขึ้น",
+      dirFall: "ลดลง",
+      dirFlat: "ทรงตัว",
+      pickPack: "แสดงแพ็กนี้",
     },
   };
   const t = $derived(S[lang]);
@@ -348,6 +370,104 @@
     }
     return out;
   });
+
+  // ---- M2: packs at a glance, then one pack at a time ----
+  // Stable, URL-safe id per pack (one quarterly panel). Used for the tab, the tabpanel and ?pack=.
+  const packId = (p: Panel) => `${p.country}-${p.measure}`.replace(/[^A-Za-z0-9_-]/g, "_");
+  const packIds = $derived(panels.map(packId));
+
+  /** Read the selected pack from the hash query (?pack=...) so reload and deep links keep it. */
+  function packFromUrl(): string {
+    const query = location.hash.split("?")[1] ?? "";
+    return (new URLSearchParams(query).get("pack") ?? "").replace(/[^A-Za-z0-9_-]/g, "");
+  }
+  /** Keep the selection in the URL without adding a history entry, so O3 and O4 history state survives. */
+  function setPackUrl(id: string): void {
+    const [path, query = ""] = location.hash.replace(/^#/, "").split("?");
+    const params = new URLSearchParams(query);
+    if (id) params.set("pack", id);
+    else params.delete("pack");
+    const qs = params.toString();
+    history.replaceState(history.state, "", `#${path}${qs ? `?${qs}` : ""}`);
+  }
+  let currentPack = $state(packFromUrl());
+  // The default is the first pack. No dossier to pack mapping exists in the readers, so nothing else is guessed.
+  const selectedId = $derived(packIds.includes(currentPack) ? currentPack : (packIds[0] ?? ""));
+  let tabEls: (HTMLButtonElement | undefined)[] = $state([]);
+  function selectPack(id: string, focusIndex = -1): void {
+    currentPack = id;
+    setPackUrl(id);
+    if (focusIndex >= 0) tabEls[focusIndex]?.focus();
+  }
+  /** Roving tabindex keys: the arrow keys and Home and End move focus, Enter or Space (or a click) selects. */
+  function onTabKey(event: KeyboardEvent): void {
+    const focused = tabEls.indexOf(document.activeElement as HTMLButtonElement);
+    const i = focused < 0 ? packIds.indexOf(selectedId) : focused;
+    let next = -1;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i + 1) % packIds.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i - 1 + packIds.length) % packIds.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = packIds.length - 1;
+    else return; // Enter and Space activate the focused button natively.
+    event.preventDefault();
+    tabEls[next]?.focus();
+  }
+
+  // Print shows every pack in full: beforeprint and afterprint flip a flag that lifts the hidden
+  // attribute. A matchMedia("print") listener covers emulated print media in tests.
+  let printing = $state(false);
+  $effect(() => {
+    const on = () => { printing = true; };
+    const off = () => { printing = false; };
+    const mqChange = (e: MediaQueryListEvent) => { printing = e.matches; };
+    window.addEventListener("beforeprint", on);
+    window.addEventListener("afterprint", off);
+    const mq = typeof matchMedia === "function" ? matchMedia("print") : null;
+    mq?.addEventListener("change", mqChange);
+    return () => {
+      window.removeEventListener("beforeprint", on);
+      window.removeEventListener("afterprint", off);
+      mq?.removeEventListener("change", mqChange);
+    };
+  });
+
+  // Direction word rule (M2 item 5): the word compares the first and the last observed value in the
+  // displayed window of the pack, from the existing plotted series only. "flat" when the change is
+  // under 1 percent. No new metric is computed or stored; the word is derived at render time.
+  type Dir = "rise" | "fall" | "flat";
+  function direction(p: Panel): Dir | null {
+    const obs = p.series
+      .flatMap((s) => s.pts.filter((x) => plotted(stateOf(x)) && x.value !== null).map((x) => ({ period: x.period, v: x.value as number })))
+      .sort((a, b) => (a.period < b.period ? -1 : a.period > b.period ? 1 : 0));
+    if (obs.length < 2) return null;
+    const first = obs[0].v;
+    const last = obs[obs.length - 1].v;
+    if (first === 0) return last === 0 ? "flat" : "rise";
+    const change = (last - first) / Math.abs(first);
+    if (Math.abs(change) < 0.01) return "flat";
+    return change > 0 ? "rise" : "fall";
+  }
+  /** The latest observed value of the pack: the newest plotted value in the displayed window. */
+  function latestObs(p: Panel): Pt | null {
+    for (let i = p.periods.length - 1; i >= 0; i--) {
+      for (const s of p.series) {
+        const x = s.pts.find((q) => q.period === p.periods[i]);
+        if (x && plotted(stateOf(x)) && x.value !== null) return x;
+      }
+    }
+    return null;
+  }
+  // Data status in words for the overview row: reported when every displayed period plots, the one
+  // gap state when only a single kind of gap exists, otherwise the partial availability wording.
+  function statusWord(p: Panel): string {
+    const states = new Set<StateId>();
+    for (const s of p.series) for (const x of s.pts) states.add(stateOf(x));
+    const gaps = [...states].filter((s) => !plotted(s));
+    if (gaps.length === 0) return t.covReported;
+    if (gaps.length === 1) return stateName(gaps[0]);
+    return t.statusPartial;
+  }
+  const dirWord = (d: Dir | null) => (d === "rise" ? t.dirRise : d === "fall" ? t.dirFall : d === "flat" ? t.dirFlat : t.notStated);
 
   // Chart geometry. Only positions are computed here: every number plotted is a value the reader sent.
   const LEFT = 108, RIGHT = 24, TOP = 46, PLOT_H = 170, AXIS_H = 30, LANE_H = 28, MIN_W = 560;
@@ -492,7 +612,8 @@
       document.title = "Market Window";
     };
   });
-  let chartW = $state(0);
+  // One measured width per pack, so a hidden pack never reports a zero width over the visible one.
+  let widths = $state<Record<string, number>>({});
   const uid = "g3b-m";
 </script>
 
@@ -564,10 +685,54 @@
         </div>
       </section>
 
+      <!-- M2: packs at a glance. One ruled row per pack; the pack name is a button that selects that pack. -->
+      {#if panels.length}
+        <section class="panel mt5" aria-labelledby="mk-packs-h">
+          <div class="panel-head"><h2 id="mk-packs-h">{t.packsTitle}</h2><span class="panel-meta">{t.packsMeta}</span></div>
+          <div class="panel-body">
+            <div class="twrap">
+              <table class="rows packtable" data-testid="market-packs-table">
+                <caption class="sr-only">{t.packsTitle}</caption>
+                <thead><tr>
+                  <th scope="col">{t.colPack}</th><th scope="col">{t.colMeasureUnit}</th><th scope="col" class="c-num">{t.colLatest}</th><th scope="col">{t.colDirection}</th><th scope="col">{t.colStatus}</th>
+                </tr></thead>
+                <tbody>
+                  {#each panels as p, i (p.key)}
+                    {@const pid = packId(p)}
+                    <tr>
+                      <td><button type="button" class="packbtn" title={t.pickPack} onclick={() => selectPack(pid, i)} data-testid="market-pack-jump" data-measure={p.measure}>{measureName(p.measure)}, {countryName(p.country)}</button></td>
+                      <td>{measureName(p.measure)}, {unitName(p.unit)}</td>
+                      <td class="c-num">{latestObs(p) ? `${nf.format(latestObs(p)!.value as number)} ${unitName(latestObs(p)!.unit)}` : t.noValue}</td>
+                      <td>{dirWord(direction(p))}</td>
+                      <td>{statusWord(p)}</td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      {/if}
+
+      <!-- M2: one pack at a time. A WAI-ARIA tablist selects the pack; the other sections stay in the
+           document, hidden with the hidden attribute, so their test ids stay reachable for tests and print. -->
+      {#if panels.length}
+        <!-- svelte-ignore a11y_no_noninteractive_element_interactions a11y_interactive_supports_focus -->
+        <div class="tabs" role="tablist" tabindex="-1" aria-label={t.packsTitle} data-testid="market-pack-tabs" onkeydown={onTabKey}>
+          {#each panels as p, i (p.key)}
+            {@const pid = packId(p)}
+            <button type="button" role="tab" id="{uid}-tab-{i}" class="tab" aria-selected={selectedId === pid} aria-controls="{uid}-{i}-panel" tabindex={selectedId === pid ? 0 : -1} bind:this={tabEls[i]} onclick={() => selectPack(pid)} data-testid="market-pack-tab" data-measure={p.measure}>
+              {measureName(p.measure)}, {countryName(p.country)}
+            </button>
+          {/each}
+        </div>
+      {/if}
+
       {#each panels as p (p.key)}
-        {@const g = geometry(p, chartW)}
         {@const uidp = `${uid}-${panels.indexOf(p)}`}
-        <section class="panel mt5" aria-labelledby="{uidp}-h" data-testid="market-panel" data-measure={p.measure}>
+        {@const g = geometry(p, widths[uidp] ?? 0)}
+        <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+        <section class="panel mt5" role="tabpanel" id="{uidp}-panel" aria-labelledby="{uid}-tab-{panels.indexOf(p)}" data-testid="market-panel" data-measure={p.measure} hidden={!printing && selectedId !== packId(p)}>
           <div class="panel-head">
             <h2 id="{uidp}-h">{measureName(p.measure)}, {countryName(p.country)}</h2>
             <span class="panel-meta">{t.quarterlyTitle}</span>
@@ -589,7 +754,7 @@
             </ul>
 
             <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-            <div class="chartwrap" bind:clientWidth={chartW} role="region" aria-label={t.scroll} tabindex="0">
+            <div class="chartwrap" bind:clientWidth={widths[uidp]} role="region" aria-label={t.scroll} tabindex="0">
               <svg width={g.width} height={g.height} viewBox="0 0 {g.width} {g.height}" role="img" aria-label={chartLabel(p)} class="chart">
                 <text x="0" y="12" class="axt">{fill(t.axisUnit, { u: unitName(p.unit) })}</text>
                 {#each g.ticks as tv (tv)}
@@ -892,4 +1057,23 @@
   .notice, .sep, .meta2, .meta2 dt, .keyrow, .cov, .covlist, .panel-meta, .small, .facts small { font-size: max(16px, var(--t-md)); }
   .chip { background: none; box-shadow: none; border: 0; color: var(--ink); padding: 0; font-size: max(16px, var(--t-md)); }
   .observed-summary { padding-left: var(--s5); }
+
+  /* M2: packs at a glance. Journal rules, not a grid: a heavier rule at the top and the bottom,
+     a rule under the header, hairlines between rows, numbers right aligned with tabular figures. */
+  .packtable { border-top: 2px solid var(--ctl); border-bottom: 2px solid var(--ctl); min-width: 0; }
+  .packtable th { border-bottom: 1px solid var(--ctl); font-weight: 700; color: var(--head); }
+  .packtable tbody tr:last-child td { border-bottom: 0; }
+  .packbtn { background: none; border: 0; padding: 0; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .packbtn:hover { text-decoration: none; }
+  .packbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  /* M2: one pack at a time. The tablist sits over the selected pack's section. */
+  .tabs { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s5); padding-bottom: var(--s2); border-bottom: 1px solid var(--ctl); }
+  .tab { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: var(--s1) 0; color: var(--ink-2); font: inherit; font-size: max(16px, var(--t-md)); font-weight: 600; cursor: pointer; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--bar); }
+  .tab:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  @media print {
+    .tabs { display: none; }
+  }
 </style>
