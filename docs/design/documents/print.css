@@ -104,3 +104,12 @@ html:lang(th) .letter { font-size: 16pt; line-height: 1.42; }
 .dense th, .dense td { padding-block: 1.6mm; }
 
 html:lang(en) { font-variant-ligatures: no-common-ligatures; }
+
+/* MW-P2: editorial report rules scoped to the dossier specimen */
+.dossier .scope { border-left: 0.5pt solid var(--rule); }
+.dossier th, .dossier td { border-left: 0; border-right: 0; text-align: center; }
+.dossier thead th { font-weight: 700; text-align: center; border-top: 0.9pt solid var(--navy); border-bottom: 0.55pt solid var(--navy); }
+.dossier tbody th { font-weight: 700; text-align: center; }
+.dossier tbody tr:last-child > th, .dossier tbody tr:last-child > td { border-bottom: 0.9pt solid var(--navy); }
+.dossier td.narrative, .dossier th.narrative { text-align: left; }
+.dossier td.num, .dossier .num { text-align: center; }
