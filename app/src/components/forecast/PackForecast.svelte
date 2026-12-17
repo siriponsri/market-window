@@ -207,6 +207,7 @@
       {/if}
     </div>
 
+    <p>{ui.lang === "th" ? "ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย" : "NHS England data do not measure demand in Thailand."}</p>
     <figure class="pk-fig" data-testid="pk-chart">
       <figcaption>
         <h3>{tr("pkChartTitle")}</h3>
@@ -301,15 +302,16 @@
 
       <details class="more pk-table">
         <summary>{tr("pkTableSummary")}</summary>
-        <div class="twrap pk-twrap">
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex: keyboard access to the horizontally scrolling table -->
+        <div class="twrap pk-twrap" role="region" tabindex="0" aria-label={tr("pkTableSummary")}>
           <table>
             <thead>
-              <tr><th scope="col">{tr("pkColHorizon")}</th><th scope="col">{tr("pkColMonth")}</th><th scope="col">{tr("pkColZone")}</th><th scope="col">{tr("pkColTiming")}</th><th scope="col">{tr("pkColMedian")}</th><th scope="col">{tr("pkColRange")}</th></tr>
+              <tr><th scope="col" class="pk-num">{tr("pkColHorizon")}</th><th scope="col">{tr("pkColMonth")}</th><th scope="col">{tr("pkColZone")}</th><th scope="col">{tr("pkColTiming")}</th><th scope="col" class="pk-num">{tr("pkColMedian")}</th><th scope="col" class="pk-num">{tr("pkColRange")}</th></tr>
             </thead>
             <tbody>
               {#each monthly as p (p.horizon)}
                 <tr data-zone={p.zone}>
-                  <td>{p.horizon}</td><td>{monthLabel(p.month)}</td><td>{zoneName(p.zone)}</td><td>{timingName(p.timing)}</td><td>{num(p.median)}</td><td>{rangeText(p)}</td>
+                  <td class="pk-num">{p.horizon}</td><td>{monthLabel(p.month)}</td><td>{zoneName(p.zone)}</td><td>{timingName(p.timing)}</td><td class="pk-num">{num(p.median)}</td><td class="pk-num">{rangeText(p)}</td>
                 </tr>
               {/each}
             </tbody>
@@ -347,7 +349,7 @@
             <div class="pk-model-head">
               <span class="pk-model-name" lang="en">{tr(m.name)}</span>
               {#if pers.preferred_on_sealed_evidence === m.id}
-                <span class="tag tag-model"><svg class="icon" aria-hidden="true"><use href="#i-model" /></svg>{tr("pkModelPreferred")}</span>
+                <span>{tr("pkModelPreferred")}</span>
               {/if}
             </div>
             <span class="pk-prob" data-testid="pk-prob">{pct(est.probability)}</span>
@@ -388,7 +390,7 @@
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     color: var(--ink);
-    font-size: var(--t-md);
+    font-size: max(16px, var(--t-md));
     line-height: 1.5;
   }
   .data-status p {
@@ -416,7 +418,7 @@
     padding-top: var(--s3);
     border-top: 1px solid var(--line);
     color: var(--ink-2);
-    font-size: var(--t-md);
+    font-size: max(16px, var(--t-md));
     line-height: 1.5;
   }
   .pk-issues-note h3 {
@@ -425,7 +427,7 @@
     gap: var(--s2);
     margin: 0 0 var(--s1);
     color: var(--ink-2);
-    font-size: var(--t-md);
+    font-size: max(16px, var(--t-md));
     font-weight: 600;
   }
   .pk-issues-note p {
@@ -435,7 +437,7 @@
     margin: 0;
   }
   .pk-issues-note code {
-    font-size: var(--t-md);
+    font-size: max(16px, var(--t-md));
   }
 
   /* Minimum 16 px for findings, warnings, actions and substantive detail. */
@@ -443,9 +445,14 @@
   .pk .tag,
   .pk .btn,
   .pk-nottested {
-    font-size: var(--t-md);
+    font-size: max(16px, var(--t-md));
   }
   .pk-nottested {
     line-height: 1.5;
   }
+  .pk-twrap { max-width: 100%; overflow-x: auto; }
+  .pk-twrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .pk-twrap table { width: 100%; min-width: 45rem; border-collapse: collapse; }
+  .pk-twrap th, .pk-twrap td { border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: max(16px, var(--t-md)); }
+  .pk-twrap th.pk-num, .pk-twrap td.pk-num { text-align: right; font-variant-numeric: tabular-nums; }
 </style>

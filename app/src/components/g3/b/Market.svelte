@@ -12,7 +12,10 @@
   const S = {
     en: {
       title: "Market",
-      lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. In the observed panels below, nothing is a revenue figure and nothing after the last observation is estimated. The launch forecast panel above them is separate and labels every value as measured, calibrated, scenario or unavailable.",
+      lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. In the observed panels below, nothing is a revenue figure and nothing after the last observation is estimated. The launch forecast panel below them is separate and labels every value as measured, calibrated, scenario or unavailable.",
+      forecastTitle: "NHS England forecast",
+      thaiAbsent: "Thai evidence is unavailable in this view. NHS England data do not measure Thai demand.",
+      observedSummary: "Observed source records",
       answerTitle: "What the evidence covers",
       answerMeta: "Observed rows only",
       answerSentence: "Every value below was reported by its source for the period shown. Where a source did not report a period, the line breaks and the table says why.",
@@ -112,7 +115,10 @@
     },
     th: {
       title: "ตลาด",
-      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตัวที่อยู่ด้านบนแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
+      lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตัวที่อยู่ด้านล่างแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
+      forecastTitle: "การพยากรณ์ของ NHS England",
+      thaiAbsent: "ไม่มีหลักฐานของไทยในมุมมองนี้ ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย",
+      observedSummary: "ข้อมูลที่แหล่งข้อมูลรายงาน",
       answerTitle: "หลักฐานนี้ครอบคลุมอะไร",
       answerMeta: "เฉพาะแถวที่สังเกตได้",
       answerSentence: "ทุกค่าด้านล่างมาจากที่แหล่งข้อมูลรายงานไว้สำหรับช่วงเวลาที่แสดง หากแหล่งข้อมูลไม่ได้รายงานช่วงใด เส้นจะขาดและตารางจะบอกเหตุผล",
@@ -467,6 +473,16 @@
     return [...map];
   });
   const measuresPresent = $derived([...new Set(pts.map((p) => p.measure).filter(Boolean))]);
+  const observedGroups = $derived.by(() => {
+    const groups = new Map<string, { country: string; measure: string; unit: string; channel: string; periods: string[] }>();
+    for (const p of pts.filter((point) => plotted(stateOf(point)))) {
+      const key = JSON.stringify([p.country, p.measure, p.unit, p.channel]);
+      let group = groups.get(key);
+      if (!group) groups.set(key, (group = { country: p.country, measure: p.measure, unit: p.unit, channel: p.channel, periods: [] }));
+      if (p.period && !group.periods.includes(p.period)) group.periods.push(p.period);
+    }
+    return [...groups.values()].map((group) => ({ ...group, periods: group.periods.sort() }));
+  });
   const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || pts.some((p) => p.sources.some((s) => s.synthetic)));
 
   $effect(() => {
@@ -487,7 +503,6 @@
 
 {#if model.status === "ready" && view}<CoverageChips sources={allSources(view as never)} {lang} />{/if}
 
-{#if drugId}<div class="mt5"><ForecastPanel {drugId} /></div>{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -520,6 +535,13 @@
         <div class="panel-head"><h2 id="mk-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
         <div class="panel-body">
           <p>{t.answerSentence}</p>
+          {#if observedGroups.length}
+            <h3>{t.observedSummary}</h3>
+            <ul class="observed-summary">{#each observedGroups as group (JSON.stringify([group.country, group.measure, group.unit, group.channel]))}
+              <li>{countryName(group.country)}, {measureName(group.measure)}, {unitName(group.unit)}, {CHANNEL[group.channel]?.[lang] ?? group.channel}, {group.periods.length ? group.periods.join(", ") : t.notStated}</li>
+            {/each}</ul>
+          {/if}
+          {#if !territories.includes("TH")}<p>{t.thaiAbsent}</p>{/if}
           <dl class="facts mt">
             <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
             <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
@@ -625,7 +647,7 @@
                 <table class="rows" data-testid="market-table">
                   <caption class="sr-only">{measureName(p.measure)}, {countryName(p.country)}, {unitName(p.unit)}</caption>
                   <thead><tr>
-                    <th scope="col">{t.series}</th><th scope="col">{t.period}</th><th scope="col">{t.value}</th><th scope="col">{t.state}</th><th scope="col">{t.lastObs}</th><th scope="col">{t.source}</th>
+                    <th scope="col">{t.series}</th><th scope="col">{t.period}</th><th scope="col" class="c-num">{t.value}</th><th scope="col">{t.state}</th><th scope="col">{t.lastObs}</th><th scope="col">{t.source}</th>
                   </tr></thead>
                   <tbody>
                     {#each p.series as s (s.key)}
@@ -696,7 +718,7 @@
               <table class="rows" data-testid="market-awards">
                 <caption class="sr-only">{t.awardsTitle}</caption>
                 <thead><tr>
-                  <th scope="col">{t.colAward}</th><th scope="col">{t.colOriginal}</th><th scope="col">{t.colLevel}</th><th scope="col">{t.colAmount}</th><th scope="col">{t.colQty}</th><th scope="col">{t.colPrice}</th><th scope="col">{t.source}</th>
+                  <th scope="col">{t.colAward}</th><th scope="col">{t.colOriginal}</th><th scope="col">{t.colLevel}</th><th scope="col" class="c-num">{t.colAmount}</th><th scope="col">{t.colQty}</th><th scope="col">{t.colPrice}</th><th scope="col">{t.source}</th>
                 </tr></thead>
                 <tbody>
                   {#each awards as a (a.p.id)}
@@ -712,10 +734,10 @@
                       <td data-label={t.colOriginal}><span lang={thaiText(a.original) ? "th" : "en"}>{a.original || t.notStated}</span></td>
                       <td data-label={t.colLevel}>
                         {#if tender}
-                          <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.levelTender}</span>
+                          <span>{t.levelTender}</span>
                           {#if a.ingredientCount !== null}<span class="small block">{fill(t.tenderCovers, { n: a.ingredientCount })}</span>{/if}
                         {:else}
-                          <span class="tag st-ok"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{t.levelItem}</span>
+                          <span>{t.levelItem}</span>
                         {/if}
                       </td>
                       <td data-label={t.colAmount} class="c-num">
@@ -783,6 +805,8 @@
   {/if}
 {/if}
 
+{#if drugId}<section class="mt5" aria-labelledby="market-forecast-heading"><h2 id="market-forecast-heading">{t.forecastTitle}</h2><p>{lang === "th" ? "ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย" : "NHS England data do not measure demand in Thailand."}</p><ForecastPanel {drugId} /></section>{/if}
+
 {#snippet swatch(st: StateId)}
   <svg class="sw" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">
     {#if st === "reported"}<circle cx="13" cy="10" r="5" class="mk m0" />
@@ -795,13 +819,7 @@
 {/snippet}
 
 {#snippet stateTag(st: StateId)}
-  {#if st === "reported" || st === "zero"}
-    <span class="tag tag-observed"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{stateName(st)}</span>
-  {:else if st === "suppressed" || st === "missing" || st === "unknown"}
-    <span class="tag st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{stateName(st)}</span>
-  {:else}
-    <span class="tag st-none"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{stateName(st)}</span>
-  {/if}
+  <span>{stateName(st)}</span>
 {/snippet}
 
 <SourceDrawer open={drawer !== null} {lang} heading={drawer?.heading ?? ""} entries={drawer?.entries ?? []} trigger={drawer?.trigger ?? null} onclose={() => (drawer = null)} />
@@ -813,21 +831,21 @@
   .block { display: block; }
   .mt5 { margin-top: var(--s5); }
   .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: var(--t-sm); max-width: 80ch; }
+  .notice { margin-top: var(--s4); display: flex; gap: var(--s2); align-items: flex-start; padding: 8px 12px; border: 1px solid var(--amber-line); background: var(--amber-bg); color: var(--amber); border-radius: var(--r-control); font-weight: 700; font-size: max(16px, var(--t-md)); max-width: 80ch; }
   .answer { margin-top: var(--s5); }
-  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--t-sm); }
-  .meta2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3) var(--s4); font-size: var(--t-sm); margin-bottom: var(--s4); }
-  .meta2 dt { font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
+  .sep { display: flex; gap: var(--s2); align-items: flex-start; max-width: 80ch; padding: 8px 12px; border: 1px solid var(--ctl); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: max(16px, var(--t-md)); }
+  .meta2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3) var(--s4); font-size: max(16px, var(--t-md)); margin-bottom: var(--s4); }
+  .meta2 dt { font-size: max(16px, var(--t-md)); font-weight: 600; color: var(--muted); }
   .meta2 dd { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
-  .keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s2) var(--s4); margin-bottom: var(--s3); font-size: var(--t-sm); }
+  .keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s2) var(--s4); margin-bottom: var(--s3); font-size: max(16px, var(--t-md)); }
   .keyrow li { display: flex; gap: var(--s2); align-items: flex-start; }
   .sw { flex: none; margin-top: 2px; }
   .chartwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); padding: var(--s2) 0; }
   .chartwrap:focus-visible { outline-offset: 0; }
   .chart { display: block; font-family: inherit; }
-  .axt { font-size: 13px; fill: var(--muted); font-weight: 600; font-family: inherit; }
+  .axt { font-size: 16px; fill: var(--muted); font-weight: 600; font-family: inherit; }
   .axt.strong { fill: var(--ink-2); }
-  .vl { font-size: 13px; fill: var(--head); font-weight: 700; font-family: inherit; }
+  .vl { font-size: 16px; fill: var(--head); font-weight: 700; font-family: inherit; }
   .grid { stroke: var(--line); stroke-width: 1; }
   .base { stroke: var(--ctl); stroke-width: 1.5; }
   .lastline { stroke: var(--ctl); stroke-width: 1.5; stroke-dasharray: 4 3; }
@@ -843,28 +861,24 @@
   .lc.amber { stroke: var(--amber-line); }
   .lc.grey { stroke: var(--ctl); }
   .lc.missing { fill: var(--surface); stroke: var(--amber-line); stroke-width: 1.5; stroke-dasharray: 4 3; }
-  .gl { font-size: 15px; font-weight: 700; fill: var(--ink-2); font-family: inherit; }
+  .gl { font-size: 16px; font-weight: 700; fill: var(--ink-2); font-family: inherit; }
   .gl.amber { fill: var(--amber); }
   .pa-bg { fill: var(--amber-bg); }
   .pa-ln { stroke: var(--amber-line); }
   .pg-bg { fill: var(--neutral-bg); }
   .pg-ln { stroke: var(--ctl); }
   .pd-dot { fill: var(--ctl); }
-  .cov { font-size: var(--t-sm); color: var(--head); margin-top: var(--s3); }
-  .covlist { display: grid; gap: var(--s2); margin-top: var(--s2); font-size: var(--t-sm); }
+  .cov { font-size: max(16px, var(--t-md)); color: var(--head); margin-top: var(--s3); }
+  .covlist { display: grid; gap: var(--s2); margin-top: var(--s2); font-size: max(16px, var(--t-md)); }
   .plainlist li { padding: 1px 0; overflow-wrap: anywhere; }
-  .st-ok { background: var(--green-bg); color: var(--green); }
-  .st-gap { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-  .st-none { background: var(--neutral-bg); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ctl); }
   .rows td { min-width: 0; }
-  .basis code { font-size: var(--t-xs); }
+  .basis code { font-size: max(16px, var(--t-md)); }
 
-  @media (max-width: 640px) {
-    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
-    .rows tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
-    .rows td { border: 0; padding: 4px var(--s4); }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
-    .rows td.c-num { text-align: left; }
-  }
+  .twrap { max-width: 100%; }
+  .twrap table { width: 100%; min-width: 45rem; border-collapse: collapse; font-size: max(16px, var(--t-md)); }
+  .twrap th, .twrap td { border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: max(16px, var(--t-md)); }
+  .twrap th.c-num, .twrap td.c-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .notice, .sep, .meta2, .meta2 dt, .keyrow, .cov, .covlist, .panel-meta, .small, .facts small { font-size: max(16px, var(--t-md)); }
+  .chip { background: none; box-shadow: none; border: 0; color: var(--ink); padding: 0; font-size: max(16px, var(--t-md)); }
+  .observed-summary { padding-left: var(--s5); }
 </style>
