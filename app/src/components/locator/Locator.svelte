@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageHeader from "../PageHeader.svelte";
   import { onMount } from "svelte";
   import { formatDay } from "../../lib/dates.ts";
   import { drugHash, tr, ui } from "../../lib/state.svelte.ts";
@@ -45,8 +46,9 @@
   const kind = (k: string) => tr(`locKind_${k}` as Key);
 </script>
 
-<nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a><span aria-hidden="true">/</span><span>{tr("modLocator")}</span></nav>
-<h1>{tr("locTitle")}</h1>
+<PageHeader title={tr("locTitle")}>
+  {#snippet pretitle()}<nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a><span aria-hidden="true">/</span><span>{tr("modLocator")}</span></nav>{/snippet}
+</PageHeader>
 
 <section class="panel rp-panel loc-entry" aria-labelledby="loc-entry-h">
   <div class="panel-head">

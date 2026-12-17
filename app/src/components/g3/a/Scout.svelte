@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageHeader from "../../PageHeader.svelte";
+  import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "./ModuleHost.svelte";
 
@@ -287,7 +289,17 @@
   {#each text.split(/(ความเหมาะสม|เผยแพร่|น้ำหนัก|ตรวจสอบ|ขอบบน|upper bound)/) as part, i}{#if i % 2}<span class="keep">{part}</span>{:else}{part}{/if}{/each}
 {/snippet}
 
-<h1>{t.title}</h1>
+<PageHeader title={t.title}>
+  {#snippet pretitle()}
+    {#if drugId}
+      <nav class="crumb" aria-label={tr("crumbLabel")}>
+        <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span>{tr("railCase")}</span>
+      </nav>
+    {:else}
+      <p>{tr("railMarketPatents")}</p>
+    {/if}
+  {/snippet}
+</PageHeader>
 <p class="lede mt">{@render protectWords(t.lede)}</p>
 {#if view?.rows.some((r) => r.synthetic)}<p class="chips"><span class="chip">{t.synthetic}</span></p>{/if}
 {#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}

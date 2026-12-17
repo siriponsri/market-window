@@ -1,8 +1,9 @@
 <script lang="ts">
+  import PageHeader from "../../PageHeader.svelte";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, returnToOverview } from "../../../lib/state.svelte.ts";
+  import { drugHash, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
   import ForecastPanel from "../../forecast/ForecastPanel.svelte";
   import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
@@ -495,7 +496,17 @@
   const uid = "g3b-m";
 </script>
 
-<h1>{t.title}</h1>
+<PageHeader title={t.title}>
+  {#snippet pretitle()}
+    {#if drugId}
+      <nav class="crumb" aria-label={tr("crumbLabel")}>
+        <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span>{tr("railCase")}</span>
+      </nav>
+    {:else}
+      <p>{tr("railMarketPatents")}</p>
+    {/if}
+  {/snippet}
+</PageHeader>
 <p class="lede mt">{t.lede}</p>
 {#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
     <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>

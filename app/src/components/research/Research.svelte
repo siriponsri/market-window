@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageHeader from "../PageHeader.svelte";
   import { flushSync, onDestroy, tick, untrack } from "svelte";
   import { RESEARCH_EDITION_AS_OF, type Backend } from "../../lib/backend.ts";
   import type { PackSummary } from "../../lib/view.ts";
@@ -201,19 +202,21 @@
 {#if loaded.status === "loading"}
   <div class="state rp-state" role="status"><h2><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{tr("loading")}</h2></div>
 {:else if loaded.status === "error"}
-  <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a></nav>
-  <h1>{tr("rpTitle")}</h1>
+  <PageHeader title={tr("rpTitle")}>
+    {#snippet pretitle()}<nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a></nav>{/snippet}
+  </PageHeader>
   <div class="state rp-state" role="alert"><h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("rpReadErrorTitle")}</h2><p><code>{loaded.message}</code></p><button type="button" class="btn" onclick={load}>{tr("retry")}</button></div>
 {:else}
   {@const pane = loaded.pane}
-  <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a><span aria-hidden="true">/</span><span>{tr("modResearch")}</span></nav>
-  <h1>{tr("rpTitle")}</h1>
-  <p class="lede rp-lede">{tr("rpLede")}</p>
-  <p class="meta">
+  <PageHeader title={tr("rpTitle")}>
+    {#snippet pretitle()}<nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={drugHash(id)}>{tr("modOverview")}</a><span aria-hidden="true">/</span><span>{tr("modResearch")}</span></nav>{/snippet}
+    {#snippet meta()}<p class="meta">
     <span>{tr("dEdition")} <b>{pane.edition ?? tr("metaNone")}</b></span>
     <span>{tr("rpMetaAsOf", { date: formatDay(RESEARCH_EDITION_AS_OF, ui.lang) })}</span>
     <span>{tr("rpMetaState")} <b>{tr(STATE_KEY[pane.state])}</b></span>
-  </p>
+    </p>{/snippet}
+  </PageHeader>
+  <p class="lede rp-lede">{tr("rpLede")}</p>
 
   <section class="rp-case-status" data-testid="rp-case-status" aria-labelledby="rp-case-status-h">
     <div class="rp-status-head">
