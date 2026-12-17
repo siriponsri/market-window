@@ -38,7 +38,7 @@ export async function shortHeadingLines(page: Page, selector = "main h1, main h2
     for (const heading of headings) {
       if (!heading.getBoundingClientRect().height) continue;
       visible = true;
-      const lines: { top: number; text: string }[] = [];
+      const lines: { top: number; bottom: number; text: string }[] = [];
       const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         for (const { index, segment } of graphemes.segment(node.textContent ?? "")) {
@@ -47,10 +47,13 @@ export async function shortHeadingLines(page: Page, selector = "main h1, main h2
           range.setEnd(node, index + segment.length);
           const rect = range.getBoundingClientRect();
           if (!rect.width) continue;
-          let line = lines.find((existing) => Math.abs(existing.top - rect.top) < 2);
+          let line = lines.find((existing) => rect.top < existing.bottom && rect.bottom > existing.top);
           if (!line) {
-            line = { top: rect.top, text: "" };
+            line = { top: rect.top, bottom: rect.bottom, text: "" };
             lines.push(line);
+          } else {
+            line.top = Math.max(line.top, rect.top);
+            line.bottom = Math.min(line.bottom, rect.bottom);
           }
           line.text += segment;
         }

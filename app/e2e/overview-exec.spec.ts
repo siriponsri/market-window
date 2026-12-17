@@ -271,6 +271,26 @@ for (const lang of ["en", "th"] as const) {
       expect.soft(decision!.y).toBeGreaterThanOrEqual(0);
       expect.soft(decision!.y + decision!.height, "decision must clear the fixed footer").toBeLessThanOrEqual(footer!.y);
       expect.soft(await shortHeadingLines(page, LAST_LINE_TEXT)).toEqual([]);
+      const sourceLines = await page.getByTestId("decision").locator("p").evaluateAll((paragraphs) =>
+        paragraphs.filter((p) => p.querySelector(".cite")).map((p) => {
+          const citations = [...p.querySelectorAll(".cite")];
+          const label = [...p.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+          const range = document.createRange();
+          if (!label) return false;
+          range.selectNodeContents(label);
+          const labelBox = range.getBoundingClientRect();
+          return citations.length > 0 && citations.every((citation) => {
+            const text = citation.textContent?.trim() ?? "";
+            const box = citation.getBoundingClientRect();
+            const content = document.createRange();
+            content.selectNodeContents(citation);
+            const rects = [...content.getClientRects()].filter((rect) => rect.width > 0);
+            return /^\[\d+\]$/.test(text) && rects.length === 1 &&
+              rects[0].top < box.bottom && rects[0].bottom > box.top &&
+              box.top < labelBox.bottom && box.bottom > labelBox.top;
+          });
+        }));
+      expect.soft(sourceLines).toEqual([true]);
       const text = await page.getByRole("main").innerText();
       expect.soft(text.match(/[·•]|(?:^|\s)(?:[—–]|--)(?=\s|$)/gu) ?? [], "rendered Overview separators").toEqual([]);
     });
