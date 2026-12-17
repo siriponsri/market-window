@@ -11,3 +11,7 @@ __pycache__/
 target/
 node_modules/
 /local-data/
+
+/site/dist/
+/site/node_modules/
+/site/.astro/
