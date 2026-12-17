@@ -229,6 +229,7 @@ td a.drug { font-weight: 700; }
 /* legal line: one sentence, always visible */
 .legal { position: sticky; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--line); padding: 8px var(--s5); font-size: var(--t-sm); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px var(--s5); justify-content: space-between; }
 .legal b { color: var(--head); font-weight: 700; }
+.legal-short { display: none; }
 
 /* D119 T2: below 600 px the fixed footer shows only the counsel notice, on one line where it
    fits. The data line leaves the footer; the same fact is already the page-level data status
@@ -236,6 +237,8 @@ td a.drug { font-weight: 700; }
    so the print footer keeps every line). --footer-h follows through the ResizeObserver. */
 @media screen and (max-width: 599.98px) {
   .legal-data { display: none; }
+  .legal-full { display: none; }
+  .legal-short { display: inline; }
 }
 
 /* D119 T2 next action: the fallback button inside the decision panel. It is rendered only when

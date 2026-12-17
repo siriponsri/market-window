@@ -212,11 +212,8 @@
             <b>{percent(lastHorizon.m3.calibrated)}</b>
           </p>
           <p class="scope">{tr("decisionScope")}</p>
-          <p class="small" data-testid="decision-rank">
-            {tr("rankValue", { r: lastHorizon.rank, n: lastHorizon.roster_size })}
-          </p>
-          <p class="small">
-            {tr("queueSub", { c: lastHorizon.capacity, n: lastHorizon.roster_size })}
+          <p class="small rank-budget" data-testid="decision-rank">
+            {tr("rankBudgetLine", { r: lastHorizon.rank, n: lastHorizon.roster_size, c: lastHorizon.capacity })}
           </p>
           <p class="small" data-testid="decision-limit">{#if ui.lang === "th"}{tr("decisionLimit").split("ตรวจสอบ")[0]}<span class="keep-word">ตรวจสอบ</span>{tr("decisionLimit").split("ตรวจสอบ")[1]}{:else}{tr("decisionLimit")}{/if}</p>
           {#if ctaVisible}
@@ -315,6 +312,7 @@
 {/if}
 
 <style>
+  .rank-budget { text-wrap: balance; }
   .ov-evidence {
     margin-top: var(--s5);
   }

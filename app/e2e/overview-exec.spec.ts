@@ -106,10 +106,7 @@ test.describe("fictional Overview", () => {
     await expect(decision.getByRole("heading", { level: 2 })).toHaveText("Boundary tie, partly inside");
     await expect(decision.getByTestId("decision-finding")).toHaveText("24-month model estimate 23.0%");
     const rankLine = decision.locator('p[data-testid="decision-rank"]');
-    const capacityLine = decision.locator('p[data-testid="decision-rank"] + p');
-    await expect(rankLine).toHaveText("Rank 1 of 5");
-    await expect(capacityLine).toHaveText("1 of 5 entries fit the budget");
-    expect((await capacityLine.boundingBox())!.y).toBeGreaterThan((await rankLine.boundingBox())!.y);
+    await expect(rankLine).toHaveText("Rank 1 of 5, review budget covers 1");
     const forecast = page.getByTestId("forecast-details");
     await forecast.locator("summary").click();
     const drawer = page.locator("aside.drawer");

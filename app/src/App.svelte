@@ -189,7 +189,7 @@
 </div>
 <Drawer />
 <footer class="legal" use:observeFooterHeight>
-  <p><b>{tr("legal")}</b></p>
+  <p><b><span class="legal-full">{tr("legal")}</span><span class="legal-short">{tr("legalShort")}</span></b></p>
   {#if route.current.name === "replay" || route.current.name === "replayCase"}
     <p class="legal-data">{tr("legalReplay")}</p>
   {:else if pack.status === "ready"}

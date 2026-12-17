@@ -16,7 +16,7 @@ for (const width of [390, 1366]) for (const [name, route] of routes) {
     const splits = await page.evaluate(() => {
       const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
       const issues: string[] = [];
-      const main = document.querySelector('main')!;
+      const main = document.querySelector('#app')!;
       const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode as Text, el = node.parentElement;

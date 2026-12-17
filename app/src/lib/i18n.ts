@@ -63,6 +63,10 @@ export const STRINGS = {
     en: "Decision support only. Qualified counsel determines freedom to operate.",
     th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
   },
+  legalShort: {
+    en: "Decision support only. Qualified counsel decides freedom to operate (FTO).",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษา\u2060กฎหมายเป็นผู้ตัดสินเรื่อง FTO",
+  },
   legalData: {
     en: "{n} drugs, frozen {date}. Open data, no key.",
     th: "ยา {n} รายการ ล็อกข้อมูลเมื่อ {date} ข้อมูลเปิด ไม่ต้องใช้คีย์",
@@ -192,7 +196,7 @@ export const STRINGS = {
   },
   lastSupported: { en: "Last supported US forecast date", th: "วันสุดท้ายที่พยากรณ์สหรัฐฯ รองรับ" },
   targetLabel: { en: "Team launch target", th: "เป้าหมายเปิดตลาดของทีม" },
-  rankBudgetLine: { en: "Rank {r} of {n}, inside the budget of {c}", th: "อันดับ {r} จาก {n} รายการ, อยู่ใน\u2060งบที่รองรับ {c} รายการ" },
+  rankBudgetLine: { en: "Rank {r} of {n}, review budget covers {c}", th: "อันดับ {r} จาก {n} งบตรวจรองรับ {c} รายการ" },
   setTargetCta: { en: "Set launch target date", th: "ตั้งวัน\u2060เป้าหมายเปิด\u2060ตลาด" },
   targetNotSet: { en: "Not set", th: "ยังไม่ได้ตั้ง" },
   targetInput: { en: "Launch target date", th: "วันเป้าหมายเปิดตลาด" },

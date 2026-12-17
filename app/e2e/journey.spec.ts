@@ -60,7 +60,7 @@ test("search, open a dossier, enter a target, switch language and theme", async 
     await expect(page.getByTestId(`estimate-${months}`)).toContainText(ESTIMATE_LABEL.th);
   }
   await expect(page.getByTestId("target-shown")).toHaveText("1 มี.ค. 2642");
-  await expect(page.getByText("ใช้สนับสนุนการตัดสินใจเท่านั้น")).toBeVisible();
+  await expect(page.getByText("ใช้สนับสนุนการตัดสินใจเท่านั้น").and(page.locator(":visible"))).toBeVisible();
   await expect(page.getByTestId("gap-pill")).toContainText("ที่ไม่มีการพยากรณ์");
 
   // Theme.
