@@ -20,6 +20,7 @@
       answerTitle: "What the evidence covers",
       answerMeta: "Observed rows only",
       answerSentence: "Every value below was reported by its source for the period shown. Where a source did not report a period, the line breaks and the table says why.",
+      howToReadTitle: "How to read this evidence",
       factTerritory: "Territory",
       factMeasures: "Measures, each on its own scale",
       factLast: "Last observation",
@@ -120,10 +121,13 @@
       colLatest: "Latest observed value",
       colDirection: "Direction",
       colStatus: "Data status",
+      colSourceState: "Source status",
       dirRise: "rising",
       dirFall: "falling",
       dirFlat: "flat",
       pickPack: "Show this pack",
+      obsRows: "Observed values, {n} rows",
+      packSummaryLine: "{t} ({c}), {m}, {u}, {r}, last observation {l}",
     },
     th: {
       title: "ตลาด",
@@ -134,6 +138,7 @@
       answerTitle: "หลักฐานนี้ครอบคลุมอะไร",
       answerMeta: "เฉพาะแถวที่สังเกตได้",
       answerSentence: "ทุกค่าด้านล่างมาจากที่แหล่งข้อมูลรายงานไว้สำหรับช่วงเวลาที่แสดง หากแหล่งข้อมูลไม่ได้รายงานช่วงใด เส้นจะขาดและตารางจะบอกเหตุผล",
+      howToReadTitle: "วิธีอ่านหลักฐานนี้",
       factTerritory: "พื้นที่",
       factMeasures: "ตัวชี้วัด แต่ละตัวมีสเกลของตัวเอง",
       factLast: "การสังเกตล่าสุด",
@@ -234,10 +239,13 @@
       colLatest: "ค่าที่สังเกตล่าสุด",
       colDirection: "ทิศทาง",
       colStatus: "สถานะข้อมูล",
+      colSourceState: "สถานะแหล่งข้อมูล",
       dirRise: "สูงขึ้น",
       dirFall: "ลดลง",
       dirFlat: "ทรงตัว",
       pickPack: "แสดงแพ็กนี้",
+      obsRows: "ค่าที่สังเกตได้ {n} แถว",
+      packSummaryLine: "{t} ({c}), {m}, {u}, {r}, สังเกตล่าสุด {l}",
     },
   };
   const t = $derived(S[lang]);
@@ -279,7 +287,7 @@
   const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const day = (v: string) => formatDay(v, lang);
-  const thaiText = (v: string) => /[฀-๿]/.test(v);
+  const thaiText = (v: string) => /[\u0E00-\u0E7F]/.test(v);
 
   const QUARTER = /^\d{4}-Q[1-4]$/;
   type StateId = "reported" | "zero" | "suppressed" | "missing" | "after" | "unavailable" | "unknown";
@@ -414,7 +422,9 @@
   }
 
   // Print shows every pack in full: beforeprint and afterprint flip a flag that lifts the hidden
-  // attribute. A matchMedia("print") listener covers emulated print media in tests.
+  // attribute and opens every disclosure. A matchMedia("print") listener covers emulated print media
+  // in tests. M3: the observed values, how to read and basis disclosures bind open to this flag too,
+  // so print shows their content and afterwards they restore to their default closed state.
   let printing = $state(false);
   $effect(() => {
     const on = () => { printing = true; };
@@ -468,6 +478,24 @@
     return t.statusPartial;
   }
   const dirWord = (d: Dir | null) => (d === "rise" ? t.dirRise : d === "fall" ? t.dirFall : d === "flat" ? t.dirFlat : t.notStated);
+
+  /** Number of rows the pack's series carry, shown in the observed values disclosure summary. */
+  const rowCount = (p: Panel) => p.series.reduce((a, s) => a + s.pts.length, 0);
+
+  // M3: the compact "What the evidence covers" table. One row per plotted group (territory, measure,
+  // unit, channel) with its period range and a source status word taken from the existing plotted
+  // states only: a group that carries a genuine zero reports zero, otherwise it reports values.
+  const coverageRows = $derived.by(() => {
+    const map = new Map<string, { country: string; measure: string; unit: string; channel: string; periods: string[]; zero: boolean }>();
+    for (const p of pts.filter((point) => plotted(stateOf(point)))) {
+      const key = JSON.stringify([p.country, p.measure, p.unit, p.channel]);
+      let g = map.get(key);
+      if (!g) map.set(key, (g = { country: p.country, measure: p.measure, unit: p.unit, channel: p.channel, periods: [], zero: false }));
+      if (!g.periods.includes(p.period)) g.periods.push(p.period);
+      if (stateOf(p) === "zero") g.zero = true;
+    }
+    return [...map.values()].map((g) => ({ ...g, periods: g.periods.sort() }));
+  });
 
   // Chart geometry. Only positions are computed here: every number plotted is a value the reader sent.
   const LEFT = 108, RIGHT = 24, TOP = 46, PLOT_H = 170, AXIS_H = 30, LANE_H = 28, MIN_W = 560;
@@ -663,25 +691,60 @@
     {#if pts.length === 0}
       <p class="empty panel mt" data-testid="market-empty">{t.empty}</p>
     {:else}
+      <!-- M3: a compact ruled table (measure, jurisdiction, period, unit, source status) stays visible;
+           every explanatory paragraph moved into the "How to read this evidence" disclosure. -->
       <section class="panel answer" aria-labelledby="mk-ans-h">
         <div class="panel-head"><h2 id="mk-ans-h">{t.answerTitle}</h2><span class="panel-meta">{t.answerMeta}</span></div>
         <div class="panel-body">
-          <p>{t.answerSentence}</p>
-          {#if observedGroups.length}
-            <h3>{t.observedSummary}</h3>
-            <ul class="observed-summary">{#each observedGroups as group (JSON.stringify([group.country, group.measure, group.unit, group.channel]))}
-              <li>{countryName(group.country)}, {measureName(group.measure)}, {unitName(group.unit)}, {CHANNEL[group.channel]?.[lang] ?? group.channel}, {group.periods.length ? group.periods.join(", ") : t.notStated}</li>
-            {/each}</ul>
+          {#if view}<p class="small">{t.factEdition}: <span lang="en">{view.edition.id}</span>, {t.asOf} {day(view.edition.asOf)}</p>{/if}
+          {#if coverageRows.length}
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={region(t.answerTitle)}>
+              <table class="rows packtable" data-testid="market-coverage">
+                <caption class="sr-only">{t.answerTitle}</caption>
+                <thead><tr>
+                  <th scope="col">{t.measure}</th><th scope="col">{t.territory}</th><th scope="col">{t.period}</th><th scope="col">{t.unit}</th><th scope="col">{t.colSourceState}</th>
+                </tr></thead>
+                <tbody>
+                  {#each coverageRows as g (JSON.stringify([g.country, g.measure, g.unit, g.channel]))}
+                    <tr>
+                      <td>{measureName(g.measure)}</td>
+                      <td>{countryName(g.country)}</td>
+                      <td lang="en">{g.periods.length > 1 ? fill(t.range, { a: g.periods[0], b: g.periods[g.periods.length - 1] }) : g.periods[0]}</td>
+                      <td>{unitName(g.unit)}</td>
+                      <td>{g.zero ? t.covZero : t.covReported}</td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          {:else}
+            <dl class="facts mt">
+              <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.factLast}</dt>
+                <dd class="plain"><ul class="plainlist">{#each measureLast as [m, l] (m)}<li>{measureName(m)}: <span lang="en">{l}</span></li>{/each}</ul></dd><dd class="who"></dd></div>
+            </dl>
           {/if}
-          {#if !territories.includes("TH")}<p>{t.thaiAbsent}</p>{/if}
-          <dl class="facts mt">
-            <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
-            <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
-            <div class="row"><dt>{t.factLast}</dt>
-              <dd class="plain"><ul class="plainlist">{#each measureLast as [m, l] (m)}<li>{measureName(m)}: <span lang="en">{l}</span></li>{/each}</ul></dd><dd class="who"></dd></div>
-            {#if view}<div class="row"><dt>{t.factEdition}</dt><dd class="plain"><span lang="en">{view.edition.id}</span>, {t.asOf} {day(view.edition.asOf)}</dd><dd class="who"></dd></div>{/if}
-          </dl>
-          <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span><b>{t.separateTitle}.</b> {t.separateBody}</span></p>
+          <details class="more" open={printing}>
+            <summary>{t.howToReadTitle}</summary>
+            <p>{t.answerSentence}</p>
+            {#if observedGroups.length}
+              <h3>{t.observedSummary}</h3>
+              <ul class="observed-summary">{#each observedGroups as group (JSON.stringify([group.country, group.measure, group.unit, group.channel]))}
+                <li>{countryName(group.country)}, {measureName(group.measure)}, {unitName(group.unit)}, {CHANNEL[group.channel]?.[lang] ?? group.channel}, {group.periods.length ? group.periods.join(", ") : t.notStated}</li>
+              {/each}</ul>
+            {/if}
+            {#if !territories.includes("TH")}<p>{t.thaiAbsent}</p>{/if}
+            <dl class="facts mt">
+              <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.factLast}</dt>
+                <dd class="plain"><ul class="plainlist">{#each measureLast as [m, l] (m)}<li>{measureName(m)}: <span lang="en">{l}</span></li>{/each}</ul></dd><dd class="who"></dd></div>
+              {#if view}<div class="row"><dt>{t.factEdition}</dt><dd class="plain"><span lang="en">{view.edition.id}</span>, {t.asOf} {day(view.edition.asOf)}</dd><dd class="who"></dd></div>{/if}
+            </dl>
+            <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span><b>{t.separateTitle}.</b> {t.separateBody}</span></p>
+          </details>
         </div>
       </section>
 
@@ -738,14 +801,9 @@
             <span class="panel-meta">{t.quarterlyTitle}</span>
           </div>
           <div class="panel-body">
-            <dl class="meta2">
-              <div><dt>{t.territory}</dt><dd>{countryName(p.country)} (<span lang="en">{p.country}</span>)</dd></div>
-              <div><dt>{t.measure}</dt><dd>{measureName(p.measure)}</dd></div>
-              <div><dt>{t.unit}</dt><dd>{unitName(p.unit)}</dd></div>
-              <div><dt>{t.channel}</dt><dd><ul class="plainlist">{#each p.series as s (s.key)}<li><span lang="en">{s.label}</span>{#if CHANNEL[s.channel]}: {CHANNEL[s.channel][lang]}{/if}</li>{/each}</ul></dd></div>
-              <div><dt>{t.period}</dt><dd lang="en">{periodRange(p)}</dd></div>
-              <div><dt>{t.lastObs}</dt><dd lang="en">{g.lastObs || "-"}</dd></div>
-            </dl>
+            <!-- M3: one line summary instead of the metadata list. The full metadata moved into the
+                 observed values disclosure below the chart. -->
+            <p class="small packline">{fill(t.packSummaryLine, { t: countryName(p.country), c: p.country, m: measureName(p.measure), u: unitName(p.unit), r: periodRange(p), l: g.lastObs || "-" })}</p>
 
             <ul class="keyrow" aria-label={t.keyTitle}>
               {#each ORDER.filter((s) => g.used.includes(s)) as st (st)}
@@ -816,8 +874,18 @@
             </div>
             <p class="small">{t.keyNote}</p>
 
-            <details class="more" open>
-              <summary>{t.tableTitle}</summary>
+            <!-- M3: the observed table is in a closed disclosure that names its row count. It keeps the
+                 labelled focusable scroll wrapper, and it opens for print with the printing flag. -->
+            <details class="more" open={printing}>
+              <summary>{fill(t.obsRows, { n: rowCount(p) })}</summary>
+              <dl class="meta2">
+                <div><dt>{t.territory}</dt><dd>{countryName(p.country)} (<span lang="en">{p.country}</span>)</dd></div>
+                <div><dt>{t.measure}</dt><dd>{measureName(p.measure)}</dd></div>
+                <div><dt>{t.unit}</dt><dd>{unitName(p.unit)}</dd></div>
+                <div><dt>{t.channel}</dt><dd><ul class="plainlist">{#each p.series as s (s.key)}<li><span lang="en">{s.label}</span>{#if CHANNEL[s.channel]}: {CHANNEL[s.channel][lang]}{/if}</li>{/each}</ul></dd></div>
+                <div><dt>{t.period}</dt><dd lang="en">{periodRange(p)}</dd></div>
+                <div><dt>{t.lastObs}</dt><dd lang="en">{g.lastObs || "-"}</dd></div>
+              </dl>
               <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
               <div class="twrap" tabindex="0" role="region" aria-label={region(`${measureName(p.measure)}, ${countryName(p.country)}, ${unitName(p.unit)}`)}>
                 <table class="rows" data-testid="market-table">
@@ -951,7 +1019,7 @@
       {/if}
     {/if}
 
-    <details class="more basis mt">
+    <details class="more basis mt" open={printing}>
       <summary>{t.basisTitle}</summary>
       {#if view}
         <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
@@ -1050,6 +1118,9 @@
   .rows td { min-width: 0; }
   .basis code { font-size: max(16px, var(--t-md)); }
 
+  /* M3: one line summary for the selected pack, at the 16 px floor. */
+  .packline { color: var(--ink-2); margin-bottom: var(--s3); overflow-wrap: anywhere; }
+
   .twrap { max-width: 100%; }
   .twrap table { width: 100%; min-width: 45rem; border-collapse: collapse; font-size: max(16px, var(--t-md)); }
   .twrap th, .twrap td { border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: max(16px, var(--t-md)); }
@@ -1059,7 +1130,8 @@
   .observed-summary { padding-left: var(--s5); }
 
   /* M2: packs at a glance. Journal rules, not a grid: a heavier rule at the top and the bottom,
-     a rule under the header, hairlines between rows, numbers right aligned with tabular figures. */
+     a rule under the header, hairlines between rows, numbers right aligned with tabular figures.
+     M3 reuses the same ruled style for the compact evidence coverage table. */
   .packtable { border-top: 2px solid var(--ctl); border-bottom: 2px solid var(--ctl); min-width: 0; }
   .packtable th { border-bottom: 1px solid var(--ctl); font-weight: 700; color: var(--head); }
   .packtable tbody tr:last-child td { border-bottom: 0; }

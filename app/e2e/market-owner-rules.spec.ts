@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 test('Market evidence, source and tables remain usable at phone width', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?lang=en&theme=light#/drug/FICTIONAL%20SAMPLE%201/market');
+  await page.locator('details:has(.observed-summary) > summary').click();
+  await page.locator('details:has([data-testid="market-table"]) > summary').first().click();
   const observed = page.locator('.observed-summary');
   const forecast = page.getByTestId('pk-chart');
   await expect(observed).toBeVisible();
@@ -40,9 +42,33 @@ test('Market evidence, source and tables remain usable at phone width', async ({
   await expect(select).not.toHaveValue(before);
 });
 
+test('Market disclosures open for print and close afterward', async ({ page }) => {
+  await page.goto('/?lang=en&theme=light#/drug/FICTIONAL%20SAMPLE%201/market');
+  await expect(page.getByTestId('pk-select')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect.poll(() => page.locator('main details:not([open])').count()).toBe(0);
+  await page.emulateMedia({ media: 'screen' });
+  await expect.poll(() => page.locator('main details[open]').count()).toBe(0);
+});
+
+for (const lang of ['en', 'th']) {
+  test(`coverage table supports keyboard scrolling at 390 px (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/?lang=${lang}&theme=light#/drug/FICTIONAL%20SAMPLE%201/market`);
+    const region = page.locator('[role="region"]:has([data-testid="market-coverage"])');
+    await expect(region).toHaveAttribute('aria-label', /.+/);
+    await expect(region).toHaveAttribute('tabindex', '0');
+    await region.focus();
+    await expect(region).toBeFocused();
+    for (let i = 0; i < 25; i++) await page.keyboard.press('ArrowRight');
+    await expect.poll(() => region.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  });
+}
+
 test('keyboard reaches the final row in both labelled table regions', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?lang=en&theme=light#/drug/FICTIONAL%20SAMPLE%201/market');
+  await page.locator('details:has([data-testid="market-table"]) > summary').first().click();
   await page.locator('.pk-table > summary').click();
   for (const wrapper of [page.locator('.twrap:has([data-testid="market-table"])').first(), page.locator('.pk-twrap')]) {
     await wrapper.scrollIntoViewIfNeeded();
@@ -80,6 +106,8 @@ test('pack transition updates selected pack and forecast values, then restores t
 
 test('alternate forecast keeps observed evidence first and explains unavailable sources in both languages', async ({ page }) => {
   await page.goto('/?lang=en&theme=light#/drug/FICTIONAL%20SAMPLE%201/market');
+  await page.locator('details:has(.observed-summary) > summary').click();
+  await page.locator('details:has([data-testid="market-table"]) > summary').first().click();
   const observed = page.locator('.observed-summary');
   await expect(page.locator('main')).toContainText(/United States/);
   await expect(page.locator('main')).toContainText(/source unavailable/i);

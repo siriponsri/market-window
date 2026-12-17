@@ -144,7 +144,7 @@ test('market dataset selection survives source drawer and locale switch', async 
   await expect(select.locator('option')).toHaveCount(12);
   const value = await select.locator('option').nth(1).getAttribute('value');
   await select.selectOption(value!);
-  await page.locator('main button.cite').first().click();
+  await page.locator('main button.cite:visible').first().click();
   const drawer = page.getByRole('complementary', { name: 'Source' });
   await expect(drawer).toBeVisible();
   await drawer.getByRole('button', { name: 'Close' }).click();

@@ -47,6 +47,26 @@
   };
   const yearLabel = (y: number) => (ui.lang === "th" ? y + 543 : y);
 
+  // M3: every disclosure opens for print and restores afterwards, with the same beforeprint and
+  // afterprint pattern the Market page uses. A matchMedia("print") listener covers emulated print
+  // media in tests. Each <details> binds open to this flag, so print shows the full content and
+  // afterwards every disclosure returns to its default closed state.
+  let printing = $state(false);
+  $effect(() => {
+    const on = () => { printing = true; };
+    const off = () => { printing = false; };
+    const mqChange = (e: MediaQueryListEvent) => { printing = e.matches; };
+    window.addEventListener("beforeprint", on);
+    window.addEventListener("afterprint", off);
+    const mq = typeof matchMedia === "function" ? matchMedia("print") : null;
+    mq?.addEventListener("change", mqChange);
+    return () => {
+      window.removeEventListener("beforeprint", on);
+      window.removeEventListener("afterprint", off);
+      mq?.removeEventListener("change", mqChange);
+    };
+  });
+
   // ---- chart geometry. The svg is drawn at its real pixel width so axis text stays at 13px. ----
   let width = $state(0);
   const W = $derived(width > 0 ? width : 640);
@@ -268,39 +288,57 @@
         </svg>
       </div>
 
+      <!-- M3: the key keeps the swatches and names visible; the zone definitions and the elapsed and
+           underway month note moved into the closed scenario notes disclosure below the figure. -->
       <ul class="plainlist pk-key" data-testid="pk-key">
         <li><span class="pk-sw pk-sw-med" aria-hidden="true"></span>{tr("pkKeyMedian")}</li>
         <li><span class="pk-sw pk-sw-cal" aria-hidden="true"></span>{tr("pkKeyBands")}</li>
-        <li><span class="pk-sw pk-sw-ind" aria-hidden="true"></span><span><b>{zoneName("indicative")}</b>. {tr("pkZoneD_indicative")}</span></li>
-        <li><span class="pk-sw pk-sw-scn" aria-hidden="true"></span><span><b>{zoneName("scenario")}</b>. {tr("pkZoneD_scenario")}</span></li>
-        <li><span class="pk-sw pk-sw-cal" aria-hidden="true"></span><span><b>{zoneName("calibrated")}</b>. {tr("pkZoneD_calibrated")}</span></li>
+        <li><span class="pk-sw pk-sw-ind" aria-hidden="true"></span><b>{zoneName("indicative")}</b></li>
+        <li><span class="pk-sw pk-sw-scn" aria-hidden="true"></span><b>{zoneName("scenario")}</b></li>
+        <li><span class="pk-sw pk-sw-cal" aria-hidden="true"></span><b>{zoneName("calibrated")}</b></li>
         <li><span class="pk-sw pk-sw-el" aria-hidden="true"></span>{tr("pkKeyElapsed")}</li>
         <li><span class="pk-sw pk-sw-tr" aria-hidden="true"></span>{tr("pkKeyTrailing", { v: num(trailingAvg) })}</li>
       </ul>
-      {#if elapsed.length > 0 && underway}
-        <p class="small" data-testid="pk-timing">
-          {tr("pkTiming", {
-            a: elapsed[0].horizon,
-            b: elapsed[elapsed.length - 1].horizon,
-            from: monthLabel(elapsed[0].month),
-            to: monthLabel(elapsed[elapsed.length - 1].month),
-            c: underway.horizon,
-            cm: monthLabel(underway.month),
-            d: day(fan.decision_date),
-          })}
-        </p>
-      {/if}
+
+      <!-- M3: scenario notes, closed by default. Holds the zone definitions and the elapsed and underway note. -->
+      <details class="more pk-scenario" open={printing}>
+        <summary>{tr("pkScenarioSummary")}</summary>
+        <ul class="plainlist">
+          <li><span class="pk-sw pk-sw-ind" aria-hidden="true"></span><span><b>{zoneName("indicative")}</b>. {tr("pkZoneD_indicative")}</span></li>
+          <li><span class="pk-sw pk-sw-scn" aria-hidden="true"></span><span><b>{zoneName("scenario")}</b>. {tr("pkZoneD_scenario")}</span></li>
+          <li><span class="pk-sw pk-sw-cal" aria-hidden="true"></span><span><b>{zoneName("calibrated")}</b>. {tr("pkZoneD_calibrated")}</span></li>
+        </ul>
+        {#if elapsed.length > 0 && underway}
+          <p class="small" data-testid="pk-timing">
+            {tr("pkTiming", {
+              a: elapsed[0].horizon,
+              b: elapsed[elapsed.length - 1].horizon,
+              from: monthLabel(elapsed[0].month),
+              to: monthLabel(elapsed[elapsed.length - 1].month),
+              c: underway.horizon,
+              cm: monthLabel(underway.month),
+              d: day(fan.decision_date),
+            })}
+          </p>
+        {/if}
+      </details>
+
+      <!-- M3: the single legal notice stays visible; all other attribution detail is in the source disclosure. -->
       <p class="small pk-caption" data-testid="pk-caption" lang="en">
         NHSBSA Finalised SCMD, Open Government Licence v3.0. {fan.series.vmp_name}, unit {summary.unit}.
       </p>
 
-      <div class="pk-valid" data-testid="pk-validation">
-        <h4>{tr("pkValidationTitle")}</h4>
-        <p>{tr("pkValidationBody", { u: fan.historical_validation.useful_fan_horizon_months, p: fan.historical_validation.point_skill_horizon_months })}</p>
-        <p class="small"><span>{tr("pkScopeLabel")}:</span> <span>{tr("pkScopeText")}</span></p>
-      </div>
+      <!-- M3: validation, closed by default. -->
+      <details class="more pk-validation" open={printing}>
+        <summary>{tr("pkHowValidated")}</summary>
+        <div data-testid="pk-validation">
+          <h4>{tr("pkValidationTitle")}</h4>
+          <p>{tr("pkValidationBody", { u: fan.historical_validation.useful_fan_horizon_months, p: fan.historical_validation.point_skill_horizon_months })}</p>
+          <p class="small"><span>{tr("pkScopeLabel")}:</span> <span>{tr("pkScopeText")}</span></p>
+        </div>
+      </details>
 
-      <details class="more pk-table">
+      <details class="more pk-table" open={printing}>
         <summary>{tr("pkTableSummary")}</summary>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex: keyboard access to the horizontally scrolling table -->
         <div class="twrap pk-twrap" role="region" tabindex="0" aria-label={tr("pkTableSummary")}>
@@ -321,64 +359,75 @@
     </figure>
     {@render picker()}
 
-    <dl class="loc-meta pk-facts" data-testid="pk-facts">
-      <div><dt>{tr("pkUnit")}</dt><dd lang="en" data-testid="pk-unit">{summary.unit}</dd></div>
-      <div><dt>{tr("pkIssue")}</dt><dd data-testid="pk-issue">{day(loaded.pack.record.issue_date)}</dd></div>
-      <div><dt>{tr("pkDataTo")}</dt><dd>{monthLabel(summary.latestObservedMonth)}</dd></div>
-      <div><dt>{tr("pkGroupLabel")}</dt><dd>{tr(groupKey(summary.selectionGroup))}</dd></div>
-    </dl>
+    <!-- M3: pack facts (unit, issue, data to, group) stay reachable in the persistence disclosure. -->
+    <details class="more pk-pers-details" open={printing}>
+      <summary>{tr("pkPersistenceSummary")}</summary>
+      <dl class="loc-meta pk-facts" data-testid="pk-facts">
+        <div><dt>{tr("pkUnit")}</dt><dd lang="en" data-testid="pk-unit">{summary.unit}</dd></div>
+        <div><dt>{tr("pkIssue")}</dt><dd data-testid="pk-issue">{day(loaded.pack.record.issue_date)}</dd></div>
+        <div><dt>{tr("pkDataTo")}</dt><dd>{monthLabel(summary.latestObservedMonth)}</dd></div>
+        <div><dt>{tr("pkGroupLabel")}</dt><dd>{tr(groupKey(summary.selectionGroup))}</dd></div>
+      </dl>
 
-    <section class="pk-pers" aria-labelledby="pk-pers-h" data-testid="pk-persistence">
-      <h3 id="pk-pers-h">{tr("pkPersTitle", { y: yearLabel(parts(pers.window_start).y) })}</h3>
-      <p data-testid="pk-pers-sentence">
-        {tr("pkPersSentence", {
-          from: monthLabel(pers.window_start),
-          to: monthLabel(pers.window_end),
-          pct: pct(pers.threshold_fraction),
-          tf: monthLabel(addMonths(fan.last_data_month, -11)),
-          tt: monthLabel(fan.last_data_month),
-          tot: num(pers.trailing_12_total),
-          thr: num(pers.threshold_quantity),
-          u: summary.unit,
-        })}
-      </p>
-      <ul class="plainlist pk-models">
-        {#each MODELS as m (m.id)}
-          {@const est = pers.models[m.id]}
-          <li class="pk-model" data-testid="pk-model" data-model={m.id}>
-            <div class="pk-model-head">
-              <span class="pk-model-name" lang="en">{tr(m.name)}</span>
-              {#if pers.preferred_on_sealed_evidence === m.id}
-                <span>{tr("pkModelPreferred")}</span>
-              {/if}
-            </div>
-            <span class="pk-prob" data-testid="pk-prob">{pct(est.probability)}</span>
-            <div class="pk-meter" aria-hidden="true"><span style="width:{(est.probability * 100).toFixed(1)}%"></span></div>
-            <span class="small">{tr("pkPersBasis", { d: est.calibration_dates, n: num(est.calibration_pairs) })}</span>
-          </li>
-        {/each}
-      </ul>
-      <p class="pk-nottested" data-testid="pk-nottested"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg><span>{tr("pkPersNoTest")}</span></p>
-    </section>
+      <section class="pk-pers" aria-labelledby="pk-pers-h" data-testid="pk-persistence">
+        <h3 id="pk-pers-h">{tr("pkPersTitle", { y: yearLabel(parts(pers.window_start).y) })}</h3>
+        <p data-testid="pk-pers-sentence">
+          {tr("pkPersSentence", {
+            from: monthLabel(pers.window_start),
+            to: monthLabel(pers.window_end),
+            pct: pct(pers.threshold_fraction),
+            tf: monthLabel(addMonths(fan.last_data_month, -11)),
+            tt: monthLabel(fan.last_data_month),
+            tot: num(pers.trailing_12_total),
+            thr: num(pers.threshold_quantity),
+            u: summary.unit,
+          })}
+        </p>
+        <ul class="plainlist pk-models">
+          {#each MODELS as m (m.id)}
+            {@const est = pers.models[m.id]}
+            <li class="pk-model" data-testid="pk-model" data-model={m.id}>
+              <div class="pk-model-head">
+                <span class="pk-model-name" lang="en">{tr(m.name)}</span>
+                {#if pers.preferred_on_sealed_evidence === m.id}
+                  <span>{tr("pkModelPreferred")}</span>
+                {/if}
+              </div>
+              <span class="pk-prob" data-testid="pk-prob">{pct(est.probability)}</span>
+              <div class="pk-meter" aria-hidden="true"><span style="width:{(est.probability * 100).toFixed(1)}%"></span></div>
+              <span class="small">{tr("pkPersBasis", { d: est.calibration_dates, n: num(est.calibration_pairs) })}</span>
+            </li>
+          {/each}
+        </ul>
+        <p class="pk-nottested" data-testid="pk-nottested"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg><span>{tr("pkPersNoTest")}</span></p>
+      </section>
+    </details>
 
-    <section class="pk-source" aria-labelledby="pk-src-h" data-testid="pk-source">
-      <h3 id="pk-src-h">{tr("pkSourceTitle")}</h3>
-      <p>{tr("pkSourceBody", { d: day(lastAccessed) })}</p>
-      <p class="small">{tr("pkSourceReview")}</p>
-      <div class="chips">
-        <a class="btn btn-2 btn-sm" href={fan.provenance.dataset.url} target="_blank" rel="noopener noreferrer">{tr("pkLinkData")}</a>
-        <a class="btn btn-2 btn-sm" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">{tr("pkLinkLicence")}</a>
-      </div>
-    </section>
+    <!-- M3: source and attribution detail, closed by default. The single legal notice above stays visible. -->
+    <details class="more pk-source-details" open={printing}>
+      <summary>{tr("pkSourceSummary")}</summary>
+      <section class="pk-source" aria-labelledby="pk-src-h" data-testid="pk-source">
+        <h3 id="pk-src-h">{tr("pkSourceTitle")}</h3>
+        <p>{tr("pkSourceBody", { d: day(lastAccessed) })}</p>
+        <p class="small">{tr("pkSourceReview")}</p>
+        <div class="chips">
+          <a class="btn btn-2 btn-sm" href={fan.provenance.dataset.url} target="_blank" rel="noopener noreferrer">{tr("pkLinkData")}</a>
+          <a class="btn btn-2 btn-sm" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">{tr("pkLinkLicence")}</a>
+        </div>
+      </section>
+    </details>
   {/if}
 
   {#if issues.length > 0}
-    <!-- Demoted secondary note: packs that failed the checks, kept reachable without competing with the active pack. -->
-    <div class="pk-issues-note" role="note" data-testid="pk-issues">
-      <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkIssuesTitle")}</h3>
-      <p>{tr("pkIssuesBody")}</p>
-      <ul class="plainlist">{#each issues as issue (issue.id)}<li lang="en"><code>{issue.id}</code>: {issue.reason}</li>{/each}</ul>
-    </div>
+    <!-- M3: edition diagnostics, closed by default. Keeps the packs that failed the checks reachable. -->
+    <details class="more pk-issues-details" open={printing}>
+      <summary>{tr("pkDiagnosticsSummary")}</summary>
+      <div class="pk-issues-note" role="note" data-testid="pk-issues">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{tr("pkIssuesTitle")}</h3>
+        <p>{tr("pkIssuesBody")}</p>
+        <ul class="plainlist">{#each issues as issue (issue.id)}<li lang="en"><code>{issue.id}</code>: {issue.reason}</li>{/each}</ul>
+      </div>
+    </details>
   {/if}
 </div>
 
@@ -412,11 +461,33 @@
     color: var(--ink-2);
   }
 
+  /* M3: closed disclosures. Summaries name what they hold, at the 16 px floor. */
+  .pk details.more summary {
+    font-size: max(16px, var(--t-md));
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    padding: var(--s1) 0;
+  }
+  .pk details.more summary:hover {
+    color: var(--ink);
+  }
+  .pk details.more summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+  .pk-scenario,
+  .pk-validation,
+  .pk-source-details,
+  .pk-pers-details,
+  .pk-issues-details {
+    margin-top: var(--s3);
+  }
+
   /* Demoted secondary note for packs left out of the chart. */
   .pk-issues-note {
-    margin: var(--s5) 0 0;
+    margin: 0;
     padding-top: var(--s3);
-    border-top: 1px solid var(--line);
     color: var(--ink-2);
     font-size: max(16px, var(--t-md));
     line-height: 1.5;

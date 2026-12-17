@@ -6,6 +6,7 @@ const dossier = "/#/drug/FICTIONAL%20SAMPLE%201";
 
 test("market opens directly, displays unavailable source and restores after refresh", async ({ page }) => {
   await page.goto(`${dossier}/market`);
+  await page.locator('details:has([data-testid="market-table"]) > summary').first().click();
   await expect(page.getByRole("row").filter({ hasText: /2025.Q2.*suppress/i }).first()).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: /2026.Q1.*(end|last|after)/i }).first()).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: /FIC-002|unallocated/i }).first()).toBeVisible();
@@ -13,6 +14,7 @@ test("market opens directly, displays unavailable source and restores after refr
     hasText: /2026.Q2.*(source unavailable|source not available)/i,
   }).first()).toBeVisible();
   await page.reload();
+  await page.locator('details:has([data-testid="market-table"]) > summary').first().click();
   await expect(page.getByRole("row").filter({ hasText: /suppress/i }).first()).toBeVisible();
 });
 
