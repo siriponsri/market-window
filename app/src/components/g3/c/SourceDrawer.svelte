@@ -210,6 +210,7 @@
   .entry { display: grid; gap: var(--s3); padding-bottom: var(--s3); }
   .entry + .entry { border-top: 1px solid var(--line); padding-top: var(--s3); }
   .entry dl { font-size: var(--t-md); line-height: 1.55; grid-template-columns: minmax(0, 1fr); }
+  .entry dd { min-width: 0; overflow-wrap: anywhere; }
   .entry dl + dl { border-top: 1px dashed var(--line); padding-top: var(--s3); margin-top: var(--s2); }
   h3 { font-size: var(--t-md); line-height: 1.45; color: var(--head); overflow-wrap: anywhere; }
   .detail-empty { margin: 0; font-size: var(--t-md); line-height: 1.55; color: var(--ink-2); }
