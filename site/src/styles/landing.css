@@ -9,7 +9,7 @@
 
 .word{display:inline-block;white-space:nowrap}
 @media(max-width:760px){html:lang(en) h1,html:lang(en) h2{font-size:1.5rem}}
-figcaption{display:block}figcaption>span:last-child{margin-left:1rem}html:lang(th) h1{max-width:8em}
+figcaption{display:block}html:lang(th) h1{max-width:8em}
 
 p:not(.links){text-wrap:pretty}figcaption>span{text-wrap:balance}
 

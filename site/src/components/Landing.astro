@@ -13,7 +13,7 @@ const t = th ? {
 };
 // Segment Thai at build time so each dictionary word remains on a single line.
 const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
-const compounds = /^(Market\u00a0Window|under\u00a0consideration|run\u00a0it|and\u00a0English|หลักฐาน|ข้อสรุป|ผลิตภัณฑ์|การพยากรณ์|ที่ปรึกษา|กฎหมาย|รองรับ)/;
+const compounds = /^(Market\u00a0Window|under\u00a0consideration|run\u00a0it|and\u00a0English|ช่วงเปิดตลาด|ชุดหลักฐาน|หลักฐาน|ข้อสรุป|ผลิตภัณฑ์|การพยากรณ์|ที่ปรึกษา|กฎหมาย|รองรับ)/;
 const words = (value) => {
   const result = [];
   value = value.replaceAll('Market Window', 'Market\u00a0Window');
