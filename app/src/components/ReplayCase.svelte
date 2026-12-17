@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageHeader from "./PageHeader.svelte";
   import { onDestroy } from "svelte";
   import type { Backend, ReplayCaseView, ReplayRevealView } from "../lib/backend.ts";
   import type { ReplayCitation } from "../lib/contract.ts";
@@ -105,13 +106,13 @@
   {@const products = view.citations[0]}
   {@const patent = view.citations[1]}
   <div data-testid="replay-case" class="rp-case">
-    <nav class="crumb" aria-label={tr("crumbLabel")}>
-      <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={replayHash()}>{tr("replayCrumb")}</a><span aria-hidden="true">/</span><span lang="en">{view.display_name}</span>
-    </nav>
-
     <header class="rp-header">
-      <h1 lang="en">{view.display_name}</h1>
-      <p class="rp-banner" data-testid="replay-banner">{tr("replayBanner", { date })}</p>
+      <PageHeader title={view.display_name} titleLang="en">
+        {#snippet pretitle()}
+          <nav class="crumb" aria-label={tr("crumbLabel")}><a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><a href={replayHash()}>{tr("replayCrumb")}</a><span aria-hidden="true">/</span><span lang="en">{view.display_name}</span></nav>
+        {/snippet}
+        {#snippet meta()}<p class="rp-banner" data-testid="replay-banner">{tr("replayBanner", { date })}</p>{/snippet}
+      </PageHeader>
       <p class="rp-status">
         <span class="rp-status-date">{tr("replayMetaAsOf")} <b>{date}</b></span>
         <span class="rp-status-state" data-testid="replay-state">{revealState}</span>
@@ -231,10 +232,6 @@
 
   .rp-header {
     margin-bottom: var(--s5);
-  }
-
-  .rp-header h1 {
-    margin: var(--s2) 0 var(--s3);
   }
 
   .rp-banner {

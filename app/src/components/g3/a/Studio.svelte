@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageHeader from "../../PageHeader.svelte";
+  import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "./ModuleHost.svelte";
 
@@ -304,7 +306,7 @@
   });
 </script>
 
-<h1>{t.title}</h1>
+<PageHeader title={t.title}>{#snippet pretitle()}<p>{tr("railWorkspace")}</p>{/snippet}</PageHeader>
 <p class="lede mt">{t.lede}</p>
 <p class="chips" data-testid="studio-status">
   <span class="chip chip-navy"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{t.private}</span>

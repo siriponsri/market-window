@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageHeader from "./PageHeader.svelte";
   import type { Backend, ReplayListView } from "../lib/backend.ts";
   import { formatDay } from "../lib/dates.ts";
   import { replayHash, tr, ui } from "../lib/state.svelte.ts";
@@ -30,8 +31,10 @@
 {:else}
   {@const s = state.view.summary}
   {@const date = formatDay(s.as_of, ui.lang)}
-  <h1>{tr("replayTitle")}</h1>
-  <p class="asof" data-testid="replay-banner">{tr("replayBanner", { date })}</p>
+  <PageHeader title={tr("replayTitle")}>
+    {#snippet pretitle()}<p>{tr("replayCrumb")}</p>{/snippet}
+    {#snippet meta()}<p class="asof" data-testid="replay-banner">{tr("replayBanner", { date })}</p>{/snippet}
+  </PageHeader>
   <p class="lede mt">{tr("replayLede", { date, n: s.case_count, m: s.window_months })}</p>
 
   <section class="panel mt" aria-labelledby="rc-h">

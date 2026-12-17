@@ -46,7 +46,8 @@ test("explains the result in plain Thai first, with the same numbers", async ({ 
   await expect(page.getByTestId("er-gain")).toContainText("20.54");
   await expect(page.getByTestId("er-gain")).toContainText("3.08");
   await expect(page.getByTestId("er-limit")).toContainText("ไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ");
-  await expect(page.getByTestId("er-limit")).toContainText("ระบบขนาด 397B ที่เผยแพร่ยังได้คะแนนสูงกว่า");
+  await expect.poll(async () => (await page.getByTestId("er-limit").innerText()).replaceAll("\u2060", ""))
+    .toContain("ระบบขนาด 397B ที่เผยแพร่ยังได้คะแนนสูงกว่า");
   await expect(page.getByTestId("er-row").nth(3)).toContainText("อ้างอิงจากภายนอก");
 });
 

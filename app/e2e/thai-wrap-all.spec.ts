@@ -33,6 +33,25 @@ for (const width of [390, 1366]) for (const [name, route] of routes) {
           }
           if (lines.size > 1) issues.push(word.segment);
         }
+        // Match compounds in normalized text, while retaining offsets into the DOM node.
+        const offsets: number[] = [];
+        let normalized = '';
+        for (let i = 0; i < node.data.length; i++) {
+          if (node.data[i] !== '\u2060') { offsets.push(i); normalized += node.data[i]; }
+        }
+        for (const compound of ['เผยแพร่', 'ข้อสรุป', 'ช่วงเปิดตลาด', 'ชุดหลักฐาน', 'เป้าหมาย', 'ที่ปรึกษากฎหมาย']) {
+          let start = 0;
+          while ((start = normalized.indexOf(compound, start)) !== -1) {
+            const lines = new Set<number>();
+            for (let i = start; i < start + compound.length; i++) {
+              const range = document.createRange();
+              range.setStart(node, offsets[i]); range.setEnd(node, offsets[i] + 1);
+              for (const rect of range.getClientRects()) if (rect.width && rect.height) lines.add(Math.round(rect.top));
+            }
+            if (lines.size > 1) issues.push(compound);
+            start += compound.length;
+          }
+        }
       }
       return issues;
     });

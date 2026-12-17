@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageHeader from "../../PageHeader.svelte";
+  import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "./ModuleHost.svelte";
 
@@ -82,7 +84,7 @@
     },
     th: {
       title: "นำเข้าพอร์ตโฟลิโอ",
-      lede: "นำเข้ารายการผลิตภัณฑ์จากไฟล์ CSV ในเครื่อง แต่ละแถวจะจับคู่กับรายชื่อที่เผยแพร่ โดยใช้รหัสประจำตัวก่อน แล้วจึงใช้ชื่อที่ปรับรูปแล้วซึ่งตรงทุกตัวอักษรและไม่ซ้ำ รายการที่ไม่แน่ใจจะรอการตัดสินใจจากคุณ",
+      lede: "นำเข้ารายการผลิตภัณฑ์จากไฟล์ CSV ในเครื่อง แต่ละแถวจะจับคู่กับรายชื่อที่เผย⁠แพร่ โดยใช้รหัสประจำตัวก่อน แล้วจึงใช้ชื่อที่ปรับรูปแล้วซึ่งตรงทุกตัวอักษรและไม่ซ้ำ รายการที่ไม่แน่ใจจะรอการตัดสินใจจากคุณ",
       local: "อยู่ในเครื่องนี้เท่านั้น",
       localNote: "ข้อมูลนำเข้าเก็บไว้ในที่เก็บข้อมูลของเครื่อง ไม่ส่งออกผ่านเครือข่าย ไม่รวมในชุดข้อมูลสาธารณะ และไม่แบ่งปัน",
       importTitle: "นำเข้าไฟล์ CSV",
@@ -293,7 +295,7 @@
   });
 </script>
 
-<h1>{t.title}</h1>
+<PageHeader title={t.title}>{#snippet pretitle()}<p>{tr("railWorkspace")}</p>{/snippet}</PageHeader>
 <p class="lede mt">{t.lede}</p>
 <p class="chips">
   <span class="chip chip-navy"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{t.local}</span>

@@ -119,7 +119,7 @@ export const STRINGS = {
   searchLabel: { en: "Drug name, synonym or UNII", th: "ชื่อยา ชื่อพ้อง หรือรหัส UNII" },
   searchHint: {
     en: "Names come from the FDA substance registry (GSRS) and the released roster. Brand names and synonyms match too. The UNII stays visible as the identifier.",
-    th: "ชื่อมาจากทะเบียนสารของ FDA (GSRS) และรายชื่อที่เผยแพร่ ค้นด้วยชื่อการค้าและชื่อพ้องได้ รหัส UNII ยังแสดงไว้เป็นตัวระบุ",
+    th: "ชื่อมาจากทะเบียนสารของ FDA (GSRS) และรายชื่อที่เผย⁠แพร่ ค้นด้วยชื่อการค้าและชื่อพ้องได้ รหัส UNII ยังแสดงไว้เป็นตัวระบุ",
   },
   matchedOn: { en: "Matched on: {alias}", th: "ตรงกับ: {alias}" },
   alsoKnown: { en: "Also known as", th: "ชื่ออื่น" },
@@ -257,7 +257,7 @@ export const STRINGS = {
   },
   testedLinks: { en: "Method and registration", th: "วิธีการและการลงทะเบียน" },
   linkCard: { en: "Benchmark card", th: "บัตรเกณฑ์ทดสอบ" },
-  linkRelease: { en: "Versioned release", th: "รุ่นที่เผยแพร่" },
+  linkRelease: { en: "Versioned release", th: "รุ่นที่เผย⁠แพร่" },
   linkRegistration: { en: "Sealed registration receipt", th: "ใบรับลงทะเบียนที่ปิดผนึก" },
 
   actionsTitle: { en: "Next actions", th: "สิ่งที่ต้องทำต่อ" },
@@ -274,9 +274,9 @@ export const STRINGS = {
   dClaim: { en: "Claim", th: "ข้ออ้าง" },
   dRole: { en: "Role", th: "บทบาท" },
   dSource: { en: "Source file", th: "ไฟล์ต้นทาง" },
-  dIssuer: { en: "Issuer", th: "ผู้เผยแพร่" },
+  dIssuer: { en: "Issuer", th: "ผู้เผย⁠แพร่" },
   dEdition: { en: "Edition", th: "รุ่น" },
-  dPublished: { en: "Published", th: "เผยแพร่เมื่อ" },
+  dPublished: { en: "Published", th: "เผย⁠แพร่เมื่อ" },
   dRetrieved: { en: "Retrieved", th: "ดึงเมื่อ" },
   dThrough: { en: "Evidence through", th: "หลักฐานถึงวันที่" },
   dLocator: { en: "Locator", th: "ตำแหน่ง" },
@@ -398,7 +398,7 @@ export const STRINGS = {
   startToolsTitle: { en: "Work with your own list", th: "ทำงานกับรายการของคุณเอง" },
   startToolsBody: {
     en: "Import a candidate list from a local CSV file, or screen candidates against the released ranking. Imports stay on this computer.",
-    th: "นำเข้ารายการผลิตภัณฑ์จากไฟล์ CSV ในเครื่อง หรือคัดเลือกผลิตภัณฑ์เทียบกับอันดับที่เผยแพร่แล้ว ข้อมูลนำเข้าอยู่ในเครื่องนี้เท่านั้น",
+    th: "นำเข้ารายการผลิตภัณฑ์จากไฟล์ CSV ในเครื่อง หรือคัดเลือกผลิตภัณฑ์เทียบกับอันดับที่เผย⁠แพร่แล้ว ข้อมูลนำเข้าอยู่ในเครื่องนี้เท่านั้น",
   },
   startToolsImport: { en: "Import a portfolio", th: "นำเข้าพอร์ตโฟลิโอ" },
   startToolsScout: { en: "Open Product Scout", th: "เปิดคัดเลือกผลิตภัณฑ์" },
@@ -525,7 +525,7 @@ export const STRINGS = {
   rpSummary: { en: "Summary", th: "สรุป" },
   rpTerms: { en: "Terms", th: "เงื่อนไข" },
   rpTransformation: { en: "Change made", th: "การเปลี่ยนแปลง" },
-  rpRedistribution: { en: "Redistribution allowed", th: "อนุญาตให้เผยแพร่ต่อ" },
+  rpRedistribution: { en: "Redistribution allowed", th: "อนุญาตให้เผย⁠แพร่ต่อ" },
   rpCommercial: { en: "Commercial use allowed", th: "อนุญาตให้ใช้เชิงพาณิชย์" },
   rpTraceMissingBody: {
     en: "No source or receipt is recorded for this item.",
@@ -659,17 +659,17 @@ export const STRINGS = {
   erRowsLabel: { en: "Scores on the FiNE official TEST set", th: "คะแนนบนชุดทดสอบทางการของ FiNE" },
   erBase: { en: "Reproduced baseline (our run)", th: "baseline ที่เรารันซ้ำเอง" },
   erEngine: { en: "Engine 2 with examiner features", th: "Engine 2 พร้อมลักษณะเด่นแบบผู้ตรวจสอบ" },
-  erPub8b: { en: "Published, Qwen3-Embedding-8B", th: "ตัวเลขที่เผยแพร่ของ Qwen3-Embedding-8B" },
-  erPub397b: { en: "Published, 397B system", th: "ตัวเลขที่เผยแพร่ของระบบขนาด 397B" },
+  erPub8b: { en: "Published, Qwen3-Embedding-8B", th: "ตัวเลขที่เผย⁠แพร่ของ Qwen3-Embedding-8B" },
+  erPub397b: { en: "Published, 397B system", th: "ตัวเลขที่เผย⁠แพร่ของระบบขนาด 397B" },
   erKindMeasured: { en: "Measured by us", th: "เราวัดเอง" },
   erKindReference: { en: "External reference", th: "อ้างอิงจากภายนอก" },
   erAxis: {
     en: "All bars share one axis from 0 to 30. Published figures are reported by others and were not run by us.",
-    th: "แท่งทั้งหมดใช้แกนเดียวกันตั้งแต่ 0 ถึง 30 ตัวเลขที่เผยแพร่เป็นของผู้อื่น เราไม่ได้รันเอง",
+    th: "แท่งทั้งหมดใช้แกนเดียวกันตั้งแต่ 0 ถึง 30 ตัวเลขที่เผย⁠แพร่เป็นของผู้อื่น เราไม่ได้รันเอง",
   },
   erLimit: {
     en: "Decision support only. This score shows how well the pointers match the examiners' marks. It is not a freedom-to-operate opinion, and a pointer is a passage to read, not a finding. The published 397B system still scores higher (27.4 against our 20.54), and Engine 2 still misses many marked passages, so a reviewer must read the source.",
-    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น คะแนนนี้วัดว่าตำแหน่งที่ชี้ตรงกับที่ผู้ตรวจสอบเลือกไว้เพียงใด ไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ (FTO) และตำแหน่งที่ชี้เป็นเพียงข้อความให้อ่าน ไม่ใช่ข้อสรุป ระบบขนาด 397B ที่เผยแพร่ยังได้คะแนนสูงกว่า (27.4 เทียบกับ 20.54 ของเรา) และ Engine 2 ยังพลาดหลายตำแหน่งที่ผู้ตรวจสอบเลือก ผู้ตรวจจึงต้องอ่านต้นฉบับเอง",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น คะแนนนี้วัดว่าตำแหน่งที่ชี้ตรงกับที่ผู้ตรวจสอบเลือกไว้เพียงใด ไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ (FTO) และตำแหน่งที่ชี้เป็นเพียงข้อความให้อ่าน ไม่ใช่ข้อสรุป ระบบขนาด 397B ที่เผย⁠แพร่ยังได้คะแนนสูงกว่า (27.4 เทียบกับ 20.54 ของเรา) และ Engine 2 ยังพลาดหลายตำแหน่งที่ผู้ตรวจสอบเลือก ผู้ตรวจจึงต้องอ่านต้นฉบับเอง",
   },
 
   // commercial forecast panel and dossier edition (mw-forecast/0.1.0, mw-edition/0.1.0)

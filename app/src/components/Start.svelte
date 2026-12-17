@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageHeader from "./PageHeader.svelte";
   import type { Backend, SearchHit, SearchResult } from "../lib/backend.ts";
   import type { PackSummary } from "../lib/view.ts";
   import { SEARCH_LIMIT } from "../lib/view.ts";
@@ -39,7 +40,7 @@
   }
 </script>
 
-<h1>{tr("startTitle")}</h1>
+<PageHeader title={tr("startTitle")}>{#snippet pretitle()}<p>{tr("navDossiers")}</p>{/snippet}</PageHeader>
 <p class="lede mt">{tr("startLede", { n: summary.roster_size })}</p>
 
 <div class="search-box">
@@ -118,8 +119,8 @@
   .secondary { max-width: 720px; margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
   .secondary-title { margin: 0; font-size: var(--t-md); font-weight: 700; color: var(--head); }
   .secondary-note { margin: var(--s2) 0 0; font-size: var(--t-md); color: var(--ink-2); max-width: 62ch; }
-  .secondary-links { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); font-size: var(--t-md); }
+  .secondary-links { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: max(8px, var(--s2)); font-size: var(--t-md); }
   .secondary-links li { margin: 0; }
-  .secondary-links a { font-weight: 600; }
+  .secondary-links a { display: inline-flex; align-items: center; min-height: 24px; padding-block: 2px; font-weight: 600; }
   .secondary-links span { color: var(--ink-2); }
 </style>
