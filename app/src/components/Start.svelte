@@ -111,7 +111,10 @@
   </ul>
 </section>
 
+<p class="icon-credit">Icons: Font Awesome Free 7.3.1 (CC BY 4.0), fonticons.com</p>
+
 <style>
+  .icon-credit { margin-top: var(--s5); color: var(--muted); font-size: 14px; }
   .secondary { max-width: 720px; margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
   .secondary-title { margin: 0; font-size: var(--t-md); font-weight: 700; color: var(--head); }
   .secondary-note { margin: var(--s2) 0 0; font-size: var(--t-md); color: var(--ink-2); max-width: 62ch; }

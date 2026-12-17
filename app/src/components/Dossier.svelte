@@ -6,6 +6,7 @@
   import { armOverviewFocus, drugHash, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
+  import PageHeader from "./PageHeader.svelte";
 
   let { backend, id, target }: { backend: Backend; id: string; target: string } = $props();
 
@@ -141,14 +142,19 @@
   {@const nameCite = view.citations.find((c) => c.n === view.drug.name_cite)}
   {@const lastHorizon = view.horizons[1]}
   <div class="dossier-overview" bind:this={overviewEl}>
-    <nav class="crumb" aria-label={tr("crumbLabel")}>
-      <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span lang="en">{label}</span>
-    </nav>
-    <h1 lang="en">{label}</h1>
-    <p class="meta" data-testid="data-status">
-      <span>{view.release.kind === "track_a" ? tr("chipTrackA") : tr("chipFixture")}</span>
-      <span>{tr("metaMarketValue")}</span>
-    </p>
+    <PageHeader title={label} titleLang="en">
+      {#snippet pretitle()}
+        <nav class="crumb" aria-label={tr("crumbLabel")}>
+          <a href="#/">{tr("navDossiers")}</a><span aria-hidden="true">/</span><span>{tr("railCase")}</span>
+        </nav>
+      {/snippet}
+      {#snippet meta()}
+        <p class="meta" data-testid="data-status">
+          <span>{view.release.kind === "track_a" ? tr("chipTrackA") : tr("chipFixture")}</span>
+          <span>{tr("metaMarketValue")}</span>
+        </p>
+      {/snippet}
+    </PageHeader>
     <div class="printonly print-record-head">
       <b>{tr("printRecordTitle")}</b>
       <span>{tr("printRecordDate", { date: formatDay(view.window.cutoff, ui.lang) })}</span>

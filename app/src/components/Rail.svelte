@@ -4,32 +4,41 @@
 
   let { id, module, target }: { id: string; module: string; target: string } = $props();
 
-  const groups: { key: string; label: Key }[][] = [
-    [{ key: "overview", label: "modOverview" }, { key: "research", label: "modResearch" }, { key: "locator", label: "modLocator" }],
-    [
-      { key: "market", label: "modMarket" },
-      { key: "scout", label: "modScout" },
-      { key: "competitor", label: "modCompetitor" },
-      { key: "scientific", label: "modScientific" },
-      { key: "regulatory", label: "modRegulatory" },
-    ],
-    [
-      { key: "patent", label: "modPatent" },
-      { key: "fto", label: "modFto" },
-      { key: "studio", label: "modStudio" },
-    ],
+  let rail: HTMLElement;
+  $effect(() => {
+    void module;
+    if (rail && window.matchMedia('(max-width: 899.98px)').matches) {
+      const active = rail.querySelector<HTMLElement>('[aria-current="page"]');
+      active?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
+
+  const groups: { heading: Key; items: { key: string; label: Key }[] }[] = [
+    { heading: "railCase", items: [{ key: "overview", label: "modOverview" }] },
+    { heading: "railEvidence", items: [{ key: "research", label: "modResearch" }, { key: "locator", label: "modLocator" }] },
+    { heading: "railMarketPatents", items: [
+      { key: "market", label: "modMarket" }, { key: "scout", label: "modScout" },
+      { key: "competitor", label: "modCompetitor" }, { key: "scientific", label: "modScientific" },
+      { key: "regulatory", label: "modRegulatory" }, { key: "patent", label: "modPatent" },
+    ] },
+    { heading: "railWorkspace", items: [
+      { key: "fto", label: "modFto" }, { key: "studio", label: "modStudio" },
+    ] },
   ];
 </script>
 
-<aside class="rail" aria-label={tr("railLabel")}>
+<aside class="rail" bind:this={rail} aria-label={tr("railLabel")}>
   <nav>
-    {#each groups as group, i}
-      {#if i > 0}<hr />{/if}
-      {#each group as item}
-        <a href={drugHash(id, item.key, target)} aria-current={module === item.key ? "page" : undefined}>{tr(item.label)}</a>
-      {/each}
+    {#each groups as group}
+      <div class="rail-group">
+        <p class="rail-heading">{tr(group.heading)}</p>
+        {#each group.items as item}
+          <a href={drugHash(id, item.key, target)} aria-current={module === item.key ? "page" : undefined}><svg class="icon" aria-hidden="true"><use href={`#i-${item.key}`}/></svg><span>{tr(item.label)}</span></a>
+        {/each}
+        {#if group.heading === "railWorkspace"}
+          <a href={portfolioHash()}><svg class="icon" aria-hidden="true"><use href="#i-portfolio"/></svg><span>{tr("navPortfolio")}</span></a>
+        {/if}
+      </div>
     {/each}
-    <hr />
-    <a href={portfolioHash()}>{tr("navPortfolio")}</a>
   </nav>
 </aside>
