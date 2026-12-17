@@ -620,3 +620,191 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
   .dossier-overview .launch-action .gapnote.inside { color: var(--green); }
   .dossier-overview .launch-action .target-form { margin-top: var(--s2); }
 }
+
+/* Browser print: paper and ink tokens for every theme, and the Overview decision record.
+   Print only: no screen selector changes. Existing WF005 rules above stay untouched. */
+@page { size: A4; margin: 16mm 14mm; }
+
+@media print {
+  :root,
+  :root[data-theme],
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --navy: #111613; --navy-2: #111613; --head: #111613;
+    --ink: #111613; --ink-2: #202622; --muted: #3c443f;
+    --line: #aeb5b0; --ctl: #4a524d;
+    --page: #ffffff; --surface: #ffffff; --surface-2: #ffffff;
+    --link: #111613; --select: #ffffff; --on-accent: #ffffff; --accent-fill: #111613;
+    --green: #111613; --green-bg: #ffffff;
+    --amber: #111613; --amber-bg: #ffffff; --amber-line: #111613;
+    --red: #111613; --red-bg: #ffffff;
+    --neutral-bg: #ffffff; --bar: #111613; --bar-2: #4a524d;
+    --topbar: #ffffff; --on-topbar: #111613;
+    --shadow-pop: none;
+    --t-xs: 10pt; --t-sm: 10.5pt; --t-md: 11pt; --t-lg: 12pt; --t-xl: 18pt; --t-2xl: 22pt;
+  }
+
+  body { background: var(--page); color: var(--ink); }
+  .legal {
+    background: var(--surface); color: var(--ink-2); border-top: 0.75pt solid var(--line);
+    font-size: 10pt; line-height: 1.45; padding: 6pt 0 0; break-inside: avoid; page-break-inside: avoid;
+  }
+  .legal b { color: var(--ink); }
+
+  .dossier-overview { color: var(--ink); font-size: var(--t-md); line-height: 1.5; }
+  html[lang="th"] .dossier-overview { line-height: 1.65; }
+  .dossier-overview h1,
+  .dossier-overview h2,
+  .dossier-overview h3 { font-weight: 700; color: var(--head); break-after: avoid; page-break-after: avoid; }
+  .dossier-overview h1 { font-size: 20pt; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+  .dossier-overview .meta { margin-top: 4pt; gap: 2pt 14pt; font-size: 10pt; color: var(--ink-2); }
+  .dossier-overview .print-record-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 2pt 12pt; margin-top: 5pt; padding-bottom: 4pt;
+    border-bottom: 0.75pt solid var(--line);
+    font-size: 10pt; font-weight: 400; color: var(--ink-2);
+    break-inside: avoid; break-after: avoid; page-break-after: avoid;
+  }
+  .dossier-overview .print-record-head b { font-weight: 700; color: var(--ink); }
+
+  .dossier-overview .ov-cols { display: block; }
+  .dossier-overview .ov-cols > * + * { margin-top: 8pt; }
+  .dossier-overview .launch-context { margin-top: 6pt; }
+  .dossier-overview > .panel { margin-top: 8pt; }
+  .dossier-overview .panel {
+    background: var(--surface); border: 0.75pt solid var(--line);
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .dossier-overview .panel-head {
+    background: var(--surface); border-bottom: 0.75pt solid var(--line);
+    padding: 5pt 8pt; break-after: avoid; page-break-after: avoid;
+  }
+  .dossier-overview .panel-body { padding: 7pt 8pt; }
+  .dossier-overview .panel-meta { font-size: 10pt; color: var(--ink-2); }
+  .dossier-overview [data-testid="decision"] { break-inside: avoid; page-break-inside: avoid; }
+  .dossier-overview [data-testid="decision"] h2 { font-size: 16pt; line-height: 1.25; }
+  .dossier-overview [data-testid="decision"] .panel-body > * + * { margin-top: 3pt; }
+  .dossier-overview .scope { font-size: var(--t-md); color: var(--ink-2); }
+  .dossier-overview .small { font-size: 10pt; color: var(--ink-2); }
+
+  .dossier-overview .target-form,
+  .dossier-overview #target-hint,
+  .dossier-overview .ov-evidence,
+  .dossier-overview .track { display: none !important; }
+
+  .dossier-overview .launch-action .dates {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end; gap: 4pt 10pt; margin-top: 0;
+  }
+  .dossier-overview .launch-action .dates .date { display: block; min-width: 0; text-align: left; order: initial; }
+  .dossier-overview .launch-action .dates .date:first-child { grid-column: 1; }
+  .dossier-overview .launch-action .dates .gapslot { grid-column: 2; min-width: 0; order: initial; }
+  .dossier-overview .launch-action .dates .date.r { grid-column: 3; text-align: right; }
+  .dossier-overview .launch-action .dates .date .k {
+    display: block; flex: none; font-size: 10pt; font-weight: 600; color: var(--ink-2);
+  }
+  .dossier-overview .launch-action .dates .date .v {
+    min-width: 0; margin-top: 0; font-size: 15pt; font-weight: 700; color: var(--head);
+    line-height: 1.3; overflow-wrap: anywhere;
+  }
+  .dossier-overview .launch-action .dates .date.r .v { text-align: right; }
+  .dossier-overview .launch-action .dates .date.r .v.unset { color: var(--ink); font-weight: 600; }
+  .dossier-overview .launch-action .gapnote,
+  .dossier-overview .launch-action .gapnote.inside {
+    display: inline-block; max-width: none; padding: 2pt 6pt;
+    border: 0.75pt dashed var(--amber-line); border-radius: 0;
+    background: var(--surface); color: var(--ink);
+    font-size: 10pt; font-weight: 700; line-height: 1.35; text-align: center;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .dossier-overview .launch-action .gapnote.inside {
+    border-style: solid; border-color: var(--ink); background: var(--surface); color: var(--ink);
+  }
+  .dossier-overview .field-msg {
+    margin-top: 3pt; font-size: 10pt; color: var(--red); font-weight: 700;
+    break-inside: avoid;
+  }
+  .dossier-overview .field-msg:empty { display: none; }
+
+  .dossier-overview .lede { max-width: none; margin-top: 0; font-size: var(--t-md); color: var(--ink); }
+  .dossier-overview .timeline { margin-top: 5pt; }
+  .dossier-overview summary {
+    list-style: none; cursor: default; color: var(--ink); font-weight: 700;
+    break-inside: avoid; break-after: avoid; page-break-after: avoid;
+  }
+  .dossier-overview summary::-webkit-details-marker { display: none; }
+  .dossier-overview .timeline summary,
+  .dossier-overview details.more summary {
+    font-size: var(--t-md); min-height: 0; margin: 0 0 2pt; color: var(--ink);
+  }
+  .dossier-overview .timeline table.sr-only {
+    position: static; display: table; width: 100%; height: auto;
+    margin: 3pt 0 0; padding: 0; overflow: visible;
+    clip: auto; clip-path: none; white-space: normal;
+    border-collapse: collapse;
+    border-top: 1.25pt solid var(--ink); border-bottom: 1.25pt solid var(--ink);
+    font-size: 10pt;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .dossier-overview .timeline table.sr-only th,
+  .dossier-overview .timeline table.sr-only td {
+    padding: 3pt 6pt; border-bottom: 0.5pt solid var(--line);
+    font-size: 10pt; line-height: 1.4; text-align: left; vertical-align: top;
+    color: var(--ink); overflow-wrap: anywhere;
+  }
+  .dossier-overview .timeline table.sr-only th { font-weight: 700; border-bottom: 0.75pt solid var(--ink); }
+  .dossier-overview .timeline table.sr-only th:first-child,
+  .dossier-overview .timeline table.sr-only td:first-child { width: 32%; padding-left: 6pt; white-space: nowrap; }
+  .dossier-overview .timeline table.sr-only th:last-child,
+  .dossier-overview .timeline table.sr-only td:last-child { padding-right: 6pt; }
+  .dossier-overview .timeline table.sr-only tbody tr:last-child td { border-bottom: 0; }
+  .dossier-overview .track-foot { max-width: none; margin-top: 3pt; font-size: 10pt; color: var(--ink-2); }
+
+  .dossier-overview details.more { margin-top: 6pt; font-size: 10pt; }
+  .dossier-overview details.more p { max-width: none; margin-top: 3pt; font-size: 10pt; color: var(--ink-2); }
+  .dossier-overview details:not([open]) { display: none !important; }
+  .dossier-overview .facts {
+    border-top: 1.25pt solid var(--ink); border-bottom: 0.75pt solid var(--line);
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .dossier-overview .facts .row {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 30mm);
+    gap: 4pt 8pt; padding: 5pt 0; border-bottom: 0.5pt solid var(--line);
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .dossier-overview details[data-testid="case-details"] .facts .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .dossier-overview .facts .row:last-child { border-bottom: 0; }
+  .dossier-overview .facts dt { font-size: 10pt; color: var(--ink-2); }
+  .dossier-overview .facts dt small { font-size: 10pt; color: var(--ink-2); }
+  .dossier-overview .facts dd { font-size: 11.5pt; font-weight: 700; color: var(--ink); }
+  .dossier-overview .facts dd small,
+  .dossier-overview .facts dd.who { font-size: 10pt; color: var(--ink-2); font-weight: 400; }
+  .dossier-overview .facts .who { justify-content: flex-end; }
+  .dossier-overview .cite {
+    min-width: 0; min-height: 0; padding: 0 1pt; border: 0;
+    background: none; color: var(--link); font-size: inherit; font-weight: 700;
+    line-height: inherit; text-decoration: underline;
+    break-inside: avoid;
+  }
+
+  .dossier-overview table,
+  .dossier-overview tr,
+  .dossier-overview .facts .row,
+  .dossier-overview [data-testid="decision"] { break-inside: avoid; page-break-inside: avoid; }
+  .dossier-overview thead { display: table-header-group; }
+  .dossier-overview h1,
+  .dossier-overview h2,
+  .dossier-overview h3,
+  .dossier-overview th,
+  .dossier-overview dt,
+  .dossier-overview summary,
+  .dossier-overview .date .k,
+  .dossier-overview .panel-meta { break-inside: avoid; }
+  .dossier-overview p,
+  .dossier-overview dd,
+  .dossier-overview td,
+  .dossier-overview li { orphans: 2; widows: 2; }
+}

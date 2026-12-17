@@ -15,6 +15,30 @@
   let seq = 0;
   let overviewEl = $state<HTMLDivElement>();
 
+  const PRINT_DETAIL_IDS = ["forecast-details", "case-details", "timeline"] as const;
+  type PrintDetail = { el: HTMLDetailsElement; open: boolean };
+  let printDetails: PrintDetail[] | null = null;
+
+  function openPrintDetails(): void {
+    const root = overviewEl;
+    if (printDetails || !root) return;
+    const all = [...root.querySelectorAll<HTMLDetailsElement>("details")];
+    printDetails = all.map((el) => ({ el, open: el.open }));
+    for (const testid of PRINT_DETAIL_IDS) {
+      const details = root.querySelector<HTMLDetailsElement>(`details[data-testid="${testid}"]`);
+      if (details) details.open = true;
+    }
+  }
+
+  function restorePrintDetails(): void {
+    const snapshot = printDetails;
+    if (!snapshot) return;
+    printDetails = null;
+    for (const { el, open } of snapshot) {
+      if (el.isConnected) el.open = open;
+    }
+  }
+
   // A derived value only changes when the ID does, so typing a target never reloads the dossier.
   const wanted = $derived(id);
 
@@ -50,6 +74,28 @@
     history.replaceState({ ...history.state, ovReturn }, "", location.href);
     armOverviewFocus(id, module);
   }
+
+  // Paper print reveals the Overview evidence disclosures and restores the reader's state afterwards.
+  $effect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia("print");
+    const onBeforePrint = () => openPrintDetails();
+    const onAfterPrint = () => restorePrintDetails();
+    const onMediaChange = (event: MediaQueryListEvent) => {
+      if (event.matches) openPrintDetails();
+      else restorePrintDetails();
+    };
+    window.addEventListener("beforeprint", onBeforePrint);
+    window.addEventListener("afterprint", onAfterPrint);
+    media.addEventListener("change", onMediaChange);
+    if (media.matches) openPrintDetails();
+    return () => {
+      window.removeEventListener("beforeprint", onBeforePrint);
+      window.removeEventListener("afterprint", onAfterPrint);
+      media.removeEventListener("change", onMediaChange);
+      restorePrintDetails();
+    };
+  });
 
   $effect(() => {
     const mine = ++seq;
@@ -103,6 +149,10 @@
       <span>{view.release.kind === "track_a" ? tr("chipTrackA") : tr("chipFixture")}</span>
       <span>{tr("metaMarketValue")}</span>
     </p>
+    <div class="printonly print-record-head">
+      <b>{tr("printRecordTitle")}</b>
+      <span>{tr("printRecordDate", { date: formatDay(view.window.cutoff, ui.lang) })}</span>
+    </div>
 
     <!-- Overview retry layout: the decision finding and scope come first, the date action sits
          beside them at desktop widths (.ov-cols), and the explanatory lead and timeline follow

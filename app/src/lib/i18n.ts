@@ -7,6 +7,8 @@ import type { Lang } from "./dates.ts";
 type Entry = { en: string; th: string };
 
 export const STRINGS = {
+  printRecordTitle: { en: "Decision record", th: "บันทึกการตัดสินใจ" },
+  printRecordDate: { en: "Data as of {date}", th: "ข้อมูล ณ วันที่ {date}" },
   legalLabel: { en: "Legal notice:", th: "ประกาศทางกฎหมาย:" },
   dsLabel: { en: "Data status:", th: "สถานะข้อมูล:" },
   dsSynthetic: { en: "Synthetic example, not real data", th: "ตัวอย่างสังเคราะห์ ไม่ใช่ข้อมูลจริง" },
