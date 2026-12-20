@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns:ftxt="http://www.epo.org/fulltext">
+  <ftxt:fulltext-documents>
+    <ftxt:fulltext-document>
+      <ftxt:description lang="EN">
+        <ftxt:p id="p0001" num="0001">The present invention relates to substituted pyrazolo compounds and to A &amp; B salts thereof.</ftxt:p>
+        <ftxt:p id="p0002" num="0002">Paragraph   two
+          continues here with &lt;groups&gt; and a numeric entity &#945;.</ftxt:p>
+        <ftxt:p id="p0003" num="0003">[0003] A third paragraph describes the pharmaceutical composition.</ftxt:p>
+      </ftxt:description>
+    </ftxt:fulltext-document>
+  </ftxt:fulltext-documents>
+</ops:world-patent-data>

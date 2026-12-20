@@ -1,0 +1,16 @@
+{
+  "data": {
+    "requested": "EP2821418B1",
+    "used": "EP2821418B1",
+    "usedReason": "Full description text is available for the requested publication EP2821418B1.",
+    "kind": "description",
+    "paragraphs": [
+      "[0001] The present invention relates to substituted pyrazolo compounds.",
+      "[0002] The compounds are useful as kinase inhibitors."
+    ],
+    "text": "[0001] The present invention relates to substituted pyrazolo compounds.\n\n[0002] The compounds are useful as kinase inhibitors."
+  },
+  "source": "EPO Open Patent Services (OPS v3.2)",
+  "url": "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.B1/description",
+  "fetchedAt": "2026-12-20T10:00:00.000Z"
+}

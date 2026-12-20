@@ -1,0 +1,13 @@
+name = "market-window-live-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No account_id is committed. Wrangler resolves the account from the local
+# login/session at deploy time.
+#
+# Secrets (set with `wrangler secret put`, never committed):
+#   EPO_OPS_KEY      EPO OPS consumer key
+#   EPO_OPS_SECRET   EPO OPS consumer secret
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns="http://ops.epo.org">
+  <ops:error>
+    <ops:code>404</ops:code>
+    <ops:message>No data found for the requested reference.</ops:message>
+  </ops:error>
+</ops:world-patent-data>

@@ -1,0 +1,10 @@
+{
+  "data": null,
+  "source": "EPO Open Patent Services (OPS v3.2)",
+  "url": "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.B1/fulltext",
+  "fetchedAt": "2026-12-20T10:00:00.000Z",
+  "error": "EPO OPS rate limit reached; retry after 60s (You have exceeded the individual quota per hour.)",
+  "status": 429,
+  "errorCode": "EPO_RATE_LIMITED",
+  "retryAfterSeconds": 60
+}

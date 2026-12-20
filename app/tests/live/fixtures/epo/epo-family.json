@@ -1,0 +1,34 @@
+{
+  "data": {
+    "requested": "US8617595",
+    "members": [
+      {
+        "country": "US",
+        "number": "8617595",
+        "kind": "B2",
+        "publicationDate": "2013-12-31",
+        "title": null
+      },
+      {
+        "country": "EP",
+        "number": "2821418",
+        "kind": "B1",
+        "publicationDate": "2018-05-09",
+        "title": "Substituted pyrazolo compounds as kinase inhibitors"
+      },
+      {
+        "country": "WO",
+        "number": "2013142218",
+        "kind": "A1",
+        "publicationDate": "2013-09-26",
+        "title": null
+      }
+    ]
+  },
+  "source": "EPO Open Patent Services (OPS v3.2)",
+  "url": "https://ops.epo.org/3.2/rest-services/family/publication/docdb/US.8617595.B2",
+  "fetchedAt": "2026-12-20T10:00:00.000Z",
+  "urls": [
+    "https://ops.epo.org/3.2/rest-services/family/publication/docdb/US.8617595.B2"
+  ]
+}

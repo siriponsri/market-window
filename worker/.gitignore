@@ -1,0 +1,7 @@
+# Local secrets and Wrangler state: never commit.
+.dev.vars
+.wrangler/
+
+# Build and dependency output
+node_modules/
+dist/
