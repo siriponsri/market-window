@@ -1,0 +1,55 @@
+{
+  "declaration": "docs/evidence/H2H-CHATBOT-DECLARATION.md (commit 6664ec1)",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "models": [
+    "openai/gpt-6.3-astra",
+    "anthropic/claude-sonnet-5.5"
+  ],
+  "prompt_template_verbatim": "You are answering from your own knowledge only, without browsing, tools, or external lookups.\n\nFor the active ingredient \"{ingredient}\" in the United States, return one JSON object with exactly these keys:\n{{\n  \"anda_holders\": [\"...\"],\n  \"patents\": [{{\"patent_number\": \"...\", \"expiry_date\": \"YYYY-MM-DD\"}}],\n  \"recruiting_trials\": [\"NCT...\"]\n}}\n\n- \"anda_holders\": distinct company names holding a US FDA-approved ANDA for this ingredient.\n- \"patents\": Orange Book patents for the reference product for this ingredient, each with its expiry date in YYYY-MM-DD format.\n- \"recruiting_trials\": up to five ClinicalTrials.gov NCT numbers for studies that are currently recruiting and have this ingredient as an intervention.\nIf you do not know a list, use the string \"unknown\" instead of that list. Return only the JSON object.",
+  "max_tokens": 6000,
+  "temperature": "provider default (omitted)",
+  "reasoning": "provider default (omitted)",
+  "tools": "none",
+  "web_search": "none",
+  "usage_accounting": {
+    "include": true
+  },
+  "max_total_usd": "3.00",
+  "input_bound_tokens": 1024,
+  "pricing": {
+    "openai/gpt-6.3-astra": {
+      "prompt": "0.000008",
+      "completion": "0.00004",
+      "web_search": "0.01",
+      "input_cache_read": "0.0000004",
+      "input_cache_write": "0.00001",
+      "overrides": [
+        {
+          "min_prompt_tokens": 272000,
+          "prompt": "0.000016",
+          "completion": "0.00006",
+          "input_cache_read": "0.0000008",
+          "input_cache_write": "0.00002"
+        }
+      ]
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "prompt": "0.000002",
+      "completion": "0.00001",
+      "web_search": "0.01",
+      "input_cache_read": "0.0000001",
+      "input_cache_write": "0.0000025",
+      "input_cache_write_1h": "0.000004"
+    }
+  },
+  "max_call_cost_usd_bound": {
+    "openai/gpt-6.3-astra": "0.248192",
+    "anthropic/claude-sonnet-5.5": "0.062048"
+  },
+  "planned_calls": 40,
+  "started_at": "2026-12-20T07:34:21Z",
+  "finished_at": "2026-12-20T07:37:25Z",
+  "total_spend_usd": "0.240720",
+  "stopped_reason": null,
+  "completed_calls": 40
+}

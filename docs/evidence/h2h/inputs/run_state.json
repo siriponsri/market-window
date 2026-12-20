@@ -1,0 +1,289 @@
+{
+  "total_spend_usd": "0.240720",
+  "calls": [
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "aliskiren hemifumarate",
+      "status": "ok",
+      "cost_usd": "0.005512",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/aliskiren_hemifumarate.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "aliskiren hemifumarate",
+      "status": "ok",
+      "cost_usd": "0.005544",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/aliskiren_hemifumarate.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "ponatinib hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.003976",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/ponatinib_hydrochloride.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "ponatinib hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.006114",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/ponatinib_hydrochloride.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "nevirapine",
+      "status": "ok",
+      "cost_usd": "0.005928",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/nevirapine.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "nevirapine",
+      "status": "ok",
+      "cost_usd": "0.005732",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/nevirapine.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "deoxycholic acid",
+      "status": "ok",
+      "cost_usd": "0.003216",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/deoxycholic_acid.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "deoxycholic acid",
+      "status": "ok",
+      "cost_usd": "0.004318",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/deoxycholic_acid.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "azelastine hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.005016",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/azelastine_hydrochloride.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "azelastine hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.006712",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/azelastine_hydrochloride.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "rasagiline mesylate",
+      "status": "ok",
+      "cost_usd": "0.006224",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/rasagiline_mesylate.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "rasagiline mesylate",
+      "status": "ok",
+      "cost_usd": "0.00879",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/rasagiline_mesylate.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "pitolisant hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.002896",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/pitolisant_hydrochloride.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "pitolisant hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.005744",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/pitolisant_hydrochloride.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "enzalutamide",
+      "status": "ok",
+      "cost_usd": "0.004888",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/enzalutamide.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "enzalutamide",
+      "status": "ok",
+      "cost_usd": "0.009774",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/enzalutamide.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "nicotine polacrilex",
+      "status": "ok",
+      "cost_usd": "0.004344",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/nicotine_polacrilex.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "nicotine polacrilex",
+      "status": "ok",
+      "cost_usd": "0.00548",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/nicotine_polacrilex.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "rocuronium bromide",
+      "status": "ok",
+      "cost_usd": "0.004896",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/rocuronium_bromide.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "rocuronium bromide",
+      "status": "ok",
+      "cost_usd": "0.007368",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/rocuronium_bromide.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "naloxone hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.008256",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/naloxone_hydrochloride.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "naloxone hydrochloride",
+      "status": "ok",
+      "cost_usd": "0.008032",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/naloxone_hydrochloride.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "hydroxyurea",
+      "status": "ok",
+      "cost_usd": "0.004416",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/hydroxyurea.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "hydroxyurea",
+      "status": "ok",
+      "cost_usd": "0.006716",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/hydroxyurea.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "vasopressin",
+      "status": "ok",
+      "cost_usd": "0.004448",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/vasopressin.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "vasopressin",
+      "status": "ok",
+      "cost_usd": "0.007852",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/vasopressin.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "bortezomib",
+      "status": "ok",
+      "cost_usd": "0.008456",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/bortezomib.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "bortezomib",
+      "status": "ok",
+      "cost_usd": "0.009332",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/bortezomib.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "fluticasone propionate",
+      "status": "ok",
+      "cost_usd": "0.004464",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/fluticasone_propionate.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "fluticasone propionate",
+      "status": "ok",
+      "cost_usd": "0.008398",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/fluticasone_propionate.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "levothyroxine sodium",
+      "status": "ok",
+      "cost_usd": "0.004496",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/levothyroxine_sodium.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "levothyroxine sodium",
+      "status": "ok",
+      "cost_usd": "0.00691",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/levothyroxine_sodium.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "sorafenib tosylate",
+      "status": "ok",
+      "cost_usd": "0.004592",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/sorafenib_tosylate.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "sorafenib tosylate",
+      "status": "ok",
+      "cost_usd": "0.00872",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/sorafenib_tosylate.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "brexpiprazole",
+      "status": "ok",
+      "cost_usd": "0.003336",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/brexpiprazole.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "brexpiprazole",
+      "status": "ok",
+      "cost_usd": "0.007056",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/brexpiprazole.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "calcipotriene",
+      "status": "ok",
+      "cost_usd": "0.005688",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/calcipotriene.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "calcipotriene",
+      "status": "ok",
+      "cost_usd": "0.006144",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/calcipotriene.meta.json"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "amphetamine",
+      "status": "ok",
+      "cost_usd": "0.003744",
+      "meta_path": "local-data/h2h/runs/openai_gpt_6_3_astra/amphetamine.meta.json"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "amphetamine",
+      "status": "ok",
+      "cost_usd": "0.007192",
+      "meta_path": "local-data/h2h/runs/anthropic_claude_sonnet_5_5/amphetamine.meta.json"
+    }
+  ],
+  "stopped_reason": null,
+  "started_at": "2026-12-20T07:34:21Z",
+  "finished_at": "2026-12-20T07:37:25Z",
+  "completed_all_planned_calls": true
+}

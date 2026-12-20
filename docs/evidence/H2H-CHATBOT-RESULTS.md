@@ -14,6 +14,10 @@ Chosen ingredients (in order): `aliskiren hemifumarate`, `ponatinib hydrochlorid
 
 Total OpenRouter spend: **USD 0.240720** across 40 completed calls (planned 40). Model: `openai/gpt-6.3-astra` (ChatGPT-class) and `anthropic/claude-sonnet-5.5` (Claude-class), no tools, no web search, provider default reasoning and temperature, one call per drug and model; raw responses and per-call costs are under `local-data/h2h/runs/`. Each request used `max_tokens=6000` to bound the worst-case call cost under the USD 3 cap, and requested OpenRouter usage accounting with `usage.include=true`.
 
+## Full prompts and answers
+
+Every prompt sent and every answer received, verbatim, with model, provider, generation ID, times, tokens, cost and SHA-256 of each raw response, is in [h2h/TRANSCRIPT.md](h2h/TRANSCRIPT.md) (readable) and [h2h/transcript.jsonl](h2h/transcript.jsonl) (one record per call, including the full raw OpenRouter response). Run inputs are in [h2h/inputs/](h2h/inputs/) and [h2h/SHA256SUMS.txt](h2h/SHA256SUMS.txt) lists the hash of every evidence and raw file. The raw files themselves, including the full openFDA downloads, are kept in the owner's private archive (156 files, hashes verified on 20 December 2026). Regenerate the transcript offline with `python tools/h2h/export_transcript.py`.
+
 ## Results per model
 
 ### Patents

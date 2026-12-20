@@ -1,0 +1,401 @@
+{
+  "fetched_at": "2026-12-20T07:34:21Z",
+  "source": "https://openrouter.ai/api/v1/models",
+  "models": [
+    {
+      "id": "openai/gpt-6.3-astra",
+      "canonical_slug": "openai/gpt-6.3-astra-20261211",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "OpenAI: GPT-6.3 Astra",
+      "created": 1796996550,
+      "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+      "context_length": 1050000,
+      "architecture": {
+        "modality": "text+image+file+audio->text",
+        "input_modalities": [
+          "file",
+          "image",
+          "text",
+          "audio"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.000008",
+        "completion": "0.00004",
+        "web_search": "0.01",
+        "input_cache_read": "0.0000004",
+        "input_cache_write": "0.00001",
+        "overrides": [
+          {
+            "min_prompt_tokens": 272000,
+            "prompt": "0.000016",
+            "completion": "0.00006",
+            "input_cache_read": "0.0000008",
+            "input_cache_write": "0.00002"
+          }
+        ]
+      },
+      "top_provider": {
+        "context_length": 1050000,
+        "max_completion_tokens": 128000,
+        "is_moderated": true
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "default_parameters": {},
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/openai/gpt-6.3-astra-20261211/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [
+          {
+            "arena": "agents",
+            "category": "androidnative",
+            "elo": 1394,
+            "win_rate": 73.9,
+            "rank": 1
+          },
+          {
+            "arena": "agents",
+            "category": "blender3d",
+            "elo": 1617,
+            "win_rate": 92.1,
+            "rank": 1
+          },
+          {
+            "arena": "agents",
+            "category": "codetovideo",
+            "elo": 1495,
+            "win_rate": 87,
+            "rank": 1
+          },
+          {
+            "arena": "agents",
+            "category": "mobileapps",
+            "elo": 1352,
+            "win_rate": 68,
+            "rank": 1
+          },
+          {
+            "arena": "agents",
+            "category": "pdf",
+            "elo": 1309,
+            "win_rate": 67.9,
+            "rank": 2
+          },
+          {
+            "arena": "agents",
+            "category": "python-pptxslides",
+            "elo": 1266,
+            "win_rate": 68.9,
+            "rank": 4
+          },
+          {
+            "arena": "agents",
+            "category": "spreadsheet",
+            "elo": 1073,
+            "win_rate": 50,
+            "rank": 31
+          },
+          {
+            "arena": "agents",
+            "category": "webapps",
+            "elo": 1361,
+            "win_rate": 62.4,
+            "rank": 1
+          },
+          {
+            "arena": "models",
+            "category": "3d",
+            "elo": 1581,
+            "win_rate": 72,
+            "rank": 1
+          },
+          {
+            "arena": "models",
+            "category": "codecategories",
+            "elo": 1528,
+            "win_rate": 67.6,
+            "rank": 1
+          },
+          {
+            "arena": "models",
+            "category": "gamedev",
+            "elo": 1646,
+            "win_rate": 87.8,
+            "rank": 1
+          },
+          {
+            "arena": "models",
+            "category": "website",
+            "elo": 1434,
+            "win_rate": 60,
+            "rank": 1
+          }
+        ],
+        "artificial_analysis": {
+          "intelligence_index": 61,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": 63,
+          "strategy_and_ops_index": 66,
+          "legal_index": 61,
+          "healthcare_and_medical_index": 58,
+          "engineering_index": 65,
+          "economics_index": 65,
+          "cyber_index": null,
+          "openness_index": null,
+          "multilingual_index": null,
+          "decision_index": null,
+          "coding_agent_index": 55
+        }
+      },
+      "reasoning": {
+        "mandatory": true,
+        "default_enabled": true,
+        "persistent": true,
+        "supported_efforts": [
+          "max",
+          "xhigh",
+          "high",
+          "medium",
+          "low"
+        ],
+        "default_effort": "medium"
+      }
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "canonical_slug": "anthropic/claude-sonnet-5.5-20260928",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "Anthropic: Claude Sonnet 5.5",
+      "created": 1790618686,
+      "description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
+      "context_length": 1000000,
+      "architecture": {
+        "modality": "text+image+file->text",
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.00001",
+        "web_search": "0.01",
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.0000025",
+        "input_cache_write_1h": "0.000004"
+      },
+      "top_provider": {
+        "context_length": 1000000,
+        "max_completion_tokens": 128000,
+        "is_moderated": true
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "default_parameters": {},
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/anthropic/claude-sonnet-5.5-20260928/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [
+          {
+            "arena": "agents",
+            "category": "androidnative",
+            "elo": 1266,
+            "win_rate": 61,
+            "rank": 6
+          },
+          {
+            "arena": "agents",
+            "category": "blender3d",
+            "elo": 1208,
+            "win_rate": 58.8,
+            "rank": 4
+          },
+          {
+            "arena": "agents",
+            "category": "codetovideo",
+            "elo": 1296,
+            "win_rate": 69.8,
+            "rank": 5
+          },
+          {
+            "arena": "agents",
+            "category": "fullstack",
+            "elo": 1420,
+            "win_rate": 62.7,
+            "rank": 3
+          },
+          {
+            "arena": "agents",
+            "category": "mobileapps",
+            "elo": 1244,
+            "win_rate": 56.9,
+            "rank": 9
+          },
+          {
+            "arena": "agents",
+            "category": "pdf",
+            "elo": 1269,
+            "win_rate": 61.2,
+            "rank": 8
+          },
+          {
+            "arena": "agents",
+            "category": "spreadsheet",
+            "elo": 1229,
+            "win_rate": 45.8,
+            "rank": 14
+          },
+          {
+            "arena": "agents",
+            "category": "webapps",
+            "elo": 1285,
+            "win_rate": 59,
+            "rank": 7
+          },
+          {
+            "arena": "models",
+            "category": "3d",
+            "elo": 1395,
+            "win_rate": 55.8,
+            "rank": 9
+          },
+          {
+            "arena": "models",
+            "category": "asciiart",
+            "elo": 1379,
+            "win_rate": 68.9,
+            "rank": 3
+          },
+          {
+            "arena": "models",
+            "category": "codecategories",
+            "elo": 1416,
+            "win_rate": 56.7,
+            "rank": 8
+          },
+          {
+            "arena": "models",
+            "category": "dataviz",
+            "elo": 1350,
+            "win_rate": 62.6,
+            "rank": 3
+          },
+          {
+            "arena": "models",
+            "category": "gamedev",
+            "elo": 1409,
+            "win_rate": 64.8,
+            "rank": 4
+          },
+          {
+            "arena": "models",
+            "category": "svg",
+            "elo": 1335,
+            "win_rate": 53.1,
+            "rank": 15
+          },
+          {
+            "arena": "models",
+            "category": "uicomponent",
+            "elo": 1367,
+            "win_rate": 61.5,
+            "rank": 2
+          },
+          {
+            "arena": "models",
+            "category": "website",
+            "elo": 1363,
+            "win_rate": 52.8,
+            "rank": 14
+          }
+        ],
+        "artificial_analysis": {
+          "intelligence_index": 52,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": 56,
+          "strategy_and_ops_index": 59,
+          "legal_index": 53,
+          "healthcare_and_medical_index": 52,
+          "engineering_index": 55,
+          "economics_index": 57,
+          "cyber_index": null,
+          "openness_index": null,
+          "multilingual_index": null,
+          "decision_index": null,
+          "coding_agent_index": 56
+        }
+      },
+      "reasoning": {
+        "mandatory": true,
+        "supported_efforts": [
+          "max",
+          "xhigh",
+          "high",
+          "medium",
+          "low"
+        ],
+        "default_effort": "high"
+      }
+    }
+  ]
+}

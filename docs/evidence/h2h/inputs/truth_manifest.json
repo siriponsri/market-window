@@ -1,0 +1,204 @@
+{
+  "fetches": [
+    {
+      "path": "local-data/h2h/truth/openfda_download.json",
+      "url": "https://api.fda.gov/download.json",
+      "fetched_at": "2026-12-20T07:21:50Z",
+      "http_status": 200,
+      "bytes": 603044,
+      "sha256": "ec65d6f885a950d229f6b055cfb9dfaa35b5794179cdabb358d5f1b43c002725"
+    },
+    {
+      "path": "local-data/h2h/truth/openfda_orangebook.json.zip",
+      "url": "https://download.open.fda.gov/drug/orangebook/drug-orangebook-0001-of-0001.json.zip",
+      "fetched_at": "2026-12-20T07:21:53Z",
+      "http_status": 200,
+      "bytes": 2485713,
+      "sha256": "f38eadcff71131ddc2ebe6100bc95f9305f254c1c7b8274b86ff353bd48e8e7b"
+    },
+    {
+      "path": "local-data/h2h/truth/openfda_drugsfda.json.zip",
+      "url": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip",
+      "fetched_at": "2026-12-20T07:21:58Z",
+      "http_status": 200,
+      "bytes": 9466669,
+      "sha256": "17fb0d2e03a62d688d83573e569afb69b05fab718be3cb6e84f16048e7489c46"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/aliskiren_hemifumarate/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=aliskiren+hemifumarate&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:15Z",
+      "http_status": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/ponatinib_hydrochloride/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ponatinib+hydrochloride&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:16Z",
+      "http_status": 200,
+      "bytes": 8124,
+      "sha256": "ed4ee2aa7218c6df02c31107bc02e1c1820bde7964999d9f4d22d294cdcbfbec"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/nevirapine/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=nevirapine&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:16Z",
+      "http_status": 200,
+      "bytes": 1727,
+      "sha256": "0ca1e82aee108abacc8824c3d14e90e34d8d9c47facc22edb4555c183cdf787f"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/deoxycholic_acid/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=deoxycholic+acid&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:17Z",
+      "http_status": 200,
+      "bytes": 10172,
+      "sha256": "c639765e0f2d44acb95879ee65c220323b0d6a0056ce65d2814dc6b4c4f99485"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/azelastine_hydrochloride/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=azelastine+hydrochloride&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:17Z",
+      "http_status": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/rasagiline_mesylate/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=rasagiline+mesylate&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:17Z",
+      "http_status": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/pitolisant_hydrochloride/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=pitolisant+hydrochloride&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:18Z",
+      "http_status": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/enzalutamide/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=enzalutamide&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:18Z",
+      "http_status": 200,
+      "bytes": 45345,
+      "sha256": "e5bee29695a2e72e340f556cd2442b42de9ee389e09ea5b43e82b77255669782"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/nicotine_polacrilex/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=nicotine+polacrilex&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:19Z",
+      "http_status": 200,
+      "bytes": 78516,
+      "sha256": "496504c4dee583fc3796829ef3225d4ed97112c529437ce59d881e77ac0b1c7f"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/rocuronium_bromide/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=rocuronium+bromide&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:19Z",
+      "http_status": 200,
+      "bytes": 24596,
+      "sha256": "854ec3dc3bd0829ea3c2c85d7df7b0baa482e2badecf855c68307c2f5e72200a"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/naloxone_hydrochloride/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=naloxone+hydrochloride&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:20Z",
+      "http_status": 200,
+      "bytes": 18739,
+      "sha256": "1936e845781b9d2d32820de1242274a9f5023a6e4ab339d1879006d67c662a78"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/hydroxyurea/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=hydroxyurea&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:20Z",
+      "http_status": 200,
+      "bytes": 23281,
+      "sha256": "5cd7409a8d3887a7bc8970250ba16028108e5fb957998ce92ada0504d3923f4b"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/vasopressin/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=vasopressin&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:21Z",
+      "http_status": 200,
+      "bytes": 18065,
+      "sha256": "10472dba7abd38641afe94aaf01e4cc13bed84bf0c1808fe3ba2719a77c03afe"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/bortezomib/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=bortezomib&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:21Z",
+      "http_status": 200,
+      "bytes": 43479,
+      "sha256": "24759ed95eba4755bdc8875153d56c2001fafbab4266f2cbbf421feca778055d"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/fluticasone_propionate/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=fluticasone+propionate&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:22Z",
+      "http_status": 200,
+      "bytes": 9182,
+      "sha256": "1a39bd7dbc313ba39cfd9a645827d69ea2955fdae475d4027db6a4ecfb4c3adc"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/levothyroxine_sodium/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=levothyroxine+sodium&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:22Z",
+      "http_status": 200,
+      "bytes": 9592,
+      "sha256": "f52412bc54f98a0d0236aa509111695b10a886bbf06ecd7b9e824abd6fd66c4c"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/sorafenib_tosylate/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=sorafenib+tosylate&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:23Z",
+      "http_status": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/brexpiprazole/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=brexpiprazole&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:23Z",
+      "http_status": 200,
+      "bytes": 2834,
+      "sha256": "87aa43513ea837598683e4ffad4fbeb1576848b3dc1d0ad81291e7b83dc44b63"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/calcipotriene/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=calcipotriene&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:23Z",
+      "http_status": 200,
+      "bytes": 2512,
+      "sha256": "bff7140a2178b28892b478fff2aac82d21d13cf25f29cdccd677b93d74ae222d"
+    },
+    {
+      "path": "local-data/h2h/truth/clinicaltrials/amphetamine/page_000.json",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=amphetamine&filter.overallStatus=RECRUITING&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CInterventionName%2CLeadSponsorName",
+      "fetched_at": "2026-12-20T07:22:24Z",
+      "http_status": 200,
+      "bytes": 15170,
+      "sha256": "095248aed13358b8a0b7cc5dbf064fa815e3e526d451b329c3d4b16f50e986d3"
+    }
+  ],
+  "extracted": [
+    {
+      "path": "local-data/h2h/truth/openfda_orangebook.json",
+      "source_zip": "local-data/h2h/truth/openfda_orangebook.json.zip",
+      "source_member": "drug-orangebook-0001-of-0001.json",
+      "bytes": 41669386,
+      "sha256": "68cc60426688694aa3aa7f64f7f7fa13ae9d3c38bc5f0fb0f48f80716dbf1d76"
+    },
+    {
+      "path": "local-data/h2h/truth/openfda_drugsfda.json",
+      "source_zip": "local-data/h2h/truth/openfda_drugsfda.json.zip",
+      "source_member": "drug-drugsfda-0001-of-0001.json",
+      "bytes": 125809861,
+      "sha256": "e70cb9a66c53f1e5679445571e1b04bbf72c9f07402965716253929bff57e80a"
+    }
+  ]
+}

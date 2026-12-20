@@ -1,0 +1,6685 @@
+{
+  "declaration": "docs/evidence/H2H-CHATBOT-DECLARATION.md (commit 6664ec1)",
+  "selection_time_utc": "2026-12-20T07:21:50Z",
+  "selection_time_bangkok": "2026-12-20T14:22:15+07:00",
+  "openfda_export_date": "2026-12-18",
+  "eligible_count": 398,
+  "eligible": [
+    {
+      "ingredient": "aliskiren hemifumarate",
+      "sha256": "003c598875777004ecc7cf619ba23af29795956c7a1eb2c0caee90a6fd3a0f93",
+      "rld_nda_applications": [
+        "021985",
+        "210709"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "ponatinib hydrochloride",
+      "sha256": "00e1c4227a8d4f183ab98118cb57da83c0a552727d8aa11a70efc52941c48604",
+      "rld_nda_applications": [
+        "203469"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "nevirapine",
+      "sha256": "010ebd0e9b4696daf47890fba9fa945e1141263a7d2d97ce5ec90c885b6d35d1",
+      "rld_nda_applications": [
+        "020636",
+        "020933",
+        "201152"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "deoxycholic acid",
+      "sha256": "01afcd13b31c16375055ec60d878b4db1c0d9ca63dd3fc085b79a298c152af3f",
+      "rld_nda_applications": [
+        "206333"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "azelastine hydrochloride",
+      "sha256": "029028a8a81c564ea23c2693c1d8a20c9dacf2fc3f41e23e801d8b8201d364e7",
+      "rld_nda_applications": [
+        "020114",
+        "021127",
+        "022203",
+        "213872"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 30,
+      "anda_holder_count": 17
+    },
+    {
+      "ingredient": "rasagiline mesylate",
+      "sha256": "02a3a5f98e776174dadba17d69b7303c6ffd808dc5be061b069f9f82af2e88d5",
+      "rld_nda_applications": [
+        "021641"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "pitolisant hydrochloride",
+      "sha256": "02c5b2096021aad24a1c6f5c3857e1c4f95c84173777cf7dd92d99ec4f10fda9",
+      "rld_nda_applications": [
+        "211150"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "enzalutamide",
+      "sha256": "02d130d71a75e19bbe869308c845e63304c70e178cad0518ec3eacbb844b2291",
+      "rld_nda_applications": [
+        "203415",
+        "213674"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "nicotine polacrilex",
+      "sha256": "031820d53f63d2104eed98e6faecf599f405febb7a05bf333f875870f8ba552f",
+      "rld_nda_applications": [
+        "018612",
+        "020066",
+        "021330",
+        "022360"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 52,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "rocuronium bromide",
+      "sha256": "03281ead5288818415a563417310da0954c160919ebc93892fc374766195e58b",
+      "rld_nda_applications": [
+        "020214",
+        "217472",
+        "219108"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 22,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "naloxone hydrochloride",
+      "sha256": "0417912ffd3cfefb48f76c0d10ea89501bda0cc8246563a9e7e1dfacdd349b86",
+      "rld_nda_applications": [
+        "016636",
+        "205787",
+        "208411",
+        "208969",
+        "209862",
+        "212045",
+        "212854",
+        "215457",
+        "215487",
+        "217722"
+      ],
+      "patent_count": 37,
+      "approved_anda_applications_count": 76,
+      "anda_holder_count": 41
+    },
+    {
+      "ingredient": "hydroxyurea",
+      "sha256": "04a522addd4fbeadb6489dce203fcd4e4e270d49d3f8205f9bafe0683db99014",
+      "rld_nda_applications": [
+        "016295",
+        "208843",
+        "216593"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 8,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "vasopressin",
+      "sha256": "0717fd030271b7c1f7eac2e81c57f82a6b664a1d527991a2061c99ea6e97f700",
+      "rld_nda_applications": [
+        "204485",
+        "212593",
+        "217569",
+        "217766"
+      ],
+      "patent_count": 17,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "bortezomib",
+      "sha256": "080fc3cced8c39140fd1c5065a156b5acc1bec8f9553b677d9a4ff21f259ec12",
+      "rld_nda_applications": [
+        "021602",
+        "209191",
+        "212782",
+        "215331",
+        "215441"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 22,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "fluticasone propionate",
+      "sha256": "08e69894c0b3a98cfb51ecfe8c3c98c13a7a4815a246f0ca0e6e780404ee6146",
+      "rld_nda_applications": [
+        "019957",
+        "019958",
+        "020121",
+        "020833",
+        "021152",
+        "021433",
+        "205434",
+        "208798",
+        "209022"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 34,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "levothyroxine sodium",
+      "sha256": "08e9dbd4534fab0aff60da09b3f9282af8fb9582852e2fda9d1eafb49bd1f95a",
+      "rld_nda_applications": [
+        "021116",
+        "021210",
+        "021301",
+        "021402",
+        "021924",
+        "202231",
+        "206977",
+        "210632",
+        "214047",
+        "214253",
+        "215809"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "sorafenib tosylate",
+      "sha256": "0aa9b906e39b8e6b3c3cd0458df06eeec6268062f13b6d5b58eded2af1b054d7",
+      "rld_nda_applications": [
+        "021923"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "brexpiprazole",
+      "sha256": "0b5279b99ed88c966f0885fc4c554ff428f744eb39c4e5777ea095cbaed6a691",
+      "rld_nda_applications": [
+        "205422"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "calcipotriene",
+      "sha256": "0cd8de081e3c8783de1b1f0582c4f77169a41c0d19708dd31281968b51dd73b8",
+      "rld_nda_applications": [
+        "020273",
+        "020554",
+        "020611",
+        "022563"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "amphetamine",
+      "sha256": "0d551e3b17d4c0c3d8bc66ecf1fbf7440170e86498d749f2b779b8cb3d377e45",
+      "rld_nda_applications": [
+        "204325",
+        "204326"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "moxifloxacin hydrochloride",
+      "sha256": "0e4117925664a8d9bb1b060c0a9730ee7376f99b8bfc2232253e60b5316994a8",
+      "rld_nda_applications": [
+        "021085",
+        "021277",
+        "021598",
+        "022428",
+        "205572"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 24
+    },
+    {
+      "ingredient": "fosaprepitant dimeglumine",
+      "sha256": "0edd4d7c2570c3bd7b3f65ee6f24416adeca4fa153961dafbf92fdab1e672c79",
+      "rld_nda_applications": [
+        "022023",
+        "216686",
+        "220436"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 18,
+      "anda_holder_count": 17
+    },
+    {
+      "ingredient": "eslicarbazepine acetate",
+      "sha256": "0ff04cdb48774c99eab44003fd7b5136100603e5362c388b7cddb00382c7369a",
+      "rld_nda_applications": [
+        "022416"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "simvastatin",
+      "sha256": "12402be81f2c14a7ba88c46d31892ed7160838f03c60403bfebb0ef601c2988d",
+      "rld_nda_applications": [
+        "019766",
+        "021961",
+        "206679"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 24
+    },
+    {
+      "ingredient": "oxcarbazepine",
+      "sha256": "12830734a9dd454b57945c8a32154a655be16dac20b14342561a17bf905fbbb1",
+      "rld_nda_applications": [
+        "021014",
+        "021285",
+        "202810"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 32,
+      "anda_holder_count": 28
+    },
+    {
+      "ingredient": "oxycodone hydrochloride",
+      "sha256": "12c74ec63637aa8da2299fd6091c3a5c92ddcb8581916c919c75628bd740aa0b",
+      "rld_nda_applications": [
+        "021011",
+        "022272",
+        "200534",
+        "200535",
+        "201194",
+        "202080"
+      ],
+      "patent_count": 15,
+      "approved_anda_applications_count": 121,
+      "anda_holder_count": 50
+    },
+    {
+      "ingredient": "linagliptin",
+      "sha256": "12cc9f332d10766fdf8249d76755771d88c46151d42d50ef200632d209c1ebe6",
+      "rld_nda_applications": [
+        "201280"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "leucovorin calcium",
+      "sha256": "12cd7dfb0d7480407a20c9d08508c4f8e4c554e5f316d7c9007fc13080e4fc14",
+      "rld_nda_applications": [
+        "008107",
+        "018342",
+        "220406"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 42,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "alendronate sodium",
+      "sha256": "130a7730fa141cfb38705513a84fec3ed7c3d2163c94da6c76129ef3aa5c2440",
+      "rld_nda_applications": [
+        "020560",
+        "021575",
+        "202344"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 17,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "olanzapine",
+      "sha256": "1468a294ab0dcd6bd0e97fd9a6ef177cff668048a0adb6385fc8d9ef0a7195da",
+      "rld_nda_applications": [
+        "020592",
+        "021086",
+        "021253",
+        "219007"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 50,
+      "anda_holder_count": 36
+    },
+    {
+      "ingredient": "paroxetine mesylate",
+      "sha256": "147d860eb7379e3b3ee457e93996ec735a47a3abc4bc9bc5d92ca085ec8d242f",
+      "rld_nda_applications": [
+        "021299",
+        "204516"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "calcium gluconate",
+      "sha256": "15a27c0d7f63de89f2388f03f404c95a9574d7ccb576d14acc9313da536b6915",
+      "rld_nda_applications": [
+        "208418",
+        "210906"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "rivaroxaban",
+      "sha256": "15c7f9c7cdeb645fb500e7b7b2b9dcece678d0c02adfde1e9f8fe6b8ef2df4b1",
+      "rld_nda_applications": [
+        "022406",
+        "215859",
+        "217062",
+        "221033"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "macitentan",
+      "sha256": "169f296487926c4f23ffba674260f8458b1706fdef0e8a871a5b9a6ed7e66ef0",
+      "rld_nda_applications": [
+        "204410"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "deferiprone",
+      "sha256": "16a78f748cfffaef918dce8cf900a9f69227a121032a772582dcbe5765b2e4f1",
+      "rld_nda_applications": [
+        "021825",
+        "208030",
+        "212269"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "tiotropium bromide",
+      "sha256": "17b8f9f5d20bb82c9c0d147f951b55fa1ba01e05939dc6b36d6bcc2d1cd2e34a",
+      "rld_nda_applications": [
+        "021395",
+        "021936"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "azilsartan kamedoxomil",
+      "sha256": "17c083be7fdfe68f2d97d19c591e6a285922cf25f1b84409d9cfbfe1b4ead09e",
+      "rld_nda_applications": [
+        "200796"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "apixaban",
+      "sha256": "17e18eb6dd21815c99a3e5f566cd5476f692f910d026a1786da54adc92bd15a0",
+      "rld_nda_applications": [
+        "202155",
+        "220073"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "bimatoprost",
+      "sha256": "1876e1361d9fa040b6f3e0f568f9ba31dfbe43bf323a9432d934c57046bf7746",
+      "rld_nda_applications": [
+        "021275",
+        "022184",
+        "022369",
+        "211911",
+        "217307"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 15,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "treprostinil",
+      "sha256": "18e61c74bde8654866084c170f677379792084f8bc39998f9416ef5f9ba2b4e0",
+      "rld_nda_applications": [
+        "021272",
+        "022387",
+        "214324"
+      ],
+      "patent_count": 17,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "mesalamine",
+      "sha256": "190f1ebc5370471e275f88098facf552ef120e274c64263cd8b12e029b2d333b",
+      "rld_nda_applications": [
+        "019618",
+        "019919",
+        "020049",
+        "021252",
+        "021830",
+        "022000",
+        "022301",
+        "204412"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 36,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "ibrutinib",
+      "sha256": "196a7315f73f07a25f5ea6607fc4ee61859398ecba311f815fd340bec96e11e0",
+      "rld_nda_applications": [
+        "205552",
+        "210563",
+        "217003"
+      ],
+      "patent_count": 44,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "metformin hydrochloride",
+      "sha256": "196c7def5847da983300d0c4fa0d7ebe55a7515054dc3f2067c23f5ca12640b0",
+      "rld_nda_applications": [
+        "020357",
+        "021202",
+        "021574",
+        "021591",
+        "021748",
+        "212595"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 161,
+      "anda_holder_count": 81
+    },
+    {
+      "ingredient": "desvenlafaxine succinate",
+      "sha256": "1a5a035b5b77c385d63566b7a8ec8820a1b34d5b1d59c987cac2bbe314714409",
+      "rld_nda_applications": [
+        "021992"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "pramipexole dihydrochloride",
+      "sha256": "1a8248e3a629497ec38d4839257697fd3162a2d95ead815629c905babc53ce29",
+      "rld_nda_applications": [
+        "020667",
+        "022421"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 30,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "docetaxel",
+      "sha256": "1ad915ad9e2a88e7c26772e4cb307ccc4bb581ebe32c821120735529db2fac31",
+      "rld_nda_applications": [
+        "020449",
+        "022234",
+        "022534",
+        "201195",
+        "205934",
+        "215813",
+        "218711"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "amlodipine besylate",
+      "sha256": "1b0616223f00689e41c2dee43a5473c48e791725b10ee38ba29eb524587b5806",
+      "rld_nda_applications": [
+        "019787",
+        "022026",
+        "214439",
+        "219531"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 98,
+      "anda_holder_count": 59
+    },
+    {
+      "ingredient": "cefixime",
+      "sha256": "1b4ac6feb0601661828ed4dc1dac73c67a00193cfa39206ec590b5f27e5b0afa",
+      "rld_nda_applications": [
+        "050621",
+        "050622",
+        "202091",
+        "203195"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "sodium oxybate",
+      "sha256": "1bce04a61837f33ced80c0b4e38175e61e5b2bb2e9bb1fa3299dd6fce990ae02",
+      "rld_nda_applications": [
+        "021196",
+        "214755"
+      ],
+      "patent_count": 40,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "edaravone",
+      "sha256": "1d6e0270021db018a27b7f93378768d4b87d1b8e7f02da9439e9759d86b078e4",
+      "rld_nda_applications": [
+        "209176",
+        "215446"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 7,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "sodium zirconium cyclosilicate",
+      "sha256": "1db1d667a9a0d3d39a0311e94bea32c57ae8b5ce07a29510814d6448a48fe2e8",
+      "rld_nda_applications": [
+        "207078"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "testosterone cypionate",
+      "sha256": "1dc2d2defe7bb2062cf7c77e65a35281c4fd39d7f65cc24a5531f02204f7e56e",
+      "rld_nda_applications": [
+        "216318"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 16,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "cladribine",
+      "sha256": "1eea7b63ceea9d5958e1e155ef80a9bd1714ff5835962fafa3e2d44ad95a22dd",
+      "rld_nda_applications": [
+        "020229",
+        "022561"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "amikacin sulfate",
+      "sha256": "1fbc0ab5eef343e8ad9cfd6c3c8bb2954bf20d9f6f606e4871baa0c3191f8ea0",
+      "rld_nda_applications": [
+        "050495",
+        "207356"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "cabozantinib s-malate",
+      "sha256": "2038662eb7b11730a7e976496748959e8c9e8a5382880d85ba791b3b4cba6fb2",
+      "rld_nda_applications": [
+        "203756",
+        "208692"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "oxymetazoline hydrochloride",
+      "sha256": "206934e0087bd36af576eef7b79f75f0189049175aec7d870f5c76a9cd618794",
+      "rld_nda_applications": [
+        "019407",
+        "208552",
+        "212520"
+      ],
+      "patent_count": 21,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "glycerol phenylbutyrate",
+      "sha256": "21ff0d760f7462d15b06969f5b94432293ba7013437824a8ccc56acc616b85ae",
+      "rld_nda_applications": [
+        "203284"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 7,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "lacosamide",
+      "sha256": "22349d78def3ee7d04c7099603cd3ef8c377c7df7baa8ca0788436b8cc439eab",
+      "rld_nda_applications": [
+        "022253",
+        "022254",
+        "022255",
+        "216185"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 44,
+      "anda_holder_count": 33
+    },
+    {
+      "ingredient": "iloperidone",
+      "sha256": "22a358316bc589a74c26d4d11f8d036804c3969196b79818058ea69f1c32c071",
+      "rld_nda_applications": [
+        "022192"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "malathion",
+      "sha256": "232affd0b90564eebbf44ad197bf14f536425140e679694b966dd9c2aad4ed9c",
+      "rld_nda_applications": [
+        "018613"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "zonisamide",
+      "sha256": "239af917a9db54a24786a7b1c2a029dbb444b8b3e9529fe048c8cd8e2c4bf38b",
+      "rld_nda_applications": [
+        "020789",
+        "214273"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 19,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "glycopyrrolate",
+      "sha256": "23b752651320fd08c4a3f58d47f37bb685bbe9b7696656186977d842ac950dc9",
+      "rld_nda_applications": [
+        "012827",
+        "017558",
+        "022571",
+        "207923",
+        "208437",
+        "210997",
+        "214919",
+        "215019"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 55,
+      "anda_holder_count": 45
+    },
+    {
+      "ingredient": "benzoyl peroxide",
+      "sha256": "23c9808c4d4c4c062eb90e9f4b250d943f89edf2952149ce7ffc82d5559d9b31",
+      "rld_nda_applications": [
+        "214510"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 30,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "clobetasol propionate",
+      "sha256": "2412dc44ca55f44d546ade205b7df00b7e3a418dbb727c3429843d3297aad2b4",
+      "rld_nda_applications": [
+        "019322",
+        "019323",
+        "019966",
+        "020337",
+        "020340",
+        "021142",
+        "021535",
+        "021644",
+        "021835",
+        "022013",
+        "209483",
+        "213691",
+        "218158"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 87,
+      "anda_holder_count": 35
+    },
+    {
+      "ingredient": "pimavanserin tartrate",
+      "sha256": "2437d06414c85bbd765011f46aeb295213f9e87599a5607bd661c8b8c3a76323",
+      "rld_nda_applications": [
+        "207318",
+        "210793"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "itraconazole",
+      "sha256": "25098b221a1529aaabce4a4699f9383e6c7d6d4ac3a236a6f6bce0fc350504af",
+      "rld_nda_applications": [
+        "020083",
+        "020657",
+        "022484",
+        "208901"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "deutetrabenazine",
+      "sha256": "25ae6c55505ba6f26bb8d915496875b5aa0f69a64c187be78848f1847594cc82",
+      "rld_nda_applications": [
+        "208082",
+        "216354"
+      ],
+      "patent_count": 17,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "testosterone enanthate",
+      "sha256": "25d0f446eb170bc5b9b38eb24a28c7bcf5734e18abd7f66da3fcd01c169bead7",
+      "rld_nda_applications": [
+        "009165",
+        "209863"
+      ],
+      "patent_count": 23,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "latanoprostene bunod",
+      "sha256": "25f9435ae06326ef71c0efb71e89373d5087586d2acd9d4f1ef8715e9aeabab5",
+      "rld_nda_applications": [
+        "207795"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "oxymorphone hydrochloride",
+      "sha256": "2654d09ae510ced9ae582d39a8c530709c750b13981c1c94d1397ec5ef4d06e2",
+      "rld_nda_applications": [
+        "011707",
+        "021610",
+        "021611",
+        "201655"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "paclitaxel",
+      "sha256": "2662a983444a807e8a4f1d4e9d32303db48b405fc880d683653af30d71468a9b",
+      "rld_nda_applications": [
+        "020262",
+        "021660",
+        "211875",
+        "216338"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "loteprednol etabonate",
+      "sha256": "26a5a5291f8f3113f2b72c305c7a8322f50b9a2819bd59f526a5a6b4694fcd9e",
+      "rld_nda_applications": [
+        "020583",
+        "020803",
+        "200738",
+        "202872",
+        "208219",
+        "210565",
+        "210933"
+      ],
+      "patent_count": 23,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "crisaborole",
+      "sha256": "27a25b078d7be68a340b3eed22ac2730207e6d294518ea55f259d880a13059bf",
+      "rld_nda_applications": [
+        "207695"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "dexamethasone",
+      "sha256": "282fe35deb80077fdc665a56b3b394775a3ec89af7d1cad6fcc91ca5b6dc39e4",
+      "rld_nda_applications": [
+        "011664",
+        "012731",
+        "013422",
+        "022315",
+        "208742",
+        "208912",
+        "211379"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 58,
+      "anda_holder_count": 34
+    },
+    {
+      "ingredient": "nimodipine",
+      "sha256": "2adbce713c43dfddb04cbb7183c1b5e84d45a55b5dcd6473668136854e3b3723",
+      "rld_nda_applications": [
+        "018869",
+        "203340"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 7,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "apalutamide",
+      "sha256": "2b8f7f7485b92e2abc7719a543bedb3c65307f492e710b067872c6d4e1438578",
+      "rld_nda_applications": [
+        "210951"
+      ],
+      "patent_count": 15,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "betamethasone dipropionate",
+      "sha256": "30505273bb9385290907f55eadc76543a29390cd6338861b9c42e4bca9a740ab",
+      "rld_nda_applications": [
+        "017781",
+        "018741",
+        "019137",
+        "019141",
+        "019555",
+        "019716",
+        "208079"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 54,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "pemetrexed disodium",
+      "sha256": "307f4ba4a706fc6ab86f234cab130c07e1fbfea3de2f6a4f74afbd05da23e613",
+      "rld_nda_applications": [
+        "021462",
+        "214218",
+        "214408",
+        "214657",
+        "215179"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "febuxostat",
+      "sha256": "308165d2b3efc89320f0290b4db28902ae8dfc52e9ce72434c252cd518fa7982",
+      "rld_nda_applications": [
+        "021856"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 15,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "tapentadol hydrochloride",
+      "sha256": "316cf4fbb021c461ddc0fad61fcf26b258f0edfbf62ff5e16ac3643771ed3b61",
+      "rld_nda_applications": [
+        "022304",
+        "200533",
+        "203794"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "nintedanib esylate",
+      "sha256": "31ad5c2f3b5030fa85d6539a8e5c716f3f1e672bcd5baa93cef707a32de2008e",
+      "rld_nda_applications": [
+        "205832"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "apremilast",
+      "sha256": "31bf2abaa5cb1ead5b464684d2f5a1b98e8848f2de684467e00f7cf45b57da66",
+      "rld_nda_applications": [
+        "205437",
+        "210745"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "levocetirizine dihydrochloride",
+      "sha256": "31caa434e94c320c05b1e16c60fcac50156bd425b3a7676b52e59fa87105017a",
+      "rld_nda_applications": [
+        "022064",
+        "022157",
+        "209089",
+        "209090"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 24,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "raltegravir potassium",
+      "sha256": "31f43dc975ad46a8140a1c651e1ec01cfde59f74d59ada36ba8016a3f36a4554",
+      "rld_nda_applications": [
+        "022145",
+        "203045",
+        "205786"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "nitroglycerin",
+      "sha256": "32cc576002135ea107522224cc3c4b67ecb631d6364d0e74015ced9f7910b144",
+      "rld_nda_applications": [
+        "018531",
+        "018705",
+        "019970",
+        "020144",
+        "020145",
+        "021134",
+        "021359",
+        "021780",
+        "208424"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 40,
+      "anda_holder_count": 27
+    },
+    {
+      "ingredient": "tiopronin",
+      "sha256": "361a4aa87eb67d6ccbd479670ebe4c517a6ac96400a0c53b35d504260d1bec29",
+      "rld_nda_applications": [
+        "019569",
+        "211843",
+        "212927"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "trazodone hydrochloride",
+      "sha256": "364fe502b2a3e392390aefa5b8f554a960a320cb880343f707e7d1e4694ccb1d",
+      "rld_nda_applications": [
+        "018207",
+        "022411",
+        "218637"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 19
+    },
+    {
+      "ingredient": "diclofenac sodium",
+      "sha256": "36b9451985ae5023582b24bb724d414a910198782f5043b59abfba7a05ec4253",
+      "rld_nda_applications": [
+        "019201",
+        "020037",
+        "020254",
+        "020947",
+        "021005",
+        "022122",
+        "022396",
+        "204623",
+        "218379"
+      ],
+      "patent_count": 23,
+      "approved_anda_applications_count": 64,
+      "anda_holder_count": 45
+    },
+    {
+      "ingredient": "halobetasol propionate",
+      "sha256": "36eff6ba9c1ca5b83a37f6e788dff5e0ce9973437bc3ca3cdcf99b821b8dc3c3",
+      "rld_nda_applications": [
+        "019967",
+        "019968",
+        "208183",
+        "209355",
+        "210566"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "nilotinib",
+      "sha256": "36fa5c738282f3a811ca8a1e3b1076677c1394c6c7faefe450f2d342561f586c",
+      "rld_nda_applications": [
+        "217379"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "amifampridine phosphate",
+      "sha256": "373dd4e7ce3f85c4412cb79bb1f8a93f1d87e78750df3f7ec72ca370c5be5a4f",
+      "rld_nda_applications": [
+        "208078"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "indocyanine green",
+      "sha256": "375340ecd0067a5fbe93d1c6539637d137c2bb303782069e9a376891cbb319f4",
+      "rld_nda_applications": [
+        "011525",
+        "211580",
+        "218579"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "asenapine maleate",
+      "sha256": "3814f95335dc0e329e0f2f4a331207efd2bb40e2707b760373dbdc019fa9fb75",
+      "rld_nda_applications": [
+        "022117"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "naftifine hydrochloride",
+      "sha256": "385b58d46aa14093eb114ece7e40c2d22e06c98655bd40dfe2f19f264532d3e2",
+      "rld_nda_applications": [
+        "019356",
+        "019599",
+        "204286"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "ketotifen fumarate",
+      "sha256": "3890b0ae861ec0f8b245a26d73b6c4f8933cdc8632ad8ea610b67e1c38cf2a4c",
+      "rld_nda_applications": [
+        "021066",
+        "021996",
+        "022388"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "bromocriptine mesylate",
+      "sha256": "3986577df5e7594f003f4e2efd6942a7d35f3d2bdeb62177decdd518126ae1ae",
+      "rld_nda_applications": [
+        "017962",
+        "020866"
+      ],
+      "patent_count": 13,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "levetiracetam",
+      "sha256": "3a69c63f450411d3cde82b4039b6ef20de0ca4ca36bb8410ba9df53c7eb101cb",
+      "rld_nda_applications": [
+        "021035",
+        "021505",
+        "021872",
+        "022285",
+        "202543",
+        "204417",
+        "207958"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 106,
+      "anda_holder_count": 74
+    },
+    {
+      "ingredient": "ceftaroline fosamil",
+      "sha256": "3a7315ee72072def407ac91f24f2eef940ff2e9e0a43e51b8495c9f5362cbc07",
+      "rld_nda_applications": [
+        "200327"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "tizanidine hydrochloride",
+      "sha256": "3a79070ba75bf7ddb11089bc2061c745577ebae7d20f2ba51ae9ee5631fa95ce",
+      "rld_nda_applications": [
+        "020397",
+        "021447",
+        "216190"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 29,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "acetylcysteine",
+      "sha256": "3aa4b4f7b10d5b0a85bdd736ac8f83baad2ace48fe9c26a24ca8f53047bb58ce",
+      "rld_nda_applications": [
+        "013601",
+        "021539",
+        "207916"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "epoprostenol sodium",
+      "sha256": "3ada093c0afa7c93dcabd3cb876af51bd8fc3d34c31ceacf8bedd2bddedc1d87",
+      "rld_nda_applications": [
+        "020444",
+        "022260"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "lanthanum carbonate",
+      "sha256": "3afa3d6c1762effc18fe715432e0eb838539683341c7f41b88433b5408774dc3",
+      "rld_nda_applications": [
+        "021468",
+        "204734"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "thiotepa",
+      "sha256": "3ba8e0a2c96fa00bcb73c18dc6ab009285955cbf9c45d3b937d61a95d99ee2d5",
+      "rld_nda_applications": [
+        "020058",
+        "208264",
+        "216984"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "succinylcholine chloride",
+      "sha256": "3c214824a6caa695facd4d84c2f8727e29a986c4049b861bdbf4914e61ce9585",
+      "rld_nda_applications": [
+        "008453",
+        "008845",
+        "008847",
+        "215143"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 28,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "angiotensin ii acetate",
+      "sha256": "3c4a47f5f8d5380d9aa79c76a4e9a4f7f5a0e531c243d9dd19eb92af67fd32dc",
+      "rld_nda_applications": [
+        "209360"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "aripiprazole",
+      "sha256": "3c6a160033d0b7432efb3efedce958c53a8f816c5ae0f70ce9e81d637087a7ef",
+      "rld_nda_applications": [
+        "021436",
+        "021713",
+        "021729",
+        "202971",
+        "207202",
+        "211448",
+        "216655",
+        "217006"
+      ],
+      "patent_count": 42,
+      "approved_anda_applications_count": 37,
+      "anda_holder_count": 28
+    },
+    {
+      "ingredient": "desonide",
+      "sha256": "3cc7768811004469f6bfdb5abb96c485edfabb88856aaba23824265c9273ae5b",
+      "rld_nda_applications": [
+        "017010",
+        "017426",
+        "021844",
+        "021978"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "ferric citrate",
+      "sha256": "3cedd24fa805e842ee6b3ffcc34a35c466c7b5077d0d8f8378187069b24eeb13",
+      "rld_nda_applications": [
+        "205874"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "terazosin hydrochloride",
+      "sha256": "3d0d94ed3f76c236e183a67e3e309e90d9b9691b4b83bae8c05b3da7b7f3ee15",
+      "rld_nda_applications": [
+        "020347",
+        "218139"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "sirolimus",
+      "sha256": "4249b585a577747ecd512b59c6c666e379d2c46fbdd10ddce39fa72680ea4923",
+      "rld_nda_applications": [
+        "021083",
+        "021110",
+        "213312",
+        "213478"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "baricitinib",
+      "sha256": "436d407060cfbff361bdb41e79faf7a447db81e8646a49d9bdcb4f19c188205b",
+      "rld_nda_applications": [
+        "207924"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "lutetium lu-177 dotatate",
+      "sha256": "44018689d6068ad6c1500651cb6bc9aa386d6e99ac80ea9890678486506c40d5",
+      "rld_nda_applications": [
+        "208700",
+        "218525"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "dapsone",
+      "sha256": "440ff48ba1649c1c63aec136d744ee90ea3850f3f397ac147faed2a83c77ecfd",
+      "rld_nda_applications": [
+        "021794",
+        "207154"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 19
+    },
+    {
+      "ingredient": "selenious acid",
+      "sha256": "44646a22c60863bcf9e2ec17aeb9aac66b487cd1cd5e0a66bd5cd83212abc62e",
+      "rld_nda_applications": [
+        "209379"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "tofacitinib citrate",
+      "sha256": "45a491f5c97f36a496eb31974bf8546468e5cea83fa5eeabb62bcc75c007a439",
+      "rld_nda_applications": [
+        "203214",
+        "208246",
+        "213082"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "budesonide",
+      "sha256": "45b2559f4e1fd4d7ca6a2c17f382fd3ebedd8f210684d4ccbc439d769956c9d5",
+      "rld_nda_applications": [
+        "020746",
+        "020929",
+        "021324",
+        "021949",
+        "203634",
+        "205613",
+        "211929",
+        "213976",
+        "215935"
+      ],
+      "patent_count": 24,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "ondansetron",
+      "sha256": "4812f770ebbd39c7900d78c8505f7b93eeadec5e9bf9cc467ced4b62f236240a",
+      "rld_nda_applications": [
+        "020781",
+        "022524"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "prednisone",
+      "sha256": "4995a7ba74d368b830745e687da2091955326da6977494303118a3c438bea840",
+      "rld_nda_applications": [
+        "009766",
+        "009986",
+        "202020"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 73,
+      "anda_holder_count": 35
+    },
+    {
+      "ingredient": "vigabatrin",
+      "sha256": "4aec7441a2ce5ddd1ddf10a5cfda34e4bf5ad4ca759fa888f6a182af0433eb1a",
+      "rld_nda_applications": [
+        "020427",
+        "022006",
+        "217684"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "afatinib dimaleate",
+      "sha256": "4c62fd8af5ae92ec9b0014ef0d3d78ef3d9e04fe16945207f31e4af4891350e4",
+      "rld_nda_applications": [
+        "201292"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "sufentanil citrate",
+      "sha256": "4cbc0dd12270d524c7bb95bba05717a072d2af57294cf6a61f89c3ebea0495b5",
+      "rld_nda_applications": [
+        "019050",
+        "209128"
+      ],
+      "patent_count": 21,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "cangrelor",
+      "sha256": "4d215572f8d199990d4754ad653b8fbc15d266d62198ae7b3ce58df21faad238",
+      "rld_nda_applications": [
+        "204958"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "fenofibrate",
+      "sha256": "4e765f8f1eff90c008cd58a823e8d7179b50ad2cfe16c0a18c79010c31f74b04",
+      "rld_nda_applications": [
+        "019304",
+        "021203",
+        "021350",
+        "021612",
+        "021656",
+        "021695",
+        "022118"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 48,
+      "anda_holder_count": 32
+    },
+    {
+      "ingredient": "axitinib",
+      "sha256": "4ed8b723f0e0708d8260ef19ef39a636c227a14de5e506594c93e4684ca7431b",
+      "rld_nda_applications": [
+        "202324"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "bivalirudin",
+      "sha256": "50100f40fffc16d4eb8e5d729f2e91ee8f7ff0a28c7c83095a4831052896a44b",
+      "rld_nda_applications": [
+        "020873",
+        "208374",
+        "211215"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "ambrisentan",
+      "sha256": "50cb8e63e3f7b76db3df41b079e5e80c08308400e678737e7d5d63f4e281d249",
+      "rld_nda_applications": [
+        "022081"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "perampanel",
+      "sha256": "51333edff24b7168626811b2aae3d531553d6b16956ce1a1958f45340e67abb4",
+      "rld_nda_applications": [
+        "202834",
+        "208277"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "metronidazole",
+      "sha256": "524a0b304071894bf844ca61b6b3622226cf8a433b385c717b7b7507c51d8027",
+      "rld_nda_applications": [
+        "012623",
+        "018657",
+        "018890",
+        "018900",
+        "019737",
+        "020208",
+        "020334",
+        "020531",
+        "020743",
+        "020868",
+        "020901",
+        "021789",
+        "205223",
+        "216755"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 58,
+      "anda_holder_count": 36
+    },
+    {
+      "ingredient": "brimonidine tartrate",
+      "sha256": "52a0b7c2155ac7177d480857f5ea7186a9cc0fb09c1bc1ab5f4580fc6fc29ecc",
+      "rld_nda_applications": [
+        "020613",
+        "021262",
+        "021764",
+        "021770",
+        "204708",
+        "208144",
+        "218424"
+      ],
+      "patent_count": 13,
+      "approved_anda_applications_count": 35,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "dihydroergotamine mesylate",
+      "sha256": "530fcd1fbdeec3205083707e312eb34f0279b589158a54d01bd2fd27cc6cc9a6",
+      "rld_nda_applications": [
+        "005929",
+        "020148",
+        "213436",
+        "215400",
+        "217901"
+      ],
+      "patent_count": 21,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "buprenorphine",
+      "sha256": "549aa4a4a5e7a0ed6cf2c255c1a7191729b667199ba8fc1ad60fb5ff8ea22026",
+      "rld_nda_applications": [
+        "021306",
+        "209819",
+        "210136"
+      ],
+      "patent_count": 21,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "glucagon",
+      "sha256": "5663be1dbfd72b949b8faa44bcf5c844eaab71ad37fc26db7e720a0e1d002e00",
+      "rld_nda_applications": [
+        "020928",
+        "210134",
+        "212097"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "cobicistat",
+      "sha256": "56ea232443e5b123dab080290c36acf95954ff5631231a75b95bfeb9e70381d9",
+      "rld_nda_applications": [
+        "203094"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "lorazepam",
+      "sha256": "5768e368e11a82c82009526475b8bf592e7cd499c927e6998616e3706ebc7ee7",
+      "rld_nda_applications": [
+        "017794",
+        "018140",
+        "214826"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 53,
+      "anda_holder_count": 28
+    },
+    {
+      "ingredient": "spironolactone",
+      "sha256": "580d66f414c7c9a7d477dab4e520fcef2774fb140f903b8ea9691939770a7bf7",
+      "rld_nda_applications": [
+        "012151",
+        "209478"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 29,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "clobazam",
+      "sha256": "5967aa0890b8cb50e5252865ed2f5e9160b04ad889c55a2a46627c64f0f3ebb9",
+      "rld_nda_applications": [
+        "202067",
+        "203993",
+        "210833"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 31,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "clonidine hydrochloride",
+      "sha256": "5a7f6a7c6882c2dec490d11b12dd6716aa9ebe0bfd8a31d605c38cb9d0eaa23c",
+      "rld_nda_applications": [
+        "017407",
+        "020615",
+        "022331",
+        "217645",
+        "220256",
+        "221094"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 37,
+      "anda_holder_count": 28
+    },
+    {
+      "ingredient": "fluocinolone acetonide",
+      "sha256": "5b85e2d4bec96a7c6605f34ada25d4d69d6f6eeaeabfce15c31314adb2a39a3b",
+      "rld_nda_applications": [
+        "012787",
+        "013960",
+        "015296",
+        "019452",
+        "020001",
+        "021737",
+        "201923",
+        "210331"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 51,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "bendamustine hydrochloride",
+      "sha256": "5b9c3599f5701d92f507a800c297ab738dea6bce14935edb5369771dab65e888",
+      "rld_nda_applications": [
+        "022249",
+        "205580",
+        "208194",
+        "211530",
+        "212209",
+        "215033",
+        "216078",
+        "219014"
+      ],
+      "patent_count": 32,
+      "approved_anda_applications_count": 8,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "travoprost",
+      "sha256": "5d68f2426cd9746d56a1a7bda9f257b1c5ffdd0d4050442af3243279656b2ef4",
+      "rld_nda_applications": [
+        "021257",
+        "021994",
+        "204822",
+        "218010"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "fentanyl citrate",
+      "sha256": "5e9c20ceab1388d9c1460bc2a94bbd928550bae425dd52d55a5a02e23162e5f8",
+      "rld_nda_applications": [
+        "016619",
+        "019101",
+        "020747",
+        "021947",
+        "022510",
+        "022569",
+        "215870"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "sotalol hydrochloride",
+      "sha256": "5ec4925c2ae64becddac069997b1d7f129d6bd36f715c942660892b06391104e",
+      "rld_nda_applications": [
+        "019865",
+        "021151",
+        "022306",
+        "205108"
+      ],
+      "patent_count": 13,
+      "approved_anda_applications_count": 17,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "lenalidomide",
+      "sha256": "5f0194b3aac51d8289520a49af708e8a5d07a8357360d8c9f580f9e05c57b07a",
+      "rld_nda_applications": [
+        "021880"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "treprostinil diolamine",
+      "sha256": "5f9deea12f3f244ee191d11651cbc2f0fa5e09e3ec444a8cf591c32558cdb4e5",
+      "rld_nda_applications": [
+        "203496"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "ciprofloxacin",
+      "sha256": "6036cad3024777ed5f64d62ee3b184e4eea6033a97e783990630a0950770832a",
+      "rld_nda_applications": [
+        "019847",
+        "019857",
+        "020780",
+        "207986"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 28,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "fesoterodine fumarate",
+      "sha256": "61ca69c81e9a37ee233779d20b8c987b4f0662829d46289bfe8f0d07332b12b5",
+      "rld_nda_applications": [
+        "022030"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "eliglustat tartrate",
+      "sha256": "61e860c0dbfd9b27cbdd6590d02bf4b81cba97ba3d942185bd66b8f2a6d682e3",
+      "rld_nda_applications": [
+        "205494"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "doxepin hydrochloride",
+      "sha256": "636991ecd8a7493cac20ffc2d36cf26a829e66b4d174bea1f0757dda508fddb0",
+      "rld_nda_applications": [
+        "016798",
+        "017516",
+        "020126",
+        "022036"
+      ],
+      "patent_count": 16,
+      "approved_anda_applications_count": 60,
+      "anda_holder_count": 36
+    },
+    {
+      "ingredient": "efinaconazole",
+      "sha256": "63754294ca876e1596ead9cae13b32c377a024b6b659575f3a0c926c414296aa",
+      "rld_nda_applications": [
+        "203567"
+      ],
+      "patent_count": 18,
+      "approved_anda_applications_count": 7,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "dichlorphenamide",
+      "sha256": "6448eab435e99bb868d1c5c6746e9fb4d672b19929c65162c35a3b9e4f8249ef",
+      "rld_nda_applications": [
+        "011366"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "roflumilast",
+      "sha256": "64f09a6edfdd938be46c83b6dc72510f43412b74fa5aa502b39073cd415bd639",
+      "rld_nda_applications": [
+        "022522",
+        "215985",
+        "217242"
+      ],
+      "patent_count": 23,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "safinamide mesylate",
+      "sha256": "6613c2d53dab4072c592803aacf0b0001ad712b4d5230b1d3102acc86d9d9c38",
+      "rld_nda_applications": [
+        "207145"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "ephedrine sulfate",
+      "sha256": "67de348309f821030837097cd83857d3ee75e55e72ef2754f7a98a9cc7b99dd8",
+      "rld_nda_applications": [
+        "208289",
+        "213407",
+        "213994"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 19,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "zolpidem tartrate",
+      "sha256": "68168b10ed7076ba7d949dfc86b8096b6b6a275750544a4447a3695f3161ffc4",
+      "rld_nda_applications": [
+        "019908",
+        "021412",
+        "021774",
+        "021997",
+        "022196",
+        "022328",
+        "215721"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 34,
+      "anda_holder_count": 29
+    },
+    {
+      "ingredient": "siponimod",
+      "sha256": "694148ff9cdf838ac55013e44b939b282e8171a99de49219a3759d85ecda3585",
+      "rld_nda_applications": [
+        "209884"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "ferric carboxymaltose",
+      "sha256": "6998f2480468549b542092b00afcf5a0cb87e55984551ab21e067f88b1f2211a",
+      "rld_nda_applications": [
+        "203565"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "progesterone",
+      "sha256": "69aa41ac0d728b0b043f280757911c9b2f7eb94dd67ce54145e5d5ae40305b5a",
+      "rld_nda_applications": [
+        "017362",
+        "019781",
+        "020701",
+        "022057",
+        "201110"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 17,
+      "anda_holder_count": 14
+    },
+    {
+      "ingredient": "melphalan hydrochloride",
+      "sha256": "69aeadd81b17091d44a3175adb2e9381488de5606e0089df414dc19f54d303f3",
+      "rld_nda_applications": [
+        "020207",
+        "201848",
+        "207155",
+        "217110"
+      ],
+      "patent_count": 18,
+      "approved_anda_applications_count": 18,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "diclofenac potassium",
+      "sha256": "6ae334b44a9283a66a0b39641e1f4fa4562377864de307066d36dfc5081ab735",
+      "rld_nda_applications": [
+        "020142",
+        "022165",
+        "022202"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 19,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "amoxicillin",
+      "sha256": "6bf39e02999bcec2fcd14c2211b6effcfff459be7c69cda01a92c2483f0b806c",
+      "rld_nda_applications": [
+        "050459",
+        "050460",
+        "050542",
+        "050754",
+        "050760",
+        "050813"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 94,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "ingenol mebutate",
+      "sha256": "6c0253119fd0231c1220dd674328f53e03821f8703ca00f6cd5e258b1f1702bd",
+      "rld_nda_applications": [
+        "202833"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "exenatide synthetic",
+      "sha256": "6c3b848c5ee8ff4ad5a5ced9907422eef5046c2b092955b85573325f78b9272f",
+      "rld_nda_applications": [
+        "021773",
+        "022200",
+        "209210"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "ezetimibe",
+      "sha256": "6d5ea8ff7347167d35fec3781b4fd3a3e827a04806875569a45795b6ea2a6415",
+      "rld_nda_applications": [
+        "021445"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "micafungin sodium",
+      "sha256": "6d869d421433d221f7bf0c45ec013dd9eb262cc3a1ba9767c36d03e89e0549c6",
+      "rld_nda_applications": [
+        "021506",
+        "212125",
+        "212156",
+        "216142"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "cevimeline hydrochloride",
+      "sha256": "6e3d0f361b1f7043e8a537531a4a864b9638d6e057f20a7a86f912a2931cedd2",
+      "rld_nda_applications": [
+        "020989",
+        "221183"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "testosterone",
+      "sha256": "6e77fd13d538060126f15e4cb1e7f9021ef4c9f2e475f81dfc6f92fc33a863d0",
+      "rld_nda_applications": [
+        "020489",
+        "021015",
+        "021454",
+        "021463",
+        "021543",
+        "022309",
+        "022504",
+        "205488"
+      ],
+      "patent_count": 16,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 14
+    },
+    {
+      "ingredient": "morphine sulfate",
+      "sha256": "6e80ab0effce310a7c704b196444351e20db7b161eee7a2708778f7cf311ee34",
+      "rld_nda_applications": [
+        "018565",
+        "019516",
+        "019916",
+        "019999",
+        "020616",
+        "022195",
+        "022207",
+        "202515",
+        "204223",
+        "206544",
+        "208603"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 59,
+      "anda_holder_count": 33
+    },
+    {
+      "ingredient": "ivabradine hydrochloride",
+      "sha256": "6ede7759a838562e186be3e066d248310a2972e658d3b1bc9d419479d60dc8fe",
+      "rld_nda_applications": [
+        "206143"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "bosentan",
+      "sha256": "6f25a8996fa26afbbcf012c84e7154bb2520131d855ade06d867af92b7007d84",
+      "rld_nda_applications": [
+        "021290",
+        "209279"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "temsirolimus",
+      "sha256": "6f5b27ad749271ba6c82535aeac4fd87b377f5bd6eadaa3c7b3c9451d1023a92",
+      "rld_nda_applications": [
+        "022088"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "fidaxomicin",
+      "sha256": "6ff0326d2d0e7cc81561334a56907551626085e147e1eea24d72125ade1aa9ec",
+      "rld_nda_applications": [
+        "201699",
+        "213138"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "midazolam",
+      "sha256": "702d8a96da9b29e177e3a9b624d22aab4db3953947bceca364338893e7d1887b",
+      "rld_nda_applications": [
+        "211321",
+        "211844",
+        "215868"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "darunavir",
+      "sha256": "71648f40cecc6d736d527a0506c8c13b2b3af3d2ac44b49c7f9f1af0fe41e0aa",
+      "rld_nda_applications": [
+        "021976",
+        "202895"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "etonogestrel",
+      "sha256": "71d8b65b93cf548579899163f9ad5d3fda7218fed1c5a527cf9bca0a0be6d68a",
+      "rld_nda_applications": [
+        "021529"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "carbamazepine",
+      "sha256": "7338725ff84f4922c182f2df25beab20c84b421f2b94ecfd2250e146aa4fcc4b",
+      "rld_nda_applications": [
+        "016608",
+        "018281",
+        "018927",
+        "020234",
+        "020712",
+        "021710",
+        "206030"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 43,
+      "anda_holder_count": 32
+    },
+    {
+      "ingredient": "acyclovir",
+      "sha256": "738f79b71e1bf59434fa2080bfc3d133931ea325288d45a8e6cdf5f795ed4bd8",
+      "rld_nda_applications": [
+        "018604",
+        "018828",
+        "019909",
+        "020089",
+        "021478",
+        "202408",
+        "203791"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 67,
+      "anda_holder_count": 45
+    },
+    {
+      "ingredient": "risedronate sodium",
+      "sha256": "740754796b62602c876d7b84397bc8c538ae308e5fe1cac64b8ca7c31704e58b",
+      "rld_nda_applications": [
+        "020835",
+        "022560"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "dalbavancin hydrochloride",
+      "sha256": "7509189c7f7a6804ebdb770013ea2a8e24b588e8f02a8132fb70ff3efe774134",
+      "rld_nda_applications": [
+        "021883",
+        "221313"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "dexmedetomidine hydrochloride",
+      "sha256": "7607ed1a91bd96f7ac05b01e9f44ce6120aa3b49f8e3eb5a6e3cdd13c74464a3",
+      "rld_nda_applications": [
+        "021038",
+        "206628",
+        "215390"
+      ],
+      "patent_count": 23,
+      "approved_anda_applications_count": 33,
+      "anda_holder_count": 27
+    },
+    {
+      "ingredient": "dexlansoprazole",
+      "sha256": "77aba7793e3a1a0cd6c984eaf41be8b506a9af6c4ce8d3a0053f1ba7cf2e4b45",
+      "rld_nda_applications": [
+        "022287",
+        "208056"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "articaine hydrochloride",
+      "sha256": "784b2bde7b6592c8fb947c20cedc380352a111b75cd76966d1d8d2d84c577ff6",
+      "rld_nda_applications": [
+        "218643"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "aprepitant",
+      "sha256": "787ff3ff6c5496306571747f58b48570dcaf95b4330a9627527b480ffa2cd561",
+      "rld_nda_applications": [
+        "021549",
+        "207865",
+        "209296",
+        "216457",
+        "218754"
+      ],
+      "patent_count": 15,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "mycophenolate mofetil",
+      "sha256": "78a85b41f0c5af4a0d204dd77dcaf618012d62ebe05d3ccc5c421582ca0a3e69",
+      "rld_nda_applications": [
+        "050722",
+        "050723",
+        "050759",
+        "216482"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 42,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "lisinopril",
+      "sha256": "78c50fa41383eee71291d6296a27b1711588aac97bb56e880777644ba39001a4",
+      "rld_nda_applications": [
+        "019777",
+        "208401"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 33,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "rifaximin",
+      "sha256": "7997293390e70e74cb4d6ba942e33bdaf68b1f9b07a8d4a8791a1a3653c85327",
+      "rld_nda_applications": [
+        "021361"
+      ],
+      "patent_count": 20,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "furosemide",
+      "sha256": "7ae669b86fba6d9a9d8bf892aadf5855d24acc0ff4d1a4cd2fbb8b2b9cf7f554",
+      "rld_nda_applications": [
+        "016273",
+        "016363",
+        "017688",
+        "018579",
+        "209988",
+        "217294"
+      ],
+      "patent_count": 17,
+      "approved_anda_applications_count": 39,
+      "anda_holder_count": 28
+    },
+    {
+      "ingredient": "tafluprost",
+      "sha256": "7b412d76f9fb88ca6fdcc6ec026019c7ca511c28861916ca8635df4a0ad7c50c",
+      "rld_nda_applications": [
+        "202514"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "fomepizole",
+      "sha256": "7b5808d4c92db1049d6c119d566357d51a571e323821ebf967b3125796ce351f",
+      "rld_nda_applications": [
+        "020696"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "trametinib dimethyl sulfoxide",
+      "sha256": "7c88df59a018e9422e581d37030b1031589042a6e8fc62d3da5002c7c44c705b",
+      "rld_nda_applications": [
+        "204114",
+        "217513"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "gallium ga-68 gozetotide",
+      "sha256": "7cafeac33ccbdebee1dab10ade65d7cbb90565553d0d84e6847a2f08e9ffa14d",
+      "rld_nda_applications": [
+        "212642",
+        "212643",
+        "214032",
+        "215841",
+        "219592"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "ibuprofen lysine",
+      "sha256": "7d4a1468563264607a6ec99ba4dfcabfb80fafc77bfbcba113e64f7508ee38b6",
+      "rld_nda_applications": [
+        "021903"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "vancomycin hydrochloride",
+      "sha256": "7d892df9d57183fa707e7873ed2f7e2e8a76bd95960ec85c6f82b9bde22e6c25",
+      "rld_nda_applications": [
+        "050606",
+        "050671",
+        "208910",
+        "209481",
+        "210274",
+        "211962"
+      ],
+      "patent_count": 13,
+      "approved_anda_applications_count": 59,
+      "anda_holder_count": 29
+    },
+    {
+      "ingredient": "donepezil hydrochloride",
+      "sha256": "7da2c9a08681b304c6f50cb357748310b88961cf475a9023f81b9f3024b4d5e6",
+      "rld_nda_applications": [
+        "020690",
+        "021719",
+        "021720",
+        "022568",
+        "212304"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 52,
+      "anda_holder_count": 42
+    },
+    {
+      "ingredient": "adapalene",
+      "sha256": "80958304b67ddd7d906e72cd8569416cda3ed96be1c5e029fdad141cd771e47a",
+      "rld_nda_applications": [
+        "020338",
+        "020380",
+        "020748",
+        "021753",
+        "022502"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 22,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "ropivacaine hydrochloride",
+      "sha256": "809dbe7c223eaa0f9e5edea9c3f1e513bd86892fed6f01072193014d570db839",
+      "rld_nda_applications": [
+        "020533"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 16,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "nilotinib hydrochloride",
+      "sha256": "824f6cf5b1d48cf2c614be1d2790c45c3d576a997884d43e07ffae1f9a0aa539",
+      "rld_nda_applications": [
+        "022068"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "lidocaine hydrochloride",
+      "sha256": "825609d1d18bbcfe293658a27e7aa8b6c39cf9ba78608b8e076aae2da148c9c3",
+      "rld_nda_applications": [
+        "006488",
+        "008816",
+        "009470",
+        "010417",
+        "016801",
+        "022221"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 117,
+      "anda_holder_count": 51
+    },
+    {
+      "ingredient": "difelikefalin acetate",
+      "sha256": "8290f1369ec8f4194a3753aa1c9fff7a75ca40293458bb328bf77e0d9f8edc59",
+      "rld_nda_applications": [
+        "214916"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "alcaftadine",
+      "sha256": "82ccdf8be75f9276f814c666357f61b07ff9920a198eea3149c00d17cb527a5c",
+      "rld_nda_applications": [
+        "022134"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "mitomycin",
+      "sha256": "82efbc95cd8ff65ef46afda417bf3b327f18ee9bd134f762d8bf3edab0236d89",
+      "rld_nda_applications": [
+        "022572",
+        "050450",
+        "050763",
+        "211728",
+        "215793"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "chloroprocaine hydrochloride",
+      "sha256": "831c69f9146ae4f074a1a48dc22560b0b26db97490868ef7de7a3dbefb278a8f",
+      "rld_nda_applications": [
+        "009435",
+        "208791",
+        "216227"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "methylphenidate hydrochloride",
+      "sha256": "841990868695b1b59c50b4c5ade0c143bf1afad69d85bff7d81d2ae2e712eec1",
+      "rld_nda_applications": [
+        "010187",
+        "018029",
+        "021121",
+        "021259",
+        "021284",
+        "021419",
+        "021475",
+        "202100",
+        "205831",
+        "207960",
+        "209311",
+        "212038",
+        "216117"
+      ],
+      "patent_count": 49,
+      "approved_anda_applications_count": 72,
+      "anda_holder_count": 39
+    },
+    {
+      "ingredient": "baloxavir marboxil",
+      "sha256": "84c65a3c391927340496f884e3595a2b747f5bd9159798193b907a9eabb44c23",
+      "rld_nda_applications": [
+        "210854",
+        "214410"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "chlorthalidone",
+      "sha256": "84f2c157996b529d356abbab4eb93b33cfe00600fa565d31a82166f03180849b",
+      "rld_nda_applications": [
+        "012283",
+        "019574",
+        "218647"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 61,
+      "anda_holder_count": 38
+    },
+    {
+      "ingredient": "amphetamine sulfate",
+      "sha256": "858a72d265c0e7d0eebc4ff109df7f686f7e17406f54b44db31d86b60824baa5",
+      "rld_nda_applications": [
+        "209905"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 60,
+      "anda_holder_count": 40
+    },
+    {
+      "ingredient": "fosphenytoin sodium",
+      "sha256": "86252ca2f713e6cba4954e639ab873e8c5bb27c4315afc1d09704959ec1872c5",
+      "rld_nda_applications": [
+        "020450",
+        "210864"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "methylphenidate",
+      "sha256": "869b08fb6f6b8a53e5f078c194f53b482bc31482d1ae7f459b46fcb00ebb75d8",
+      "rld_nda_applications": [
+        "021514",
+        "205489"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "argatroban",
+      "sha256": "8707920f5e0410b5300e5f8d6ccd2554cff74e4672006ccdb9192ffdae0fdf50",
+      "rld_nda_applications": [
+        "020883",
+        "022434",
+        "022485",
+        "203049",
+        "212035"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 7,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "fentanyl",
+      "sha256": "87595db4d28ba64dff0a500d83d52589b7457428a2c7397fffa7d3dac1fd1753",
+      "rld_nda_applications": [
+        "019813",
+        "202788"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "propranolol hydrochloride",
+      "sha256": "87e1e7f418a4a5748476584df63c1b0ff2c5683f89e12fed654032911c81f40d",
+      "rld_nda_applications": [
+        "016418",
+        "016419",
+        "018553",
+        "021438",
+        "205410"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 92,
+      "anda_holder_count": 39
+    },
+    {
+      "ingredient": "venetoclax",
+      "sha256": "87ebc9d39bf4313219a8cf8439909cc99edb513d269c512d7b73d1f02a9741ba",
+      "rld_nda_applications": [
+        "208573"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "tolvaptan",
+      "sha256": "885e09576102eb49a91be6571cb4d0f3b21aff2047b31bcfd51b620165de0680",
+      "rld_nda_applications": [
+        "022275",
+        "204441"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "metaxalone",
+      "sha256": "88985d2b1c7d33acdb791f24c6bc57afb390699b50033340d8ef23be75df1e89",
+      "rld_nda_applications": [
+        "013217",
+        "022503"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 8,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "imatinib mesylate",
+      "sha256": "88e9aa0cdf6062dc8df3ea5b908b90c2285a109ab00e5cba9f16a65b96105d86",
+      "rld_nda_applications": [
+        "021335",
+        "021588",
+        "219097"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 16,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "tacrolimus",
+      "sha256": "897d7ca2c61108ed566d9893fbb2b379d05473bd1d046c60f73d146a27f4136d",
+      "rld_nda_applications": [
+        "050708",
+        "050709",
+        "050777",
+        "204096",
+        "206406",
+        "210115"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "riluzole",
+      "sha256": "8a46e6011276a6fd52b6227694a1460d7e7863a926dc120078c3f5343efe016a",
+      "rld_nda_applications": [
+        "020599",
+        "209080",
+        "212640"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "sapropterin dihydrochloride",
+      "sha256": "8a5337f4627f1a0fcae7d4f835cc97bcdf5ee4d0cc283dc2c9b4f7d7af65c2d6",
+      "rld_nda_applications": [
+        "022181",
+        "205065"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "bromfenac sodium",
+      "sha256": "8a9734264873dd76b595f045bc2bf0cbb3a71c6d06e552ac9b88023fc6ab3444",
+      "rld_nda_applications": [
+        "021664",
+        "203168",
+        "206911"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 16,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "solriamfetol hydrochloride",
+      "sha256": "8ae028417e9c0f64a1d530ae67756009788ab2ff748021fc5b283a977218928f",
+      "rld_nda_applications": [
+        "211230"
+      ],
+      "patent_count": 42,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "bupivacaine hydrochloride",
+      "sha256": "8b13edfc34cdb4d7b5250283f47828faae0857aaf182a7660edd4d0e26827785",
+      "rld_nda_applications": [
+        "016964",
+        "018304",
+        "018692",
+        "209511"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 40,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "azelaic acid",
+      "sha256": "8f10c4b2c30c5682389fb30c7b23516a775bc35341f20cfecb835655060f7ff1",
+      "rld_nda_applications": [
+        "020428",
+        "021470",
+        "207071"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "levonorgestrel",
+      "sha256": "8f52105a3f974273297628f56961fc0811df287340183721cce2a326aa0212d1",
+      "rld_nda_applications": [
+        "020544",
+        "021045",
+        "021225",
+        "021998",
+        "203159",
+        "206229",
+        "208224"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 83,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "canagliflozin",
+      "sha256": "919f681456d6cb98c3ede0c4457f00ba8d00787c35833926662fa8bfb9d6392f",
+      "rld_nda_applications": [
+        "204042"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "esmolol hydrochloride",
+      "sha256": "920a527c96bd48fb37c8d7b2def450d1ff0760830ba484f5b2dc0f6038bd145b",
+      "rld_nda_applications": [
+        "019386",
+        "205703"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "tasimelteon",
+      "sha256": "92e608a26cab5fbc803aaf044407c6d2154e3f5b04dbee8d1b708200a7e9a2d0",
+      "rld_nda_applications": [
+        "205677",
+        "214517"
+      ],
+      "patent_count": 34,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "obeticholic acid",
+      "sha256": "94bde8524e2e03a9e86d7062049c4ed8b1fddf057c95d05350d58d7859911423",
+      "rld_nda_applications": [
+        "207999"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "ramipril",
+      "sha256": "957a9afd92adfbcb91f194b54efc6006930c35f141bb05d7d984cf34253bd8f8",
+      "rld_nda_applications": [
+        "019901",
+        "022021",
+        "219757"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 17,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "baclofen",
+      "sha256": "979673bbdd2e0844f831cd5846e2934555394518c6c83f74d3a96a52cf40c68d",
+      "rld_nda_applications": [
+        "017851",
+        "020075",
+        "021589",
+        "022462",
+        "208193",
+        "215422",
+        "215602"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 40,
+      "anda_holder_count": 26
+    },
+    {
+      "ingredient": "bupivacaine",
+      "sha256": "97f6f4fe42699af4d3b40f31df53b4596c93777ee2a916345ef4e8448c798a48",
+      "rld_nda_applications": [
+        "022496",
+        "204803"
+      ],
+      "patent_count": 25,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "topiramate",
+      "sha256": "99b797b65414a228aa430fe91cd6560e1c6bd38452848f3c12ec859035c41dcd",
+      "rld_nda_applications": [
+        "020505",
+        "020844",
+        "201635",
+        "205122",
+        "214679"
+      ],
+      "patent_count": 20,
+      "approved_anda_applications_count": 53,
+      "anda_holder_count": 40
+    },
+    {
+      "ingredient": "diroximel fumarate",
+      "sha256": "9a0ce88f7a1fc9bc9cfb187a44c8592cdcd745c782e8323cf1909fc3f894e09b",
+      "rld_nda_applications": [
+        "211855"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "calcium acetate",
+      "sha256": "9a5d35f2ef9b38d531b6b947f5e40b8164070c6415c0d9b3748ea8e843ffefc6",
+      "rld_nda_applications": [
+        "019976",
+        "021160",
+        "022581"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 15,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "regorafenib",
+      "sha256": "9aec6927fed7a9734caabfd224a43152f84a587eede50aef3713fd5e2915505e",
+      "rld_nda_applications": [
+        "203085"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "sumatriptan",
+      "sha256": "9b4055f14bf8e6880f357703b8fd4f8f30aba1a88c273ed57f940052a5a07afa",
+      "rld_nda_applications": [
+        "020626",
+        "210884"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "oxybutynin chloride",
+      "sha256": "9b6c60e34b3073c76e5857ce69c0bac86493281736e0b958a3d68318a2c2b472",
+      "rld_nda_applications": [
+        "017577",
+        "018211",
+        "020897",
+        "022204"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 32,
+      "anda_holder_count": 28
+    },
+    {
+      "ingredient": "losartan potassium",
+      "sha256": "9b96ad6d97cd580c4dda072b4e4cbcb2197977b9b1ad80fa40602aa9ee95a8a8",
+      "rld_nda_applications": [
+        "020386",
+        "218772"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 44,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "amantadine hydrochloride",
+      "sha256": "9ba94914180037ba4e7baf609b9bd86c8e37bc78e1853e8b937cfbf8c41fc18c",
+      "rld_nda_applications": [
+        "016020",
+        "016023",
+        "018101",
+        "208944",
+        "209410"
+      ],
+      "patent_count": 21,
+      "approved_anda_applications_count": 35,
+      "anda_holder_count": 26
+    },
+    {
+      "ingredient": "upadacitinib",
+      "sha256": "9baea3bb5fbc0f69f8fc375a7d628086aa4f05fd3d983dad26930322efd1d7ba",
+      "rld_nda_applications": [
+        "211675",
+        "218347"
+      ],
+      "patent_count": 45,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "carvedilol phosphate",
+      "sha256": "9c40a37bb57821a0570278194f28ec5b9603a847a8eddd0746dd5518f87f3299",
+      "rld_nda_applications": [
+        "022012"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "atorvastatin calcium",
+      "sha256": "9c8982d726b00b375471639a707776402725d50e49b17d77033c7275d37d6760",
+      "rld_nda_applications": [
+        "020702",
+        "213260"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 39,
+      "anda_holder_count": 34
+    },
+    {
+      "ingredient": "sodium phenylbutyrate",
+      "sha256": "9d5abe4d7520295594828e6746ca8ee30478473f0d8c778097530d81556105e0",
+      "rld_nda_applications": [
+        "020572",
+        "020573",
+        "214860",
+        "216513"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "rosuvastatin calcium",
+      "sha256": "9e21b8daf7301ea8d39ae2478c80c6f34f29a5ce6161abebbfe28cac4e5a804e",
+      "rld_nda_applications": [
+        "021366",
+        "208647"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 29,
+      "anda_holder_count": 29
+    },
+    {
+      "ingredient": "pregabalin",
+      "sha256": "9f18ea8a7c164bfebfd226854c2c588818eaedd530f0ccabe03239b6cbcb881e",
+      "rld_nda_applications": [
+        "021446",
+        "022488",
+        "209501"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 52,
+      "anda_holder_count": 38
+    },
+    {
+      "ingredient": "lifitegrast",
+      "sha256": "a154eb68c0823b50c42eec38bafbad85beaeab78d9b7274a967c91b6a1733068",
+      "rld_nda_applications": [
+        "208073"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "teriflunomide",
+      "sha256": "a1ca101c30f75305d7147ed897727df7a6b801a2d8b1e5fee34522010573e788",
+      "rld_nda_applications": [
+        "202992"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 19,
+      "anda_holder_count": 19
+    },
+    {
+      "ingredient": "rilpivirine hydrochloride",
+      "sha256": "a1d6372c9f7c4ee47317acdc1f97619b022ec25b2ece48c519889b9397821a80",
+      "rld_nda_applications": [
+        "202022",
+        "219016"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "idelalisib",
+      "sha256": "a1fee8d2b7e7a15f54ac3d6765c0578c19c771392a6d2a9cc5d0ef0113433038",
+      "rld_nda_applications": [
+        "205858"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "ranolazine",
+      "sha256": "a216e6979a7c7dacbb673ec94fb10e3aeced0814a385ab76f4a8ae85bd37ee0f",
+      "rld_nda_applications": [
+        "021526",
+        "216018"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 27
+    },
+    {
+      "ingredient": "tadalafil",
+      "sha256": "a3ec9f9c5217a876c61e36d0f3325e97e94f9799f725ae4297f94133e0eb14fa",
+      "rld_nda_applications": [
+        "021368",
+        "022332",
+        "214522",
+        "218527"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 46,
+      "anda_holder_count": 30
+    },
+    {
+      "ingredient": "lapatinib ditosylate",
+      "sha256": "a420cc60016dd551976e851971cc2affbf98f24a7b266f8cadecdbfba76a9cdc",
+      "rld_nda_applications": [
+        "022059"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "deferasirox",
+      "sha256": "a43cf4617a70911230fbb7ab2d9b6e57d306c81cb4f1aad5c23a9aae276600fc",
+      "rld_nda_applications": [
+        "021882",
+        "206910",
+        "207968"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 35,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "ospemifene",
+      "sha256": "a51ea260b2ef8001ad7d4ad94def9bafd886d6ba3eb9f81d5548dc734a8f4e30",
+      "rld_nda_applications": [
+        "203505"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "octreotide acetate",
+      "sha256": "a535bb0c2849fe908d01237552f594fc5fc2551b8ac24e46f3a422076569484e",
+      "rld_nda_applications": [
+        "019667",
+        "021008",
+        "208232",
+        "213224"
+      ],
+      "patent_count": 21,
+      "approved_anda_applications_count": 24,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "clozapine",
+      "sha256": "a670530567194409c154c89f76df0a614f51f0d45013c2bda38fbef204f78e6f",
+      "rld_nda_applications": [
+        "019758",
+        "021590",
+        "203479"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "carbinoxamine maleate",
+      "sha256": "a6c18cf05078643e68cfbb595abb07dee1e7f8f00b31d4593f1c0344e508b0b6",
+      "rld_nda_applications": [
+        "008915",
+        "008955",
+        "022556"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "ibuprofen",
+      "sha256": "a7f187a6f4f060d524a66aec16bf9a61c37ad5628df0f7b1ee3aa91b34f6da52",
+      "rld_nda_applications": [
+        "017463",
+        "018989",
+        "019012",
+        "019842",
+        "020402",
+        "020516",
+        "020601",
+        "020603",
+        "020812",
+        "021472",
+        "022348"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 203,
+      "anda_holder_count": 72
+    },
+    {
+      "ingredient": "empagliflozin",
+      "sha256": "a98ee9b705711e4187226a9c45840ac9372d92fdfeb2753bb81ae932aae87618",
+      "rld_nda_applications": [
+        "204629"
+      ],
+      "patent_count": 15,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "tretinoin",
+      "sha256": "a9a86807c98a5e52b0520ee1f2e2a277fcc70969851936fe8f591189d7658695",
+      "rld_nda_applications": [
+        "016921",
+        "017340",
+        "017522",
+        "017579",
+        "017955",
+        "019049",
+        "019963",
+        "020438",
+        "020475",
+        "021108",
+        "022070",
+        "209353"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 37,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "potassium chloride",
+      "sha256": "a9b889561f21c0f31b3074b4f608c32b4e86b5f322a8002af8c0bbfd635a00b1",
+      "rld_nda_applications": [
+        "018238",
+        "018279",
+        "019123",
+        "019439",
+        "019561",
+        "019904",
+        "020161",
+        "206814",
+        "208019"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 133,
+      "anda_holder_count": 59
+    },
+    {
+      "ingredient": "cariprazine hydrochloride",
+      "sha256": "a9c06bd0fe25fed838c4a641aebb0924f2262609e29de7c4beddffe1470a15dd",
+      "rld_nda_applications": [
+        "204370"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "aspirin",
+      "sha256": "aa260d27847dec909fc58915657cc8c0e6f61ad7b28fe094583a6a665de788ba",
+      "rld_nda_applications": [
+        "200671",
+        "203697"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 70,
+      "anda_holder_count": 46
+    },
+    {
+      "ingredient": "imiquimod",
+      "sha256": "ab6fc72dae93a9a5f55b9e1f432aae4b62df0f519de4e81e63f3e20822e5c784",
+      "rld_nda_applications": [
+        "020723",
+        "022483"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "everolimus",
+      "sha256": "ac301fbebe7635d2f259513b6405ca1e71eb88b4ccb5eba3117768dfbd051815",
+      "rld_nda_applications": [
+        "021560",
+        "022334",
+        "203985"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 14
+    },
+    {
+      "ingredient": "bumetanide",
+      "sha256": "ac80acec7061cd2e1d9f5dbe068276770d7026114d80d1f026980b87803082af",
+      "rld_nda_applications": [
+        "018225",
+        "018226",
+        "219500"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "metoprolol succinate",
+      "sha256": "ad91d383b2aac14308283424d33fab55136d6f2a35d4b7ddf8f56ac9599a3cd5",
+      "rld_nda_applications": [
+        "019962",
+        "210428"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 28,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "cyclobenzaprine hydrochloride",
+      "sha256": "afdbf6908317de30dcf85c1b37b3f3489acc84989ae411373842b6f21e7eaa2d",
+      "rld_nda_applications": [
+        "017821",
+        "021777",
+        "219428"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "desmopressin acetate",
+      "sha256": "b11d2d8f4ceb3654dc626c986805c9aca20bc20a6fc620e335fe4a5b62d7d317",
+      "rld_nda_applications": [
+        "017922",
+        "018938",
+        "019955",
+        "020355",
+        "021333",
+        "022517",
+        "201656",
+        "219873"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 28,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "phenylephrine hydrochloride",
+      "sha256": "b267f8aba0f437b327f8dfb753a059741dc803d9d788860e736403d5ab3637d6",
+      "rld_nda_applications": [
+        "203510",
+        "203826",
+        "204300",
+        "207926",
+        "212909",
+        "215783",
+        "216830"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 45,
+      "anda_holder_count": 32
+    },
+    {
+      "ingredient": "memantine hydrochloride",
+      "sha256": "b3750f11791fa3f0ed1b3ca343299ec822176b7bd3e815c33b287e23803ba3ec",
+      "rld_nda_applications": [
+        "021487",
+        "021627",
+        "022525"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 48,
+      "anda_holder_count": 36
+    },
+    {
+      "ingredient": "latanoprost",
+      "sha256": "b3d047debe342e7b5f04901d6415a11148c4ab1865515ee75b901ea2edf21f4d",
+      "rld_nda_applications": [
+        "020597",
+        "206185",
+        "216472"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "diazepam",
+      "sha256": "b3e0f6359133644a2afd5d53cb5debb3146e7a6f5f630b85e05f870969cbba6c",
+      "rld_nda_applications": [
+        "013263",
+        "016087",
+        "020648",
+        "211635"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 64,
+      "anda_holder_count": 34
+    },
+    {
+      "ingredient": "eltrombopag olamine",
+      "sha256": "b40ff51bd6d781d5dd15fcd4959850779698bcd5f6efe903a88b4e8d497c1952",
+      "rld_nda_applications": [
+        "022291",
+        "207027"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "hydrocodone bitartrate",
+      "sha256": "b4e267291cef5a904ad6929cb5b0def07a5f1b1cc65640ddfdc641e564c69e5d",
+      "rld_nda_applications": [
+        "202880",
+        "206627",
+        "207975"
+      ],
+      "patent_count": 38,
+      "approved_anda_applications_count": 180,
+      "anda_holder_count": 66
+    },
+    {
+      "ingredient": "chlorhexidine gluconate",
+      "sha256": "b4e9406c68a562dc41fe04824825fbf7188d509f5c2ccf84d3585330b223586b",
+      "rld_nda_applications": [
+        "017768",
+        "018300",
+        "018423",
+        "019028",
+        "019127",
+        "019422",
+        "020774",
+        "021669",
+        "207964"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 16,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "valbenazine tosylate",
+      "sha256": "b4ec84b3b82f6257866686987c89eae0e2e36aaff641e5a9aea8a5b82c9dd4e8",
+      "rld_nda_applications": [
+        "209241",
+        "218390"
+      ],
+      "patent_count": 22,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "ertugliflozin",
+      "sha256": "b5ebc3b7232eb5ad67eaf544a0c13c1e1c95ec774c656d8ed66f731c3c86cf79",
+      "rld_nda_applications": [
+        "209803"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "mirabegron",
+      "sha256": "b6f6db3878e818b7af4cd0c2911b5d1ac652f881209bb912fb80c0e013359593",
+      "rld_nda_applications": [
+        "202611",
+        "213801"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "naltrexone",
+      "sha256": "b6fb707f66ec2a37294ba0e2909a75f83b5bb2a435c5093805e09ad87b2fedab",
+      "rld_nda_applications": [
+        "021897"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "fingolimod hydrochloride",
+      "sha256": "b72ccfb0071747149b0db03f1e7adc20e06068a30ad88c69e293e654db1acfc2",
+      "rld_nda_applications": [
+        "022527"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 19,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "meloxicam",
+      "sha256": "ba7627b3c1991971f7d44f455e145c3a9e76dbd5ebad1cd03912fd46f761600b",
+      "rld_nda_applications": [
+        "020938",
+        "021530",
+        "207233",
+        "210583",
+        "211210",
+        "217593",
+        "218395"
+      ],
+      "patent_count": 11,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 24
+    },
+    {
+      "ingredient": "gemcitabine hydrochloride",
+      "sha256": "bb0e6d0979098cd1d646481ce17b1178761a1b449e2e96ceddd960c05a454a91",
+      "rld_nda_applications": [
+        "020509",
+        "200795",
+        "208313",
+        "209604",
+        "219683",
+        "219920"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 28,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "zoledronic acid",
+      "sha256": "bbbbabbb1b42050ed66dcc0a3014c58a34380fa69fd5c9c7d4026bf496dd1369",
+      "rld_nda_applications": [
+        "021223",
+        "021817",
+        "203231"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 38,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "sofosbuvir",
+      "sha256": "bd5025d5d30052a763765a4aa9ae893f16b2cbfe59458a6304a07445df658a8a",
+      "rld_nda_applications": [
+        "204671",
+        "212480"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "abiraterone acetate",
+      "sha256": "be32af7aa26f4cdbe988da8256ddeb6a4e2654f3c8e6c03ce6dfb504e9f749f4",
+      "rld_nda_applications": [
+        "202379",
+        "210308"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 15,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "milnacipran hydrochloride",
+      "sha256": "be99bc599b0685d0fa9ef995eacdf13156ba1b809835262d6c48e821c2d55ef9",
+      "rld_nda_applications": [
+        "022256"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "cetirizine hydrochloride",
+      "sha256": "bf717c7a4de0738e7957b1fad0adfbef32c428f81798faeda618426a27b14558",
+      "rld_nda_applications": [
+        "019835",
+        "020346",
+        "021621",
+        "022155",
+        "022429",
+        "022578",
+        "208694",
+        "211415"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 69,
+      "anda_holder_count": 46
+    },
+    {
+      "ingredient": "nitric oxide",
+      "sha256": "c044a9939be39ebf984d661ed34447141cce0dffaed084b5b4f5e5756436d4cc",
+      "rld_nda_applications": [
+        "020845",
+        "202860"
+      ],
+      "patent_count": 30,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "balsalazide disodium",
+      "sha256": "c0a29d186607dc5a286eb9e3bc1fd8b9ebdaab56a9f4889d78da65c9e6a8cdc1",
+      "rld_nda_applications": [
+        "020610",
+        "022205"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 6,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "valganciclovir hydrochloride",
+      "sha256": "c14860ee672f8fb5cdfaa50a5b7f8de8778c881971493bd6d75b0aca5794b63a",
+      "rld_nda_applications": [
+        "021304",
+        "022257"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "ketorolac tromethamine",
+      "sha256": "c1ec464e314314b56366bb61c267016d86d522cdc0559d37a35c81e1edcc1dfe",
+      "rld_nda_applications": [
+        "019645",
+        "019698",
+        "019700",
+        "021528",
+        "022382",
+        "022427"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 58,
+      "anda_holder_count": 37
+    },
+    {
+      "ingredient": "drospirenone",
+      "sha256": "c34b6a86755cc89cf72d5861fceb84271ad197ac9e452501d2d74cd854fa29ad",
+      "rld_nda_applications": [
+        "211367",
+        "216285"
+      ],
+      "patent_count": 16,
+      "approved_anda_applications_count": 30,
+      "anda_holder_count": 14
+    },
+    {
+      "ingredient": "hydrochlorothiazide",
+      "sha256": "c587ceab445a4ceb38bab721de8e2a68487efc10c657edc8a6b0e8b38ddd003e",
+      "rld_nda_applications": [
+        "011835",
+        "020504",
+        "219141"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 339,
+      "anda_holder_count": 97
+    },
+    {
+      "ingredient": "amiodarone hydrochloride",
+      "sha256": "c617ea93d7f10b82e8af9726e99bf499f2b35180f262db564d6077fc84ec8bec",
+      "rld_nda_applications": [
+        "018972",
+        "020377",
+        "022325"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 31,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "lubiprostone",
+      "sha256": "c6c440f0951afd41f2e3c2e7900eeb831b7354fdb48f160d39ad711f0a92253b",
+      "rld_nda_applications": [
+        "021908"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 7,
+      "anda_holder_count": 7
+    },
+    {
+      "ingredient": "glycopyrronium tosylate",
+      "sha256": "c828b105b64b813ca6595fb99db33b11dbc4878144379c75e52410cf615e480f",
+      "rld_nda_applications": [
+        "210361"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "acetaminophen",
+      "sha256": "c87b0ea44ecc6b2406a9449d58a1480ff12e21bceae445a37c303f74cfb4ad5f",
+      "rld_nda_applications": [
+        "018337",
+        "019872",
+        "022450",
+        "204957",
+        "206610",
+        "206968"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 475,
+      "anda_holder_count": 140
+    },
+    {
+      "ingredient": "pilocarpine hydrochloride",
+      "sha256": "c8e208941e68a10ccedccd736b4a5150f4a09f2eb4511c2f6a6433a47784781d",
+      "rld_nda_applications": [
+        "020237",
+        "200890",
+        "214028",
+        "217836"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "pomalidomide",
+      "sha256": "c95acf1317ecfca344b02d606540b8e9b841781a5bfab2c327256ea4fdfa7958",
+      "rld_nda_applications": [
+        "204026"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "minocycline hydrochloride",
+      "sha256": "ca5b46549daf7419d47a3a9dba88f3183f0960854dc1d3ced7be236a3f2ccb3c",
+      "rld_nda_applications": [
+        "050444",
+        "050451",
+        "050649",
+        "050781",
+        "050808",
+        "212379",
+        "213690",
+        "219015"
+      ],
+      "patent_count": 28,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "nalmefene hydrochloride",
+      "sha256": "caa0ea40d6e0373240de934478bedc4ac20d2a5f58ec79ac450e4db0e1150ba6",
+      "rld_nda_applications": [
+        "020459",
+        "217470",
+        "218590"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "beclomethasone dipropionate",
+      "sha256": "cae2996f42469349e888fa2caf71ad2584a02b1ad95ca9e07b52e5fddb39a7da",
+      "rld_nda_applications": [
+        "020911",
+        "202813",
+        "207921"
+      ],
+      "patent_count": 20,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "dapagliflozin",
+      "sha256": "caecc5e44b044eadfa15bd273ad30f3faee8a38524ea8b059b18694f8946eff6",
+      "rld_nda_applications": [
+        "202293"
+      ],
+      "patent_count": 17,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 17
+    },
+    {
+      "ingredient": "estradiol",
+      "sha256": "cb7a2534d5bc5a4baf474d6f0a8a8d6e25751928a74fc57969761be2c4d199f3",
+      "rld_nda_applications": [
+        "019081",
+        "020375",
+        "020472",
+        "020538",
+        "020908",
+        "021166",
+        "021674",
+        "021813",
+        "022014",
+        "022038",
+        "203752",
+        "208564"
+      ],
+      "patent_count": 24,
+      "approved_anda_applications_count": 55,
+      "anda_holder_count": 32
+    },
+    {
+      "ingredient": "dronabinol",
+      "sha256": "cbf31a9e15b196202c782b7b8fabe4528f038909672516371f5e65197c4ff3a9",
+      "rld_nda_applications": [
+        "018651",
+        "205525"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "levodopa",
+      "sha256": "cbf5c8d76e1dbb076fe383d6495d82a284a527886fa628053eba62ba7dc1df4b",
+      "rld_nda_applications": [
+        "209184"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 37,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "irinotecan hydrochloride",
+      "sha256": "cd73034bfe8b8dd8e8f1174a867936559a97a7ab425f90c4673047d70b3fcae3",
+      "rld_nda_applications": [
+        "020571",
+        "207793"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 27,
+      "anda_holder_count": 24
+    },
+    {
+      "ingredient": "ulipristal acetate",
+      "sha256": "cda412db1ce1c10e3d6b9cbf6721a77ca6f6fc51da529a2b611940ed2388b829",
+      "rld_nda_applications": [
+        "022474"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "mometasone furoate",
+      "sha256": "ce689fb71f0c688c0bbef0757210fddc07f8ca45f73acb050117ad18d151f824",
+      "rld_nda_applications": [
+        "019543",
+        "019625",
+        "019796",
+        "020762",
+        "021067",
+        "205641",
+        "209310",
+        "215712"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 14
+    },
+    {
+      "ingredient": "methocarbamol",
+      "sha256": "cebadef3c5cbd0175d82142558a42a65abb2a039516c16f6b252d03e660ca6ad",
+      "rld_nda_applications": [
+        "011011",
+        "011790",
+        "219843"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 54,
+      "anda_holder_count": 40
+    },
+    {
+      "ingredient": "lidocaine",
+      "sha256": "cf7852928e26c97bce67376d626eb40c3fe8c7a03d9c416498af7aae4489b3cd",
+      "rld_nda_applications": [
+        "008048",
+        "020612",
+        "207962",
+        "215029"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 39,
+      "anda_holder_count": 31
+    },
+    {
+      "ingredient": "metoclopramide hydrochloride",
+      "sha256": "cfd83e275fb3bb1fa2e94362ff11bd2f60ff05f371e7c54aa76dc23b83fe7fcb",
+      "rld_nda_applications": [
+        "017854",
+        "017862",
+        "018821",
+        "022246",
+        "209388"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 42,
+      "anda_holder_count": 31
+    },
+    {
+      "ingredient": "cinacalcet hydrochloride",
+      "sha256": "cff7451a71812344e24d26c5e9688cc0a349770816f5d7ce1cb9bbab96df687b",
+      "rld_nda_applications": [
+        "021688"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 14,
+      "anda_holder_count": 14
+    },
+    {
+      "ingredient": "posaconazole",
+      "sha256": "d080abff3adf7961402095147009dd4f2ae38d81db6160a7b50640113452119b",
+      "rld_nda_applications": [
+        "022003",
+        "205053",
+        "205596",
+        "214770"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 21,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "azacitidine",
+      "sha256": "d095fbfd33357c34c3b1c45c70559afe71ff9a816047e5967303c85ea8c20cc1",
+      "rld_nda_applications": [
+        "050794",
+        "214120"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 15,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "fexofenadine hydrochloride",
+      "sha256": "d0f48f633c3c3b24a56141de132c809517a8784faca0ce953f01f16bba74a4a9",
+      "rld_nda_applications": [
+        "020872",
+        "021909",
+        "021963",
+        "201373"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 29,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "epinephrine",
+      "sha256": "d13d73d7874aa1d24c203b52417218350aca485e3631e01913d1d673b8213c16",
+      "rld_nda_applications": [
+        "019430",
+        "020800",
+        "201739",
+        "204200",
+        "204640",
+        "205029",
+        "205920",
+        "207534",
+        "209359",
+        "211363",
+        "214697",
+        "215425",
+        "215875",
+        "220626"
+      ],
+      "patent_count": 28,
+      "approved_anda_applications_count": 49,
+      "anda_holder_count": 24
+    },
+    {
+      "ingredient": "torsemide",
+      "sha256": "d16300f1f04339c4cc01fce953681b76db0a0c56e4b5ff8b4ed721bb5afd4890",
+      "rld_nda_applications": [
+        "020136",
+        "020137",
+        "213218"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "hydromorphone hydrochloride",
+      "sha256": "d2ecf05d0560d88eba5bdb2eadeccea537e87e5616f517ad81cf2237f7c1018a",
+      "rld_nda_applications": [
+        "019034",
+        "019891",
+        "019892",
+        "021217",
+        "200403",
+        "217812"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "alvimopan",
+      "sha256": "d2f8524e4d6413238bae1bbe178735b361e52a91edb5fdad451a055c7572a9ab",
+      "rld_nda_applications": [
+        "021775"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "icosapent ethyl",
+      "sha256": "d31532fb0f66cd2f4eee44b3012f260efbe0031a0acd062f47a96ca4fc98c37e",
+      "rld_nda_applications": [
+        "202057"
+      ],
+      "patent_count": 61,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 12
+    },
+    {
+      "ingredient": "solifenacin succinate",
+      "sha256": "d40102c36b1f44f7acd9cf54d7b608768eb425b4afc35307b17bd511df60d1f2",
+      "rld_nda_applications": [
+        "021518",
+        "209529"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 26
+    },
+    {
+      "ingredient": "midostaurin",
+      "sha256": "d40ec94075c2a9f69ce3cefd99ecb94483d37e649f0e3874a8018668e3f002c9",
+      "rld_nda_applications": [
+        "207997"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "buprenorphine hydrochloride",
+      "sha256": "d4b756cc635b6ceae93a328b8a39fe4e205e3a38ad2a23234c342e1fccb8376d",
+      "rld_nda_applications": [
+        "018401",
+        "020732",
+        "204442",
+        "207932"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 36,
+      "anda_holder_count": 24
+    },
+    {
+      "ingredient": "iloprost",
+      "sha256": "d4d8723b69f628160c5791970ef109c245dfcaf960587f751ced46497a304348",
+      "rld_nda_applications": [
+        "021779",
+        "217933"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "carfilzomib",
+      "sha256": "d4ebafaecef42d261db781fef8bdaf541dd1d8a4bca6053a56f01ab948a7d24b",
+      "rld_nda_applications": [
+        "202714"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "tigecycline",
+      "sha256": "d5128f1fbf5dfccfa7a108290a3440b965b4df6a21d5c87ed397f95fab1a1357",
+      "rld_nda_applications": [
+        "021821",
+        "205645"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "doxycycline hyclate",
+      "sha256": "d55a7a221632078185f5ea5939e6c916f568283a8a1ad2b8676dc25006e69f45",
+      "rld_nda_applications": [
+        "050007",
+        "050442",
+        "050533",
+        "050582",
+        "050744",
+        "050751",
+        "050783",
+        "050795",
+        "205931",
+        "208253",
+        "209844",
+        "220740"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 89,
+      "anda_holder_count": 56
+    },
+    {
+      "ingredient": "tramadol hydrochloride",
+      "sha256": "d63bc7f8f9f86e0a3675c16313af9891286c19e7b120de7e559d667ebcf81c73",
+      "rld_nda_applications": [
+        "020281",
+        "021692",
+        "021745",
+        "022370",
+        "214044"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 46,
+      "anda_holder_count": 35
+    },
+    {
+      "ingredient": "brivaracetam",
+      "sha256": "d63ca6a70f7ee6112cce21865b9e5662a0cee2c1364919ae12a96435dba53254",
+      "rld_nda_applications": [
+        "205836",
+        "205837",
+        "205838"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 21,
+      "anda_holder_count": 17
+    },
+    {
+      "ingredient": "nicardipine hydrochloride",
+      "sha256": "d6c6b89ca919bca7a91f96127350c51facb4a2d6401d31e9669425f3afe723ab",
+      "rld_nda_applications": [
+        "019488",
+        "019734",
+        "020005",
+        "022276"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "lurasidone hydrochloride",
+      "sha256": "d71f074525c96fe806311baa8fb23b2c654f6c792fc6c29c4d23498930fb9a48",
+      "rld_nda_applications": [
+        "200603"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 19,
+      "anda_holder_count": 19
+    },
+    {
+      "ingredient": "eluxadoline",
+      "sha256": "d790559eadc79b8ef4565d01a437cd0daaa9698688bbe43fbb15c9a2367dc233",
+      "rld_nda_applications": [
+        "206940"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "cabazitaxel",
+      "sha256": "d79575a7a9f9cdfe3c3c7cc6a3a9039c5c60581e9a3bdcf804bbc3f02e2c0adc",
+      "rld_nda_applications": [
+        "201023",
+        "207949",
+        "207970"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "bupropion hydrochloride",
+      "sha256": "d7d4b28ecde3d68b48b45716292986b100aa20779413ee6c602f72fed3617bc2",
+      "rld_nda_applications": [
+        "018644",
+        "020358",
+        "020711",
+        "021515",
+        "022497"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 64,
+      "anda_holder_count": 37
+    },
+    {
+      "ingredient": "mifepristone",
+      "sha256": "d94523d054506a61a2f1094111b073d10c6bf4045d9860e18977760dd795d322",
+      "rld_nda_applications": [
+        "020687",
+        "202107"
+      ],
+      "patent_count": 18,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "varenicline tartrate",
+      "sha256": "d95581a82dfd1263a25fe997b9e242b1767f67a6ad039e5a662ec360df51e137",
+      "rld_nda_applications": [
+        "021928",
+        "213978"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 22,
+      "anda_holder_count": 21
+    },
+    {
+      "ingredient": "enalapril maleate",
+      "sha256": "d95cdc550e1f4cb9010db08742060c8fe412bfe335a9076943bfa26d95549cf8",
+      "rld_nda_applications": [
+        "018998",
+        "204308",
+        "208686"
+      ],
+      "patent_count": 13,
+      "approved_anda_applications_count": 30,
+      "anda_holder_count": 25
+    },
+    {
+      "ingredient": "sugammadex sodium",
+      "sha256": "da1628d657bae48985fa6a3a015579b4aa6d72799e9069f6bf4c57e36ec2b6ac",
+      "rld_nda_applications": [
+        "022225"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 21,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "clindamycin phosphate",
+      "sha256": "db0c926bbb8a2bbb19a63bc4d71351fe99fdbb2188e94499ef86bc20bc0fffd0",
+      "rld_nda_applications": [
+        "050441",
+        "050537",
+        "050600",
+        "050615",
+        "050635",
+        "050639",
+        "050680",
+        "050767",
+        "050782",
+        "050793",
+        "050801",
+        "208083",
+        "215650"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 85,
+      "anda_holder_count": 43
+    },
+    {
+      "ingredient": "pantoprazole sodium",
+      "sha256": "db7cfe8c5589edf9ef63fda42eb70d53f6c04ae8801bc02f662040f835b91858",
+      "rld_nda_applications": [
+        "020987",
+        "020988",
+        "022020",
+        "209463",
+        "217512"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 42,
+      "anda_holder_count": 39
+    },
+    {
+      "ingredient": "nitisinone",
+      "sha256": "dbbe53aa0b6b62a67136cfbf3b4b32fff96192f1e207ed9cef35d6f5488b0563",
+      "rld_nda_applications": [
+        "021232",
+        "206356",
+        "209449"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "sumatriptan succinate",
+      "sha256": "dbe44accebf7c4a523cd52a23817b4a364594b74026966399374e910346122ec",
+      "rld_nda_applications": [
+        "020080",
+        "020132",
+        "022239",
+        "202278",
+        "206099",
+        "208223"
+      ],
+      "patent_count": 26,
+      "approved_anda_applications_count": 38,
+      "anda_holder_count": 29
+    },
+    {
+      "ingredient": "hydrocortisone",
+      "sha256": "dc618402991f1b20993130663b2fb5fbea2743bcb0fa68adf5a316887d17232d",
+      "rld_nda_applications": [
+        "008697",
+        "016199",
+        "213876",
+        "218980"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 113,
+      "anda_holder_count": 65
+    },
+    {
+      "ingredient": "levomilnacipran hydrochloride",
+      "sha256": "dc8717f3fbe337f9b40009bef447879d596ec010ad30284a851c0231ed66aab5",
+      "rld_nda_applications": [
+        "204168"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "dronedarone hydrochloride",
+      "sha256": "dcde655916f1472ac033297eefc3d0ea5a532eedf7519abe51b448fe0df90cda",
+      "rld_nda_applications": [
+        "022425"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "celecoxib",
+      "sha256": "de59c1707594ffafe77afbbfc6c381a7ebe3298b46174d30810f106742f8f702",
+      "rld_nda_applications": [
+        "020998",
+        "211759",
+        "212157"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 26
+    },
+    {
+      "ingredient": "dasatinib",
+      "sha256": "dedf77f2837dd0065509afc18752bf91903f30c3b6027677c23d74292e5f7b09",
+      "rld_nda_applications": [
+        "021986",
+        "216099"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "pirfenidone",
+      "sha256": "e02addad23e13ef43754ace5ae1178e60c4df42489929e99508e61e7f7515479",
+      "rld_nda_applications": [
+        "022535",
+        "208780"
+      ],
+      "patent_count": 20,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "miglustat",
+      "sha256": "e0ecc273ef7d2ddb5c6fe3cff14b91945fd0fed0ea0b2c820eb7dc9c32352257",
+      "rld_nda_applications": [
+        "021348",
+        "215211"
+      ],
+      "patent_count": 10,
+      "approved_anda_applications_count": 4,
+      "anda_holder_count": 4
+    },
+    {
+      "ingredient": "duloxetine hydrochloride",
+      "sha256": "e1137e4364ea811e18140a1478197b901595173220fbee02416088a6489ef218",
+      "rld_nda_applications": [
+        "021427",
+        "212516",
+        "219131"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 23,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "apomorphine hydrochloride",
+      "sha256": "e24d3b6f552cae06b4146117673f50e1fb0a721674810075d1a9d66f184e57cc",
+      "rld_nda_applications": [
+        "021264",
+        "210875",
+        "214056"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "amlodipine benzoate",
+      "sha256": "e2ecf63c47ea2dede77a5d9fe1d8d2f44115e395198dee8efc586cd8fbc9e3a3",
+      "rld_nda_applications": [
+        "211340"
+      ],
+      "patent_count": 15,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "regadenoson",
+      "sha256": "e3504f0992d0835f00b10e45b3dae7d43c581c7f1105aceeebeae1085d4cd228",
+      "rld_nda_applications": [
+        "022161"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 13,
+      "anda_holder_count": 13
+    },
+    {
+      "ingredient": "naproxen sodium",
+      "sha256": "e376b8c17063b6fcc438dcbcf31eae1174a7b1ef1f43ab235acc97717d0ac1a4",
+      "rld_nda_applications": [
+        "018164",
+        "020204",
+        "020353",
+        "021920"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 49,
+      "anda_holder_count": 38
+    },
+    {
+      "ingredient": "rizatriptan benzoate",
+      "sha256": "e3e61bff46d4960cf77d725c0c8a6c93066759db6f8e16530ce280aa0e3c61f2",
+      "rld_nda_applications": [
+        "020864",
+        "020865",
+        "205394"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "indomethacin",
+      "sha256": "e4152816ca26def2160f3364a4aa3653b275acad093f3bbcba598658f4214fcf",
+      "rld_nda_applications": [
+        "016059",
+        "017814",
+        "018185",
+        "018332",
+        "022536",
+        "204768"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 48,
+      "anda_holder_count": 30
+    },
+    {
+      "ingredient": "leuprolide acetate",
+      "sha256": "e44bee2a344dcc3394f179257d59bd7b3591f85c0e2ca158731d1349d0539c9f",
+      "rld_nda_applications": [
+        "019010",
+        "019732",
+        "020011",
+        "020263",
+        "020517",
+        "020708",
+        "021343",
+        "021379",
+        "021488",
+        "021731",
+        "205054",
+        "213150",
+        "213225"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "tazarotene",
+      "sha256": "e64dcbe6b0d5613248a033d877b125dc05eddf2f176b5c1cf7fb74391d10b4b4",
+      "rld_nda_applications": [
+        "020600",
+        "021184",
+        "202428",
+        "211882"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "triamcinolone acetonide",
+      "sha256": "e650caf4dde27a487fcc1474cca53b1dedb2f8fbaa2623e5e77adc869e1b27f5",
+      "rld_nda_applications": [
+        "011600",
+        "011601",
+        "011602",
+        "012041",
+        "012097",
+        "012104",
+        "014901",
+        "020468",
+        "022048",
+        "022220",
+        "208845",
+        "211950"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 139,
+      "anda_holder_count": 50
+    },
+    {
+      "ingredient": "isotretinoin",
+      "sha256": "e67829c3acde78ae94309c15fd4e5e560aa9490a1373ba86d33bc009f2a2a98c",
+      "rld_nda_applications": [
+        "018662",
+        "021951",
+        "211913"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 16,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "bosutinib monohydrate",
+      "sha256": "e6cbc5ffbc2d07fce45664fb4f4167c8494a4f7332b8cb94511553d0c7e669fb",
+      "rld_nda_applications": [
+        "203341",
+        "217729"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "vardenafil hydrochloride",
+      "sha256": "e816f17a5a1d90808ca175199905a5a87362a3de5a432e4048a9c9e91e178bc7",
+      "rld_nda_applications": [
+        "021400",
+        "200179"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 8,
+      "anda_holder_count": 6
+    },
+    {
+      "ingredient": "sildenafil citrate",
+      "sha256": "e885b41b8a06de9e5d106aa0e11ae9dabf1363cf154310de85dd0c5c50df8cfc",
+      "rld_nda_applications": [
+        "020895",
+        "021845",
+        "022473",
+        "203109",
+        "210858",
+        "214952"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 49,
+      "anda_holder_count": 35
+    },
+    {
+      "ingredient": "tafamidis meglumine",
+      "sha256": "e8e42c56635a7e510ada61558df4cf2bb90a65af0ac51e9d605ca6c363792885",
+      "rld_nda_applications": [
+        "211996"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "tenofovir alafenamide fumarate",
+      "sha256": "e967c700683d8a05d0a22d86f475ab16b9a002c740bcf31bb968ac674012921d",
+      "rld_nda_applications": [
+        "208464"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 8,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "saxagliptin hydrochloride",
+      "sha256": "e9d6c324a74899b66770e23d3d464bb9eb38e663665494340edaf295eb4164bc",
+      "rld_nda_applications": [
+        "022350"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 10,
+      "anda_holder_count": 8
+    },
+    {
+      "ingredient": "olopatadine hydrochloride",
+      "sha256": "eab8720582a96d0862176830c63466641da4545270848ad302c0e0409a3075a5",
+      "rld_nda_applications": [
+        "020688",
+        "021545",
+        "021861",
+        "206276"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 30,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "riociguat",
+      "sha256": "ebdc1f4ef6ec51e06faea6c5901c99005d3574a660a773266ea30ddbec659a9e",
+      "rld_nda_applications": [
+        "204819"
+      ],
+      "patent_count": 4,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "sitagliptin phosphate",
+      "sha256": "ec50d3ec2cfcd5278fca0a581a2d4a01f404c643a0815e300664d10214c914b4",
+      "rld_nda_applications": [
+        "021995"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 34,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "daptomycin",
+      "sha256": "ed9b166e7d6db12f6599cac4d071f7c05c4613d9728458cefff1f6ab4ffb94a0",
+      "rld_nda_applications": [
+        "021572",
+        "208385",
+        "209949",
+        "210282",
+        "213645",
+        "217415",
+        "217630"
+      ],
+      "patent_count": 8,
+      "approved_anda_applications_count": 25,
+      "anda_holder_count": 19
+    },
+    {
+      "ingredient": "methotrexate sodium",
+      "sha256": "ef19938e3b202d85a5225ff85ca0dd21e773d7fe533a12f57dea443c2bfafcfd",
+      "rld_nda_applications": [
+        "008085",
+        "011719",
+        "208400"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 42,
+      "anda_holder_count": 27
+    },
+    {
+      "ingredient": "selexipag",
+      "sha256": "efad853d4ff821d253edb40d07a14017cfb0c5ac361768d956bf846da8ad4e9f",
+      "rld_nda_applications": [
+        "207947",
+        "214275"
+      ],
+      "patent_count": 6,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "lisdexamfetamine dimesylate",
+      "sha256": "f0e616178fe54d1901ee61f17e3bb4888b738e841a598b33bc45a4003a6661be",
+      "rld_nda_applications": [
+        "021977",
+        "208510",
+        "219847"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 22,
+      "anda_holder_count": 18
+    },
+    {
+      "ingredient": "cyclosporine",
+      "sha256": "f10bfee314e86e2e0553d94a87754b0dea6285ea8391b2ee2e3e3cded1d93f94",
+      "rld_nda_applications": [
+        "050573",
+        "050574",
+        "050625",
+        "050715",
+        "050716",
+        "050790",
+        "210913",
+        "214965",
+        "217469"
+      ],
+      "patent_count": 22,
+      "approved_anda_applications_count": 24,
+      "anda_holder_count": 19
+    },
+    {
+      "ingredient": "dimethyl fumarate",
+      "sha256": "f20a2d8c55d6b2671f8e28d50152ede5cdde24d4e59374f81d0cc1eaa54caf84",
+      "rld_nda_applications": [
+        "204063"
+      ],
+      "patent_count": 9,
+      "approved_anda_applications_count": 17,
+      "anda_holder_count": 17
+    },
+    {
+      "ingredient": "liraglutide",
+      "sha256": "f24132a6414bb496c999b58a4cd83227b9eb0c567e86103264324baa891a273c",
+      "rld_nda_applications": [
+        "022341",
+        "206321"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "phentolamine mesylate",
+      "sha256": "f2a48a52e1c555d15068f0fde377db362535a7e3d1eaca5006771163b02b1556",
+      "rld_nda_applications": [
+        "008278",
+        "022159",
+        "217064"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "lamotrigine",
+      "sha256": "f3a25f61795bddd91c0fa8b10a84504762bab4a9cfcf206bc4f2a9bafe15ed11",
+      "rld_nda_applications": [
+        "020241",
+        "020764",
+        "022115",
+        "022251",
+        "218879"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 53,
+      "anda_holder_count": 37
+    },
+    {
+      "ingredient": "sevelamer carbonate",
+      "sha256": "f3bceb275bbac259fa28c5554ffce21e00db0f64106569c5766476c68b8866a0",
+      "rld_nda_applications": [
+        "022127",
+        "022318"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "eribulin mesylate",
+      "sha256": "f4ed4b315e947fc7e04c617f160d62a12839c3b8db33dc8c923bf681b11da9ba",
+      "rld_nda_applications": [
+        "201532"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 11,
+      "anda_holder_count": 11
+    },
+    {
+      "ingredient": "clotrimazole",
+      "sha256": "f53035420640904ad644fe6198af29c4759f13914c5285c3efb900f202fa671e",
+      "rld_nda_applications": [
+        "017613",
+        "017619",
+        "017717",
+        "018052",
+        "018181",
+        "018713",
+        "020289",
+        "020525",
+        "020526",
+        "020574",
+        "217628"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 20,
+      "anda_holder_count": 15
+    },
+    {
+      "ingredient": "colchicine",
+      "sha256": "f7cef0b66d576da52f5cd385ce403503b1ff8e98bf330a475cf5bb8e95ff2755",
+      "rld_nda_applications": [
+        "022352",
+        "204820",
+        "210942",
+        "215727"
+      ],
+      "patent_count": 41,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "fostamatinib disodium",
+      "sha256": "f81dabad5ab5532202addf34efe087d2f0eb562527ef6b81f4a2e1f86b2c84f8",
+      "rld_nda_applications": [
+        "209299"
+      ],
+      "patent_count": 14,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "dabigatran etexilate mesylate",
+      "sha256": "f892bbbb96ce319b1cdbfdc370cbe52e6121146d10bfbc6392cfbc675a5d6dcb",
+      "rld_nda_applications": [
+        "022512",
+        "214358"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 9,
+      "anda_holder_count": 9
+    },
+    {
+      "ingredient": "palbociclib",
+      "sha256": "f8ab54972063c21ee516c85adcbb74f757222793865fc0b63473fd6fd5eb8ba8",
+      "rld_nda_applications": [
+        "207103",
+        "212436"
+      ],
+      "patent_count": 3,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "cyclophosphamide",
+      "sha256": "f8f5717419c8c1f87aeb84dff622a7a8a57b46ed1f3acf6f2b88e72823bec084",
+      "rld_nda_applications": [
+        "012141",
+        "012142",
+        "203856",
+        "210735",
+        "210852",
+        "212501",
+        "217150",
+        "217651"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 24,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "econazole nitrate",
+      "sha256": "fa15de6b4bafad1fba92556d61753aac5083b22f468c15975f69d236c92f4623",
+      "rld_nda_applications": [
+        "018751",
+        "205175"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 5,
+      "anda_holder_count": 5
+    },
+    {
+      "ingredient": "methylnaltrexone bromide",
+      "sha256": "fa3fe1bc44cd3b65defb7ae18d818749aec6317049d3fa2f5f4631f8853e4796",
+      "rld_nda_applications": [
+        "021964",
+        "208271"
+      ],
+      "patent_count": 12,
+      "approved_anda_applications_count": 2,
+      "anda_holder_count": 2
+    },
+    {
+      "ingredient": "ticagrelor",
+      "sha256": "fa67dc161f178150d58419a15538feeb64258039afd91af5b7b6f4cbc57c2ed8",
+      "rld_nda_applications": [
+        "022433"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 21,
+      "anda_holder_count": 20
+    },
+    {
+      "ingredient": "linaclotide",
+      "sha256": "fc33901267a8176dcd50855916e51899a4bbea6286177a49a3f67ee75c6eafce",
+      "rld_nda_applications": [
+        "202811"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 3,
+      "anda_holder_count": 3
+    },
+    {
+      "ingredient": "binimetinib",
+      "sha256": "fc88a18a7b7ee0d92e5e28447e869a3865fd44dc9f6645d22f66e3212c831fdf",
+      "rld_nda_applications": [
+        "210498"
+      ],
+      "patent_count": 7,
+      "approved_anda_applications_count": 1,
+      "anda_holder_count": 1
+    },
+    {
+      "ingredient": "desoximetasone",
+      "sha256": "fc9c53f3ac3be0230f635d8852c28566e88ad828bc0a23cf2e5a6cfb0fcc5cfa",
+      "rld_nda_applications": [
+        "017856",
+        "018309",
+        "018586",
+        "018594",
+        "018763",
+        "204141"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 34,
+      "anda_holder_count": 16
+    },
+    {
+      "ingredient": "ivermectin",
+      "sha256": "fca0801fbd2e3cdacf2d3a8177293f73c2f3953f86f327b8d9893652d29cd4c7",
+      "rld_nda_applications": [
+        "050742",
+        "202736",
+        "206255"
+      ],
+      "patent_count": 5,
+      "approved_anda_applications_count": 12,
+      "anda_holder_count": 10
+    },
+    {
+      "ingredient": "carboplatin",
+      "sha256": "fcaf0e1c36393c5fd0c1df5d109495029d16a44cac83c7aba60c67c128ae2573",
+      "rld_nda_applications": [
+        "019880",
+        "020452",
+        "219921"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 34,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "risperidone",
+      "sha256": "fcf9a0f0f1a11ef6e124660b37fec6cda31e0963d625e294da693db842fb5a9d",
+      "rld_nda_applications": [
+        "020272",
+        "020588",
+        "021346",
+        "021444",
+        "210655",
+        "212849",
+        "213586",
+        "214835"
+      ],
+      "patent_count": 36,
+      "approved_anda_applications_count": 48,
+      "anda_holder_count": 39
+    },
+    {
+      "ingredient": "doxycycline",
+      "sha256": "fdd3e3ccc9517e97019a21827829e20918ab2f73f4f401383801d0008692f346",
+      "rld_nda_applications": [
+        "050006",
+        "050641",
+        "050805"
+      ],
+      "patent_count": 1,
+      "approved_anda_applications_count": 31,
+      "anda_holder_count": 23
+    },
+    {
+      "ingredient": "tobramycin",
+      "sha256": "ffa0567ed9fa1867534d116d206a9f976598593c92f8ab9921ca3cb4b676ffd7",
+      "rld_nda_applications": [
+        "050541",
+        "050555",
+        "050753",
+        "201688",
+        "201820"
+      ],
+      "patent_count": 2,
+      "approved_anda_applications_count": 26,
+      "anda_holder_count": 22
+    },
+    {
+      "ingredient": "norepinephrine bitartrate",
+      "sha256": "fff9943b2e930526a33c56a09cde52485a3dd08569460fce4aac226833bb073c",
+      "rld_nda_applications": [
+        "007513",
+        "214313",
+        "214628",
+        "215700"
+      ],
+      "patent_count": 13,
+      "approved_anda_applications_count": 22,
+      "anda_holder_count": 20
+    }
+  ],
+  "chosen": [
+    "aliskiren hemifumarate",
+    "ponatinib hydrochloride",
+    "nevirapine",
+    "deoxycholic acid",
+    "azelastine hydrochloride",
+    "rasagiline mesylate",
+    "pitolisant hydrochloride",
+    "enzalutamide",
+    "nicotine polacrilex",
+    "rocuronium bromide",
+    "naloxone hydrochloride",
+    "hydroxyurea",
+    "vasopressin",
+    "bortezomib",
+    "fluticasone propionate",
+    "levothyroxine sodium",
+    "sorafenib tosylate",
+    "brexpiprazole",
+    "calcipotriene",
+    "amphetamine"
+  ],
+  "chosen_details": [
+    {
+      "ingredient": "aliskiren hemifumarate",
+      "display_name": "ALISKIREN HEMIFUMARATE",
+      "sha256": "003c598875777004ecc7cf619ba23af29795956c7a1eb2c0caee90a6fd3a0f93",
+      "rld_nda_applications": [
+        "021985",
+        "210709"
+      ],
+      "nda_applications": [
+        "021985",
+        "210709"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8617595",
+          "expiration_dates": [
+            "2026-02-19",
+            "2026-08-19"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 1,
+      "anda_holders_raw": [
+        "PH HEALTH"
+      ],
+      "anda_holders_normalised": [
+        "ph health"
+      ]
+    },
+    {
+      "ingredient": "ponatinib hydrochloride",
+      "display_name": "PONATINIB HYDROCHLORIDE",
+      "sha256": "00e1c4227a8d4f183ab98118cb57da83c0a552727d8aa11a70efc52941c48604",
+      "rld_nda_applications": [
+        "203469"
+      ],
+      "nda_applications": [
+        "203469"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "11192895",
+          "expiration_dates": [
+            "2033-12-12"
+          ]
+        },
+        {
+          "patent_number": "11192897",
+          "expiration_dates": [
+            "2033-12-12"
+          ]
+        },
+        {
+          "patent_number": "11384086",
+          "expiration_dates": [
+            "2033-12-12"
+          ]
+        },
+        {
+          "patent_number": "8114874",
+          "expiration_dates": [
+            "2027-01-24"
+          ]
+        },
+        {
+          "patent_number": "9029533",
+          "expiration_dates": [
+            "2026-12-22"
+          ]
+        },
+        {
+          "patent_number": "9493470",
+          "expiration_dates": [
+            "2033-12-12"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 1,
+      "anda_holders_raw": [
+        "APOTEX"
+      ],
+      "anda_holders_normalised": [
+        "apotex"
+      ]
+    },
+    {
+      "ingredient": "nevirapine",
+      "display_name": "NEVIRAPINE",
+      "sha256": "010ebd0e9b4696daf47890fba9fa945e1141263a7d2d97ce5ec90c885b6d35d1",
+      "rld_nda_applications": [
+        "020636",
+        "020933",
+        "201152"
+      ],
+      "nda_applications": [
+        "020636",
+        "020933",
+        "201152"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8460704",
+          "expiration_dates": [
+            "2029-03-12"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 23,
+      "anda_holders_raw": [
+        "ALVOGEN",
+        "APOTEX",
+        "APOTEX INC",
+        "AUROBINDO",
+        "AUROBINDO PHARMA",
+        "CIPLA",
+        "HETERO LABS LTD III",
+        "MACLEODS PHARMS",
+        "MICRO LABS LTD",
+        "MYLAN",
+        "MYLAN PHARMS INC",
+        "PHARMOBEDIENT",
+        "PRINSTON INC",
+        "SANDOZ",
+        "STRIDES PHARMA",
+        "TECH ORGANIZED"
+      ],
+      "anda_holders_normalised": [
+        "alvogen",
+        "apotex",
+        "aurobindo",
+        "aurobindo pharma",
+        "cipla",
+        "hetero labs ltd iii",
+        "macleods pharms",
+        "micro labs",
+        "mylan",
+        "mylan pharms",
+        "pharmobedient",
+        "prinston",
+        "sandoz",
+        "strides pharma",
+        "tech organized"
+      ]
+    },
+    {
+      "ingredient": "deoxycholic acid",
+      "display_name": "DEOXYCHOLIC ACID",
+      "sha256": "01afcd13b31c16375055ec60d878b4db1c0d9ca63dd3fc085b79a298c152af3f",
+      "rld_nda_applications": [
+        "206333"
+      ],
+      "nda_applications": [
+        "206333"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "10500214",
+          "expiration_dates": [
+            "2030-03-02"
+          ]
+        },
+        {
+          "patent_number": "12161653",
+          "expiration_dates": [
+            "2032-02-17"
+          ]
+        },
+        {
+          "patent_number": "7622130",
+          "expiration_dates": [
+            "2027-12-10"
+          ]
+        },
+        {
+          "patent_number": "7754230",
+          "expiration_dates": [
+            "2027-12-10"
+          ]
+        },
+        {
+          "patent_number": "8101593",
+          "expiration_dates": [
+            "2030-03-02"
+          ]
+        },
+        {
+          "patent_number": "8242294",
+          "expiration_dates": [
+            "2028-05-16"
+          ]
+        },
+        {
+          "patent_number": "8367649",
+          "expiration_dates": [
+            "2030-03-02"
+          ]
+        },
+        {
+          "patent_number": "8461140",
+          "expiration_dates": [
+            "2028-02-21"
+          ]
+        },
+        {
+          "patent_number": "8546367",
+          "expiration_dates": [
+            "2028-02-21"
+          ]
+        },
+        {
+          "patent_number": "8653058",
+          "expiration_dates": [
+            "2030-03-02"
+          ]
+        },
+        {
+          "patent_number": "8883770",
+          "expiration_dates": [
+            "2028-02-21"
+          ]
+        },
+        {
+          "patent_number": "9522155",
+          "expiration_dates": [
+            "2028-02-21"
+          ]
+        },
+        {
+          "patent_number": "9636349",
+          "expiration_dates": [
+            "2028-02-21"
+          ]
+        },
+        {
+          "patent_number": "9949986",
+          "expiration_dates": [
+            "2028-02-21"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 1,
+      "anda_holders_raw": [
+        "WILSHIRE PHARMS INC"
+      ],
+      "anda_holders_normalised": [
+        "wilshire pharms"
+      ]
+    },
+    {
+      "ingredient": "azelastine hydrochloride",
+      "display_name": "AZELASTINE HYDROCHLORIDE",
+      "sha256": "029028a8a81c564ea23c2693c1d8a20c9dacf2fc3f41e23e801d8b8201d364e7",
+      "rld_nda_applications": [
+        "020114",
+        "021127",
+        "022203",
+        "213872"
+      ],
+      "nda_applications": [
+        "020114",
+        "021127",
+        "022203",
+        "213872"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8071073",
+          "expiration_dates": [
+            "2028-06-04"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 30,
+      "anda_holders_raw": [
+        "ALEMBIC",
+        "ALKEM LABS LTD",
+        "AMNEAL",
+        "APOTEX",
+        "APOTEX INC",
+        "AUROBINDO PHARMA",
+        "AUROBINDO PHARMA LTD",
+        "BIONPHARMA",
+        "EPIC PHARMA LLC",
+        "GLAND",
+        "HIKMA",
+        "PADAGIS ISRAEL",
+        "PADAGIS US",
+        "SANDOZ",
+        "SCIEGEN PHARMS",
+        "SOMERSET THERAPS LLC",
+        "SUN PHARM",
+        "TEVA PHARMS USA INC",
+        "ZYDUS PHARMS"
+      ],
+      "anda_holders_normalised": [
+        "alembic",
+        "alkem labs",
+        "amneal",
+        "apotex",
+        "aurobindo pharma",
+        "bionpharma",
+        "epic pharma",
+        "gland",
+        "hikma",
+        "padagis israel",
+        "padagis us",
+        "sandoz",
+        "sciegen pharms",
+        "somerset theraps",
+        "sun pharm",
+        "teva pharms usa",
+        "zydus pharms"
+      ]
+    },
+    {
+      "ingredient": "rasagiline mesylate",
+      "display_name": "RASAGILINE MESYLATE",
+      "sha256": "02a3a5f98e776174dadba17d69b7303c6ffd808dc5be061b069f9f82af2e88d5",
+      "rld_nda_applications": [
+        "021641"
+      ],
+      "nda_applications": [
+        "021641"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "7815942",
+          "expiration_dates": [
+            "2027-08-27"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 12,
+      "anda_holders_raw": [
+        "ALKEM LABS LTD",
+        "APOTEX INC",
+        "AUROBINDO PHARMA USA",
+        "CARNEGIE",
+        "CHARTWELL RX",
+        "MACLEODS PHARMS",
+        "MICRO LABS",
+        "ORBION PHARMS",
+        "REGCON HOLDINGS",
+        "RISING",
+        "TORRENT",
+        "WATSON LABS INC"
+      ],
+      "anda_holders_normalised": [
+        "alkem labs",
+        "apotex",
+        "aurobindo pharma usa",
+        "carnegie",
+        "chartwell rx",
+        "macleods pharms",
+        "micro labs",
+        "orbion pharms",
+        "regcon holdings",
+        "rising",
+        "torrent",
+        "watson labs"
+      ]
+    },
+    {
+      "ingredient": "pitolisant hydrochloride",
+      "display_name": "PITOLISANT HYDROCHLORIDE",
+      "sha256": "02c5b2096021aad24a1c6f5c3857e1c4f95c84173777cf7dd92d99ec4f10fda9",
+      "rld_nda_applications": [
+        "211150"
+      ],
+      "nda_applications": [
+        "211150"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8207197",
+          "expiration_dates": [
+            "2030-03-07"
+          ]
+        },
+        {
+          "patent_number": "8354430",
+          "expiration_dates": [
+            "2026-02-06"
+          ]
+        },
+        {
+          "patent_number": "8486947",
+          "expiration_dates": [
+            "2029-09-26"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 4,
+      "anda_holders_raw": [
+        "ANNORA PHARMA",
+        "LUPIN",
+        "MSN",
+        "NOVITIUM PHARMA"
+      ],
+      "anda_holders_normalised": [
+        "annora pharma",
+        "lupin",
+        "msn",
+        "novitium pharma"
+      ]
+    },
+    {
+      "ingredient": "enzalutamide",
+      "display_name": "ENZALUTAMIDE",
+      "sha256": "02d130d71a75e19bbe869308c845e63304c70e178cad0518ec3eacbb844b2291",
+      "rld_nda_applications": [
+        "203415",
+        "213674"
+      ],
+      "nda_applications": [
+        "203415",
+        "213674"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "11839689",
+          "expiration_dates": [
+            "2033-09-11"
+          ]
+        },
+        {
+          "patent_number": "12161628",
+          "expiration_dates": [
+            "2037-02-23"
+          ]
+        },
+        {
+          "patent_number": "12447128",
+          "expiration_dates": [
+            "2033-09-11"
+          ]
+        },
+        {
+          "patent_number": "12502357",
+          "expiration_dates": [
+            "2033-09-11"
+          ]
+        },
+        {
+          "patent_number": "7709517",
+          "expiration_dates": [
+            "2027-08-13"
+          ]
+        },
+        {
+          "patent_number": "8183274",
+          "expiration_dates": [
+            "2026-08-24"
+          ]
+        },
+        {
+          "patent_number": "9126941",
+          "expiration_dates": [
+            "2026-05-15"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 4,
+      "anda_holders_raw": [
+        "ACTAVIS LABS FL INC",
+        "APOTEX",
+        "SANDOZ",
+        "ZYDUS PHARMS"
+      ],
+      "anda_holders_normalised": [
+        "actavis labs fl",
+        "apotex",
+        "sandoz",
+        "zydus pharms"
+      ]
+    },
+    {
+      "ingredient": "nicotine polacrilex",
+      "display_name": "NICOTINE POLACRILEX",
+      "sha256": "031820d53f63d2104eed98e6faecf599f405febb7a05bf333f875870f8ba552f",
+      "rld_nda_applications": [
+        "018612",
+        "020066",
+        "021330",
+        "022360"
+      ],
+      "nda_applications": [
+        "018612",
+        "020066",
+        "021330",
+        "022360"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8323683",
+          "expiration_dates": [
+            "2028-04-30"
+          ]
+        },
+        {
+          "patent_number": "8501164",
+          "expiration_dates": [
+            "2029-06-14"
+          ]
+        },
+        {
+          "patent_number": "8940772",
+          "expiration_dates": [
+            "2029-04-30"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 52,
+      "anda_holders_raw": [
+        "AUROBINDO PHARMA",
+        "AUROBINDO PHARMA LTD",
+        "DR REDDYS LABS SA",
+        "FERTIN PHARMA",
+        "GLAXOSMITHKLINE CONS",
+        "IVAX SUB TEVA PHARMS",
+        "L PERRIGO CO",
+        "P AND L",
+        "PERRIGO R AND D",
+        "PLD ACQUISITIONS",
+        "PPI-DAC"
+      ],
+      "anda_holders_normalised": [
+        "aurobindo pharma",
+        "dr reddys labs",
+        "fertin pharma",
+        "glaxosmithkline cons",
+        "ivax sub teva pharms",
+        "l perrigo",
+        "p and",
+        "perrigo r and d",
+        "pld acquisitions",
+        "ppi dac"
+      ]
+    },
+    {
+      "ingredient": "rocuronium bromide",
+      "display_name": "ROCURONIUM BROMIDE",
+      "sha256": "03281ead5288818415a563417310da0954c160919ebc93892fc374766195e58b",
+      "rld_nda_applications": [
+        "020214",
+        "217472",
+        "219108"
+      ],
+      "nda_applications": [
+        "020214",
+        "217472",
+        "219108"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "11998605",
+          "expiration_dates": [
+            "2039-07-22"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 22,
+      "anda_holders_raw": [
+        "ASPIRO",
+        "BAXTER HLTHCARE CORP",
+        "CAPLIN",
+        "EUGIA PHARMA",
+        "FRESENIUS KABI USA",
+        "GLAND",
+        "HIKMA",
+        "HOSPIRA",
+        "KNACK",
+        "MANKIND PHARMA",
+        "MEITHEAL",
+        "MYLAN INSTITUTIONAL",
+        "PIRAMAL CRITICAL",
+        "PRINSTON",
+        "RISING",
+        "SAGENT PHARMS INC",
+        "SANDOZ",
+        "SHANDONG",
+        "STERISCIENCE",
+        "TAMARANG",
+        "TEVA PHARMS",
+        "WEST WARD PHARM CORP"
+      ],
+      "anda_holders_normalised": [
+        "aspiro",
+        "baxter hlthcare",
+        "caplin",
+        "eugia pharma",
+        "fresenius kabi usa",
+        "gland",
+        "hikma",
+        "hospira",
+        "knack",
+        "mankind pharma",
+        "meitheal",
+        "mylan institutional",
+        "piramal critical",
+        "prinston",
+        "rising",
+        "sagent pharms",
+        "sandoz",
+        "shandong",
+        "steriscience",
+        "tamarang",
+        "teva pharms",
+        "west ward pharm"
+      ]
+    },
+    {
+      "ingredient": "naloxone hydrochloride",
+      "display_name": "NALOXONE HYDROCHLORIDE",
+      "sha256": "0417912ffd3cfefb48f76c0d10ea89501bda0cc8246563a9e7e1dfacdd349b86",
+      "rld_nda_applications": [
+        "016636",
+        "205787",
+        "208411",
+        "208969",
+        "209862",
+        "212045",
+        "212854",
+        "215457",
+        "215487",
+        "217722"
+      ],
+      "nda_applications": [
+        "016636",
+        "205787",
+        "208411",
+        "208969",
+        "209862",
+        "212045",
+        "212854",
+        "215457",
+        "215487",
+        "217722"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "10143792",
+          "expiration_dates": [
+            "2031-05-24"
+          ]
+        },
+        {
+          "patent_number": "10143972",
+          "expiration_dates": [
+            "2031-05-24"
+          ]
+        },
+        {
+          "patent_number": "10220158",
+          "expiration_dates": [
+            "2035-03-20"
+          ]
+        },
+        {
+          "patent_number": "10322239",
+          "expiration_dates": [
+            "2031-02-28"
+          ]
+        },
+        {
+          "patent_number": "10722510",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "10960155",
+          "expiration_dates": [
+            "2026-06-25"
+          ]
+        },
+        {
+          "patent_number": "10973814",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "11020343",
+          "expiration_dates": [
+            "2032-05-11"
+          ]
+        },
+        {
+          "patent_number": "11027072",
+          "expiration_dates": [
+            "2039-05-24"
+          ]
+        },
+        {
+          "patent_number": "11135155",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "11571518",
+          "expiration_dates": [
+            "2041-06-14"
+          ]
+        },
+        {
+          "patent_number": "11590286",
+          "expiration_dates": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "patent_number": "11617713",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "11628139",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "11806428",
+          "expiration_dates": [
+            "2032-05-11"
+          ]
+        },
+        {
+          "patent_number": "11975096",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "12414915",
+          "expiration_dates": [
+            "2034-08-26"
+          ]
+        },
+        {
+          "patent_number": "12458591",
+          "expiration_dates": [
+            "2032-05-11"
+          ]
+        },
+        {
+          "patent_number": "12514854",
+          "expiration_dates": [
+            "2041-02-05"
+          ]
+        },
+        {
+          "patent_number": "12622903",
+          "expiration_dates": [
+            "2041-02-05"
+          ]
+        },
+        {
+          "patent_number": "7731686",
+          "expiration_dates": [
+            "2026-06-01",
+            "2026-06-10"
+          ]
+        },
+        {
+          "patent_number": "7749194",
+          "expiration_dates": [
+            "2028-10-30"
+          ]
+        },
+        {
+          "patent_number": "7947017",
+          "expiration_dates": [
+            "2028-03-12"
+          ]
+        },
+        {
+          "patent_number": "8021344",
+          "expiration_dates": [
+            "2029-11-02"
+          ]
+        },
+        {
+          "patent_number": "8206360",
+          "expiration_dates": [
+            "2027-02-27"
+          ]
+        },
+        {
+          "patent_number": "8226610",
+          "expiration_dates": [
+            "2029-04-10"
+          ]
+        },
+        {
+          "patent_number": "8231573",
+          "expiration_dates": [
+            "2028-11-25"
+          ]
+        },
+        {
+          "patent_number": "8627816",
+          "expiration_dates": [
+            "2032-02-04"
+          ]
+        },
+        {
+          "patent_number": "8926594",
+          "expiration_dates": [
+            "2026-03-31"
+          ]
+        },
+        {
+          "patent_number": "8939943",
+          "expiration_dates": [
+            "2031-02-28"
+          ]
+        },
+        {
+          "patent_number": "9022022",
+          "expiration_dates": [
+            "2031-02-28"
+          ]
+        },
+        {
+          "patent_number": "9238108",
+          "expiration_dates": [
+            "2027-02-20"
+          ]
+        },
+        {
+          "patent_number": "9278182",
+          "expiration_dates": [
+            "2026-02-01"
+          ]
+        },
+        {
+          "patent_number": "9474869",
+          "expiration_dates": [
+            "2031-02-28"
+          ]
+        },
+        {
+          "patent_number": "9517307",
+          "expiration_dates": [
+            "2034-07-18"
+          ]
+        },
+        {
+          "patent_number": "9724471",
+          "expiration_dates": [
+            "2027-05-23"
+          ]
+        },
+        {
+          "patent_number": "9814838",
+          "expiration_dates": [
+            "2031-02-28"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 76,
+      "anda_holders_raw": [
+        "ABRAXIS PHARM",
+        "ACCORD HLTHCARE",
+        "ACTAVIS ELIZABETH",
+        "ALKEM LABS LTD",
+        "ALVOGEN",
+        "AMNEAL",
+        "AMNEAL PHARMS",
+        "ASCENT PHARMS INC",
+        "BAXTER HLTHCARE CORP",
+        "BPI LABS",
+        "BRISTOL MYERS SQUIBB",
+        "CHARTWELL RX",
+        "DIFGEN PHARMS",
+        "DR REDDYS",
+        "DR REDDYS LABS SA",
+        "ETHYPHARM",
+        "EUGIA PHARMA",
+        "FRESENIUS KABI USA",
+        "HIKMA",
+        "HOSPIRA",
+        "INTL MEDICATION",
+        "LANNETT",
+        "LUPIN",
+        "MANKIND PHARMA",
+        "MARSAM PHARMS LLC",
+        "MYLAN INSTITUTIONAL",
+        "MYLAN LABS LTD",
+        "MYLAN TECHNOLOGIES",
+        "PADAGIS ISRAEL",
+        "PH HEALTH",
+        "RHODES",
+        "RISING",
+        "SOMERSET THERAPS LLC",
+        "SPECGX LLC",
+        "STERINOVA INC",
+        "SUN PHARM",
+        "SUN PHARM INDS LTD",
+        "TEVA PHARMS USA",
+        "WATSON LABS",
+        "WES PHARMA INC",
+        "WYETH AYERST"
+      ],
+      "anda_holders_normalised": [
+        "abraxis pharm",
+        "accord hlthcare",
+        "actavis elizabeth",
+        "alkem labs",
+        "alvogen",
+        "amneal",
+        "amneal pharms",
+        "ascent pharms",
+        "baxter hlthcare",
+        "bpi labs",
+        "bristol myers squibb",
+        "chartwell rx",
+        "difgen pharms",
+        "dr reddys",
+        "dr reddys labs",
+        "ethypharm",
+        "eugia pharma",
+        "fresenius kabi usa",
+        "hikma",
+        "hospira",
+        "intl medication",
+        "lannett",
+        "lupin",
+        "mankind pharma",
+        "marsam pharms",
+        "mylan institutional",
+        "mylan labs",
+        "mylan technologies",
+        "padagis israel",
+        "ph health",
+        "rhodes",
+        "rising",
+        "somerset theraps",
+        "specgx",
+        "sterinova",
+        "sun pharm",
+        "sun pharm inds",
+        "teva pharms usa",
+        "watson labs",
+        "wes pharma",
+        "wyeth ayerst"
+      ]
+    },
+    {
+      "ingredient": "hydroxyurea",
+      "display_name": "HYDROXYUREA",
+      "sha256": "04a522addd4fbeadb6489dce203fcd4e4e270d49d3f8205f9bafe0683db99014",
+      "rld_nda_applications": [
+        "016295",
+        "208843",
+        "216593"
+      ],
+      "nda_applications": [
+        "016295",
+        "208843",
+        "216593"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "12409156",
+          "expiration_dates": [
+            "2041-12-23"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 8,
+      "anda_holders_raw": [
+        "BARR",
+        "BARR LABS INC",
+        "ESJAY PHARMA",
+        "LEADING",
+        "PH HEALTH",
+        "QILU",
+        "ROXANE"
+      ],
+      "anda_holders_normalised": [
+        "barr",
+        "barr labs",
+        "esjay pharma",
+        "leading",
+        "ph health",
+        "qilu",
+        "roxane"
+      ]
+    },
+    {
+      "ingredient": "vasopressin",
+      "display_name": "VASOPRESSIN",
+      "sha256": "0717fd030271b7c1f7eac2e81c57f82a6b664a1d527991a2061c99ea6e97f700",
+      "rld_nda_applications": [
+        "204485",
+        "212593",
+        "217569",
+        "217766"
+      ],
+      "nda_applications": [
+        "204485",
+        "212593",
+        "217569",
+        "217766"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "10010575",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "12186362",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "12447190",
+          "expiration_dates": [
+            "2044-09-27"
+          ]
+        },
+        {
+          "patent_number": "12779010",
+          "expiration_dates": [
+            "2044-09-27"
+          ]
+        },
+        {
+          "patent_number": "9375478",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9687526",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9744209",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9744239",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9750785",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9919026",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9925233",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9925234",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9937223",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9962422",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9968649",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9974827",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        },
+        {
+          "patent_number": "9981006",
+          "expiration_dates": [
+            "2035-01-30"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 10,
+      "anda_holders_raw": [
+        "AMNEAL",
+        "AMPHASTAR PHARMS INC",
+        "CIPLA",
+        "DR REDDYS",
+        "EAGLE PHARMS",
+        "EUGIA PHARMA",
+        "FRESENIUS KABI USA",
+        "GLAND",
+        "SANDOZ"
+      ],
+      "anda_holders_normalised": [
+        "amneal",
+        "amphastar pharms",
+        "cipla",
+        "dr reddys",
+        "eagle pharms",
+        "eugia pharma",
+        "fresenius kabi usa",
+        "gland",
+        "sandoz"
+      ]
+    },
+    {
+      "ingredient": "bortezomib",
+      "display_name": "BORTEZOMIB",
+      "sha256": "080fc3cced8c39140fd1c5065a156b5acc1bec8f9553b677d9a4ff21f259ec12",
+      "rld_nda_applications": [
+        "021602",
+        "209191",
+        "212782",
+        "215331",
+        "215441"
+      ],
+      "nda_applications": [
+        "021602",
+        "205004",
+        "206927",
+        "209191",
+        "212782",
+        "215331",
+        "215441"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "11679119",
+          "expiration_dates": [
+            "2042-09-23"
+          ]
+        },
+        {
+          "patent_number": "11752164",
+          "expiration_dates": [
+            "2042-09-23"
+          ]
+        },
+        {
+          "patent_number": "12005069",
+          "expiration_dates": [
+            "2042-09-23"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 22,
+      "anda_holders_raw": [
+        "ACCORD HLTHCARE",
+        "APOTEX",
+        "BAXTER HLTHCARE CORP",
+        "CAPLIN ONE LABS",
+        "DR REDDYS",
+        "EUGIA PHARMA",
+        "FRESENIUS KABI USA",
+        "GLAND",
+        "HETERO LABS LTD VI",
+        "HOSPIRA",
+        "JIANGSU HANSOH PHARM",
+        "MEITHEAL",
+        "MSN",
+        "PHARMASCIENCE INC",
+        "PHARMOBEDIENT",
+        "QILU PHARM HAINAN",
+        "SCINOPHARM TAIWAN",
+        "SHUANGCHENG",
+        "SOMERSET THERAPS LLC",
+        "TEVA PHARMS USA",
+        "VILIN BIO MED",
+        "ZYDUS PHARMS"
+      ],
+      "anda_holders_normalised": [
+        "accord hlthcare",
+        "apotex",
+        "baxter hlthcare",
+        "caplin one labs",
+        "dr reddys",
+        "eugia pharma",
+        "fresenius kabi usa",
+        "gland",
+        "hetero labs ltd vi",
+        "hospira",
+        "jiangsu hansoh pharm",
+        "meitheal",
+        "msn",
+        "pharmascience",
+        "pharmobedient",
+        "qilu pharm hainan",
+        "scinopharm taiwan",
+        "shuangcheng",
+        "somerset theraps",
+        "teva pharms usa",
+        "vilin bio med",
+        "zydus pharms"
+      ]
+    },
+    {
+      "ingredient": "fluticasone propionate",
+      "display_name": "FLUTICASONE PROPIONATE",
+      "sha256": "08e69894c0b3a98cfb51ecfe8c3c98c13a7a4815a246f0ca0e6e780404ee6146",
+      "rld_nda_applications": [
+        "019957",
+        "019958",
+        "020121",
+        "020833",
+        "021152",
+        "021433",
+        "205434",
+        "208798",
+        "209022"
+      ],
+      "nda_applications": [
+        "019957",
+        "019958",
+        "020121",
+        "020548",
+        "020549",
+        "020833",
+        "021152",
+        "021433",
+        "205434",
+        "208798",
+        "209022"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "10195375",
+          "expiration_dates": [
+            "2031-02-14",
+            "2031-08-14"
+          ]
+        },
+        {
+          "patent_number": "10918816",
+          "expiration_dates": [
+            "2035-12-14",
+            "2036-06-14"
+          ]
+        },
+        {
+          "patent_number": "11173259",
+          "expiration_dates": [
+            "2040-07-06",
+            "2041-01-06"
+          ]
+        },
+        {
+          "patent_number": "11344685",
+          "expiration_dates": [
+            "2039-09-26",
+            "2040-03-26"
+          ]
+        },
+        {
+          "patent_number": "11554229",
+          "expiration_dates": [
+            "2036-02-23"
+          ]
+        },
+        {
+          "patent_number": "11969544",
+          "expiration_dates": [
+            "2039-08-20",
+            "2040-02-20"
+          ]
+        },
+        {
+          "patent_number": "12083270",
+          "expiration_dates": [
+            "2031-04-04"
+          ]
+        },
+        {
+          "patent_number": "12616806",
+          "expiration_dates": [
+            "2036-02-23"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 34,
+      "anda_holders_raw": [
+        "APOTEX",
+        "AUROBINDO PHARMA LTD",
+        "BRIGHT",
+        "CHARTWELL RX",
+        "CIPLA",
+        "COSETTE PHARMS NC",
+        "ENCUBE",
+        "FOUGERA PHARMS",
+        "GLENMARK PHARMS LTD",
+        "GLENMARK SPECLT",
+        "HIKMA",
+        "MYLAN",
+        "NESHER PHARMS",
+        "PADAGIS ISRAEL",
+        "RESPIRENT PHARMS",
+        "RUBICON RESEARCH",
+        "TARO PHARM INDS",
+        "TEVA PHARMS USA",
+        "TEVA PHARMS USA INC"
+      ],
+      "anda_holders_normalised": [
+        "apotex",
+        "aurobindo pharma",
+        "bright",
+        "chartwell rx",
+        "cipla",
+        "cosette pharms nc",
+        "encube",
+        "fougera pharms",
+        "glenmark pharms",
+        "glenmark speclt",
+        "hikma",
+        "mylan",
+        "nesher pharms",
+        "padagis israel",
+        "respirent pharms",
+        "rubicon research",
+        "taro pharm inds",
+        "teva pharms usa"
+      ]
+    },
+    {
+      "ingredient": "levothyroxine sodium",
+      "display_name": "LEVOTHYROXINE SODIUM",
+      "sha256": "08e9dbd4534fab0aff60da09b3f9282af8fb9582852e2fda9d1eafb49bd1f95a",
+      "rld_nda_applications": [
+        "021116",
+        "021210",
+        "021301",
+        "021402",
+        "021924",
+        "202231",
+        "206977",
+        "210632",
+        "214047",
+        "214253",
+        "215809"
+      ],
+      "nda_applications": [
+        "021116",
+        "021137",
+        "021210",
+        "021292",
+        "021301",
+        "021342",
+        "021402",
+        "021924",
+        "202231",
+        "206977",
+        "210632",
+        "214047",
+        "214253",
+        "215809"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "10398669",
+          "expiration_dates": [
+            "2036-12-01"
+          ]
+        },
+        {
+          "patent_number": "10537538",
+          "expiration_dates": [
+            "2037-02-28"
+          ]
+        },
+        {
+          "patent_number": "11096913",
+          "expiration_dates": [
+            "2037-02-28"
+          ]
+        },
+        {
+          "patent_number": "11135190",
+          "expiration_dates": [
+            "2036-12-01"
+          ]
+        },
+        {
+          "patent_number": "11154498",
+          "expiration_dates": [
+            "2036-07-20"
+          ]
+        },
+        {
+          "patent_number": "11241382",
+          "expiration_dates": [
+            "2039-09-17"
+          ]
+        },
+        {
+          "patent_number": "12564565",
+          "expiration_dates": [
+            "2044-09-26"
+          ]
+        },
+        {
+          "patent_number": "12636270",
+          "expiration_dates": [
+            "2036-12-01"
+          ]
+        },
+        {
+          "patent_number": "9006289",
+          "expiration_dates": [
+            "2032-10-03"
+          ]
+        },
+        {
+          "patent_number": "9050307",
+          "expiration_dates": [
+            "2031-08-06"
+          ]
+        },
+        {
+          "patent_number": "9168238",
+          "expiration_dates": [
+            "2032-08-29"
+          ]
+        },
+        {
+          "patent_number": "9168239",
+          "expiration_dates": [
+            "2032-08-29"
+          ]
+        },
+        {
+          "patent_number": "9345772",
+          "expiration_dates": [
+            "2035-02-27"
+          ]
+        },
+        {
+          "patent_number": "9782376",
+          "expiration_dates": [
+            "2036-12-01"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 20,
+      "anda_holders_raw": [
+        "ACCORD HLTHCARE",
+        "ALEMBIC",
+        "AMNEAL",
+        "ANI PHARMS",
+        "ASCENT PHARMS INC",
+        "AUROBINDO PHARMA",
+        "DR REDDYS",
+        "LUPIN",
+        "MACLEODS PHARMS",
+        "MAIA PHARMS INC",
+        "MERCK KGAA",
+        "MYLAN",
+        "ONESOURCE SPECIALTY",
+        "PH HEALTH",
+        "PIRAMAL CRITICAL",
+        "WATSON LABS TEVA",
+        "XIROMED",
+        "ZYDUS PHARMS"
+      ],
+      "anda_holders_normalised": [
+        "accord hlthcare",
+        "alembic",
+        "amneal",
+        "ani pharms",
+        "ascent pharms",
+        "aurobindo pharma",
+        "dr reddys",
+        "lupin",
+        "macleods pharms",
+        "maia pharms",
+        "merck",
+        "mylan",
+        "onesource specialty",
+        "ph health",
+        "piramal critical",
+        "watson labs teva",
+        "xiromed",
+        "zydus pharms"
+      ]
+    },
+    {
+      "ingredient": "sorafenib tosylate",
+      "display_name": "SORAFENIB TOSYLATE",
+      "sha256": "0aa9b906e39b8e6b3c3cd0458df06eeec6268062f13b6d5b58eded2af1b054d7",
+      "rld_nda_applications": [
+        "021923"
+      ],
+      "nda_applications": [
+        "021923"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8877933",
+          "expiration_dates": [
+            "2027-12-24"
+          ]
+        },
+        {
+          "patent_number": "9737488",
+          "expiration_dates": [
+            "2028-09-10"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 6,
+      "anda_holders_raw": [
+        "APOTEX",
+        "DR REDDYS",
+        "MYLAN",
+        "TEVA PHARMS USA INC",
+        "TORRENT",
+        "YABAO PHARM"
+      ],
+      "anda_holders_normalised": [
+        "apotex",
+        "dr reddys",
+        "mylan",
+        "teva pharms usa",
+        "torrent",
+        "yabao pharm"
+      ]
+    },
+    {
+      "ingredient": "brexpiprazole",
+      "display_name": "BREXPIPRAZOLE",
+      "sha256": "0b5279b99ed88c966f0885fc4c554ff428f744eb39c4e5777ea095cbaed6a691",
+      "rld_nda_applications": [
+        "205422"
+      ],
+      "nda_applications": [
+        "205422"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "10307419",
+          "expiration_dates": [
+            "2032-10-12",
+            "2033-04-12"
+          ]
+        },
+        {
+          "patent_number": "48059",
+          "expiration_dates": [
+            "2028-12-23",
+            "2029-06-23"
+          ]
+        },
+        {
+          "patent_number": "8349840",
+          "expiration_dates": [
+            "2026-04-12",
+            "2026-10-12"
+          ]
+        },
+        {
+          "patent_number": "8618109",
+          "expiration_dates": [
+            "2026-04-12",
+            "2026-10-12"
+          ]
+        },
+        {
+          "patent_number": "9839637",
+          "expiration_dates": [
+            "2026-04-12",
+            "2026-10-12"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 12,
+      "anda_holders_raw": [
+        "AJANTA PHARMA LTD",
+        "ALEMBIC",
+        "ALKEM LABS LTD",
+        "AMNEAL",
+        "APOTEX",
+        "AUROBINDO PHARMA LTD",
+        "CHARTWELL RX",
+        "HETERO LABS LTD V",
+        "LUPIN",
+        "SANDOZ",
+        "TEVA PHARMS USA INC",
+        "ZYDUS PHARMS"
+      ],
+      "anda_holders_normalised": [
+        "ajanta pharma",
+        "alembic",
+        "alkem labs",
+        "amneal",
+        "apotex",
+        "aurobindo pharma",
+        "chartwell rx",
+        "hetero labs",
+        "lupin",
+        "sandoz",
+        "teva pharms usa",
+        "zydus pharms"
+      ]
+    },
+    {
+      "ingredient": "calcipotriene",
+      "display_name": "CALCIPOTRIENE",
+      "sha256": "0cd8de081e3c8783de1b1f0582c4f77169a41c0d19708dd31281968b51dd73b8",
+      "rld_nda_applications": [
+        "020273",
+        "020554",
+        "020611",
+        "022563"
+      ],
+      "nda_applications": [
+        "020273",
+        "020554",
+        "020611",
+        "022563"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8263580",
+          "expiration_dates": [
+            "2028-05-07"
+          ]
+        },
+        {
+          "patent_number": "8629128",
+          "expiration_dates": [
+            "2026-05-26"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 14,
+      "anda_holders_raw": [
+        "CHARTWELL RX",
+        "COSETTE PHARMS NC",
+        "FOUGERA PHARMS",
+        "GLENMARK PHARMS",
+        "GLENMARK PHARMS LTD",
+        "GLENMARK SPECLT",
+        "HIKMA",
+        "PADAGIS ISRAEL",
+        "SUN PHARMA CANADA"
+      ],
+      "anda_holders_normalised": [
+        "chartwell rx",
+        "cosette pharms nc",
+        "fougera pharms",
+        "glenmark pharms",
+        "glenmark speclt",
+        "hikma",
+        "padagis israel",
+        "sun pharma canada"
+      ]
+    },
+    {
+      "ingredient": "amphetamine",
+      "display_name": "AMPHETAMINE",
+      "sha256": "0d551e3b17d4c0c3d8bc66ecf1fbf7440170e86498d749f2b779b8cb3d377e45",
+      "rld_nda_applications": [
+        "204325",
+        "204326"
+      ],
+      "nda_applications": [
+        "204325",
+        "204326"
+      ],
+      "orange_book_patents": [
+        {
+          "patent_number": "8709491",
+          "expiration_dates": [
+            "2032-06-28"
+          ]
+        },
+        {
+          "patent_number": "8840924",
+          "expiration_dates": [
+            "2026-04-09"
+          ]
+        },
+        {
+          "patent_number": "9017731",
+          "expiration_dates": [
+            "2032-06-28"
+          ]
+        },
+        {
+          "patent_number": "9265737",
+          "expiration_dates": [
+            "2032-06-28"
+          ]
+        },
+        {
+          "patent_number": "9839619",
+          "expiration_dates": [
+            "2032-06-28"
+          ]
+        }
+      ],
+      "approved_anda_applications_count": 1,
+      "anda_holders_raw": [
+        "ACTAVIS LABS FL INC"
+      ],
+      "anda_holders_normalised": [
+        "actavis labs fl"
+      ]
+    }
+  ]
+}
