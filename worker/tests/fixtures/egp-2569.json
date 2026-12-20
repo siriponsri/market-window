@@ -1,0 +1,65 @@
+{
+  "success": true,
+  "code": 200,
+  "message": "success",
+  "request": {
+    "api-key": "SYNTHETIC",
+    "year": "2569",
+    "keyword": "metformin",
+    "offset": 0,
+    "limit": 100
+  },
+  "required": ["year", "keyword"],
+  "total": 2,
+  "data": [
+    {
+      "project_id": "68819000001",
+      "project_name": "จัดซื้อ METFORMIN HYDROCHLORIDE 500 mg",
+      "project_type_name": "จัดซื้อยา",
+      "dept_name": "โรงพยาบาลตัวอย่างสาม",
+      "dept_sub_name": "ฝ่ายจัดซื้อ",
+      "purchase_method_group_name": "วิธีจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ (e-GP)",
+      "purchase_method_name": "คัดเลือก",
+      "announce_date": "3 ต.ค. 68",
+      "project_money": 900000,
+      "price_build": 950000,
+      "sum_price_agree": 875000.25,
+      "year": "2568",
+      "transaction_date": "15 ม.ค. 69",
+      "province": "ขอนแก่น",
+      "project_status": "ลงนามสัญญาแล้ว",
+      "project_location": { "lat": 16.4419, "lon": 102.836 },
+      "geom": "POINT(102.836 16.4419)",
+      "contract": [
+        {
+          "winner_tin": "0105500000003",
+          "winner_name": "บริษัท ตัวอย่างเมดิคอล จำกัด",
+          "contract_no": "สข.789/2569",
+          "contract_date": "15 ม.ค. 69",
+          "contract_finish_date": "14 ม.ค. 70",
+          "price_agree": 875000.25,
+          "status": "ลงนามสัญญา"
+        }
+      ]
+    },
+    {
+      "project_id": "68819000002",
+      "project_name": "METFORMIN + SITAGLIPTIN 50/500 mg",
+      "project_type_name": "จัดซื้อยา",
+      "dept_name": "โรงพยาบาลตัวอย่างสี่",
+      "dept_sub_name": "กลุ่มงานเภสัชกรรม",
+      "purchase_method_group_name": "วิธีจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ (e-GP)",
+      "purchase_method_name": "ตลาดอิเล็กทรอนิกส์ (e-market)",
+      "announce_date": "2 ก.พ. 69",
+      "project_money": 2400000,
+      "price_build": "-",
+      "sum_price_agree": "-",
+      "year": "2569",
+      "transaction_date": "-",
+      "province": "นครราชสีมา",
+      "project_status": "อยู่ระหว่างดำเนินการ",
+      "geom": null,
+      "contract": []
+    }
+  ]
+}

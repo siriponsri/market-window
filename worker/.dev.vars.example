@@ -2,4 +2,5 @@
 # .dev.vars is git-ignored. Never commit real credentials.
 EPO_OPS_KEY=replace-with-epo-ops-consumer-key
 EPO_OPS_SECRET=replace-with-epo-ops-consumer-secret
+OPEND_API_KEY=replace-with-opendata-api-key
 ALLOWED_ORIGINS=http://localhost:5173,http://localhost:4173

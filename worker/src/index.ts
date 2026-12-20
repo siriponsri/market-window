@@ -7,6 +7,7 @@
 // Every response is JSON in the shared Envelope shape. No EPO credentials,
 // tokens or secrets are ever returned or logged.
 
+import { handleEgpContractsRequest } from "./egp";
 import { handleEpoRequest, type EpoRoute } from "./epo";
 import type { Envelope, WorkerEnv } from "./types";
 
@@ -208,7 +209,8 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
 
   const match = /^\/api\/epo\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname);
   const route = match ? EPO_ROUTES[match[1]] : undefined;
-  if (!match || !route) {
+  const isEgp = /^\/api\/egp\/contracts\/?$/.test(url.pathname);
+  if ((!match || !route) && !isEgp) {
     return envelopeResponse(localError(request.url, "Not found", 404, "ROUTE_NOT_FOUND"), origin, env);
   }
 
@@ -225,6 +227,15 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
       retryAfterSeconds: rate.retryAfterSeconds,
     };
     return envelopeResponse(envelope, origin, env);
+  }
+
+  if (isEgp) {
+    const envelope = await handleEgpContractsRequest(request.url, env);
+    return envelopeResponse(envelope, origin, env);
+  }
+
+  if (!match || !route) {
+    return envelopeResponse(localError(request.url, "Not found", 404, "ROUTE_NOT_FOUND"), origin, env);
   }
 
   let rawPub: string;

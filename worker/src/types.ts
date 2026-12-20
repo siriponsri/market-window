@@ -46,6 +46,7 @@ export interface FullTextData {
 export interface WorkerEnv {
   EPO_OPS_KEY?: string;
   EPO_OPS_SECRET?: string;
+  OPEND_API_KEY?: string;
   ALLOWED_ORIGINS?: string;
   /** Test/local overrides for the per-IP fixed-window limiter. */
   RATE_LIMIT_MAX?: string;

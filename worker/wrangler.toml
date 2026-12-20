@@ -10,4 +10,4 @@ workers_dev = true
 #   EPO_OPS_KEY      EPO OPS consumer key
 #   EPO_OPS_SECRET   EPO OPS consumer secret
 [vars]
-ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"
+ALLOWED_ORIGINS = "https://market-window.srihangpiboon-siri.workers.dev,http://localhost:5173,http://localhost:4173"
