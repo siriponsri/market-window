@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 3,
+      "total": 30
+    }
+  },
+  "results": [
+    {
+      "approval_date": "20191223",
+      "product_number": "001",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "APIXABAN",
+              "strength": "2.5MG"
+            }
+          ],
+          "brand_name": "APIXABAN",
+          "application_name": "MYLAN",
+          "application_type": "A",
+          "application_number": "210128",
+          "reference_listed_drug": false,
+          "reference_standard": false,
+          "marketing_status": "DISCONTINUED",
+          "application_full_name": "MYLAN PHARMACEUTICALS INC",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    },
+    {
+      "approval_date": "20191223",
+      "product_number": "002",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "APIXABAN",
+              "strength": "5MG"
+            }
+          ],
+          "brand_name": "APIXABAN",
+          "application_name": "MYLAN",
+          "application_type": "A",
+          "application_number": "210128",
+          "reference_listed_drug": false,
+          "reference_standard": false,
+          "marketing_status": "DISCONTINUED",
+          "application_full_name": "MYLAN PHARMACEUTICALS INC",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    },
+    {
+      "approval_date": "20200911",
+      "product_number": "001",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "APIXABAN",
+              "strength": "2.5MG"
+            }
+          ],
+          "brand_name": "APIXABAN",
+          "application_name": "REGCON HOLDINGS",
+          "application_type": "A",
+          "application_number": "209898",
+          "therapeutic_equivalence_codes": [
+            "AB"
+          ],
+          "reference_listed_drug": false,
+          "reference_standard": false,
+          "marketing_status": "HUMAN PRESCRIPTION DRUG",
+          "application_full_name": "REGCON HOLDINGS LLC",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    }
+  ]
+}

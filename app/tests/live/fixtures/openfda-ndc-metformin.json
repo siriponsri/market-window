@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 3,
+      "total": 768
+    }
+  },
+  "results": [
+    {
+      "product_ndc": "82804-148",
+      "generic_name": "METFORMIN HYDROCHLORIDE",
+      "labeler_name": "Proficient Rx LP",
+      "brand_name": "METFORMIN HYDROCHLORIDE EXTENDED RELEASE",
+      "active_ingredients": [
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "750 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "82804-148-00",
+          "description": "100 TABLET, EXTENDED RELEASE in 1 BOTTLE, PLASTIC (82804-148-00)",
+          "marketing_start_date": "20240920",
+          "sample": false
+        },
+        {
+          "package_ndc": "82804-148-30",
+          "description": "30 TABLET, EXTENDED RELEASE in 1 BOTTLE, PLASTIC (82804-148-30)",
+          "marketing_start_date": "20250220",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Proficient Rx LP"
+        ],
+        "rxcui": [
+          "860981"
+        ],
+        "spl_set_id": [
+          "f1530d4f-21d9-4a4f-a814-07b180828ecd"
+        ],
+        "upc": [
+          "0382804148004"
+        ],
+        "unii": [
+          "786Z46389E"
+        ]
+      },
+      "marketing_category": "ANDA",
+      "dosage_form": "TABLET, EXTENDED RELEASE",
+      "spl_id": "0e1e77e6-1d37-4d24-b70d-dc2bad97b46c",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20160512",
+      "product_id": "82804-148_0e1e77e6-1d37-4d24-b70d-dc2bad97b46c",
+      "application_number": "ANDA090295",
+      "brand_name_base": "METFORMIN HYDROCHLORIDE EXTENDED RELEASE",
+      "pharm_class": [
+        "Biguanide [EPC]",
+        "Biguanides [CS]"
+      ]
+    },
+    {
+      "product_ndc": "65862-008",
+      "generic_name": "Metformin Hydrochloride",
+      "labeler_name": "Aurobindo Pharma Limited",
+      "active_ingredients": [
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "500 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "65862-008-26",
+          "description": "2500 TABLET, FILM COATED in 1 BAG (65862-008-26)",
+          "marketing_start_date": "14-JAN-05"
+        },
+        {
+          "package_ndc": "65862-008-49",
+          "description": "4000 TABLET, FILM COATED in 1 BAG (65862-008-49)",
+          "marketing_start_date": "14-JAN-05"
+        },
+        {
+          "package_ndc": "65862-008-56",
+          "description": "56000 TABLET, FILM COATED in 1 BAG (65862-008-56)",
+          "marketing_start_date": "14-JAN-05"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "5f8e23a2-b24d-4ed3-9231-af24e43e34b1",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20050114",
+      "product_id": "65862-008_5f8e23a2-b24d-4ed3-9231-af24e43e34b1",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "71205-882",
+      "generic_name": "METFORMIN HYDROCHLORIDE",
+      "labeler_name": "Proficient Rx LP",
+      "brand_name": "Metformin Hydrochloride",
+      "active_ingredients": [
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "500 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "71205-882-00",
+          "description": "100 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-00)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-11",
+          "description": "1000 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-11)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-30",
+          "description": "30 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-30)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-55",
+          "description": "500 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-55)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-60",
+          "description": "60 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-60)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-64",
+          "description": "240 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-64)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-72",
+          "description": "120 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-72)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-78",
+          "description": "180 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-78)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        },
+        {
+          "package_ndc": "71205-882-90",
+          "description": "90 TABLET, FILM COATED in 1 BOTTLE, PLASTIC (71205-882-90)",
+          "marketing_start_date": "20211108",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Proficient Rx LP"
+        ],
+        "rxcui": [
+          "861004",
+          "861007",
+          "861010"
+        ],
+        "spl_set_id": [
+          "738402d6-3700-46b2-a90c-2e8f2c354a39"
+        ],
+        "upc": [
+          "0371205882723",
+          "0371205883904",
+          "0371205884604"
+        ],
+        "unii": [
+          "786Z46389E"
+        ]
+      },
+      "marketing_category": "ANDA",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "27a10d92-3e03-4881-9b8f-7d0ee57cb744",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20171121",
+      "product_id": "71205-882_27a10d92-3e03-4881-9b8f-7d0ee57cb744",
+      "application_number": "ANDA203769",
+      "brand_name_base": "Metformin Hydrochloride",
+      "pharm_class": [
+        "Biguanide [EPC]",
+        "Biguanides [CS]"
+      ]
+    }
+  ]
+}
