@@ -63,10 +63,11 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
   return translate(ui.lang, key, vars);
 }
 
-// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio ----
+// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/live/<ingredient>?typed=<name>  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio ----
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
+  | { name: "live"; ingredient: string; typed: string }
   | { name: "place"; place: "scout" | "fto" | "patent" }
   | { name: "portfolio" }
   | { name: "replay" }
@@ -91,6 +92,15 @@ export function parseHash(hash: string): Route {
     const module = (MODULES as readonly string[]).includes(parts[2] ?? "") ? parts[2] : "overview";
     return { name: "drug", id, module, target: new URLSearchParams(query).get("target") ?? "" };
   }
+  if (parts[0] === "live" && parts[1]) {
+    let ingredient = parts[1];
+    try {
+      ingredient = decodeURIComponent(parts[1]);
+    } catch {
+      /* keep the raw segment */
+    }
+    return { name: "live", ingredient, typed: new URLSearchParams(query).get("typed") ?? "" };
+  }
   if (parts[0] === "replay") {
     if (!parts[1]) return { name: "replay" };
     let id = parts[1];
@@ -111,6 +121,10 @@ export function drugHash(id: string, module = "overview", target = ""): string {
   return target ? `${base}?target=${target}` : base;
 }
 
+export function liveHash(ingredient: string, typed = ""): string {
+  const name = typed.trim();
+  return `#/live/${encodeURIComponent(ingredient)}${name ? `?typed=${encodeURIComponent(name)}` : ""}`;
+}
 export function portfolioHash(): string {
   return "#/portfolio";
 }

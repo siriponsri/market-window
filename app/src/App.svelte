@@ -15,6 +15,7 @@
   import Drawer from "./components/Drawer.svelte";
   import Research from "./components/research/Research.svelte";
   import Locator from "./components/locator/Locator.svelte";
+  import LiveDossier from "./components/live/LiveDossier.svelte";
 
   const backend: Backend = createBackend();
 
@@ -158,16 +159,22 @@
     <Rail id={route.current.id} module={route.current.module} target={route.current.target} />
   {/if}
   <main class="main" id="main" tabindex="-1">
-    {#if pack.status === "loading"}
+    {#if route.current.name === "live"}
+      <LiveDossier ingredient={route.current.ingredient} typed={route.current.typed} />
+    {:else if pack.status === "loading"}
       <div class="state" role="status"><h2>{tr("loading")}</h2></div>
     {:else if pack.status === "error"}
-      <div class="state" role="alert">
-        <h2>{tr("packError")}</h2>
-        <p>{tr("packErrorBody")} <code>{pack.message}</code></p>
-        <button type="button" class="btn" onclick={load}>{tr("retry")}</button>
-      </div>
+      {#if route.current.name === "start"}
+        <Start {backend} summary={null} packError={pack.message} onRetry={load} />
+      {:else}
+        <div class="state" role="alert">
+          <h2>{tr("packError")}</h2>
+          <p>{tr("packErrorBody")} <code>{pack.message}</code></p>
+          <button type="button" class="btn" onclick={load}>{tr("retry")}</button>
+        </div>
+      {/if}
     {:else if route.current.name === "start"}
-      <Start {backend} summary={pack.summary} />
+      <Start {backend} summary={pack.summary} packError="" onRetry={load} />
     {:else if route.current.name === "replay"}
       <Replay {backend} />
     {:else if route.current.name === "replayCase"}
@@ -190,7 +197,9 @@
 <Drawer />
 <footer class="legal" use:observeFooterHeight>
   <p><b><span class="legal-full">{tr("legal")}</span><span class="legal-short">{tr("legalShort")}</span></b></p>
-  {#if route.current.name === "replay" || route.current.name === "replayCase"}
+  {#if route.current.name === "live"}
+    <p class="legal-data">{tr("liveFooter")}</p>
+  {:else if route.current.name === "replay" || route.current.name === "replayCase"}
     <p class="legal-data">{tr("legalReplay")}</p>
   {:else if pack.status === "ready"}
     <p class="legal-data">{tr("legalData", { n: pack.summary.roster_size, date: formatDay(pack.summary.cutoff, ui.lang) })}</p>
