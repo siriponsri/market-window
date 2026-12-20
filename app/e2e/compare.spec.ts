@@ -202,7 +202,7 @@ test("comparison table and measured block render from evidence in EN and TH", as
 
   // Thai draft.
   await page.goto("/?lang=th&theme=light#/compare");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ทำไมไม่ถามแชตบอท");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ทำไมไม่ถามแชตบอทไปเลย");
   await expect(page.locator("header.topbar").getByRole("link", { name: "ทำไมไม่ถามแชตบอท" })).toBeVisible();
   await expect(page.locator("header.topbar .wordmark")).toHaveAttribute("aria-label", "Market Window");
   const compareTh = page.getByTestId("cmp-compare");
