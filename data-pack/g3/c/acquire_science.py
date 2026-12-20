@@ -15,8 +15,8 @@ NLM = "https://clinicaltrials.gov/api/v2/"
 MAX_BYTES = 4 * 1024**2
 DRUG = "U:U188XYD42P"
 TRIAL_FIELDS = [
-    "NCTId", "LastUpdatePostDate", "StudyType", "Phase", "EnrollmentCount", "Allocation",
-    "InterventionModel", "Masking", "PrimaryPurpose", "MinimumAge", "MaximumAge", "Sex",
+    "NCTId", "LastUpdatePostDate", "StudyType", "Phase", "EnrollmentCount", "DesignAllocation",
+    "DesignInterventionModel", "DesignMasking", "DesignPrimaryPurpose", "MinimumAge", "MaximumAge", "Sex",
     "HealthyVolunteers", "InterventionType", "InterventionName", "LeadSponsorName",
     "LeadSponsorClass", "PrimaryOutcomeMeasure", "PrimaryOutcomeTimeFrame",
     "SecondaryOutcomeMeasure", "SecondaryOutcomeTimeFrame", "HasResults",
@@ -145,7 +145,7 @@ def clinical_trials(directory):
     # Admit organization names only from an explicit, positive list.
     sponsors = {"Bayer": "Bayer", "Bayer HealthCare Pharmaceuticals Inc.": "Bayer HealthCare Pharmaceuticals Inc.",
                 "National Institutes of Health (NIH)": "National Institutes of Health (NIH)"}
-    projected = [result for study in studies if (result := trial_row(study, edition, meta, sponsors))]
+    projected = [row for study in studies if (row := trial_row(study, edition, meta, sponsors))]
     return {"edition": edition, "availableFrom": meta["capturedAt"][:10],
             "rights": "NLM terms, strictly factual projection",
             "coverage": {"returned": len(studies), "admitted": len(projected),

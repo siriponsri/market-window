@@ -4,11 +4,11 @@ import type { LaneContext, ModuleQuery } from "../../../src/lib/g3/index.ts";
 import { adapter } from "../../../src/lib/g3/b/index.ts";
 
 const context: LaneContext = {
-  edition: { id: "mw-g3-b/2", asOf: "2026-11-30", baseDigest: "fixture-base" },
+  edition: { id: "mw-g3-b/3", asOf: "2026-12-20", baseDigest: "fixture-base" },
   members: { "modules.json": JSON.parse(readFileSync(
     new URL("../../../../data-pack/g3/b/modules.json", import.meta.url), "utf-8")) },
 };
-const scope = { drugId: "FICTIONAL SAMPLE 1", territory: "ALL", cutoff: "2026-11-30",
+const scope = { drugId: "FICTIONAL SAMPLE 1", territory: "ALL", cutoff: "2026-12-20",
   release: "fixture-base", horizon: 24 } as const;
 const read = (module: ModuleQuery["module"], filters: Partial<ModuleQuery> = {}) =>
   adapter.readModule({ ...scope, module, ...filters }, context);
@@ -111,10 +111,10 @@ test("admitted HSA evidence stays dated and territorial", async () => {
   const current = await adapter.readModule(query, installed);
   expect(current.rows).toEqual([expect.objectContaining({ id: "hsa:SIN08998P", status: "registered" })]);
   expect(current.sources).toEqual([
-    expect.objectContaining({ sourceId: "hsa", locator: "/result/records/0", coverageState: "CAPTURED-SCOPED",
+    expect.objectContaining({ sourceId: "hsa", locator: "/result/records/479", coverageState: "CAPTURED-SCOPED",
       license: "Singapore Open Data Licence 1.0", termsUrl: "https://data.gov.sg/open-data-licence",
       issuer: "Singapore Health Sciences Authority", capturedAt: expect.any(String) }),
-    expect.objectContaining({ sourceId: "hsa-catalogue-coverage", coverageState: "PENDING-EVENING", issuer: "Market Window" }),
+    expect.objectContaining({ sourceId: "hsa-catalogue-coverage", coverageState: "CAPTURED-SCOPED", issuer: "Market Window" }),
   ]);
   expect(current.sources[1]).not.toHaveProperty("capturedAt");
   const exportResult = await adapter.runLocalAction({

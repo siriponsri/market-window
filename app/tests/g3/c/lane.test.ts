@@ -10,9 +10,10 @@ import fto from "../../../../data-pack/g3/c/fto-fixture.json";
 
 const draft = "2026-11-29";
 const revised = "2026-11-30";
+const latest = "2026-12-20";
 const drugId = "U:U188XYD42P";
 const context: LaneContext = {
-  edition: { id: "mw-g3-c/1", baseDigest: "base", asOf: revised },
+  edition: { id: "mw-g3-c/4", baseDigest: "base", asOf: latest },
   members: { "patent.json": patent, "patent-editions.json": editions,
     "scientific-fixture.json": scientific, "fto-fixture.json": fto },
 };
@@ -60,10 +61,12 @@ describe("lane C evidence projection", () => {
       hasResults: false, efficacyEstimate: null,
     });
     expect(view.openTasks).toEqual([expect.objectContaining({ owner: "R&D" })]);
-    expect(view.memberCoverage?.["trials.json"]).toMatchObject({
-      coverageState: "PENDING-EVENING", asOf: revised,
+    const current = read("scientific", latest, "TH", drugId);
+    expect(current.memberCoverage?.["trials.json"]).toMatchObject({
+      coverageState: "CAPTURED-SCOPED", asOf: latest,
       termsUrl: "https://clinicaltrials.gov/terms-conditions",
     });
+    expect(read("scientific", revised).memberCoverage).toBeUndefined();
     expect(read("scientific", draft).memberCoverage).toBeUndefined();
     expect(JSON.stringify(view)).not.toContain("plantCapability");
   });

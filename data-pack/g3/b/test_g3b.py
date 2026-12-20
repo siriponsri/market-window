@@ -85,9 +85,24 @@ def test_live_admissions_are_bounded_and_drop_contact_fields():
     observations = json.loads((HERE / "captured-observations.json").read_bytes())["entries"]
     from collections import Counter
     counts = Counter(item["sources"][0]["sourceId"] for item in observations)
-    assert counts == {"cms": 40, "shortage": 4, "wdi": 6, "hsa": 4}
-    assert all(item["availableOn"] == "2026-11-30" for item in observations)
+    assert counts == {"cms": 40, "shortage": 4, "wdi": 6, "hsa": 492, "psg": 2}
+    for source in ("cms", "shortage", "wdi"):
+        assert {item["availableOn"] for item in observations
+                if item["sources"][0]["sourceId"] == source} == {"2026-11-30"}
+    for source in ("hsa", "psg"):
+        assert {item["availableOn"] for item in observations
+                if item["sources"][0]["sourceId"] == source} == {"2026-12-20"}
     assert all("contact_info" not in item["row"] and "related_info" not in item["row"] for item in observations)
+    hsa_entries = [item for item in observations if item["sources"][0]["sourceId"] == "hsa"]
+    assert len({item["drugId"] for item in hsa_entries}) == 59
+    assert all(item["drugId"].startswith("U:") for item in hsa_entries)
+    psg_entries = [item for item in observations if item["sources"][0]["sourceId"] == "psg"]
+    assert {item["row"]["status"] for item in psg_entries} == {"draft"}
+    assert {item["row"]["documentUrl"] for item in psg_entries} == {
+        "https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357.pdf",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357-TabC.pdf",
+    }
+    assert all(item["row"]["country"] == "US" and item["row"]["authority"] == "FDA" for item in psg_entries)
     shortage = [item["row"] for item in observations if item["sources"][0]["sourceId"] == "shortage"]
     assert all(item["status"] == "To Be Discontinued" for item in shortage)
     prevalence = [item for item in observations if item["sources"][0]["sourceId"] == "wdi"]
@@ -130,7 +145,7 @@ def test_capture_stops_at_limit_and_preserves_previous_snapshot(tmp_path, monkey
     assert json.loads((tmp_path / "probe.json").read_bytes())["status"] == "captured"
 
 
-def test_outage_fixture_and_pending_catalogue_have_local_provenance():
+def test_outage_fixture_and_captured_catalogue_have_local_provenance():
     entries = list(fixture_entries(fixture()))
     outage = next(item for item in entries if item["row"]["id"] == "fixture:cms:unavailable")
     assert outage["row"]["coverage"] == "source-unavailable" and outage["row"]["value"] is None
@@ -141,5 +156,5 @@ def test_outage_fixture_and_pending_catalogue_have_local_provenance():
     assert {item["sources"][0]["coverageState"] for item in live} == {"CAPTURED-SCOPED"}
     hsa = next(item for item in live if item["module"] == "regulatory")
     status = hsa["sources"][1]
-    assert status["coverageState"] == "PENDING-EVENING" and "capturedAt" not in status
+    assert status["coverageState"] == "CAPTURED-SCOPED" and "capturedAt" not in status
     assert status["sha256"] == digest(HERE / "source-coverage.json")

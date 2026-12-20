@@ -1,9 +1,10 @@
 """Verify and minimize the already captured G3B API responses without network access."""
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+import hashlib
 from pathlib import Path
 
-from acquire import RAW, write_json
+from acquire import RAW, ROOT, write_json
 from build_g3b import cms_series, digest, entry, load
 
 HERE = Path(__file__).resolve().parent
@@ -17,6 +18,9 @@ TERMS = {
             "https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"),
     "hsa": ("Singapore Health Sciences Authority",
             "https://data.gov.sg/open-data-licence", "Singapore Open Data Licence 1.0"),
+    "psg": ("US Food and Drug Administration",
+            "https://www.fda.gov/about-fda/about-website/website-policies",
+            "FDA website policy, FDA-authored facts"),
 }
 
 
@@ -114,15 +118,75 @@ def diabetes():
         yield entry("market", row, f"/1/{index}", drug="U:JHC049LO86", available=available, source=source)
 
 
+def bangkok_date(metadata):
+    return (datetime.fromisoformat(metadata["capturedAt"]).astimezone(
+        timezone(timedelta(hours=7))).date().isoformat())
+
+
+def track_a_labels():
+    """Map exact Track A single-moiety preferred names to roster keys using pinned local inputs."""
+    pins = load(ROOT / "data-pack/track-a-v1-names.manifest.json")["files"]
+    folder = ROOT / "local-data/track-a-v1-names"
+    bodies = {}
+    for name in ("identities.json", "names.json"):
+        body = (folder / name).read_bytes()
+        if hashlib.sha256(body).hexdigest() != pins[name]["sha256"] or len(body) != pins[name]["size_bytes"]:
+            raise ValueError(f"Track A names digest mismatch: {name}")
+        bodies[name] = body
+    import json
+    identities = json.loads(bodies["identities.json"])
+    names = json.loads(bodies["names.json"])["rows"]
+    single = {row["active_moiety_unii"][0]: row["drug_id"] for row in identities
+              if len(row["active_moiety_unii"]) == 1 and not row.get("normalized_names")}
+    labels = {}
+    for row in names:
+        key = single.get(row["unii"])
+        if key:
+            label = row["preferred_name"].casefold()
+            if label in labels and labels[label] != key:
+                raise ValueError(f"Ambiguous Track A preferred name: {row['preferred_name']}")
+            labels[label] = key
+    return labels
+
+
+def hsa_pages():
+    labels = track_a_labels()
+    records, total, offset = [], None, 0
+    while True:
+        payload, meta, available = capture(f"hsa-page-{offset}")
+        result = payload["result"]
+        rows = result["records"]
+        if total is None:
+            total = result["total"]
+        if result["total"] != total or len(rows) > 1000:
+            raise ValueError("HSA catalogue changed during enumeration")
+        for index, item in enumerate(rows):
+            if item["_id"] != offset + index + 1:
+                raise ValueError("Unexpected HSA record identifier order")
+            records.append((offset + index, item, meta, available))
+        offset += 1000
+        if offset >= total:
+            break
+        if offset >= 8000:
+            raise ValueError("HSA catalogue exceeded the 8,000-row pilot ceiling")
+    if len(records) != total:
+        raise ValueError("HSA catalogue enumeration is incomplete")
+    return labels, records
+
+
 def hsa():
-    payload, meta, available = capture("hsa")
-    source = ref("hsa", "Catalogue 7 August 2026, exact ingredient sample", meta)
-    for index, item in enumerate(payload["result"]["records"]):
-        # This review admitted only the exact Norfloxacin record and reviewed organisation names.
-        if (item["Activeingredients"], item["LicenceNo"]) != ("NORFLOXACIN", "SIN08998P"):
+    labels, records = hsa_pages()
+    ledger = HERE / "source-coverage.json"
+    coverage = load(ledger)
+    status = coverage["sources"][0]
+    admitted = 0
+    for index, item, meta, available in records:
+        # Admit only exact single-moiety ingredients that map to a Track A roster key.
+        drug = labels.get(" ".join((item.get("Activeingredients") or "").split()).casefold())
+        if drug is None:
             continue
+        source = ref("hsa", "Catalogue 7 August 2026, full registered products", meta)
         locator = f"/result/records/{index}"
-        drug = "U:N0F8P22L1P"
         pid = "hsa:" + item["LicenceNo"]
         date = datetime.strptime(item["Approvaldate"], "%d/%m/%Y").date().isoformat()
         presentation = {"id": pid, "kind": "presentation", "country": "SG", "authority": "HSA",
@@ -140,19 +204,49 @@ def hsa():
         row.update(status="registered", kind="registration", edition=source["edition"], registrationStatus="registered",
                    beWaiverStatus=None, nationalAdoptionStatus=None)
         registration = entry("regulatory", row, locator, drug=drug, available=available, source=source)
-        # This reference describes the outstanding catalogue scope in the local coverage ledger.
-        ledger = HERE / "source-coverage.json"
-        coverage = load(ledger)
-        status = coverage["sources"][0]
         registration["sources"].append({
             "sourceId": status["sourceId"], "edition": coverage["edition"],
             "sha256": digest(ledger), "locator": "/sources/0", "issuer": "Market Window",
             "coverageState": status["coverageState"],
         })
+        admitted += 1
         yield registration
+    print(f"HSA admitted {admitted} exact-ingredient registrations of {len(records)} catalogue rows", flush=True)
+
+
+def psg():
+    doc = load(RAW / "psg-links.json")
+    cap = doc["capture"]
+    raw = RAW / "psg-filtered.raw"
+    if (cap["status"] != "captured" or cap["truncated"] or raw.stat().st_size != cap["bytes"]
+            or digest(raw) != cap["sha256"]):
+        raise ValueError("psg: failed captured-byte verification")
+    if len(doc["links"]) > 2 or not doc["links"]:
+        raise ValueError("psg: unexpected guidance link count")
+    available = bangkok_date(cap)
+    edition = f"FDA PSG index captured {available}"
+    source = {"sourceId": "psg", "edition": edition, "sha256": cap["sha256"],
+              "url": cap["url"], "issuer": TERMS["psg"][0], "license": TERMS["psg"][2],
+              "termsUrl": TERMS["psg"][1], "capturedAt": cap["capturedAt"],
+              "coverageState": "CAPTURED-SCOPED"}
+    for index, link in enumerate(doc["links"]):
+        slug = "".join(ch.lower() if ch.isalnum() else "-" for ch in link["form"]).strip("-")
+        row = {"id": f"psg:{link['applicationNumber']}:{slug}", "kind": "product-specific-guidance",
+               "country": "US", "authority": "FDA", "edition": edition,
+               "status": link["status"].lower(), "form": link["form"], "route": link["route"].lower(),
+               "ingredient": link["ingredient"], "applicationNumber": link["applicationNumber"],
+               "recommendationDate": datetime.strptime(
+                   link["recommendationDate"], "%m/%d/%Y").date().isoformat(),
+               "documentUrl": link["documentUrl"],
+               "recommendationLocator": link["documentLocatorToVerify"],
+               "registrationStatus": None, "beWaiverStatus": None, "nationalAdoptionStatus": None}
+        task = {"id": f"verify:psg:{index + 1}", "rowId": row["id"], "owner": "regulatory",
+                "label": "Verify the PSG document recommendation locator and edition"}
+        yield entry("regulatory", row, link["locator"], drug="B:FDA:METFORMIN",
+                    available=available, source=source, task=task)
 
 
 if __name__ == "__main__":
-    entries = [*cms(), *shortages(), *diabetes(), *hsa()]
+    entries = [*cms(), *shortages(), *diabetes(), *hsa(), *psg()]
     write_json(HERE / "captured-observations.json", {"schema": "mw-g3b/1", "entries": entries})
-    print(f"Admitted {len(entries)} projected records from four frozen captures")
+    print(f"Admitted {len(entries)} projected records from six frozen captures")
