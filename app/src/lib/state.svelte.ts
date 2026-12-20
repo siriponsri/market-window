@@ -68,6 +68,7 @@ export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
   | { name: "live"; ingredient: string; typed: string }
+  | { name: "compare" }
   | { name: "place"; place: "scout" | "fto" | "patent" }
   | { name: "portfolio" }
   | { name: "replay" }
@@ -101,6 +102,7 @@ export function parseHash(hash: string): Route {
     }
     return { name: "live", ingredient, typed: new URLSearchParams(query).get("typed") ?? "" };
   }
+  if (parts[0] === "compare") return { name: "compare" };
   if (parts[0] === "replay") {
     if (!parts[1]) return { name: "replay" };
     let id = parts[1];

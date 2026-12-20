@@ -1,0 +1,13 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT00000001",
+      "briefTitle": "Metformin in type 2 diabetes"
+    },
+    "statusModule": { "overallStatus": "RECRUITING" },
+    "armsInterventionsModule": {
+      "interventions": [{ "type": "DRUG", "name": "Metformin" }]
+    },
+    "sponsorCollaboratorsModule": { "leadSponsor": { "name": "Example Sponsor" } }
+  }
+}

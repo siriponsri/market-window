@@ -16,6 +16,7 @@
   import Research from "./components/research/Research.svelte";
   import Locator from "./components/locator/Locator.svelte";
   import LiveDossier from "./components/live/LiveDossier.svelte";
+  import Compare from "./components/compare/Compare.svelte";
 
   const backend: Backend = createBackend();
 
@@ -161,6 +162,8 @@
   <main class="main" id="main" tabindex="-1">
     {#if route.current.name === "live"}
       <LiveDossier ingredient={route.current.ingredient} typed={route.current.typed} />
+    {:else if route.current.name === "compare"}
+      <Compare />
     {:else if pack.status === "loading"}
       <div class="state" role="status"><h2>{tr("loading")}</h2></div>
     {:else if pack.status === "error"}

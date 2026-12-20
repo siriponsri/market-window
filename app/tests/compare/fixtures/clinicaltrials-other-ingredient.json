@@ -1,0 +1,13 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT00000004",
+      "briefTitle": "Lisinopril recruiting study"
+    },
+    "statusModule": { "overallStatus": "RECRUITING" },
+    "armsInterventionsModule": {
+      "interventions": [{ "type": "DRUG", "name": "Lisinopril" }]
+    },
+    "sponsorCollaboratorsModule": { "leadSponsor": { "name": "Example Sponsor" } }
+  }
+}

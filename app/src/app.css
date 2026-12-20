@@ -1029,3 +1029,101 @@ details.live-more > summary { font-size: var(--t-sm); font-weight: 700; color: v
   .live-skel { display: none; }
   .live-error, .live-notice { border-color: var(--ink); background: var(--surface); color: var(--ink); }
 }
+
+/* compare page and answer checker (D122, LIVE-4). Tokens only from the root variables. */
+.cmp-page { min-width: 0; }
+.cmp-panel { min-width: 0; }
+.cmp-panel .panel-body { min-width: 0; }
+.cmp-intro { display: grid; gap: var(--s2); max-width: 82ch; min-width: 0; }
+.cmp-intro h2 { font-size: var(--t-xl); color: var(--head); line-height: 1.25; }
+.cmp-intro p { overflow-wrap: break-word; }
+.cmp-meta { display: grid; gap: 2px; max-width: 88ch; font-size: var(--t-sm); color: var(--ink-2); }
+.cmp-meta p { overflow-wrap: break-word; }
+.cmp-model { font-weight: 600; overflow-wrap: break-word; }
+.cmp-drugs { max-width: 88ch; }
+.cmp-drug-list { font-size: var(--t-sm); color: var(--ink-2); overflow-wrap: break-word; }
+
+.cmp-page .cmp-tablewrap { display: block; overflow-x: auto; margin-top: var(--s2); }
+.cmp-page .cmp-tablewrap:focus-visible { outline-offset: -2px; }
+.cmp-table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  border-top: 2px solid var(--head); border-bottom: 2px solid var(--head);
+}
+.cmp-table th, .cmp-table td {
+  padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top;
+  font-size: var(--t-sm); text-align: left; overflow-wrap: break-word; word-break: normal;
+  white-space: normal;
+}
+.cmp-table thead th {
+  font-weight: 700; color: var(--muted); border-bottom: 2px solid var(--line);
+  font-size: var(--t-sm); white-space: normal;
+}
+.cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
+.cmp-table tbody th { color: var(--head); font-weight: 700; }
+.cmp-table th:first-child, .cmp-table td:first-child { padding-left: 12px; }
+.cmp-table th:last-child, .cmp-table td:last-child { padding-right: 12px; }
+.cmp-table-measured th.num, .cmp-table-measured td.num {
+  text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.cmp-table-compare { min-width: 860px; }
+.cmp-table-measured { min-width: 900px; }
+.cmp-table-results { min-width: 720px; }
+.cmp-caption {
+  caption-side: top; text-align: left; padding: 0 0 var(--s2);
+  font-size: var(--t-sm); font-weight: 700; color: var(--head);
+}
+.cmp-reading { margin-top: var(--s5); max-width: 82ch; min-width: 0; }
+.cmp-reading h3, .cmp-links-heading {
+  margin: 0 0 var(--s2); font-size: var(--t-md); font-weight: 700; color: var(--head);
+}
+.cmp-reading p { margin-top: var(--s2); color: var(--ink-2); overflow-wrap: break-word; }
+.cmp-limits { display: grid; margin-top: var(--s2); }
+.cmp-limits li {
+  padding: 8px 0; border-bottom: 1px solid var(--line);
+  font-size: var(--t-sm); color: var(--ink-2); overflow-wrap: break-word;
+}
+.cmp-limits li:last-child { border-bottom: 0; }
+.cmp-links-heading { margin-top: var(--s5); }
+.cmp-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.cmp-links a { font-weight: 600; overflow-wrap: break-word; }
+
+.cmp-checker-body { display: grid; gap: var(--s3); min-width: 0; }
+.cmp-form { display: grid; gap: var(--s2); min-width: 0; }
+.cmp-field { display: grid; gap: 4px; min-width: 0; }
+.cmp-field label { font-size: var(--t-sm); font-weight: 700; color: var(--head); }
+.cmp-field input, .cmp-field textarea { width: 100%; min-width: 0; font-size: var(--t-md); }
+.cmp-field input { min-height: 40px; }
+.cmp-field textarea {
+  min-height: 176px; padding: 10px 12px; border: 1.5px solid var(--ctl);
+  border-radius: var(--r-control); background: var(--surface); color: var(--ink);
+  font: inherit; line-height: 1.5; resize: vertical;
+}
+.cmp-field textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.cmp-ingredient-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s2); min-width: 0; }
+.cmp-ingredient-row .cmp-field { flex: 1 1 260px; }
+.cmp-ingredient-row .btn { white-space: nowrap; }
+.cmp-resolved { font-size: var(--t-sm); color: var(--ink-2); overflow-wrap: break-word; }
+.cmp-resolved b { color: var(--head); }
+.cmp-pick { max-width: 100%; }
+.cmp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.cmp-extract { font-size: var(--t-sm); color: var(--ink-2); max-width: 82ch; }
+.cmp-extract p + p { margin-top: var(--s2); }
+.cmp-notices { display: grid; gap: var(--s2); min-width: 0; }
+.cmp-notices .live-error, .cmp-notices .live-notice { margin-bottom: 0; }
+.cmp-claim { font-weight: 600; overflow-wrap: break-word; }
+.cmp-status { display: block; color: var(--head); font-weight: 700; }
+.cmp-detail { display: block; margin-top: 2px; font-size: var(--t-sm); color: var(--ink-2); overflow-wrap: break-word; }
+.cmp-record a { font-weight: 700; overflow-wrap: break-word; }
+.cmp-record-source, .cmp-fetch { display: block; margin-top: 2px; font-size: var(--t-sm); color: var(--muted); overflow-wrap: break-word; }
+
+html[lang="th"] .cmp-table th,
+html[lang="th"] .cmp-table td,
+html[lang="th"] .cmp-reading p,
+html[lang="th"] .cmp-limits li,
+html[lang="th"] .cmp-meta p { overflow-wrap: break-word; word-break: normal; }
+
+@media print {
+  .cmp-page .cmp-tablewrap { overflow: visible; display: block; }
+  .cmp-table { min-width: 0; }
+  .cmp-table-compare, .cmp-table-measured, .cmp-table-results { min-width: 0; }
+}
