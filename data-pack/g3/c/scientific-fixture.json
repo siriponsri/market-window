@@ -170,9 +170,9 @@
   ],
   "memberCoverage": {
     "trials.json": {
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-20",
       "issuer": "National Library of Medicine, ClinicalTrials.gov",
-      "coverageState": "PENDING-EVENING",
+      "coverageState": "CAPTURED-SCOPED",
       "termsUrl": "https://clinicaltrials.gov/terms-conditions"
     }
   }

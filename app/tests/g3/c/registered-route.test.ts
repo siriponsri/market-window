@@ -23,10 +23,15 @@ describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
     const base = { drugId, release: summary.release_id, cutoff: summary.cutoff, territory: "TH", horizon: 24 } as const;
     const scientific = await client.g3.readModule({ ...base, module: "scientific" });
     expect(scientific.status).toBe("partial");
-    expect(scientific.edition.id).toBe("mw-g3-c/3");
+    expect(scientific.edition.id).toBe("mw-g3-c/4");
     expect(scientific.rows.filter((row) => row.kind === "assay" && row.synthetic === false)).toHaveLength(190);
     expect(scientific.rows.filter((row) => row.scientificReference === true)).toHaveLength(2);
+    expect(scientific.rows.filter((row) => row.kind === "trial" && row.synthetic !== true)).toHaveLength(14);
     expect(scientific.rows).toContainEqual(expect.objectContaining({ id: "demo-trial", hasResults: false }));
+    expect((scientific as unknown as { memberCoverage?: Record<string, Record<string, unknown>> })
+      .memberCoverage?.["trials.json"]).toMatchObject({
+      coverageState: "CAPTURED-SCOPED", asOf: "2026-12-20",
+    });
     const current = await client.g3.readModule({ ...base, module: "patent" });
     expect(current.rows.filter((row) => row.kind === "usGrant")).toHaveLength(3);
     expect(current.rows).toContainEqual(expect.objectContaining({ id: "fictional-timeline",

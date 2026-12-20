@@ -10,7 +10,7 @@
 
 Competitor reads return `view.counts` with `presentations`, `holder`, `manufacturer`, `sponsor`, `applicant` and `recorded-assignee`. Counts follow the selected territory and cutoff. A presentation is distinct by country and ID. A company counts once per country and role for its exact original name. A sponsor counts once per country, original name and trial ID. The alias proposal stays unconfirmed and preserves the original spellings.
 
-Every projected row carries `sourceRefs`, and the view supplies their union in `sources`. The optional fields `coverageState`, `license`, `termsUrl`, `issuer` and `capturedAt` are carried through the regulatory export. `CAPTURED-SCOPED` labels checked publisher responses. `PENDING-EVENING` labels the local plan for the full HSA catalogue. Its digest identifies [the coverage record](source-coverage.json). Fixture references use `NOT_RUN` for live acquisition, and the simulated source outage uses `SOURCE-UNAVAILABLE`. The Market row uses lowercase `coverage: "source-unavailable"`, with a null value and a 2026-06-30 evidence date.
+Every projected row carries `sourceRefs`, and the view supplies their union in `sources`. The optional fields `coverageState`, `license`, `termsUrl`, `issuer` and `capturedAt` are carried through the regulatory export. `CAPTURED-SCOPED` labels checked publisher responses. The full HSA catalogue capture is labelled `CAPTURED-SCOPED`, and its digest identifies [the coverage record](source-coverage.json). Fixture references use `NOT_RUN` for live acquisition, and the simulated source outage uses `SOURCE-UNAVAILABLE`. The Market row uses lowercase `coverage: "source-unavailable"`, with a null value and a 2026-06-30 evidence date. HSA exact-ingredient registrations map to Track A single-moiety keys; FDA PSG index rows use the source-specific key `B:FDA:METFORMIN` pending dossier linkage. e-GP FY2568 remains outside this sidecar.
 
 For a regulatory export preview call `runLocalAction({module:"regulatory",action:"exportReferral",payload:{drugId,territory,cutoff,release}})` with the verified sidecar edition ID or base digest as `release`. The action reads the pinned members and returns only allowlisted evidence. The caller's notes or contact fields never enter the export.
 
@@ -25,4 +25,4 @@ py -3.12 -B data-pack/g3/b/build_g3b.py
 py -3.12 -B -m pytest -q -p no:cacheprovider data-pack/g3/b
 ```
 
-Refresh recipes and reuse decisions appear in the receipt. Raw captures remain under ignored `local-data/g3b/`. The sidecar validator must check both the lane and the shared release pins before passing members to either reader.
+Refresh recipes and reuse decisions appear in the receipt. Raw captures remain under ignored `local-data/g3b/`. Live HSA census admission requires the pinned `local-data/track-a-v1-names/` files. The sidecar validator must check both the lane and the shared release pins before passing members to either reader.

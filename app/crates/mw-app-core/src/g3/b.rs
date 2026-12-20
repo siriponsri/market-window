@@ -152,7 +152,7 @@ mod tests {
     fn context() -> LaneContext {
         let modules = include_str!("../../../../../data-pack/g3/b/modules.json");
         LaneContext {
-            edition: json!({"id":"mw-g3-b/2","asOf":"2026-11-30","baseDigest":"fixture-base"}),
+            edition: json!({"id":"mw-g3-b/3","asOf":"2026-12-20","baseDigest":"fixture-base"}),
             members: [
                 ("modules.json".into(), serde_json::from_str(modules).unwrap()),
                 ("captured-observations.json".into(), serde_json::from_str(
@@ -211,7 +211,7 @@ mod tests {
     #[test]
     fn genuine_source_states_preserve_their_distinct_provenance() {
         let ctx = context();
-        let mut scope = query("regulatory", "SG", "2026-11-30");
+        let mut scope = query("regulatory", "SG", "2026-12-20");
         scope["drugId"] = json!("U:N0F8P22L1P");
         let action = json!({"module":"regulatory","action":"exportReferral","payload":scope});
         let exported = run_local_action(&action, &ctx, &mut LocalRecords::new());
@@ -222,7 +222,7 @@ mod tests {
         assert_eq!(sources[0]["issuer"], "Singapore Health Sciences Authority");
         assert_eq!(sources[0]["license"], "Singapore Open Data Licence 1.0");
         assert!(sources[0]["termsUrl"].is_string() && sources[0]["capturedAt"].is_string());
-        assert_eq!(sources[1]["coverageState"], "PENDING-EVENING");
+        assert_eq!(sources[1]["coverageState"], "CAPTURED-SCOPED");
         assert_eq!(sources[1]["issuer"], "Market Window");
         assert!(sources[1].get("capturedAt").is_none());
     }

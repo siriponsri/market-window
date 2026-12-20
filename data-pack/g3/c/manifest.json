@@ -1,8 +1,8 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "c",
-  "edition": "mw-g3-c/3",
-  "asOf": "2026-11-30",
+  "edition": "mw-g3-c/4",
+  "asOf": "2026-12-20",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
@@ -28,12 +28,16 @@
       "size_bytes": 15292
     },
     "scientific-fixture.json": {
-      "sha256": "f9514a3ea2e298cea44af1229c309112ff3f68680eae40c4e7a0b4bc685802cb",
+      "sha256": "3b7ff7d805d2e34737165de28ec69050c0e0eb8f8848117851bcd064cbebf7ac",
       "size_bytes": 5656
     },
     "chembl.json": {
       "sha256": "229fec9cfc3f170779410d2a28bca8d53be191864b54a519d03eaaf1b8442bf0",
       "size_bytes": 279905
+    },
+    "trials.json": {
+      "sha256": "ea87466edbd6a9853f6b49cafea77edbcf45748fdf317db8e85e7dd474566c6c",
+      "size_bytes": 47998
     },
     "orange-book.json": {
       "sha256": "d240d9cff7601b0380fa48584282a8133ea79b2018181fa61873c0eae6204bc0",

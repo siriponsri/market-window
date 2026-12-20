@@ -378,7 +378,7 @@ mod tests {
 
     #[test]
     fn scientific_keeps_identity_route_strength_and_reports_no_results() {
-        let view = read_module(&query("scientific", "2026-11-30", "TH"), &context("2026-11-30"));
+        let view = read_module(&query("scientific", "2026-12-20", "TH"), &context("2026-12-20"));
         assert_eq!(find(&view, "demo-assay-base")["moleculeId"], "fictional-base");
         assert_eq!(find(&view, "demo-assay-salt")["parentMoleculeId"], "fictional-base");
         assert_eq!(find(&view, "demo-assay-salt")["assayUnit"], "nM");
@@ -389,7 +389,7 @@ mod tests {
         assert_eq!(trial["hasResults"], false);
         assert!(trial["efficacyEstimate"].is_null());
         assert_eq!(view["openTasks"][0]["owner"], "R&D");
-        assert_eq!(view["memberCoverage"]["trials.json"]["coverageState"], "PENDING-EVENING");
+        assert_eq!(view["memberCoverage"]["trials.json"]["coverageState"], "CAPTURED-SCOPED");
     }
 
     #[test]
@@ -473,7 +473,7 @@ mod tests {
         let mut scientific = query("scientific", "2026-11-27", "TH");
         scientific["drugId"] = json!("U:U188XYD42P");
         let view = g3::read_lane(&session, &scientific, pins, stage.as_deref(), &records).unwrap();
-        assert_eq!(view["edition"]["id"], "mw-g3-c/3");
+        assert_eq!(view["edition"]["id"], "mw-g3-c/4");
         assert_eq!(list(&view, "rows").iter().filter(|row| row["kind"] == "assay"
             && row["synthetic"] == false).count(), 190);
         assert_eq!(list(&view, "rows").iter().filter(|row| row["scientificReference"] == true).count(), 2);

@@ -1,0 +1,1601 @@
+{
+  "edition": "2026-12-18T10:00:05",
+  "availableFrom": "2026-12-20",
+  "rights": "NLM terms, strictly factual projection",
+  "coverage": {
+    "returned": 25,
+    "admitted": 14,
+    "total": 706,
+    "nextPage": true
+  },
+  "editionSource": {
+    "url": "https://clinicaltrials.gov/api/v2/version",
+    "sha256": "2c684dfa58d5e76eca1fc9a4123dcad634b0fa866715a99382aabfd56944838a",
+    "bytes": 71,
+    "capturedAt": "2026-12-20T01:58:31.136486+00:00"
+  },
+  "rows": [
+    {
+      "id": "NCT01487135",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT01487135",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "DOUBLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "45 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 60
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2014-10-10",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT01487135"
+      ]
+    },
+    {
+      "id": "NCT02344303",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT02344303",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "TRIPLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "45 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 63
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2017-05-12",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT02344303"
+      ]
+    },
+    {
+      "id": "NCT00042289",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT00042289",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "OBSERVATIONAL",
+        "phase": [],
+        "allocation": null,
+        "interventionModel": null,
+        "primaryPurpose": null,
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": null
+      },
+      "population": {
+        "minAge": null,
+        "maxAge": null,
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 1578
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[1]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[2]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[3]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 5,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[4]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 6,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[5]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 7,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[6]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 8,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[7]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 9,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[8]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 10,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[9]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 11,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[10]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 12,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[11]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 13,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[12]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 14,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[13]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 15,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[14]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 16,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[15]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 17,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[16]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 18,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[17]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 19,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[18]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[3]"
+        }
+      ],
+      "hasResults": true,
+      "efficacyEstimate": null,
+      "lastUpdate": "2025-12-02",
+      "sponsor": null,
+      "sponsorClass": "NIH",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT00042289"
+      ]
+    },
+    {
+      "id": "NCT00699504",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT00699504",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": null,
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "TRIPLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "45 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 67
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2012-01-18",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT00699504"
+      ]
+    },
+    {
+      "id": "NCT02283788",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT02283788",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "NONE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "45 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 67
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        }
+      ],
+      "hasResults": true,
+      "efficacyEstimate": null,
+      "lastUpdate": "2025-04-11",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT02283788"
+      ]
+    },
+    {
+      "id": "NCT01107054",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT01107054",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "DOUBLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "55 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 48
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": "24 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": "24 hours",
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": "24 hours",
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2011-01-13",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT01107054"
+      ]
+    },
+    {
+      "id": "NCT01298336",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT01298336",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE3"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "NONE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": null,
+        "sex": "ALL",
+        "healthyVolunteers": false,
+        "enrollment": 92
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": "6 months",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": "12 months",
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": "12 months",
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": "12 months",
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 4,
+          "timeFrame": "12 months",
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[3]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2025-11-19",
+      "sponsor": null,
+      "sponsorClass": "OTHER",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT01298336"
+      ]
+    },
+    {
+      "id": "NCT06917495",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT06917495",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE2"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "NONE"
+      },
+      "population": {
+        "minAge": "12 Years",
+        "maxAge": null,
+        "sex": "ALL",
+        "healthyVolunteers": false,
+        "enrollment": 300
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[3]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 5,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[4]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 6,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[5]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 7,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[6]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 8,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[7]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2025-04-08",
+      "sponsor": null,
+      "sponsorClass": "OTHER",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT06917495"
+      ]
+    },
+    {
+      "id": "NCT02183467",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT02183467",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "DOUBLE"
+      },
+      "population": {
+        "minAge": "21 Years",
+        "maxAge": "50 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 44
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2014-07-08",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT02183467"
+      ]
+    },
+    {
+      "id": "NCT06846866",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT06846866",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "TRIPLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "55 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 74
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[1]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[2]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[3]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 5,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[4]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 6,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[5]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 7,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[6]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 8,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[7]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 9,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[8]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 10,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[9]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 11,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[10]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 12,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[11]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[3]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 5,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[4]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 6,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[5]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 7,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[6]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 8,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[7]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 9,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[8]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 10,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[9]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 11,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[10]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 12,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[11]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 13,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[12]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 14,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[13]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 15,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[14]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 16,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[15]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 17,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[16]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 18,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[17]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 19,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[18]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 20,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[19]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 21,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[20]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 22,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[21]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 23,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[22]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 24,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[23]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 25,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[24]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 26,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[25]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 27,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[26]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 28,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[27]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 29,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[28]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 30,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[29]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 31,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[30]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 32,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[31]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 33,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[32]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 34,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[33]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 35,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[34]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 36,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[35]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 37,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[36]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 38,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[37]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 39,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[38]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 40,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[39]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 41,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[40]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 42,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[41]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 43,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[42]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 44,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[43]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2025-11-17",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT06846866"
+      ]
+    },
+    {
+      "id": "NCT02056392",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT02056392",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "BASIC_SCIENCE",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "QUADRUPLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "45 Years",
+        "sex": "MALE",
+        "healthyVolunteers": true,
+        "enrollment": 54
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 2,
+          "timeFrame": "1 hour",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[1]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[2]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 4,
+          "timeFrame": "2 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[3]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 5,
+          "timeFrame": "3 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[4]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 6,
+          "timeFrame": "4 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[5]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 7,
+          "timeFrame": "6 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[6]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 8,
+          "timeFrame": "8 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[7]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 9,
+          "timeFrame": "12 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[8]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 10,
+          "timeFrame": "24 hours",
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[9]"
+        }
+      ],
+      "hasResults": true,
+      "efficacyEstimate": null,
+      "lastUpdate": "2015-11-09",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT02056392"
+      ]
+    },
+    {
+      "id": "NCT05716854",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT05716854",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "OTHER",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "QUADRUPLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "50 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 44
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "primary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[3]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 5,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[4]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 6,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[5]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2023-06-22",
+      "sponsor": null,
+      "sponsorClass": "FED",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT05716854"
+      ]
+    },
+    {
+      "id": "NCT05400369",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT05400369",
+      "identity": "moxifloxacin hydrochloride",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE4"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "NONE"
+      },
+      "population": {
+        "minAge": "40 Years",
+        "maxAge": null,
+        "sex": "ALL",
+        "healthyVolunteers": false,
+        "enrollment": 140
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 2,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[1]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 3,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[2]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 4,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[3]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 5,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[4]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 6,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[5]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2025-01-09",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT05400369"
+      ]
+    },
+    {
+      "id": "NCT01327066",
+      "kind": "trial",
+      "drugId": "U:U188XYD42P",
+      "territory": "GLOBAL",
+      "availableFrom": "2026-12-20",
+      "trialId": "NCT01327066",
+      "identity": "moxifloxacin",
+      "route": null,
+      "strength": null,
+      "presentationId": null,
+      "design": {
+        "studyType": "INTERVENTIONAL",
+        "phase": [
+          "PHASE1"
+        ],
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "observationalModel": null,
+        "timePerspective": null,
+        "masking": "QUADRUPLE"
+      },
+      "population": {
+        "minAge": "18 Years",
+        "maxAge": "45 Years",
+        "sex": "ALL",
+        "healthyVolunteers": true,
+        "enrollment": 52
+      },
+      "endpoints": [
+        {
+          "type": "primary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.primaryOutcomes[0]"
+        },
+        {
+          "type": "secondary",
+          "ordinal": 1,
+          "timeFrame": null,
+          "locator": "protocolSection.outcomesModule.secondaryOutcomes[0]"
+        }
+      ],
+      "hasResults": false,
+      "efficacyEstimate": null,
+      "lastUpdate": "2012-03-07",
+      "sponsor": null,
+      "sponsorClass": "INDUSTRY",
+      "sponsorRole": "leadSponsor",
+      "sourceIds": [
+        "NCT01327066"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "NCT01487135",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT01487135",
+      "url": "https://clinicaltrials.gov/study/NCT01487135",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT02344303",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT02344303",
+      "url": "https://clinicaltrials.gov/study/NCT02344303",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT00042289",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT00042289",
+      "url": "https://clinicaltrials.gov/study/NCT00042289",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT00699504",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT00699504",
+      "url": "https://clinicaltrials.gov/study/NCT00699504",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT02283788",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT02283788",
+      "url": "https://clinicaltrials.gov/study/NCT02283788",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT01107054",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT01107054",
+      "url": "https://clinicaltrials.gov/study/NCT01107054",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT01298336",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT01298336",
+      "url": "https://clinicaltrials.gov/study/NCT01298336",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT06917495",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT06917495",
+      "url": "https://clinicaltrials.gov/study/NCT06917495",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT02183467",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT02183467",
+      "url": "https://clinicaltrials.gov/study/NCT02183467",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT06846866",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT06846866",
+      "url": "https://clinicaltrials.gov/study/NCT06846866",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT02056392",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT02056392",
+      "url": "https://clinicaltrials.gov/study/NCT02056392",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT05716854",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT05716854",
+      "url": "https://clinicaltrials.gov/study/NCT05716854",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT05400369",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT05400369",
+      "url": "https://clinicaltrials.gov/study/NCT05400369",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    },
+    {
+      "sourceId": "NCT01327066",
+      "edition": "2026-12-18T10:00:05",
+      "sha256": "6662b272d586d60ad7659db84ab6901e1b8fe7caec59d97fb391eba6c8f55b72",
+      "locator": "studies/protocolSection/identificationModule/nctId=NCT01327066",
+      "url": "https://clinicaltrials.gov/study/NCT01327066",
+      "retrievedAt": "2026-12-20T02:00:32.437002+00:00",
+      "license": "NLM terms, factual registry fields",
+      "termsUrl": "https://clinicaltrials.gov/terms-conditions",
+      "coverageState": "CAPTURED-SCOPED"
+    }
+  ]
+}

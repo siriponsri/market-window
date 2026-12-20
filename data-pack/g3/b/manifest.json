@@ -1,8 +1,8 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "b",
-  "edition": "mw-g3-b/2",
-  "asOf": "2026-11-30",
+  "edition": "mw-g3-b/3",
+  "asOf": "2026-12-20",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
@@ -11,8 +11,8 @@
   "rights": {
     "redistribution": true,
     "commercialUse": true,
-    "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0",
-    "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority",
+    "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, FDA website policy, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0",
+    "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority, data.gov.sg",
     "synthetic": false
   },
   "members": {
@@ -21,8 +21,8 @@
       "size_bytes": 32545
     },
     "captured-observations.json": {
-      "sha256": "ba7a61f2f342ee7e63fa96be4127d57064a8b973a197ae1fc695811ce38834d3",
-      "size_bytes": 81458
+      "sha256": "c6ab73d725d37c9630e0f3f55a7b66ab521cfec1ba81196dcd9c617dfa8d0f20",
+      "size_bytes": 710969
     },
     "orange-book.json": {
       "sha256": "865f5c85f9d6f433d2f8c9f410cf0c40259073341b07af88408a1a0b796433a2",
