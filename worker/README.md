@@ -1,4 +1,4 @@
-# Market Window live API Worker (LIVE-3a)
+# Market Window live API Worker (LIVE-3a, LIVE-3d)
 
 Cloudflare Worker that proxies EPO Open Patent Services (OPS v3.2) for the
 Market Window public demo. It keeps the OPS consumer key and secret as Worker
@@ -81,6 +81,7 @@ All routes are `GET` (plus `OPTIONS` preflight) and return JSON envelopes.
 | `/api/epo/family/:pub` | `data: { requested, members: [{ country, number, kind, publicationDate, title }] }` from the OPS simple family. Titles are included when present in the response. |
 | `/api/epo/claims/:pub` | `data: { requested, used, usedReason, kind: "claims", paragraphs, text, claimCount }` with claim numbers preserved. |
 | `/api/epo/description/:pub` | `data: { requested, used, usedReason, kind: "description", paragraphs, text }`. |
+| `/api/egp/contracts?q=<ingredient>&years=<BE years>` | Thai e-GP procurement projects from the DGA Open Government Data API (`opend.data.go.th/govspending/service/egp-contract`): `data: { projects, byYear: [{ year, total, returned, truncated }] }`. `years` defaults to the current and previous Thai fiscal years (1 October start); up to 100 projects per year; winner tax ids and geometry are dropped. Needs the `OPEND_API_KEY` secret (1,000 upstream calls per day). |
 
 `:pub` is normalised by removing spaces, dots and commas and upper-casing, then
 validated against `^[A-Z]{2}\d{4,12}[A-Z]\d?$` (kind optional). Invalid values
@@ -160,6 +161,7 @@ npx wrangler dev                 # http://localhost:8787
 ```
 EPO_OPS_KEY=<epo-ops-consumer-key>
 EPO_OPS_SECRET=<epo-ops-consumer-secret>
+OPEND_API_KEY=<opend-data-go-th-api-key>
 ALLOWED_ORIGINS=http://localhost:5173,http://localhost:4173
 ```
 
@@ -169,9 +171,10 @@ this repository):
 ```sh
 npx wrangler secret put EPO_OPS_KEY
 npx wrangler secret put EPO_OPS_SECRET
+npx wrangler secret put OPEND_API_KEY
 ```
 
-Deployment is not run by this card. To validate the bundle without deploying:
+Deployed on 21 Dec 2026 (D123) at `https://market-window-live-api.srihangpiboon-siri.workers.dev` with `OPEND_API_KEY` set; the EPO secrets wait for the EPO OPS account approval, and until then the EPO routes return `EPO_NOT_CONFIGURED`. `ALLOWED_ORIGINS` lists the public site and the local dev origins. To validate the bundle without deploying:
 
 ```sh
 npx wrangler deploy --dry-run --outdir dist

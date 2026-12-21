@@ -20,7 +20,7 @@ Status: Main design, 20 December 2026. Basis: live probes of every source on 20 
 | ClinicalTrials.gov API v2 | Scientific (active and recent trials) | Browser | pageSize capped at 1,000 |
 | NHS England SCMD (CKAN datastore) | Market: monthly issues; live forecast input | Browser | Use `datastore_search_sql`; latest provisional month Oct 2026 |
 | Thai MOPH median price list (16 Nov 2026) | Thai procurement ceiling, public-sector value in THB | Worker (static file) | Official announcement; cite it |
-| Thai e-GP FY2568 dataset files (DGA catalogue, CC BY) | Thai award history | Worker (weekly snapshot) | Use the licensed dataset files, not the undocumented govspending API (no licence text) |
+| Thai e-GP via the DGA Open Government Data API (`opend.data.go.th`, D123) | Thai award history (buyer, method, budget, agreed price, winner) | Worker (owner API key as a secret, 24 h cache) | Key as a query parameter, 1,000 calls per day; replaces the dataset-file plan, which found only provincial registration logs |
 | EPO Open Patent Services (OPS) | Patent full text (claims, description) for the passage locator | Worker (OAuth secret) | Free registration; PatentsView is retired; USPTO ODP needs ID.me and gives full text only in bulk |
 
 ## 3. Live computations
@@ -38,6 +38,8 @@ Status: Main design, 20 December 2026. Basis: live probes of every source on 20 
 ## 5. Hosting
 
 Recommended: Cloudflare Pages for the static app plus one Worker (free tier: no sleep, edge cache, secrets store). Alternative: Render (free web services sleep). The owner provides the account login and the EPO OPS registration; no secret is ever committed or sent to an executor.
+
+Deployed 21 Dec 2026 (D123). Wrangler 4.176 creates Pages projects as Workers with static assets, so the site is `https://market-window.srihangpiboon-siri.workers.dev` (config `app/wrangler.toml`; build with `VITE_MW_API_BASE` set to the API Worker, then `wrangler deploy` from `app/`) and the API is `https://market-window-live-api.srihangpiboon-siri.workers.dev`. The site CSP `connect-src` lists only the live sources, the API Worker and OpenRouter. Public smoke on 21 Dec: metformin, apixaban and atorvastatin dossiers loaded every source with no error notices; NHS CKAN omits the CORS header on about one response in three, handled by three retries.
 
 ## 6. Delivery order
 
