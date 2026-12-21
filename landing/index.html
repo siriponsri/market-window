@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Window | จากข้อมูลสาธารณะ สู่ช่วงพยากรณ์ที่ระบุวันที่</title>
+  <meta name="description" content="ค้นชื่อยาเพื่อดูแนวโน้มการใช้ยา คู่แข่ง และข้อมูลสิทธิบัตรจากแหล่งทางการ ก่อนตัดสินใจลงทุนศึกษาชีวสมมูล">
+  <meta name="theme-color" content="#050817">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="module" src="/src/landing/main.ts"></script>
+</head>
+<body data-page="landing">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">ข้ามไปยังเนื้อหา</a>
+
+  <div class="page" id="top">
+    <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="Market Window หน้าแรก" data-i18n-aria="nav.home">
+          <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="#0d1238"/>
+            <rect x="1.75" y="1.75" width="36.5" height="36.5" rx="9.25" fill="none" stroke="#a8b4f0" stroke-opacity=".5" stroke-width="1.5"/>
+            <path d="M9 28.5 16 21l5.5 2.8L31 12" fill="none" stroke="#9ff0e2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="12" r="3" fill="#ff7a59"/>
+          </svg>
+          <span>Market Window</span>
+        </a>
+        <nav class="site-nav" aria-label="เมนูหลัก" data-i18n-aria="nav.group">
+          <a href="#risk" data-i18n="nav.risk">ความเสี่ยง</a>
+          <a href="#sources" data-i18n="nav.sources">แหล่งข้อมูล</a>
+          <a href="#proof" data-i18n="nav.proof">หลักฐาน</a>
+        </nav>
+        <div data-island="lang-toggle"></div>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- 1. Hero -->
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="fx-mount hero-field" data-island="hero-field" data-variant="hero" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-i18n="hero.kicker">ข้อมูลตลาดยาสำหรับการตัดสินใจลงทุน</p>
+            <h1 class="hero-title" id="hero-title">
+              <span class="line" data-i18n="hero.title.l1">ตลาดยังรออยู่ไหม</span>
+              <span class="line" data-i18n="hero.title.l2">เมื่อยาของคุณพร้อมขาย</span>
+            </h1>
+            <p class="hero-sub" data-i18n="hero.sub">ค้นชื่อยาเพื่อดูแนวโน้มการใช้ยา คู่แข่ง และข้อมูลสิทธิบัตรจากแหล่งทางการ ก่อนตัดสินใจลงทุนศึกษาชีวสมมูล</p>
+            <div class="hero-cta">
+              <a class="btn btn-coral" href="/app/">
+                <span data-i18n="cta.app">เข้าใช้งานโปรแกรม</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#window" data-i18n="cta.how">ดูว่าทำงานอย่างไร</a>
+            </div>
+            <p class="hero-foot" data-i18n="hero.foot">ทุกตัวเลขมีวันที่และแหล่งที่มา ตรวจย้อนกลับได้</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Tension: quiet editorial pause -->
+      <section class="tension" id="risk" aria-labelledby="risk-title">
+        <div class="container tension-inner">
+          <div class="tension-head">
+            <h2 class="tension-title" id="risk-title" data-i18n="risk.title">สองความเสี่ยงที่ทำให้การลงทุนหลายปีพลาดได้</h2>
+          </div>
+          <div class="tension-grid">
+            <article class="pain">
+              <span class="pain-idx" aria-hidden="true">01</span>
+              <h3>
+                <span class="line" data-i18n="risk.a.h.l1">ศึกษาชีวสมมูลหลายปี</span>
+                <span class="line" data-i18n="risk.a.h.l2">แต่ตลาดอาจไปต่อแล้ว</span>
+              </h3>
+              <p data-i18n="risk.a.p">กว่ายาจะผ่านการศึกษาและพร้อมยื่นจดทะเบียน คู่แข่งอาจเข้าตลาดไปก่อนแล้ว หรือราคาที่เคยคำนวณไว้ก็ใช้ไม่ได้อีก</p>
+            </article>
+            <article class="pain">
+              <span class="pain-idx" aria-hidden="true">02</span>
+              <h3>
+                <span class="line" data-i18n="risk.b.h.l1">ที่ปรึกษา freedom to operate มีน้อย</span>
+                <span class="line" data-i18n="risk.b.h.l2">หลักฐานกระจายหลายสำนักงาน</span>
+              </h3>
+              <p data-i18n="risk.b.p">ทีมต้องไล่เก็บข้อมูลสิทธิบัตรจากหลายสำนักงานด้วยมือ ก่อนจะส่งให้ที่ปรึกษาตรวจสอบได้สักครั้ง</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PEAK: scroll-driven convergence into the forecast fan -->
+      <section class="peak" id="window" aria-labelledby="peak-title">
+        <div class="peak-sticky">
+          <div class="fx-mount peak-fx" data-island="peak-fan" aria-hidden="true"></div>
+          <div class="peak-scrim" aria-hidden="true"></div>
+          <div class="container peak-inner">
+            <h2 class="peak-title" id="peak-title">
+              <span class="line" data-i18n="peak.title.l1">จากข้อมูลสาธารณะที่กระจัดกระจาย</span>
+              <span class="line" data-i18n="peak.title.l2">สู่ช่วงพยากรณ์ที่ระบุวันที่และแหล่งที่มาทุกจุด</span>
+            </h2>
+            <p class="peak-desc" data-i18n="peak.desc">ทุกจุดคือข้อมูลหนึ่งชิ้น เมื่อรวมกันจะเห็นทั้งแนวโน้มและความไม่แน่นอนที่ยังเหลืออยู่</p>
+            <p class="sr-only" data-i18n="peak.sr">ภาพประกอบ: เส้นค่ากลางการพยากรณ์พร้อมแถบช่วงพยากรณ์ 80% บนแกนเวลาจากวันนี้ไปข้างหน้า</p>
+          </div>
+          <div class="peak-tag">
+            <span class="peak-swatch" aria-hidden="true"></span>
+            <span data-i18n="peak.tag">ช่วงพยากรณ์ 80%</span>
+          </div>
+          <div class="peak-axis" aria-hidden="true">
+            <span data-i18n="peak.axis.today">วันนี้</span>
+            <span data-i18n="peak.axis.future">อนาคต</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Substance: live sources constellation -->
+      <section class="sources" id="sources" aria-labelledby="sources-title">
+        <div class="container">
+          <div class="sources-head">
+            <h2 class="sources-title" id="sources-title" data-i18n="sources.title">ดึงตอนเปิดหน้า ไม่ใช่ข้อมูลที่เตรียมไว้</h2>
+            <p class="sources-lead" data-i18n="sources.lead">ทุกครั้งที่เปิด dossier Market Window จะเรียกข้อมูลจากแหล่งสาธารณะเหล่านี้โดยตรง แล้วประทับวันเวลาและที่มาของทุกตัวเลข</p>
+          </div>
+          <figure class="constellation" aria-label="แหล่งข้อมูลสดของ Market Window" data-i18n-aria="sources.fig">
+            <svg class="src-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <line x1="11" y1="13" x2="35" y2="5"/>
+              <line x1="35" y1="5" x2="61" y2="12"/>
+              <line x1="61" y1="12" x2="87" y2="23"/>
+              <line x1="11" y1="54" x2="36" y2="72"/>
+              <line x1="36" y1="72" x2="61" y2="65"/>
+              <line x1="61" y1="65" x2="85" y2="58"/>
+              <line x1="11" y1="13" x2="11" y2="54"/>
+              <line x1="87" y1="23" x2="85" y2="58"/>
+              <line x1="35" y1="5" x2="36" y2="72"/>
+              <line x1="61" y1="12" x2="61" y2="65"/>
+            </svg>
+            <ul class="src-list">
+              <li class="src-node n-openfda">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">openFDA</span><span class="src-desc" data-i18n="sources.openfda.desc">ข้อมูลการอนุมัติยาและผลิตภัณฑ์จาก FDA สหรัฐ</span></span>
+              </li>
+              <li class="src-node n-orangebook">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">Orange Book</span><span class="src-desc" data-i18n="sources.orangebook.desc">สิทธิบัตรและความคุ้มครองตลาดของยาอ้างอิง</span></span>
+              </li>
+              <li class="src-node n-drugsfda">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">Drugs@FDA</span><span class="src-desc" data-i18n="sources.drugsfda.desc">ผู้ถือสิทธิ์ ANDA และผลิตภัณฑ์ที่อนุมัติแล้ว</span></span>
+              </li>
+              <li class="src-node n-trials">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">ClinicalTrials.gov</span><span class="src-desc" data-i18n="sources.trials.desc">การทดลองทางคลินิกที่กำลังเปิดรับผู้เข้าร่วม</span></span>
+              </li>
+              <li class="src-node n-nhs">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">NHS England SCMD</span><span class="src-desc" data-i18n="sources.nhs.desc">จำนวนใบสั่งยารายเดือนสำหรับพยากรณ์ความต้องการ</span></span>
+              </li>
+              <li class="src-node n-moph">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="th">ราคากลางยา สธ.</span><span class="src-desc" data-i18n="sources.moph.desc">ราคากลางจัดซื้อของกระทรวงสาธารณสุข</span></span>
+              </li>
+              <li class="src-node n-egp">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">e-GP</span><span class="src-desc" data-i18n="sources.egp.desc">ประวัติการจัดซื้อจัดจ้างภาครัฐของไทย</span></span>
+              </li>
+              <li class="src-node n-lens">
+                <span class="src-dot" aria-hidden="true"></span>
+                <span class="src-text"><span class="src-name" lang="en">Lens.org</span><span class="src-desc" data-i18n="sources.lens.desc">เอกสารสิทธิบัตรฉบับเต็มสำหรับค้นหาข้อความ</span></span>
+              </li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5. Proof: measured head-to-head figures -->
+      <section class="proof" id="proof" aria-labelledby="proof-title">
+        <div class="container">
+          <h2 class="proof-title" id="proof-title" data-i18n="proof.title">ถามแชตบอทไม่พอ</h2>
+          <p class="section-lead">
+            <span data-i18n="proof.lead.pre">เราถามแชตบอทสองรุ่นเกี่ยวกับยา</span>
+            <span class="num-inline" data-island="count" data-value="20">20</span>
+            <span data-i18n="proof.lead.post">ตัวเดียวกัน โดยไม่ให้ใช้เครื่องมือหรือค้นเว็บ แล้วเทียบคำตอบกับข้อมูลทางการที่ Market Window ดึงมา</span>
+          </p>
+
+          <div class="ledger" role="table" aria-label="ตารางเปรียบเทียบจำนวนรายการจากแหล่งทางการกับคำตอบของแชตบอท" data-i18n-aria="proof.ledger.cap">
+            <div class="ledger-row ledger-head" role="row">
+              <span class="l-label" role="columnheader" data-i18n="proof.col.item">รายการ</span>
+              <span class="l-num" role="columnheader"><span class="model-name" data-i18n="proof.col.mw">Market Window</span><span class="model-cond" data-i18n="proof.col.mw.sub">จากแหล่งทางการ</span></span>
+              <span class="l-num" role="columnheader"><span class="model-name">GPT-6.3 Astra</span><span class="model-cond" data-i18n="proof.noTools">ไม่ใช้เครื่องมือ</span></span>
+              <span class="l-num" role="columnheader"><span class="model-name">Claude Sonnet 5.5</span><span class="model-cond" data-i18n="proof.noTools">ไม่ใช้เครื่องมือ</span></span>
+            </div>
+
+            <div class="ledger-row" role="row">
+              <span class="l-label" role="rowheader"><span class="l-name" data-i18n="proof.row.patents">สิทธิบัตรใน Orange Book</span><span class="l-sub" data-i18n="proof.row.sub">ต่อยาในชุดทดสอบ</span></span>
+              <span class="l-num l-strong" role="cell"><span class="cell-tag" aria-hidden="true">Market Window</span><span class="num" data-island="count" data-value="132">132</span></span>
+              <span class="l-num" role="cell"><span class="cell-tag" aria-hidden="true">GPT-6.3 Astra</span><span class="num">0</span><span class="num-sub" data-i18n="proof.cell.none">ไม่ระบุ</span></span>
+              <span class="l-num" role="cell"><span class="cell-tag" aria-hidden="true">Claude Sonnet 5.5</span><span class="num">0</span><span class="num-sub" data-i18n="proof.cell.none">ไม่ระบุ</span></span>
+            </div>
+
+            <div class="ledger-row" role="row">
+              <span class="l-label" role="rowheader"><span class="l-name" data-i18n="proof.row.trials">การทดลองที่กำลังรับผู้เข้าร่วม</span><span class="l-sub" data-i18n="proof.row.sub">ต่อยาในชุดทดสอบ</span></span>
+              <span class="l-num l-strong" role="cell"><span class="cell-tag" aria-hidden="true">Market Window</span><span class="num" data-island="count" data-value="183">183</span></span>
+              <span class="l-num" role="cell"><span class="cell-tag" aria-hidden="true">GPT-6.3 Astra</span><span class="num">0</span><span class="num-sub" data-i18n="proof.cell.none">ไม่ระบุ</span></span>
+              <span class="l-num" role="cell"><span class="cell-tag" aria-hidden="true">Claude Sonnet 5.5</span><span class="num">0</span><span class="num-sub" data-i18n="proof.cell.none">ไม่ระบุ</span></span>
+            </div>
+
+            <div class="ledger-row" role="row">
+              <span class="l-label" role="rowheader"><span class="l-name" data-i18n="proof.row.anda">ผู้ถือสิทธิ์ ANDA</span><span class="l-sub" data-i18n="proof.row.anda.sub">ชื่อบริษัทหลังปรับรูปแบบแล้ว</span></span>
+              <span class="l-num l-strong" role="cell"><span class="cell-tag" aria-hidden="true">Market Window</span><span class="num" data-island="count" data-value="229">229</span></span>
+              <span class="l-num" role="cell"><span class="cell-tag" aria-hidden="true">GPT-6.3 Astra</span><span class="num">0</span><span class="num-sub" data-i18n="proof.cell.none">ไม่ระบุ</span></span>
+              <span class="l-num" role="cell"><span class="cell-tag" aria-hidden="true">Claude Sonnet 5.5</span><span class="num" data-island="count" data-value="20">20</span><span class="num-sub"><span data-i18n="proof.anda.from">จาก</span> <span class="num-inline" data-island="count" data-value="143">143</span> <span data-i18n="proof.anda.stated">ชื่อที่ระบุ</span></span></span>
+            </div>
+          </div>
+
+          <div class="proof-findings">
+            <div class="finding"><p data-i18n="proof.result">แหล่งทางการตอบกลับมาครบทุกตัวยา ส่วนแชตบอททั้งสองรุ่นไม่ระบุสิทธิบัตรหรือการทดลองที่กำลังรับผู้เข้าร่วมเลยสักรายการ</p></div>
+            <div class="finding"><p data-i18n="proof.result2">เฉพาะผู้ถือสิทธิ์ ANDA ที่ Claude ระบุได้บางส่วน แต่ตรงกับข้อมูลจริงเพียงส่วนน้อย</p></div>
+          </div>
+
+          <div class="proof-caveat">
+            <h3 data-i18n="proof.caveat.title">ข้อจำกัดของผลนี้</h3>
+            <p data-i18n="proof.caveat.body">แชตบอททั้งสองถูกถามโดยไม่ให้ใช้เครื่องมือหรือค้นเว็บ ผลนี้จึงไม่ได้บอกว่าแชตบอทที่เปิด web search จะตอบไม่ได้ และเป็นการทดสอบคำถามชุดเดียว หนึ่งครั้งต่อรุ่น</p>
+            <a href="https://github.com/siriponsri/market-window/blob/product/live-1/docs/evidence/H2H-CHATBOT-RESULTS.md" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proof.evidence.link">อ่านผลการทดสอบฉบับเต็มและวิธีให้คะแนน</span>
+              <span class="sr-only" data-i18n="proof.evidence.newtab">เปิดในแท็บใหม่</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Close -->
+      <section class="close" id="close" aria-labelledby="close-title">
+        <div class="container">
+          <h2 class="close-title" id="close-title">
+            <span class="line" data-i18n="close.title.l1">ก่อนลงทุนหลายปี</span>
+            <span class="line" data-i18n="close.title.l2">ให้เห็นตลาดก่อนตัดสินใจ</span>
+          </h2>
+          <p class="close-sub" data-i18n="close.sub">เปิด dossier แรกของคุณ ทุกหน้าดึงข้อมูลสดและระบุแหล่งที่มา</p>
+          <a class="btn btn-coral" href="/app/">
+            <span data-i18n="cta.app">เข้าใช้งานโปรแกรม</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="wordmark" href="#top" aria-label="Market Window หน้าแรก" data-i18n-aria="nav.home">
+            <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="10" fill="#0d1238"/>
+              <rect x="1.75" y="1.75" width="36.5" height="36.5" rx="9.25" fill="none" stroke="#a8b4f0" stroke-opacity=".5" stroke-width="1.5"/>
+              <path d="M9 28.5 16 21l5.5 2.8L31 12" fill="none" stroke="#9ff0e2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="31" cy="12" r="3" fill="#ff7a59"/>
+            </svg>
+            <span>Market Window</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">ข้อมูลโอกาสทางยา จากสาธารณะ สู่การตัดสินใจที่มีหลักฐาน</p>
+        </div>
+        <nav class="footer-links" aria-label="ลิงก์ส่วนท้าย" data-i18n-aria="footer.nav">
+          <a href="https://github.com/siriponsri/market-window/blob/product/live-1/docs/evidence/H2H-CHATBOT-RESULTS.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.proof">ผลการทดสอบ</a>
+          <a href="#sources" data-i18n="footer.sources">แหล่งข้อมูล</a>
+          <a href="/app/" data-i18n="footer.app">เข้าใช้งานโปรแกรม</a>
+        </nav>
+      </div>
+      <div class="container">
+        <p class="footer-legal" data-i18n="close.legal">ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายเป็นผู้ตัดสินเรื่อง freedom to operate</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

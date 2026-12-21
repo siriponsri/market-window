@@ -275,6 +275,80 @@ paragraphs, provider order (Lens, then EPO, then not configured), 401, 429 with
 `Retry-After`, 5xx, not found, response caching and token non-leakage in
 responses and cache keys.
 
+## Monitor research agent (MONITOR-1)
+
+A scheduled market-trend and patent-trend research agent behind the Worker. It
+uses the same CORS allowlist and per-IP limiter as the other routes, stores
+watch items, snapshots and reports in the `MONITOR_KV` binding, and keeps all
+API keys in Worker secrets (never in responses, logs, KV values or errors).
+
+### Routes and schedule
+
+| Route | Purpose |
+| --- | --- |
+| `POST /api/monitor/watch` | Add `{ ingredient, frequency: "daily" \| "weekly", weekday?: 0-6 }`. The ingredient is normalised with RxNav server-side. Duplicate ingredients return the existing item. |
+| `GET /api/monitor/watch` | Active watch items with next run time plus current limits. |
+| `GET /api/monitor/reports/:id` | Latest full report and the history list for a watch item. |
+| `GET /api/monitor/reports/:id/:date` | One stored report for `YYYY-MM-DD` (Bangkok calendar date). |
+| `POST /api/monitor/run/:id` | Manual run, guarded by `Authorization: Bearer <ADMIN_TOKEN>`. |
+
+Limits (env vars, defaults in brackets): `MONITOR_MAX_ACTIVE` (10 active
+items), `MONITOR_ADD_PER_IP_PER_DAY` (2 new items per IP and Bangkok day),
+`MONITOR_MAX_LLM_CALLS_PER_DAY` (60 reserved model calls per Bangkok day), `MONITOR_TTL_DAYS`
+(30 days; items expire unless refreshed by a duplicate add or a successful run).
+The public routes have no delete. A daily item runs every day; a weekly item
+runs on its Bangkok weekday with Sunday = 0. The Cron Trigger is `0 23 * * *` (23:00 UTC = 06:00
+Bangkok on the following date). Completed and skipped reports are reused if the same watch is requested again on that date. Each run: official snapshot (openFDA Orange Book, ANDA holders and
+approval dates, ClinicalTrials.gov recruiting trials, NHS SCMD latest months,
+e-GP contracts, Thai MOPH median price match) -> deterministic diff against the
+previous KV snapshot -> research step -> writer JSON -> deterministic validator
+(every number must exist in the snapshot, diff or research text; every item
+needs at least one source; unknown official/web URLs are rejected) -> stored
+report with date, providers and models, call count and dropped count. When the
+daily call cap would be exceeded the item is skipped and the skip is recorded.
+Each attempted pipeline reserves both model call slots up front. Reports record
+the number of calls actually attempted. KV reservations and report lookup
+suppress visible replays, but KV has no atomic check-and-set across concurrent
+invocations. Enforce a provider-side spend limit before enabling paid runs.
+
+`wrangler.toml` contains the cron trigger and a clearly marked placeholder KV
+id (`<MONITOR_KV_NAMESPACE_ID_PLACEHOLDER_TO_BE_CREATED_BY_MAIN>`); the Main
+creates the namespace, replaces the id and uncomments the three binding lines.
+Until then the monitor returns 503 and scheduled runs do no work. A successful
+report preserves watch expiry. Adding the same drug again renews the watch.
+`.dev.vars.example` lists every key
+and provider variable as a placeholder.
+
+### Provider configuration (env only)
+
+Paid runs are disabled unless the operator explicitly sets
+`MONITOR_PAID_RUNS_ENABLED = "true"` and configures both provider/model pairs
+and their keys. A zero `MONITOR_MAX_LLM_CALLS_PER_DAY` blocks paid work even
+when enabled.
+
+`REPORT_RESEARCH_PROVIDER` + `REPORT_RESEARCH_MODEL` select the research step
+(must support web research); `REPORT_WRITER_PROVIDER` + `REPORT_WRITER_MODEL`
+select the writer. Secrets: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
+`GEMINI_API_KEY`, `XAI_API_KEY`, `OPENROUTER_API_KEY`, `TYPHOON_API_KEY`,
+`THAILLM_API_KEY`, `OPENCODE_API_KEY`.
+
+### Provider docs checked (read 21 December 2026)
+
+| Provider | Endpoint | Auth header | Model parameter | Web-search mechanism | Status and doc URLs |
+| --- | --- | --- | --- | --- | --- |
+| OpenAI | `POST https://api.openai.com/v1/chat/completions`; research `POST https://api.openai.com/v1/responses` | `Authorization: Bearer <OPENAI_API_KEY>` | `model` body field; research uses Responses `input` + `tools: [{ "type": "web_search" }]` | `url_citation` annotations on `output_text` content parts | VERIFIED. <https://platform.openai.com/docs/api-reference/chat>, <https://platform.openai.com/docs/guides/tools-web-search> |
+| Anthropic (Claude) | `POST https://api.anthropic.com/v1/messages` | `x-api-key: <ANTHROPIC_API_KEY>` plus `anthropic-version: 2023-06-01` | `model` body field | `tools: [{ "type": "web_search_20250305", "name": "web_search", "max_uses": N }]`; sources in text `citations[]` and `web_search_tool_result` blocks | VERIFIED. <https://platform.claude.com/docs/en/api/messages>, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool> |
+| Gemini | `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` | `x-goog-api-key: <GEMINI_API_KEY>` | model is a URL path segment (no body model field) | `tools: [{ "google_search": {} }]`; sources in `candidates[0].groundingMetadata.groundingChunks[].web { uri, title }` | VERIFIED. <https://ai.google.dev/gemini-api/docs/text-generation>, <https://ai.google.dev/gemini-api/docs/google-search> |
+| xAI (Grok) | Chat `POST https://api.x.ai/v1/chat/completions`; research `POST https://api.x.ai/v1/responses` | `Authorization: Bearer <XAI_API_KEY>` | `model` body field; research uses Responses `input` + `tools: [{ "type": "web_search" }]` | Responses web-search tool; `url_citation` annotations | VERIFIED (chat OpenAI-compatible; web search per docs.grok.com). <https://docs.x.ai/docs/api-reference>, <https://docs.grok.com/developers/tools/web-search> |
+| OpenRouter | `POST https://openrouter.ai/api/v1/chat/completions` | `Authorization: Bearer <OPENROUTER_API_KEY>` | `model` body field | Server tool `tools: [{ "type": "openrouter:web_search" }]` (docs mark the `plugins: [{ id: "web" }]` / `:online` plugin deprecated); `url_citation` annotations | VERIFIED. <https://openrouter.ai/docs/guides/features/server-tools/web-search>, <https://openrouter.ai/docs/guides/features/plugins/web-search> |
+| Typhoon | `POST https://api.opentyphoon.ai/v1/chat/completions` | `Authorization: Bearer <TYPHOON_API_KEY>` | `model` body field | None documented (client-side tool calling only), writer-only | VERIFIED API; no web search. <https://docs.opentyphoon.ai/en/api-reference/>, <https://docs.opentyphoon.ai/en/authentication/> |
+| OpenCode Zen | `POST https://opencode.ai/zen/v1/chat/completions` | `Authorization: Bearer <OPENCODE_API_KEY>` | `model` body field | None documented, writer-only | VERIFIED chat surface; no web search. <https://opencode.ai/docs/zen/> |
+| ThaiLLM | `POST https://api.thaillm.or.th/openthaigpt/v1/chat/completions` (override with `THAILLM_BASE_URL`) | `apikey: <THAILLM_API_KEY>` and `Authorization: Bearer <THAILLM_API_KEY>` | `model` body field | None documented, writer-only | UNVERIFIED: official platform <https://playground.thaillm.or.th/> exists (sign-in, Terms for ThaiLLM API Service) but its API reference is behind login; endpoint and auth are from public community examples only. |
+
+OpenAI, Anthropic, Gemini, xAI and OpenRouter support `research()`; Typhoon,
+ThaiLLM and OpenCode Zen are writer-only and are rejected for
+`REPORT_RESEARCH_PROVIDER`. Errors carry only provider id, code and HTTP status.
+
 ## Browser client
 
 `app/src/lib/live/epo.ts` exports `getFamily(pub)`, `getClaims(pub)` and

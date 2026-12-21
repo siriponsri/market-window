@@ -21,6 +21,7 @@ import {
   type TextKind,
 } from "./epo";
 import { handleLensRequest } from "./lens";
+import { handleMonitorRequest, handleScheduled } from "./monitor/handler";
 import type { Envelope, FullTextData, WorkerEnv } from "./types";
 
 export type { WorkerEnv } from "./types";
@@ -227,8 +228,8 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
       status: 204,
       headers: {
         ...corsHeaders(origin, env),
-        "Access-Control-Allow-Methods": "GET, OPTIONS",
-        "Access-Control-Allow-Headers": "accept, content-type",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "accept, content-type, authorization, x-admin-token",
         "Access-Control-Max-Age": "86400",
         "cache-control": "no-store",
       },
@@ -247,6 +248,26 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
 
   if (!originAllowed) {
     return jsonResponse(localError(request.url, "Origin not allowed", 403, "CORS_FORBIDDEN"), 403, corsHeaders(origin, env));
+  }
+
+  // Monitor API: GET and POST routes, same CORS allowlist and per-IP limit.
+  if (url.pathname === "/api/monitor" || url.pathname.startsWith("/api/monitor/")) {
+    const rate = checkRateLimit(clientIp(request), env);
+    if (!rate.allowed) {
+      const limited: Envelope<never> = {
+        data: null,
+        source: API_SOURCE,
+        url: request.url,
+        fetchedAt: nowIso(),
+        error: `Rate limit exceeded; retry after ${rate.retryAfterSeconds}s`,
+        status: 429,
+        errorCode: "RATE_LIMITED",
+        retryAfterSeconds: rate.retryAfterSeconds,
+      };
+      return envelopeResponse(limited, origin, env);
+    }
+    const monitorEnvelope = await handleMonitorRequest(request, env, url);
+    return envelopeResponse(monitorEnvelope, origin, env);
   }
 
   if (request.method !== "GET") {
@@ -317,5 +338,12 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     return handleRequest(request, env);
+  },
+  async scheduled(
+    controller: { scheduledTime: number | Date },
+    env: WorkerEnv,
+    ctx: { waitUntil(promise: Promise<unknown>): void },
+  ): Promise<void> {
+    ctx.waitUntil(handleScheduled(env, controller.scheduledTime));
   },
 };

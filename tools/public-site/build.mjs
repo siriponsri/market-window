@@ -1,0 +1,38 @@
+// Assemble a new static release without modifying either project's dist directory.
+import { mkdtemp, mkdir, readFile, writeFile, rm, readdir } from "node:fs/promises";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import assert from "node:assert/strict";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const parent = join(root, "local-data", "public-site");
+await mkdir(parent, { recursive: true });
+const output = await mkdtemp(join(parent, "build-"));
+const api = "https://market-window-live-api.srihangpiboon-siri.workers.dev";
+for (const project of ["landing", "app"]) {
+  const cwd = join(root, project);
+  const outDir = project === "landing" ? output : join(output, "app");
+  const vite = pathToFileURL(resolve(cwd, "node_modules/vite/dist/node/index.js")).href;
+  const script = 'import {build} from ' + JSON.stringify(vite) +
+    '; await build({envDir:false, build:{outDir:' + JSON.stringify(outDir) + ',emptyOutDir:false}})';
+  const env = { ...process.env, MW_SKIP_ENV_FILES: "1", VITE_MW_API_BASE: api };
+  delete env.MW_STAGE_DIR;
+  delete env.TAURI_ENV_PLATFORM;
+  const run = spawnSync(process.execPath, ["--input-type=module", "-e", script], { cwd, env, stdio:"inherit" });
+  if (run.status !== 0) throw run.error ?? new Error(project + " build failed");
+}
+const read = name => readFile(join(output, name), "utf8");
+const html = await read("index.html");
+assert.equal(html.match(/href="\/app\/"/g)?.length, 3);
+assert(!html.includes("/login/") && !(await readdir(output)).includes("login"));
+assert.match(await read("app/index.html"), /src="\.\/assets\//);
+const landing = (await read("_headers")).replaceAll("\r\n", "\n");
+const app = (await read("app/_headers")).replaceAll("\r\n", "\n");
+assert(landing.startsWith("/*\n") && app.startsWith("/*\n") && app.includes(api));
+// Keep the two CSP rules disjoint. Overlapping CSPs would block the API on /app/.
+const rules = landing.replace(/^\/\*$/m, "/") + "\n" +
+  app.replace(/^\/\*$/m, "/app/*").replace(/^\/pack\/\*$/m, "/app/pack/*");
+await writeFile(join(output, "_headers"), rules);
+await rm(join(output, "app", "_headers"));
+console.log(output);

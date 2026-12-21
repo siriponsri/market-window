@@ -252,14 +252,14 @@ td a.drug { font-weight: 700; }
   .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .shell { grid-template-columns: 200px minmax(0, 1fr); }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1420px) {
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .topnav { display: none; }
+  .topnav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; }
+  .topnav a { min-height: 44px; white-space: nowrap; }
   .live-search-topbar { max-width: 420px; }
 }
 @media (max-width: 899.98px) {
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); padding: 6px var(--s4); }
-  .topnav { display: none; }
   .tools { justify-content: flex-end; flex-wrap: wrap; }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .rail { position: relative; min-width: 0; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 var(--s3); overflow-x: auto; }
@@ -277,6 +277,8 @@ td a.drug { font-weight: 700; }
   .topbar { gap: var(--s2); padding: 6px var(--s3); }
   .wordmark span { display: none; }
   .tools { gap: var(--s2); }
+  .topnav { flex-wrap: wrap; overflow-x: visible; }
+  .topnav a { padding-inline: 8px; }
   .seg button { padding: 5px 8px; }
   .dates { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .date.r { text-align: left; }

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+lab/
+test-results/
+playwright-report/
+.wrangler/
+*.local
+*.log
+.env
+.env.*

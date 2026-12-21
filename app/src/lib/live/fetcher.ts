@@ -6,6 +6,7 @@ import type { Envelope } from "./types";
 
 export interface FetchJsonOptions {
   timeoutMs?: number;
+  cache?: RequestCache;
   retries?: number;
   retryDelayMs?: number;
 }
@@ -132,7 +133,7 @@ interface OnceResult<T> {
   retryAfterMs: number | null;
 }
 
-async function requestOnce<T>(url: string, source: string, timeoutMs: number): Promise<OnceResult<T>> {
+async function requestOnce<T>(url: string, source: string, timeoutMs: number, requestCache?: RequestCache): Promise<OnceResult<T>> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let timedOut = false;
@@ -146,7 +147,7 @@ async function requestOnce<T>(url: string, source: string, timeoutMs: number): P
 
   try {
     const response = await Promise.race([
-      fetchImpl(url, { method: "GET", headers: { accept: "application/json" }, signal: controller.signal }),
+      fetchImpl(url, { method: "GET", headers: { accept: "application/json" }, signal: controller.signal, ...(requestCache ? { cache: requestCache } : {}) }),
       timeout,
     ]);
     if (!response.ok) {
@@ -221,7 +222,8 @@ async function requestOnce<T>(url: string, source: string, timeoutMs: number): P
  */
 export function fetchJson<T>(url: string, source: string, options: FetchJsonOptions = {}): Promise<Envelope<T>> {
   const key = cacheKey(source, url);
-  const cached = cache.get(key);
+  const useCache = options.cache !== "no-store";
+  const cached = useCache ? cache.get(key) : undefined;
   if (cached) return cached as Promise<Envelope<T>>;
 
   const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
@@ -232,7 +234,7 @@ export function fetchJson<T>(url: string, source: string, options: FetchJsonOpti
     let attempt = 0;
     let waitedMs = 0;
     for (;;) {
-      const result = await requestOnce<T>(url, source, timeoutMs);
+      const result = await requestOnce<T>(url, source, timeoutMs, options.cache);
       if (!result.retryable || attempt >= retries) return result.envelope;
       const is429 = result.envelope.status === 429;
       const delay =
@@ -250,6 +252,7 @@ export function fetchJson<T>(url: string, source: string, options: FetchJsonOpti
     }
   })();
 
+  if (!useCache) return promise;
   cache.set(key, promise as Promise<Envelope<unknown>>);
   void promise.then((envelope) => {
     if (envelope.error && cache.get(key) === promise) cache.delete(key);

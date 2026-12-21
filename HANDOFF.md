@@ -1,5 +1,9 @@
 # Market Window handoff
 
+## 21 December 2026, landing and monitoring
+
+Build the combined site with `node tools/public-site/build.mjs` and review the [integration receipt](docs/receipts/LANDING-1-MONITOR-1.md). The root links directly to /app/ without login. Monitor is at /app/#/monitor. The local checks used simulated services. Keep paid runs disabled. The KV binding, concurrency controls and production checks remain open.
+
 ## Product card P-WIRE2: real evidence pack and Engine 2 results card (10 Dec 2026, branch product/two-engine, from 649483b)
 
 Decision: replace the synthetic evidence-locator default with a small real pack from Engine 2, and show the measured results honestly. No push, no merge.

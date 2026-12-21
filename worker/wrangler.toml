@@ -11,3 +11,26 @@ workers_dev = true
 #   EPO_OPS_SECRET   EPO OPS consumer secret
 [vars]
 ALLOWED_ORIGINS = "https://market-window.srihangpiboon-siri.workers.dev,http://localhost:5173,http://localhost:4173"
+# Monitor limits (defaults match worker/src/monitor/kv.ts):
+# MONITOR_PAID_RUNS_ENABLED = "true"  # Set explicitly after approval.
+# MONITOR_MAX_ACTIVE = "10"
+# MONITOR_ADD_PER_IP_PER_DAY = "2"
+# MONITOR_MAX_LLM_CALLS_PER_DAY = "60"
+# MONITOR_TTL_DAYS = "30"
+
+# Monitor LLM configuration (secrets are set with `wrangler secret put`):
+#   REPORT_RESEARCH_PROVIDER + REPORT_RESEARCH_MODEL  (must support web research)
+#   REPORT_WRITER_PROVIDER   + REPORT_WRITER_MODEL
+#   OPENAI_API_KEY ANTHROPIC_API_KEY GEMINI_API_KEY XAI_API_KEY
+#   OPENROUTER_API_KEY TYPHOON_API_KEY THAILLM_API_KEY OPENCODE_API_KEY
+#   ADMIN_TOKEN (guards POST /api/monitor/run/:id)
+
+# Scheduled monitor run: daily 23:00 UTC = 06:00 Bangkok on the following date.
+[triggers]
+crons = ["0 23 * * *"]
+
+# Monitor KV namespace. PLACEHOLDER ONLY: the Main creates the namespace with
+# `wrangler kv namespace create MONITOR_KV` and replaces the id below.
+# [[kv_namespaces]]
+# binding = "MONITOR_KV"
+# id = "<MONITOR_KV_NAMESPACE_ID_PLACEHOLDER_TO_BE_CREATED_BY_MAIN>"

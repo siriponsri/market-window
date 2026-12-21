@@ -1,0 +1,346 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LLM provider adapters build documented requests > Anthropic uses Messages, x-api-key, anthropic-version and web_search tool 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "claude-test",
+    "system": "sys",
+  },
+  "headerNames": [
+    "anthropic-version",
+    "content-type",
+    "x-api-key",
+  ],
+  "method": "POST",
+  "url": "https://api.anthropic.com/v1/messages",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > Anthropic uses Messages, x-api-key, anthropic-version and web_search tool 2`] = `
+{
+  "body": {
+    "max_tokens": 2048,
+    "messages": [
+      {
+        "content": "metformin patent news",
+        "role": "user",
+      },
+    ],
+    "model": "claude-test",
+    "tools": [
+      {
+        "max_uses": 3,
+        "name": "web_search",
+        "type": "web_search_20250305",
+      },
+    ],
+  },
+  "headerNames": [
+    "anthropic-version",
+    "content-type",
+    "x-api-key",
+  ],
+  "method": "POST",
+  "url": "https://api.anthropic.com/v1/messages",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > Gemini uses generateContent with x-goog-api-key and google_search grounding 1`] = `
+{
+  "body": {
+    "contents": [
+      {
+        "parts": [
+          {
+            "text": "hi",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+    "generationConfig": {
+      "maxOutputTokens": 256,
+    },
+    "system_instruction": {
+      "parts": [
+        {
+          "text": "sys",
+        },
+      ],
+    },
+  },
+  "headerNames": [
+    "content-type",
+    "x-goog-api-key",
+  ],
+  "method": "POST",
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-test:generateContent",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > Gemini uses generateContent with x-goog-api-key and google_search grounding 2`] = `
+{
+  "body": {
+    "contents": [
+      {
+        "parts": [
+          {
+            "text": "metformin Thai market",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+    "generationConfig": {
+      "maxOutputTokens": 2048,
+    },
+    "tools": [
+      {
+        "google_search": {},
+      },
+    ],
+  },
+  "headerNames": [
+    "content-type",
+    "x-goog-api-key",
+  ],
+  "method": "POST",
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-test:generateContent",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > OpenAI uses chat completions and Responses web_search for research 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "sys",
+        "role": "system",
+      },
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "gpt-test",
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://api.openai.com/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > OpenAI uses chat completions and Responses web_search for research 2`] = `
+{
+  "body": {
+    "input": [
+      {
+        "content": "metformin market news",
+        "role": "user",
+      },
+    ],
+    "max_output_tokens": 2048,
+    "model": "gpt-test",
+    "tools": [
+      {
+        "type": "web_search",
+      },
+    ],
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://api.openai.com/v1/responses",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > OpenCode Zen uses the Zen chat completions endpoint 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "sys",
+        "role": "system",
+      },
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "opencode-model",
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://opencode.ai/zen/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > OpenRouter uses chat completions and the openrouter:web_search server tool 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "sys",
+        "role": "system",
+      },
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "openai/gpt-test",
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > OpenRouter uses chat completions and the openrouter:web_search server tool 2`] = `
+{
+  "body": {
+    "max_tokens": 2048,
+    "messages": [
+      {
+        "content": "metformin generic launch",
+        "role": "user",
+      },
+    ],
+    "model": "openai/gpt-test",
+    "tools": [
+      {
+        "type": "openrouter:web_search",
+      },
+    ],
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > ThaiLLM uses its endpoint with apikey and Bearer headers (UNVERIFIED docs) 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "sys",
+        "role": "system",
+      },
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "thaillm-test",
+  },
+  "headerNames": [
+    "apikey",
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://api.thaillm.or.th/openthaigpt/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > Typhoon uses OpenAI-compatible chat completions with Bearer auth 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "sys",
+        "role": "system",
+      },
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "typhoon-v2.5-30b-a3b-instruct",
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://api.opentyphoon.ai/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > xAI uses chat completions and Responses web_search for research 1`] = `
+{
+  "body": {
+    "max_tokens": 256,
+    "messages": [
+      {
+        "content": "sys",
+        "role": "system",
+      },
+      {
+        "content": "hi",
+        "role": "user",
+      },
+    ],
+    "model": "grok-test",
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://api.x.ai/v1/chat/completions",
+}
+`;
+
+exports[`LLM provider adapters build documented requests > xAI uses chat completions and Responses web_search for research 2`] = `
+{
+  "body": {
+    "input": [
+      {
+        "content": "metformin pricing news",
+        "role": "user",
+      },
+    ],
+    "max_output_tokens": 2048,
+    "model": "grok-test",
+    "tools": [
+      {
+        "type": "web_search",
+      },
+    ],
+  },
+  "headerNames": [
+    "authorization",
+    "content-type",
+  ],
+  "method": "POST",
+  "url": "https://api.x.ai/v1/responses",
+}
+`;

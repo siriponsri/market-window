@@ -16,6 +16,7 @@
   import Research from "./components/research/Research.svelte";
   import Locator from "./components/locator/Locator.svelte";
   import LiveDossier from "./components/live/LiveDossier.svelte";
+  import Monitor from "./components/monitor/Monitor.svelte";
   import Compare from "./components/compare/Compare.svelte";
   import PassageLocator from "./components/passages/PassageLocator.svelte";
 
@@ -163,6 +164,8 @@
   <main class="main" id="main" tabindex="-1">
     {#if route.current.name === "live"}
       <LiveDossier ingredient={route.current.ingredient} typed={route.current.typed} />
+    {:else if route.current.name === "monitor"}
+      <Monitor />
     {:else if route.current.name === "compare"}
       <Compare />
     {:else if route.current.name === "passages"}
@@ -207,7 +210,7 @@
     <p class="legal-data">{tr("liveFooter")}</p>
   {:else if route.current.name === "replay" || route.current.name === "replayCase"}
     <p class="legal-data">{tr("legalReplay")}</p>
-  {:else if pack.status === "ready"}
+  {:else if route.current.name !== "monitor" && pack.status === "ready"}
     <p class="legal-data">{tr("legalData", { n: pack.summary.roster_size, date: formatDay(pack.summary.cutoff, ui.lang) })}</p>
   {/if}
 </footer>
