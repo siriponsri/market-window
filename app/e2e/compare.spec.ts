@@ -155,7 +155,7 @@ test("comparison table and measured block render from evidence in EN and TH", as
   await expect(compare).toContainText("49.0% allowing spelling variants, post hoc");
   await expect(compare).toContainText("183 trials");
   await expect(compare).toContainText("Built (method measured against baselines in our forecasting study)");
-  await expect(compare).toContainText("Planned (LIVE-3)");
+  await expect(compare).toContainText("Built, reduced form");
   await expect(compare).toContainText("Thai context (median prices, e-GP awards)");
 
   const measured = page.getByTestId("cmp-measured");

@@ -1115,15 +1115,21 @@ export const STRINGS = {
   },
   cmpT6Task: { en: "Claim to passage evidence", th: "หลักฐานเชื่อมข้อถือสิทธิกับข้อความอ้างอิง" },
   cmpT6Market: {
-    en: "Patent text from EPO with the passage that supports each claim element",
-    th: "ข้อความสิทธิบัตรจาก EPO พร้อมข้อความอ้างอิงที่สนับสนุนแต่ละองค์ประกอบของข้อถือสิทธิ",
+    en: "Ranks the passages of a patent against a claim in the browser (lexical ranking), on pasted text or EPO text",
+    th: "จัดอันดับย่อหน้าของสิทธิบัตรเทียบกับข้อถือสิทธิในเบราว์เซอร์ (จัดอันดับตามคำ) จากข้อความที่วางเองหรือข้อความจาก EPO",
   },
   cmpT6Chatbot: { en: "Not available", th: "ไม่มี" },
-  cmpT6Evidence: { en: "Planned (LIVE-3)", th: "วางแผนไว้ (LIVE-3)" },
+  cmpT6Evidence: {
+    en: "Built, reduced form (the full selector was measured in our patent study; EPO text awaits account approval)",
+    th: "สร้างแล้วในรูปแบบย่อ (ตัวเลือกฉบับเต็มวัดผลไว้ในการศึกษาสิทธิบัตรของเรา ข้อความจาก EPO รออนุมัติบัญชี)",
+  },
   cmpT7Task: { en: "Thai context (median prices, e-GP awards)", th: "บริบทไทย (ราคามัธยฐาน ผลการจัดซื้อจัดจ้าง e-GP)" },
-  cmpT7Market: { en: "Planned", th: "วางแผนไว้" },
+  cmpT7Market: {
+    en: "MOPH median prices (16 Nov 2026) and e-GP awards fetched live",
+    th: "ราคากลางยาของ สธ. (16 พ.ย. 2569) และผลการจัดซื้อจัดจ้าง e-GP ที่ดึงแบบสด",
+  },
   cmpT7Chatbot: { en: "Not available", th: "ไม่มี" },
-  cmpT7Evidence: { en: "Planned", th: "วางแผนไว้" },
+  cmpT7Evidence: { en: "Built", th: "สร้างแล้ว" },
 
   cmpMeasuredHeading: { en: "What we measured", th: "สิ่งที่เราวัด" },
   cmpRunDate: { en: "Run date: {date}", th: "วันที่ทดสอบ: {date}" },
