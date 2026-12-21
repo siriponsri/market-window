@@ -1,0 +1,247 @@
+{
+  "description": "Synthetic parity fixture generated from claim-passage-locator passages.py and retrieval.py. Invented text only; no benchmark data.",
+  "reference": {
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "idf": "log1p((N - df + 0.5) / (df + 0.5))",
+    "tokenizer": "re.findall(r\"[^\\W_]+\", text.lower())",
+    "stopwords": "none removed"
+  },
+  "input": {
+    "abstract": "A water filter cartridge has a cylindrical housing holding a porous ceramic core and a threaded connector at an inlet end. The ceramic core has a pore size between 0.5 and 5 micrometres.",
+    "claims": [
+      "1. A water filter cartridge comprising a cylindrical housing, a porous ceramic core disposed within the housing, and a threaded connector at an inlet end.",
+      "2. The cartridge of claim 1, wherein the cylindrical housing has a removable cap and a seal ring."
+    ],
+    "description": [
+      "[0001] The present invention relates to water filter cartridges for domestic taps.",
+      "[0002] The cartridge includes a cylindrical housing moulded from a polymer. A porous ceramic core sits within the housing and is sealed at both ends.",
+      "[0003] The porous ceramic core is fired from alumina and has a pore size between 0.5 and 5 micrometres. This pore size blocks fine sediment.",
+      "[0004] A threaded connector at an inlet end joins the cartridge to a tap adapter. The connector may be metal or moulded plastic.",
+      "[0005] In another embodiment a carbon block is placed around the ceramic core inside the cylindrical housing.",
+      "[0006] The housing may include a removable cap and a seal ring to retain the core.",
+      "[0007] A flow meter counts litres passing through the filter and shows when replacement is due.",
+      "[0008] The indicator ring changes colour after ninety days of use.",
+      "[0009] Packaging uses recycled cardboard and a printed leaflet."
+    ],
+    "claim": "A water filter cartridge comprising a cylindrical housing, a porous ceramic core disposed within the housing, and a threaded connector at an inlet end, wherein the porous ceramic core has a pore size between 0.5 and 5 micrometres.",
+    "topK": 12
+  },
+  "passage_count": 12,
+  "ranking": [
+    {
+      "rank": 1,
+      "locator": "Abstract",
+      "kind": "abstract",
+      "number": null,
+      "score": 22.602058237185577,
+      "matched_terms": [
+        "0",
+        "5",
+        "a",
+        "an",
+        "and",
+        "at",
+        "between",
+        "cartridge",
+        "ceramic",
+        "connector",
+        "core",
+        "cylindrical",
+        "end",
+        "filter",
+        "has",
+        "housing",
+        "inlet",
+        "micrometres",
+        "pore",
+        "porous",
+        "size",
+        "the",
+        "threaded",
+        "water"
+      ]
+    },
+    {
+      "rank": 2,
+      "locator": "Claim 1",
+      "kind": "claim",
+      "number": 1,
+      "score": 19.837287547461695,
+      "matched_terms": [
+        "a",
+        "an",
+        "and",
+        "at",
+        "cartridge",
+        "ceramic",
+        "comprising",
+        "connector",
+        "core",
+        "cylindrical",
+        "disposed",
+        "end",
+        "filter",
+        "housing",
+        "inlet",
+        "porous",
+        "the",
+        "threaded",
+        "water",
+        "within"
+      ]
+    },
+    {
+      "rank": 3,
+      "locator": "[0003]",
+      "kind": "paragraph",
+      "number": 3,
+      "score": 14.802177791297085,
+      "matched_terms": [
+        "0",
+        "5",
+        "a",
+        "and",
+        "between",
+        "ceramic",
+        "core",
+        "has",
+        "micrometres",
+        "pore",
+        "porous",
+        "size",
+        "the"
+      ]
+    },
+    {
+      "rank": 4,
+      "locator": "[0004]",
+      "kind": "paragraph",
+      "number": 4,
+      "score": 8.805316583747253,
+      "matched_terms": [
+        "a",
+        "an",
+        "at",
+        "cartridge",
+        "connector",
+        "end",
+        "inlet",
+        "the",
+        "threaded"
+      ]
+    },
+    {
+      "rank": 5,
+      "locator": "[0002]",
+      "kind": "paragraph",
+      "number": 2,
+      "score": 8.021358903266115,
+      "matched_terms": [
+        "a",
+        "and",
+        "at",
+        "cartridge",
+        "ceramic",
+        "core",
+        "cylindrical",
+        "housing",
+        "porous",
+        "the",
+        "within"
+      ]
+    },
+    {
+      "rank": 6,
+      "locator": "Claim 2",
+      "kind": "claim",
+      "number": 2,
+      "score": 6.964685938400143,
+      "matched_terms": [
+        "a",
+        "and",
+        "cartridge",
+        "cylindrical",
+        "has",
+        "housing",
+        "the",
+        "wherein"
+      ]
+    },
+    {
+      "rank": 7,
+      "locator": "[0005]",
+      "kind": "paragraph",
+      "number": 5,
+      "score": 3.667218517844928,
+      "matched_terms": [
+        "a",
+        "ceramic",
+        "core",
+        "cylindrical",
+        "housing",
+        "the"
+      ]
+    },
+    {
+      "rank": 8,
+      "locator": "[0001]",
+      "kind": "paragraph",
+      "number": 1,
+      "score": 2.954047325737516,
+      "matched_terms": [
+        "filter",
+        "the",
+        "water"
+      ]
+    },
+    {
+      "rank": 9,
+      "locator": "[0006]",
+      "kind": "paragraph",
+      "number": 6,
+      "score": 2.4344190366368217,
+      "matched_terms": [
+        "a",
+        "and",
+        "core",
+        "housing",
+        "the"
+      ]
+    },
+    {
+      "rank": 10,
+      "locator": "[0007]",
+      "kind": "paragraph",
+      "number": 7,
+      "score": 1.9601894538821367,
+      "matched_terms": [
+        "a",
+        "and",
+        "filter",
+        "the"
+      ]
+    },
+    {
+      "rank": 11,
+      "locator": "[0009]",
+      "kind": "paragraph",
+      "number": 9,
+      "score": 0.8171228761083277,
+      "matched_terms": [
+        "a",
+        "and"
+      ]
+    },
+    {
+      "rank": 12,
+      "locator": "[0008]",
+      "kind": "paragraph",
+      "number": 8,
+      "score": 0.14884925117965375,
+      "matched_terms": [
+        "the"
+      ]
+    }
+  ]
+}

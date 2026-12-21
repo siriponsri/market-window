@@ -17,6 +17,7 @@
   import Locator from "./components/locator/Locator.svelte";
   import LiveDossier from "./components/live/LiveDossier.svelte";
   import Compare from "./components/compare/Compare.svelte";
+  import PassageLocator from "./components/passages/PassageLocator.svelte";
 
   const backend: Backend = createBackend();
 
@@ -164,6 +165,8 @@
       <LiveDossier ingredient={route.current.ingredient} typed={route.current.typed} />
     {:else if route.current.name === "compare"}
       <Compare />
+    {:else if route.current.name === "passages"}
+      <PassageLocator />
     {:else if pack.status === "loading"}
       <div class="state" role="status"><h2>{tr("loading")}</h2></div>
     {:else if pack.status === "error"}

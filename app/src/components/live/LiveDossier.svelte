@@ -13,10 +13,13 @@
   import PageHeader from "../PageHeader.svelte";
   import FactsSection from "./FactsSection.svelte";
   import MarketSection from "./MarketSection.svelte";
+  import ThaiPriceSection from "./ThaiPriceSection.svelte";
+  import EgpSection from "./EgpSection.svelte";
   import CompetitorsSection from "./CompetitorsSection.svelte";
   import PatentsSection from "./PatentsSection.svelte";
   import ScientificSection from "./ScientificSection.svelte";
   import NextStepsSection from "./NextStepsSection.svelte";
+  import AssistantPanel from "../assistant/AssistantPanel.svelte";
 
   let { ingredient, typed }: { ingredient: string; typed: string } = $props();
 
@@ -130,8 +133,13 @@
     onRetryTrials={retryTrials}
   />
   <MarketSection env={scmd} loading={scmdLoading} onRetry={retryScmd} {printing} />
+  <ThaiPriceSection ingredient={ingredient} />
+  <EgpSection ingredient={ingredient} />
   <CompetitorsSection env={orange} loading={orangeLoading} onRetry={retryOrange} {printing} />
   <PatentsSection env={orange} loading={orangeLoading} onRetry={retryOrange} {printing} />
   <ScientificSection env={trials} loading={trialsLoading} onRetry={retryTrials} {printing} />
+  {#if !printing}
+    <AssistantPanel dossier={{ ingredient, typed, orange, trials, scmd }} />
+  {/if}
   <NextStepsSection />
 </div>

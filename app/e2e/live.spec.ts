@@ -207,6 +207,10 @@ async function installLiveMocks(page: Page): Promise<MockState> {
   collect(provisionalPackage, false);
   const baseRecords: any[] = finalSql.result.result.records;
 
+  await page.route("https://api.example.test/**", (route) =>
+    fulfillJson(route, { data: null, source: "Market Window API", url: route.request().url(), error: "No mock" }, 404),
+  );
+
   await page.route("https://opendata.nhsbsa.net/**", async (route) => {
     const url = new URL(route.request().url());
     const action = url.pathname.split("/").pop();
@@ -270,9 +274,12 @@ test("search, live dossier sections, reload and Back", async ({ page }) => {
   expect(headings).toEqual([
     "Key facts",
     "Market: NHS England monthly issues",
+    "Thai public-sector median prices",
+    "Thai e-GP procurement awards",
     "Competitors: ANDA holders",
     "Patents and exclusivity",
     "Scientific: clinical trials",
+    "Ask about this record",
     "Next steps",
   ]);
 

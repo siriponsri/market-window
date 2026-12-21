@@ -14,7 +14,11 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${PORT}`, headless: true, locale: "en-US" },
   webServer: {
     command: `npm run build && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
-    env: { MW_WEB_OUT_DIR: process.env.MW_WEB_OUT_DIR ?? "dist" },
+    env: {
+      MW_WEB_OUT_DIR: process.env.MW_WEB_OUT_DIR ?? "dist",
+      // Fixed fake Worker origin so browser builds always call mockable /api routes; never a real host.
+      VITE_MW_API_BASE: "https://api.example.test",
+    },
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,

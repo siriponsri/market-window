@@ -1,6 +1,7 @@
 <script lang="ts">
   import { route, setLang, setTheme, tr, ui } from "../lib/state.svelte.ts";
   import DrugSearch from "./live/DrugSearch.svelte";
+  import { t3c } from "../lib/strings/live3c.ts";
 </script>
 
 <header class="topbar">
@@ -9,6 +10,7 @@
     <a href="#/" aria-current={route.current.name === "start" || route.current.name === "drug" || route.current.name === "live" ? "page" : undefined}>{tr("navDossiers")}</a>
     <a href="#/replay" aria-current={route.current.name === "replay" || route.current.name === "replayCase" ? "page" : undefined}>{tr("navReplay")}</a>
     <a href="#/compare" aria-current={route.current.name === "compare" ? "page" : undefined}>{tr("cmpNav")}</a>
+    <a href="#/passages" aria-current={route.current.name === "passages" ? "page" : undefined}>{t3c("psgNav")}</a>
     <a href="#/scout" aria-current={route.current.name === "place" && route.current.place === "scout" ? "page" : undefined}>{tr("navScout")}</a>
     <a href="#/fto" aria-current={route.current.name === "place" && route.current.place === "fto" ? "page" : undefined}>{tr("navFto")}</a>
   </nav>

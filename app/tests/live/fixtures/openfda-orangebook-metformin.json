@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 2,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "approval_date": "19941229",
+      "exclusivity": [
+        {
+          "exclusivity_code": "NPP",
+          "exclusivity_expiration_date": "20270101"
+        }
+      ],
+      "patents": [
+        {
+          "patent_number": "1111111",
+          "expiration_date": "20310824",
+          "drug_substance_flag": true,
+          "drug_product_flag": false,
+          "patent_use_code": "U-1200",
+          "patent_submission_date": "20100101"
+        }
+      ],
+      "product_number": "001",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "500MG"
+            }
+          ],
+          "brand_name": "GLUCOPHAGE",
+          "application_name": "EXAMPLE BRAND CO",
+          "application_type": "N",
+          "application_number": "020357",
+          "therapeutic_equivalence_codes": [
+            "AB"
+          ],
+          "reference_listed_drug": true,
+          "reference_standard": true,
+          "marketing_status": "HUMAN PRESCRIPTION DRUG",
+          "application_full_name": "EXAMPLE BRAND CO",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    },
+    {
+      "approval_date": "20200911",
+      "exclusivity": [],
+      "patents": [],
+      "product_number": "001",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "500MG"
+            }
+          ],
+          "brand_name": "METFORMIN HYDROCHLORIDE",
+          "application_name": "MYLAN PHARMACEUTICALS INC",
+          "application_type": "A",
+          "application_number": "210128",
+          "therapeutic_equivalence_codes": [
+            "AB"
+          ],
+          "reference_listed_drug": false,
+          "reference_standard": false,
+          "marketing_status": "HUMAN PRESCRIPTION DRUG",
+          "application_full_name": "MYLAN PHARMACEUTICALS INC",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    }
+  ]
+}
