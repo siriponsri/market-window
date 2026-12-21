@@ -5,6 +5,8 @@
 import { ui } from "../state.svelte.ts";
 
 export const LIVE3B_STRINGS = {
+  thpShowAll: { en: "Show all {n} presentations", th: "แสดงทั้งหมด {n} รายการ" },
+  thpShowFewer: { en: "Show the first 10 only", th: "แสดงเฉพาะ 10 รายการแรก" },
   thpTitle: {
     en: "Thai public-sector median prices",
     th: "ราคากลางยาภาครัฐของไทย",

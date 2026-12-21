@@ -43,6 +43,8 @@ export const LIVE3D_STRINGS = {
     en: "Winner",
     th: "ผู้ชนะการเสนอราคา",
   },
+  egpShowAll: { en: "Show all {n} projects", th: "แสดงทั้งหมด {n} โครงการ" },
+  egpShowFewer: { en: "Show the first 10 only", th: "แสดงเฉพาะ 10 รายการแรก" },
   egpTotals: {
     en: "{total} projects found in FY {years}, showing {shown}",
     th: "พบ {total} โครงการในปีงบประมาณ {years} แสดง {shown} รายการ",

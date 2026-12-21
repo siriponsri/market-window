@@ -23,7 +23,7 @@ export const LIVE3C_STRINGS = {
   },
   psgClaimHint: {
     en: "The full claim, including any preamble and wherein clauses.",
-    th: "ข้อถือสิทธิฉบับเต็ม รวมคำนำและอนุประโยค wherein ถ้ามี",
+    th: "ข้อถือสิทธิฉบับเต็ม รวมอารัมภบทและส่วนขยายความ (wherein) ถ้ามี",
   },
   psgSourceLegend: { en: "Patent source", th: "แหล่งข้อความสิทธิบัตร" },
   psgPubLabel: { en: "Publication number", th: "เลขประกาศสิทธิบัตร" },
@@ -42,7 +42,7 @@ export const LIVE3C_STRINGS = {
   },
   psgPasteHint: {
     en: "Paragraph markers like [0012] and claim numbers are kept as locators. Headings such as Claims and Description are recognised.",
-    th: "เครื่องหมายย่อหน้าเช่น [0012] และเลขข้อถือสิทธิจะถูกเก็บไว้เป็นตำแหน่งอ้างอิง ระบบรู้จักหัวข้ออย่าง Claims และ Description",
+    th: "เครื่องหมายย่อหน้าเช่น [0012] และเลขข้อถือสิทธิจะถูกเก็บไว้เป็นตำแหน่งอ้างอิง ระบบรู้จักหัวข้อข้อถือสิทธิและรายละเอียดการประดิษฐ์ (Claims, Description)",
   },
   psgUsePaste: { en: "Use pasted text", th: "ใช้ข้อความที่วาง" },
   psgErrorPasteHint: {

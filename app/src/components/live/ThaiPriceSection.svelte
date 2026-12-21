@@ -48,6 +48,12 @@
   const data = $derived(env?.data ?? null);
   const rows = $derived(data?.rows ?? []);
   const candidates = $derived(findThaiPriceCandidates(ingredient, rows));
+  // Common ingredients have dozens of presentations; show the best matches first on small screens.
+  const INITIAL_ROWS = 10;
+  let showAll = $state(false);
+  const visibleCandidates = $derived(
+    showAll ? candidates : candidates.filter((candidate, index) => index < INITIAL_ROWS || candidate.row.id === selectedId),
+  );
   const selectedCandidate = $derived(candidates.find((candidate) => candidate.row.id === selectedId) ?? null);
   const selected = $derived(selectedCandidate?.row ?? null);
   const parsedQty = $derived.by(() => {
@@ -123,7 +129,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each candidates as candidate (candidate.row.id)}
+            {#each visibleCandidates as candidate (candidate.row.id)}
               {@const row = candidate.row}
               <tr data-selected={selectedId === row.id ? "true" : "false"} data-testid="thp-row">
                 <td class="thp-pick">
@@ -160,6 +166,11 @@
           </tbody>
         </table>
       </div>
+      {#if candidates.length > INITIAL_ROWS}
+        <button type="button" class="btn btn-2 btn-sm thp-more" aria-expanded={showAll} data-testid="thp-more" onclick={() => (showAll = !showAll)}>
+          {showAll ? t3b("thpShowFewer") : t3b("thpShowAll", { n: candidates.length })}
+        </button>
+      {/if}
       <p class="thp-source" data-testid="thp-source">
         {t3b("thpSourceLine", { date: t3b("thpAnnouncementDate"), hash })}
       </p>
@@ -214,6 +225,7 @@
 </section>
 
 <style>
+  .thp-more { margin-top: 12px; }
   .thp-caption {
     caption-side: top;
     padding: 0 0 var(--s2);

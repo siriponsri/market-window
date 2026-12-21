@@ -36,6 +36,10 @@
 
   const data = $derived(env?.data ?? null);
   const projects = $derived(data?.projects ?? []);
+  // Long tables (up to 200 projects) stack into very tall cards on phones; show the newest few first.
+  const INITIAL_ROWS = 10;
+  let showAll = $state(false);
+  const visibleProjects = $derived(showAll ? projects : projects.slice(0, INITIAL_ROWS));
 
   function retry() {
     retryTick += 1;
@@ -128,7 +132,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each projects as project, index (`${project.projectId}-${index}`)}
+            {#each visibleProjects as project, index (`${project.projectId}-${index}`)}
               <tr data-testid="egp-row">
                 <td class="egp-date">{formatDate(project.transactionDate)}</td>
                 <td lang="th">{buyerText(project)}</td>
@@ -169,6 +173,11 @@
           </tbody>
         </table>
       </div>
+      {#if projects.length > INITIAL_ROWS}
+        <button type="button" class="btn btn-2 btn-sm egp-more" aria-expanded={showAll} data-testid="egp-more" onclick={() => (showAll = !showAll)}>
+          {showAll ? t3d("egpShowFewer") : t3d("egpShowAll", { n: projects.length })}
+        </button>
+      {/if}
       {#if data.truncated}
         <p class="egp-note egp-truncated" data-testid="egp-truncated">{t3d("egpTruncated")}</p>
       {/if}
@@ -181,6 +190,7 @@
 </section>
 
 <style>
+  .egp-more { margin-top: 12px; }
   .egp-caption {
     caption-side: top;
     padding: 0 0 var(--s2);
