@@ -1015,6 +1015,7 @@ export const STRINGS = {
     en: "Expiry dates from {from} to {to}. {n} entries.",
     th: "วันหมดอายุตั้งแต่ {from} ถึง {to} จำนวน {n} รายการ",
   },
+  livePatentGoogle: { en: "Open {n} in Google Patents (new tab)", th: "เปิด {n} ใน Google Patents (แท็บใหม่)" },
   livePatentNote: {
     en: "A patent list is not a freedom-to-operate opinion. Check patent family status and claim scope with qualified counsel.",
     th: "รายการสิทธิบัตรไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ (FTO) โปรดตรวจสอบสถานะครอบครัวสิทธิบัตรและขอบเขตข้อถือสิทธิกับที่ปรึกษากฎหมาย",

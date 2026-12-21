@@ -8,6 +8,12 @@
   import LiveError from "./LiveError.svelte";
   import EnvelopeNotices from "./EnvelopeNotices.svelte";
 
+  // Orange Book numbers can carry a suffix such as "*PED" (paediatric exclusivity); the US patent is the digits.
+  function googlePatentsUrl(patentNumber: string): string | null {
+    const digits = patentNumber.match(/^\s*(\d{6,8})/)?.[1];
+    return digits ? `https://patents.google.com/patent/US${digits}` : null;
+  }
+
   let {
     env,
     loading,
@@ -61,7 +67,13 @@
       <tbody>
         {#each patents as patent (patent.patentNumber)}
           <tr>
-            <td class="live-id">{patent.patentNumber}</td>
+            <td class="live-id">
+              {#if googlePatentsUrl(patent.patentNumber)}
+                <a href={googlePatentsUrl(patent.patentNumber)} target="_blank" rel="noopener noreferrer" aria-label={tr("livePatentGoogle", { n: patent.patentNumber })}>{patent.patentNumber}</a>
+              {:else}
+                {patent.patentNumber}
+              {/if}
+            </td>
             <td class="num">{patent.expirationDate ? formatDay(patent.expirationDate, ui.lang) : tr("liveNone")}</td>
             <td class="c">{patent.drugSubstance ? tr("rpYes") : tr("rpNo")}</td>
             <td class="c">{patent.drugProduct ? tr("rpYes") : tr("rpNo")}</td>
