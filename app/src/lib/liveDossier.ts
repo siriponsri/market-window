@@ -167,11 +167,17 @@ export function formatApplicationNumber(applicationNumber: string, applicationTy
   return number;
 }
 
+// Orange Book strength fields can carry a bold note such as "**Federal Register determination
+// that product was not discontinued...**" after the strength; keep the strength only.
+function cleanStrength(raw: string): string {
+  return raw.replace(/\*\*[^*]*\*\*/g, " ").replace(/\s+/g, " ").trim();
+}
+
 function strengthList(products: OrangeBookProduct[]): string[] {
   const set = new Set<string>();
   for (const product of products) {
     for (const ingredient of product.activeIngredients) {
-      const strength = ingredient.strength.trim();
+      const strength = cleanStrength(ingredient.strength);
       if (strength) set.add(strength);
     }
   }
@@ -243,7 +249,8 @@ export function summariseOrangeBook(data: OrangeBookData | null): OrangeBookSumm
     if (!entry.sponsorName && product.sponsorName.trim()) entry.sponsorName = product.sponsorName.trim();
     if (approvalDate && (!entry.approvalDate || approvalDate < entry.approvalDate)) entry.approvalDate = approvalDate;
     for (const ingredient of product.activeIngredients) {
-      if (ingredient.strength.trim()) entry.strengths.add(ingredient.strength.trim());
+      const strength = cleanStrength(ingredient.strength);
+      if (strength) entry.strengths.add(strength);
     }
   }
   const andaHolders: AndaHolder[] = [...andaMap.values()]

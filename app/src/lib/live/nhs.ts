@@ -8,6 +8,10 @@
 // differ (tablet, ml, ...).
 
 import { fetchJson, localErrorEnvelope } from "./fetcher";
+
+// The NHSBSA CKAN host omits the CORS header on some responses (seen 21 Dec 2026, about one
+// request in three), which the browser reports as a network error; retry those more often.
+const NHS_FETCH = { retries: 3 };
 import type {
   CkanPackageResponse,
   CkanPackageResource,
@@ -241,7 +245,7 @@ export async function fetchScmd(ingredient: string, options: ScmdOptions = {}): 
 
   // 1. Package metadata: current resource ids (cached per session by URL).
   const packageEnvelopes = await Promise.all(
-    SCMD_PACKAGES.map((pkg) => fetchJson<CkanPackageResponse>(packageShowUrl(pkg.id), NHS_SOURCE)),
+    SCMD_PACKAGES.map((pkg) => fetchJson<CkanPackageResponse>(packageShowUrl(pkg.id), NHS_SOURCE, NHS_FETCH)),
   );
   const resourcesByEdition: Record<ScmdEdition, CkanPackageResource[]> = { final: [], provisional: [] };
   const metadataErrors: string[] = [];
@@ -287,7 +291,7 @@ export async function fetchScmd(ingredient: string, options: ScmdOptions = {}): 
     selected,
     concurrency,
     async (month, index): Promise<{ month: DiscoveredMonth; envelope: Envelope<unknown>; url: string; sqlUrl?: string }> => {
-      const fieldsEnvelope = await fetchJson<CkanDatastoreFieldsResponse>(schemaUrls[index], NHS_SOURCE);
+      const fieldsEnvelope = await fetchJson<CkanDatastoreFieldsResponse>(schemaUrls[index], NHS_SOURCE, NHS_FETCH);
       if (fieldsEnvelope.error || !fieldsEnvelope.data) {
         return { month, envelope: { ...fieldsEnvelope, data: null }, url: schemaUrls[index] };
       }
@@ -307,7 +311,7 @@ export async function fetchScmd(ingredient: string, options: ScmdOptions = {}): 
         };
       }
       const sqlUrl = scmdSqlUrl(month.resourceId, schema, term);
-      const sqlEnvelope = await fetchJson<unknown>(sqlUrl, NHS_SOURCE);
+      const sqlEnvelope = await fetchJson<unknown>(sqlUrl, NHS_SOURCE, NHS_FETCH);
       return { month, envelope: sqlEnvelope, url: sqlUrl, sqlUrl };
     },
   );
