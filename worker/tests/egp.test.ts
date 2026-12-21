@@ -323,7 +323,7 @@ describe("GET /api/egp/contracts", () => {
     expect(calls.map((call) => new URL(call.url).searchParams.get("year"))).toEqual(["2568", "2569"]);
 
     expect(envelope.error).toBeUndefined();
-    expect(envelope.source).toBe("Thai e-GP, DGA Open Government Data API (opendata.go.th)");
+    expect(envelope.source).toBe("Thai e-GP, DGA Open Government Data API (opend.data.go.th)");
     expect(envelope.source).toBe(EGP_SOURCE);
     expect(envelope.url).toBe("https://govspending.data.go.th/");
     expect(envelope.url).toBe(EGP_PUBLIC_URL);

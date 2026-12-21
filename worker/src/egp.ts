@@ -1,5 +1,5 @@
 // Thai e-GP procurement awards via the DGA Open Government Data API
-// (opendata.go.th). The API key lives only in the Worker secret
+// (opend.data.go.th). The API key lives only in the Worker secret
 // env.OPEND_API_KEY and is sent as a query parameter to the upstream service.
 // It is never placed in an envelope, a cache key or a log line.
 //
@@ -10,9 +10,9 @@
 
 import type { Envelope, WorkerEnv } from "./types";
 
-export const EGP_SOURCE = "Thai e-GP, DGA Open Government Data API (opendata.go.th)";
+export const EGP_SOURCE = "Thai e-GP, DGA Open Government Data API (opend.data.go.th)";
 export const EGP_PUBLIC_URL = "https://govspending.data.go.th/";
-export const EGP_UPSTREAM_URL = "https://opendata.data.go.th/govspending/service/egp-contract";
+export const EGP_UPSTREAM_URL = "https://opend.data.go.th/govspending/service/egp-contract";
 export const EGP_ROWS_PER_YEAR = 100;
 export const EGP_CACHE_TTL_SECONDS = 24 * 60 * 60;
 
