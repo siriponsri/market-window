@@ -1,0 +1,124 @@
+{
+  "total": 2,
+  "max_score": 12.4,
+  "data": [
+    {
+      "lens_id": "100-000-000-000-001",
+      "jurisdiction": "US",
+      "doc_number": "8617595",
+      "kind": "A1",
+      "date_published": "2012-01-05",
+      "doc_key": "US_8617595_A1_20120105",
+      "biblio": {
+        "invention_title": [
+          {
+            "text": "Water filter cartridge with ceramic core",
+            "lang": "en"
+          }
+        ]
+      },
+      "claims": {
+        "claims": [
+          {
+            "claim_text": [
+              "An application claim for a water filter cartridge comprising a cylindrical housing."
+            ]
+          }
+        ],
+        "lang": "EN"
+      },
+      "description": {
+        "text": "Application description first paragraph.\n\nApplication description second paragraph.",
+        "lang": "EN"
+      },
+      "families": {
+        "simple_family": {
+          "family_id": 123456,
+          "size": 2,
+          "members": [
+            {
+              "document_id": {
+                "jurisdiction": "US",
+                "doc_number": "8617595",
+                "kind": "A1",
+                "date": "2012-01-05"
+              },
+              "lens_id": "100-000-000-000-001"
+            },
+            {
+              "document_id": {
+                "jurisdiction": "US",
+                "doc_number": "8617595",
+                "kind": "B2",
+                "date": "2013-12-31"
+              },
+              "lens_id": "100-000-000-000-002"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "lens_id": "100-000-000-000-002",
+      "jurisdiction": "US",
+      "doc_number": "8617595",
+      "kind": "B2",
+      "date_published": "2013-12-31",
+      "doc_key": "US_8617595_B2_20131231",
+      "biblio": {
+        "invention_title": [
+          {
+            "text": "Water filter cartridge with ceramic core",
+            "lang": "en"
+          }
+        ]
+      },
+      "claims": {
+        "claims": [
+          {
+            "claim_text": [
+              "A water filter cartridge comprising a cylindrical housing and a porous ceramic core.",
+              "The cartridge of claim 1 wherein the porous ceramic core has a pore size between 0.5 and 5 micrometres."
+            ]
+          },
+          {
+            "claim_text": [
+              "2. A method of filtering water using the cartridge of claim 1."
+            ]
+          }
+        ],
+        "lang": "EN"
+      },
+      "description": {
+        "text": "[0001] A water filter cartridge has a cylindrical housing holding a porous ceramic core.\n\n[0002] The porous ceramic core has a pore size between 0.5 and 5 micrometres.\n\n[0003] Packaging uses recycled cardboard and a printed leaflet.",
+        "lang": "EN"
+      },
+      "families": {
+        "simple_family": {
+          "family_id": 123456,
+          "size": 2,
+          "members": [
+            {
+              "document_id": {
+                "jurisdiction": "US",
+                "doc_number": "8617595",
+                "kind": "A1",
+                "date": "2012-01-05"
+              },
+              "lens_id": "100-000-000-000-001"
+            },
+            {
+              "document_id": {
+                "jurisdiction": "US",
+                "doc_number": "8617595",
+                "kind": "B2",
+                "date": "2013-12-31"
+              },
+              "lens_id": "100-000-000-000-002"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-// EPO OPS patent data via the Market Window live API Worker (LIVE-3a).
+// Patent text via the Market Window live API Worker (LIVE-3a / LIVE-3e).
+// Family data stays on /api/epo/family; claims and description use the
+// provider-neutral /api/patent routes (Lens.org when configured, else EPO).
 // Credentials live only on the Worker. When VITE_MW_API_BASE is unset (for
 // example in the offline desktop bundle) every call resolves to an error
 // envelope instead of throwing or fetching.
@@ -43,7 +45,8 @@ function apiBase(): string {
 
 function epoUrl(route: EpoRoute, pub: string): { base: string; path: string; url: string } {
   const base = apiBase();
-  const path = `/api/epo/${route}/${encodeURIComponent(pub.trim())}`;
+  const service = route === "family" ? "epo" : "patent";
+  const path = `/api/${service}/${route}/${encodeURIComponent(pub.trim())}`;
   return { base, path, url: base ? `${base}${path}` : path };
 }
 
@@ -118,12 +121,12 @@ export function getFamily(pub: string): Promise<Envelope<EpoFamilyData>> {
   return requestEpo<EpoFamilyData>("family", pub);
 }
 
-/** Claims text for a publication; the Worker falls back to an EP/WO family member if needed. */
+/** Claims text for a publication from the provider-neutral patent route. */
 export function getClaims(pub: string): Promise<Envelope<EpoTextData>> {
   return requestEpo<EpoTextData>("claims", pub);
 }
 
-/** Description text for a publication; the Worker falls back to an EP/WO family member if needed. */
+/** Description text for a publication from the provider-neutral patent route. */
 export function getDescription(pub: string): Promise<Envelope<EpoTextData>> {
   return requestEpo<EpoTextData>("description", pub);
 }

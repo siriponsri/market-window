@@ -77,7 +77,7 @@ describe("EPO OPS browser client", () => {
     });
   });
 
-  it("getClaims calls the Worker claims route and exposes the fallback document fields", async () => {
+  it("getClaims calls the provider-neutral patent claims route and keeps the worker source", async () => {
     vi.stubEnv("VITE_MW_API_BASE", BASE);
     const calls: string[] = [];
     configureFetcher({
@@ -89,8 +89,9 @@ describe("EPO OPS browser client", () => {
 
     const envelope = await getClaims("US8617595");
 
-    expect(calls).toEqual([`${BASE}/api/epo/claims/US8617595`]);
+    expect(calls).toEqual([`${BASE}/api/patent/claims/US8617595`]);
     expect(envelope.error).toBeUndefined();
+    expect(envelope.source).toBe("EPO Open Patent Services (OPS v3.2)");
     expect(envelope.data?.requested).toBe("US8617595");
     expect(envelope.data?.used).toBe("EP2821418B1");
     expect(envelope.data?.usedReason).toContain("EP B");
@@ -99,7 +100,35 @@ describe("EPO OPS browser client", () => {
     expect(envelope.data?.text).toContain("1. A compound of formula (I)");
   });
 
-  it("getDescription calls the Worker description route", async () => {
+  it("keeps the Lens.org provider name from the Worker envelope", async () => {
+    vi.stubEnv("VITE_MW_API_BASE", BASE);
+    configureFetcher({
+      fetchImpl: async () =>
+        jsonResponse({
+          data: {
+            requested: "US8617595",
+            used: "US8617595B2",
+            usedReason: "Lens.org Patent API returned multiple kinds for US8617595; using granted publication US8617595B2.",
+            kind: "claims",
+            paragraphs: ["1. A water filter cartridge comprising a cylindrical housing."],
+            text: "1. A water filter cartridge comprising a cylindrical housing.",
+            claimCount: 1,
+          },
+          source: "Lens.org Patent API",
+          url: "https://www.lens.org/lens/search/patent/list?q=US8617595B2",
+          fetchedAt: "2026-12-21T10:00:00.000Z",
+        }),
+    });
+
+    const envelope = await getClaims("US8617595");
+
+    expect(envelope.error).toBeUndefined();
+    expect(envelope.source).toBe("Lens.org Patent API");
+    expect(envelope.url).toBe("https://www.lens.org/lens/search/patent/list?q=US8617595B2");
+    expect(envelope.data?.used).toBe("US8617595B2");
+  });
+
+  it("getDescription calls the provider-neutral patent description route", async () => {
     vi.stubEnv("VITE_MW_API_BASE", BASE);
     const calls: string[] = [];
     configureFetcher({
@@ -111,7 +140,7 @@ describe("EPO OPS browser client", () => {
 
     const envelope = await getDescription("EP2821418B1");
 
-    expect(calls).toEqual([`${BASE}/api/epo/description/EP2821418B1`]);
+    expect(calls).toEqual([`${BASE}/api/patent/description/EP2821418B1`]);
     expect(envelope.error).toBeUndefined();
     expect(envelope.data?.kind).toBe("description");
     expect(envelope.data?.used).toBe("EP2821418B1");
@@ -130,7 +159,7 @@ describe("EPO OPS browser client", () => {
 
     const envelope = await getClaims("EP2821418B1");
 
-    expect(calls).toEqual([`${BASE}/api/epo/claims/EP2821418B1`]);
+    expect(calls).toEqual([`${BASE}/api/patent/claims/EP2821418B1`]);
     expect(envelope.data).toBeNull();
     expect(envelope.status).toBe(429);
     expect(envelope.retryAfterSeconds).toBe(60);
@@ -164,8 +193,9 @@ describe("EPO OPS browser client", () => {
 
   it("builds endpoint URLs with an optional base", () => {
     vi.stubEnv("VITE_MW_API_BASE", "");
-    expect(epoRequestUrl("claims", "EP2821418B1")).toBe("/api/epo/claims/EP2821418B1");
+    expect(epoRequestUrl("family", "EP2821418B1")).toBe("/api/epo/family/EP2821418B1");
+    expect(epoRequestUrl("claims", "EP2821418B1")).toBe("/api/patent/claims/EP2821418B1");
     vi.stubEnv("VITE_MW_API_BASE", `${BASE}//`);
-    expect(epoRequestUrl("description", "US 8617595")).toBe(`${BASE}/api/epo/description/US%208617595`);
+    expect(epoRequestUrl("description", "US 8617595")).toBe(`${BASE}/api/patent/description/US%208617595`);
   });
 });

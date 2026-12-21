@@ -1,5 +1,6 @@
 # Copy to .dev.vars for local development and fill in placeholders locally.
 # .dev.vars is git-ignored. Never commit real credentials.
+LENS_API_TOKEN=replace-with-lens-api-token
 EPO_OPS_KEY=replace-with-epo-ops-consumer-key
 EPO_OPS_SECRET=replace-with-epo-ops-consumer-secret
 OPEND_API_KEY=replace-with-opendata-api-key

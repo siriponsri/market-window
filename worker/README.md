@@ -1,16 +1,75 @@
-# Market Window live API Worker (LIVE-3a, LIVE-3d)
+# Market Window live API Worker (LIVE-3a, LIVE-3d, LIVE-3e)
 
-Cloudflare Worker that proxies EPO Open Patent Services (OPS v3.2) for the
-Market Window public demo. It keeps the OPS consumer key and secret as Worker
-secrets, caches tokens and responses, enforces a CORS allowlist and a light
-per-IP rate limit, and returns every response in the shared Market Window
+Cloudflare Worker that proxies patent full text for the Market Window public
+demo. It uses the Lens.org Patent API when `LENS_API_TOKEN` is set, otherwise
+EPO Open Patent Services (OPS v3.2) when the EPO secrets are set, and keeps the
+e-GP procurement route. Provider keys and tokens stay as Worker secrets,
+responses are cached for 24 hours, and the Worker enforces a CORS allowlist and
+a light per-IP rate limit. Every response uses the shared Market Window
 envelope shape (`{data, source, url, fetchedAt, error?, status?, errorCode?,
 retryAfterSeconds?, truncated?, total?, urls?}`).
 
-The Worker does not deploy itself and no real OPS credentials are stored in
-this repository. All tests use mocked `fetch` and synthetic OPS-shaped XML.
+The Worker does not deploy itself and no real Lens or OPS credentials are
+stored in this repository. All tests use mocked `fetch`, synthetic Lens JSON
+and synthetic OPS-shaped XML.
 
-## Documentation consulted
+## Lens.org Patent API documentation (read 21 December 2026)
+
+- Getting started, auth and rate limiting:
+  <https://docs.api.lens.org/getting-started.html>
+- Patent request schema, searchable fields, projection (`include`) and
+  examples: <https://docs.api.lens.org/request-patent.html>
+- Patent response fields: <https://docs.api.lens.org/response-patent.html>
+- Patent examples (document number and identifier queries):
+  <https://docs.api.lens.org/examples-patent.html>
+- Postman collection:
+  <https://docs.api.lens.org/patent-postman-collection.json>
+
+### Lens endpoint, auth and request body
+
+- Endpoint: `POST https://api.lens.org/patent/search`
+- Headers: `Authorization: Bearer <LENS_API_TOKEN>`,
+  `Content-Type: application/json`, `Accept: application/json`.
+- Request body fields used:
+  - `query.bool.must`: `{ "term": { "jurisdiction": "<CC>" } }` and
+    `{ "term": { "doc_number": "<number>" } }` (documented "US Patents by
+    document number" pattern). This returns every available kind for the
+    number so the Worker can prefer a granted `B` publication over an `A`
+    application.
+  - `include`: limited to `lens_id`, `jurisdiction`, `doc_number`, `kind`,
+    `date_published`, `doc_key`, `biblio.invention_title`,
+    `claims.claims.claim_text`, `description.text`,
+    `families.simple_family.members`.
+  - `size`: `25` (enough to receive the available kinds for one number).
+- Response paths relied on:
+  - `data[].jurisdiction`, `data[].doc_number`, `data[].kind`,
+    `data[].doc_key`, `data[].lens_id` for record selection and the `used`
+    publication.
+  - `data[].claims.claims[].claim_text` (list of strings, documented under
+    Patent Response -> Claims -> Claims Text). The parser also accepts the
+    older `claims.claim[].claim_text` shape and bare string claim entries.
+  - `data[].description.text` (string) for description paragraphs, split on
+    blank lines or single newlines.
+  - `data[].biblio.invention_title` and `data[].families.simple_family` are
+    requested in `include` but not needed for the text envelope.
+- Errors: Lens documents `401` for bad credentials, `404` for an empty result,
+  `429` for rate limits and `50x` for server errors. Rate-limit hints appear in
+  `Retry-After` and `X-Rate-Limit-Retry-After-Seconds` /
+  `X-Rate-Limit-Retry-After-Millis` / `X-Rate-Limit-Reset-Date`. The Worker
+  never forwards upstream response bodies. `401`/`403` map to a `502`
+  `LENS_AUTH_FAILED` envelope, `429` to a `429` `LENS_RATE_LIMITED` envelope
+  with `retryAfterSeconds`, and other non-OK statuses (including `5xx`) to a
+  `502` `LENS_UPSTREAM_ERROR` envelope. `LENS_API_TOKEN` is never placed in an
+  envelope, cache key, log line or error message.
+- Public document link in the envelope `url`:
+  `https://www.lens.org/lens/search/patent/list?q=<publication>`.
+- Assumption: the docs do not include a full raw claims JSON sample, so the
+  claims parser accepts both per-claim `claim_text` arrays and a single group
+  containing several numbered strings. Unnumbered claims are numbered
+  sequentially; existing numbers are preserved. Text is treated as plain
+  Unicode text (HTML/XML entities are not expected in Lens JSON).
+
+## Documentation consulted (EPO OPS)
 
 - EPO OPS landing page and downloads:
   <https://www.epo.org/en/searching-for-patents/data/web-services/ops>
@@ -77,11 +136,18 @@ All routes are `GET` (plus `OPTIONS` preflight) and return JSON envelopes.
 
 | Route | Result |
 | --- | --- |
-| `/api/health` | `{ "ok": true }` with HTTP 200. Never calls EPO and needs no credentials. |
+| `/api/health` | `{ "ok": true }` with HTTP 200. Never calls an upstream service and needs no credentials. |
+| `/api/patent/claims/:pub` | Provider-neutral claims route. Uses Lens.org Patent API when `LENS_API_TOKEN` is set, else EPO OPS when `EPO_OPS_KEY` and `EPO_OPS_SECRET` are set, else returns HTTP 503 `errorCode: "PATENT_TEXT_NOT_CONFIGURED"` with error `"patent text service not configured"`. Same `data` shape as the EPO claims route; `source` names the provider actually used and `url` is its public document page. |
+| `/api/patent/description/:pub` | Provider-neutral description route with the same provider order and `data` shape as `/api/patent/claims/:pub`. |
 | `/api/epo/family/:pub` | `data: { requested, members: [{ country, number, kind, publicationDate, title }] }` from the OPS simple family. Titles are included when present in the response. |
 | `/api/epo/claims/:pub` | `data: { requested, used, usedReason, kind: "claims", paragraphs, text, claimCount }` with claim numbers preserved. |
 | `/api/epo/description/:pub` | `data: { requested, used, usedReason, kind: "description", paragraphs, text }`. |
 | `/api/egp/contracts?q=<ingredient>&years=<BE years>` | Thai e-GP procurement projects from the DGA Open Government Data API (`opend.data.go.th/govspending/service/egp-contract`): `data: { projects, byYear: [{ year, total, returned, truncated }] }`. `years` defaults to the current and previous Thai fiscal years (1 October start); up to 100 projects per year; winner tax ids and geometry are dropped. Needs the `OPEND_API_KEY` secret (1,000 upstream calls per day). |
+
+`/api/patent/*` keeps the existing EPO routes working, so the browser client
+can use the provider-neutral paths without changing the envelope shape. Cache
+keys are separate per provider (`/epo/response/...` and `/lens/response/...`)
+and contain only the route and normalised publication number, never a secret.
 
 `:pub` is normalised by removing spaces, dots and commas and upper-casing, then
 validated against `^[A-Z]{2}\d{4,12}[A-Z]\d?$` (kind optional). Invalid values
@@ -102,8 +168,10 @@ message.
   is retried once. Tokens are never logged, placed in envelopes or returned.
 - **Responses:** successful family, claims and description envelopes are
   cached in the Cache API for 24 hours (`Cache-Control: public, max-age=86400`)
-  keyed by route and normalised publication number, with the original
-  `fetchedAt` preserved. Cache hits add `cached: true`. Errors are not cached.
+  keyed by provider, route and normalised publication number, with the original
+  `fetchedAt` preserved. Lens uses the `/lens/response/` prefix and EPO uses
+  `/epo/response/`. Cache hits add `cached: true`. Errors are not cached.
+  Cache keys never contain API tokens or keys.
 - Without the Cache API (unit tests in Node), the Worker still works using an
   in-memory token and fake Cache in tests; no persistent cache is required for
   correctness.
@@ -119,13 +187,14 @@ message.
   `OPTIONS` preflight is answered with 204 for allowed origins and 403
   otherwise. Requests without an `Origin` header (curl, health checks) are
   allowed.
-- Per-IP fixed-window limit: **60 requests per 10 minutes** on `/api/epo/*`
-  (in-memory `Map`, keyed by `CF-Connecting-IP`, then `X-Forwarded-For`, then
-  `local`). Over the limit returns HTTP 429 with `Retry-After` and
-  `{errorCode: "RATE_LIMITED", retryAfterSeconds}`. `/api/health` is not
-  counted. Optional `RATE_LIMIT_MAX` and `RATE_LIMIT_WINDOW_SECONDS` vars
-  override the defaults (used in tests). The map is per Worker isolate; it is
-  a light abuse limit, not a billing-grade quota.
+- Per-IP fixed-window limit: **60 requests per 10 minutes** on `/api/patent/*`,
+  `/api/epo/*` and `/api/egp/*` (in-memory `Map`, keyed by `CF-Connecting-IP`,
+  then `X-Forwarded-For`, then `local`). Over the limit returns HTTP 429 with
+  `Retry-After` and `{errorCode: "RATE_LIMITED", retryAfterSeconds}`.
+  `/api/health` is not counted. Optional `RATE_LIMIT_MAX` and
+  `RATE_LIMIT_WINDOW_SECONDS` vars override the defaults (used in tests). The
+  map is per Worker isolate; it is a light abuse limit, not a billing-grade
+  quota.
 
 ## Parsing and dependencies
 
@@ -159,6 +228,7 @@ npx wrangler dev                 # http://localhost:8787
 `.dev.vars` (git-ignored) holds placeholder names only in the repository:
 
 ```
+LENS_API_TOKEN=<lens-api-token>
 EPO_OPS_KEY=<epo-ops-consumer-key>
 EPO_OPS_SECRET=<epo-ops-consumer-secret>
 OPEND_API_KEY=<opend-data-go-th-api-key>
@@ -169,6 +239,7 @@ Set production secrets with Wrangler (values are never committed or shown in
 this repository):
 
 ```sh
+npx wrangler secret put LENS_API_TOKEN
 npx wrangler secret put EPO_OPS_KEY
 npx wrangler secret put EPO_OPS_SECRET
 npx wrangler secret put OPEND_API_KEY
@@ -191,19 +262,28 @@ cd worker
 npm test                         # vitest run
 ```
 
-Covered with mocked `fetch` and synthetic OPS-shaped XML fixtures
-(`tests/fixtures/`): token fetch/reuse, 401 refresh, missing secrets, family
-parsing, response cache reuse, full text on the requested document, fallback
-from US to EP B / EP A / WO, no full text anywhere, description paragraphs,
-throttling 403 (with and without a known retry wait), invalid publication 400,
-allowed/denied CORS and preflight, 404/405, and per-IP rate limit 429.
+Covered with mocked `fetch`, synthetic OPS-shaped XML fixtures
+(`tests/fixtures/`) and synthetic Lens JSON fixtures
+(`tests/fixtures/lens-*.json`): token fetch/reuse, 401 refresh, missing
+secrets, family parsing, response cache reuse, full text on the requested
+document, fallback from US to EP B / EP A / WO, no full text anywhere,
+description paragraphs, throttling 403 (with and without a known retry wait),
+invalid publication 400, allowed/denied CORS and preflight, 404/405, and per-IP
+rate limit 429. `tests/lens.test.ts` adds Lens lookup (jurisdiction/doc_number
+query and include list), granted-kind preference, claim numbering, description
+paragraphs, provider order (Lens, then EPO, then not configured), 401, 429 with
+`Retry-After`, 5xx, not found, response caching and token non-leakage in
+responses and cache keys.
 
 ## Browser client
 
 `app/src/lib/live/epo.ts` exports `getFamily(pub)`, `getClaims(pub)` and
-`getDescription(pub)`. Each calls
-`${import.meta.env.VITE_MW_API_BASE}/api/epo/...` through the existing
-`fetchJson` fetcher and returns an `Envelope`. If `VITE_MW_API_BASE` is unset,
-each returns an error envelope with `"patent text service not configured"`
-without fetching or throwing. Tests and synthetic JSON fixtures live in
+`getDescription(pub)`. Family calls
+`${import.meta.env.VITE_MW_API_BASE}/api/epo/family/...`; claims and
+description call the provider-neutral `/api/patent/claims/...` and
+`/api/patent/description/...` routes through the existing `fetchJson` fetcher
+and return an `Envelope`. The passage locator displays the envelope `source`
+(provider name) and `used` document. If `VITE_MW_API_BASE` is unset, each
+returns an error envelope with `"patent text service not configured"` without
+fetching or throwing. Tests and synthetic JSON fixtures live in
 `app/tests/live/epo.test.ts` and `app/tests/live/fixtures/epo/`.

@@ -709,7 +709,7 @@ function memberPublication(member: FamilyMember): string {
 // Route handlers
 // ---------------------------------------------------------------------------
 
-const INVALID_PUBLICATION_MESSAGE =
+export const INVALID_PUBLICATION_MESSAGE =
   "Invalid publication number. Use a two-letter country code, 4-12 digits and an optional kind, e.g. EP2821418B1 or US8617595.";
 
 async function withResponseCache<T extends FamilyData | FullTextData>(

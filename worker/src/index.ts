@@ -1,15 +1,27 @@
-// Cloudflare Worker: Market Window live API proxy for EPO Open Patent Services.
+// Cloudflare Worker: Market Window live API proxy.
 // Routes (GET only):
 //   /api/health
+//   /api/patent/claims/:pub
+//   /api/patent/description/:pub
 //   /api/epo/family/:pub
 //   /api/epo/claims/:pub
 //   /api/epo/description/:pub
-// Every response is JSON in the shared Envelope shape. No EPO credentials,
-// tokens or secrets are ever returned or logged.
+//   /api/egp/contracts
+// /api/patent/* uses Lens.org when LENS_API_TOKEN is set, else EPO OPS when
+// EPO secrets are set, else returns a "patent text service not configured"
+// envelope. Every response is JSON in the shared Envelope shape. No provider
+// credentials, tokens or secrets are ever returned or logged.
 
 import { handleEgpContractsRequest } from "./egp";
-import { handleEpoRequest, type EpoRoute } from "./epo";
-import type { Envelope, WorkerEnv } from "./types";
+import {
+  INVALID_PUBLICATION_MESSAGE,
+  handleEpoRequest,
+  parsePublication,
+  type EpoRoute,
+  type TextKind,
+} from "./epo";
+import { handleLensRequest } from "./lens";
+import type { Envelope, FullTextData, WorkerEnv } from "./types";
 
 export type { WorkerEnv } from "./types";
 
@@ -160,6 +172,43 @@ const EPO_ROUTES: Record<string, EpoRoute> = {
   description: "description",
 };
 
+const PATENT_ROUTES: Record<string, TextKind> = {
+  claims: "claims",
+  description: "description",
+};
+
+function configured(value: string | undefined): boolean {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+async function handlePatentTextRequest(
+  route: TextKind,
+  rawPub: string,
+  requestUrl: string,
+  env: WorkerEnv,
+): Promise<Envelope<FullTextData>> {
+  const parsed = parsePublication(rawPub);
+  if (!parsed) {
+    return localError(requestUrl, INVALID_PUBLICATION_MESSAGE, 400, "INVALID_PUBLICATION") as Envelope<FullTextData>;
+  }
+  if (configured(env.LENS_API_TOKEN)) {
+    return handleLensRequest(route, parsed.normalized, requestUrl, env);
+  }
+  if (configured(env.EPO_OPS_KEY) && configured(env.EPO_OPS_SECRET)) {
+    const envelope = await handleEpoRequest(route, parsed.normalized, requestUrl, env);
+    return envelope as Envelope<FullTextData>;
+  }
+  return {
+    data: null,
+    source: API_SOURCE,
+    url: requestUrl,
+    fetchedAt: nowIso(),
+    error: "patent text service not configured",
+    status: 503,
+    errorCode: "PATENT_TEXT_NOT_CONFIGURED",
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Request handler
 // ---------------------------------------------------------------------------
@@ -209,8 +258,12 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
 
   const match = /^\/api\/epo\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname);
   const route = match ? EPO_ROUTES[match[1]] : undefined;
+  const patentMatch = /^\/api\/patent\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname);
+  const patentRoute = patentMatch ? PATENT_ROUTES[patentMatch[1]] : undefined;
   const isEgp = /^\/api\/egp\/contracts\/?$/.test(url.pathname);
-  if ((!match || !route) && !isEgp) {
+  const hasEpoRoute = Boolean(match && route);
+  const hasPatentRoute = Boolean(patentMatch && patentRoute);
+  if (!hasEpoRoute && !hasPatentRoute && !isEgp) {
     return envelopeResponse(localError(request.url, "Not found", 404, "ROUTE_NOT_FOUND"), origin, env);
   }
 
@@ -234,13 +287,13 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
     return envelopeResponse(envelope, origin, env);
   }
 
-  if (!match || !route) {
+  const rawSegment = hasPatentRoute ? patentMatch?.[2] : hasEpoRoute ? match?.[2] : undefined;
+  if (!rawSegment) {
     return envelopeResponse(localError(request.url, "Not found", 404, "ROUTE_NOT_FOUND"), origin, env);
   }
-
   let rawPub: string;
   try {
-    rawPub = decodeURIComponent(match[2]);
+    rawPub = decodeURIComponent(rawSegment);
   } catch {
     return envelopeResponse(
       localError(request.url, "Invalid publication number encoding", 400, "INVALID_PUBLICATION"),
@@ -249,6 +302,14 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
     );
   }
 
+  if (hasPatentRoute && patentRoute) {
+    const envelope = await handlePatentTextRequest(patentRoute, rawPub, request.url, env);
+    return envelopeResponse(envelope, origin, env);
+  }
+
+  if (!hasEpoRoute || !route) {
+    return envelopeResponse(localError(request.url, "Not found", 404, "ROUTE_NOT_FOUND"), origin, env);
+  }
   const envelope = await handleEpoRequest(route, rawPub, request.url, env);
   return envelopeResponse(envelope, origin, env);
 }

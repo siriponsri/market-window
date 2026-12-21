@@ -44,6 +44,7 @@ export interface FullTextData {
 }
 
 export interface WorkerEnv {
+  LENS_API_TOKEN?: string;
   EPO_OPS_KEY?: string;
   EPO_OPS_SECRET?: string;
   OPEND_API_KEY?: string;

@@ -1,5 +1,7 @@
-// Patent text sources for the locator page: EPO OPS via the live Worker client
-// (getClaims/getDescription) or pasted patent text. Errors stay in envelopes.
+// Patent text sources for the locator page: the provider-neutral patent text
+// routes via the live Worker client (getClaims/getDescription) or pasted
+// patent text. Errors stay in envelopes. The "epo" kind value is kept for
+// compatibility; `source` carries the provider name from the envelope.
 
 import { getClaims, getDescription, type EpoTextData } from "../live/epo.ts";
 import type { Envelope } from "../live/types.ts";
@@ -7,7 +9,7 @@ import { projectPassages, segmentPatentText, type PatentPassage } from "./segmen
 
 export interface PassageSourceInfo {
   kind: "epo" | "paste";
-  /** Publication actually used by the EPO service (EPO fallback member when present). */
+  /** Publication actually used by the patent text service (fallback member when present). */
   used?: string;
   requested?: string;
   source?: string;
@@ -39,7 +41,7 @@ function listOrText(list: readonly string[] | undefined, text: string, kind: "cl
   return result ? [...result] : [];
 }
 
-/** Build projected passages from the EPO claims and description payloads. */
+/** Build projected passages from the claims and description text payloads. */
 export function passagesFromEpo(
   claims: EpoTextData | null | undefined,
   description: EpoTextData | null | undefined,

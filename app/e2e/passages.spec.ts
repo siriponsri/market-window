@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type Route } from "@playwright/test";
 
-// LIVE-3c: claim-to-passage locator page (#/passages). Written for the Main to run.
-// All EPO requests are mocked; the paste path never touches the network.
+// LIVE-3c / LIVE-3e: claim-to-passage locator page (#/passages). Written for the Main to run.
+// Patent text requests are mocked; the paste path never touches the network.
 
 const CLAIM =
   "A water filter cartridge comprising a cylindrical housing, a porous ceramic core disposed within the housing, and a threaded connector at an inlet end.";
@@ -64,30 +64,30 @@ async function fulfillJson(route: Route, body: unknown, status = 200) {
 }
 
 async function installEpoMocks(page: Page, mode: "ok" | "error" = "ok") {
-  await page.route("**/api/epo/**", async (route) => {
+  await page.route("**/api/patent/**", async (route) => {
     const url = route.request().url();
     if (mode === "error") {
       return fulfillJson(route, {
         data: null,
-        source: "EPO OPS (Market Window API)",
+        source: "Market Window API",
         url,
         fetchedAt: "2026-12-20T10:00:00.000Z",
         error: "patent text service not configured",
       });
     }
-    if (url.includes("/api/epo/claims/")) {
+    if (url.includes("/api/patent/claims/")) {
       return fulfillJson(route, {
         data: claimsData,
-        source: "EPO Open Patent Services (OPS v3.2)",
-        url: "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.B1/claims",
+        source: "Lens.org Patent API",
+        url: "https://www.lens.org/lens/search/patent/list?q=EP2821418B1",
         fetchedAt: "2026-12-20T10:00:00.000Z",
       });
     }
-    if (url.includes("/api/epo/description/")) {
+    if (url.includes("/api/patent/description/")) {
       return fulfillJson(route, {
         data: descriptionData,
-        source: "EPO Open Patent Services (OPS v3.2)",
-        url: "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.B1/description",
+        source: "Lens.org Patent API",
+        url: "https://www.lens.org/lens/search/patent/list?q=EP2821418B1",
         fetchedAt: "2026-12-20T10:00:00.000Z",
       });
     }
@@ -123,7 +123,7 @@ test("paste flow ranks passages, highlights terms and labels every row unverifie
   await expect(page.locator(".psg-passage").first()).toContainText("cylindrical housing");
 });
 
-test("fetch flow calls the EPO routes and shows the document actually used", async ({ page }) => {
+test("fetch flow calls the patent routes and shows the document and provider actually used", async ({ page }) => {
   await installEpoMocks(page, "ok");
   await page.goto("/?lang=en&theme=light#/passages");
   await page.getByLabel("Claim text", { exact: true }).fill("A compound of formula (I) for a pharmaceutical composition.");
@@ -134,6 +134,7 @@ test("fetch flow calls the EPO routes and shows the document actually used", asy
   const sourceLine = page.locator(".psg-source-line");
   await expect(sourceLine).toContainText("EP2821418B1");
   await expect(sourceLine).toContainText("US8617595");
+  await expect(sourceLine).toContainText("Lens.org Patent API");
   await expect(sourceLine).toContainText("Fetched");
   await expect(page.getByTestId("psg-table")).toContainText("Unverified candidate");
   await expect(page.getByTestId("psg-table")).toContainText("Claim 1");
