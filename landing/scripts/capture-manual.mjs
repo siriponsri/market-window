@@ -11,7 +11,7 @@ const results = {};
 const images = new Map();
 let failures = 0;
 
-async function capture(page, suffix, name, frameSelector, targets, ready) {
+async function capture(page, suffix, name, frameSelector, targets, ready, startAt) {
   try {
     if (ready) await page.locator(ready).first().waitFor({ timeout: 90000 });
     const frame = page.locator(frameSelector).first();
@@ -50,6 +50,12 @@ async function capture(page, suffix, name, frameSelector, targets, ready) {
       }
       throw new Error("Targets do not fit unobstructed in the viewport");
     }, elements);
+    if (startAt) {
+      // Widen the second target so it starts at a neighbouring cell of the same row.
+      const x = (await frame.locator(startAt).first().boundingBox()).x * 100 / page.viewportSize().width;
+      marks[1].width += marks[1].x - x;
+      marks[1].x = x;
+    }
     const png = await page.screenshot({ animations: "disabled" });
     const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
     const width = view.getUint32(16);
@@ -98,7 +104,7 @@ async function session(lang, width) {
       await page.locator('.sn-collapse[aria-pressed="false"]').click();
       const price = page.locator(".thp-table input").first();
       await price.check({ timeout: 30000 });
-      await capture(page, suffix, "prices", ".thp-table", ["tbody input", "tbody .thp-num", "tbody .thp-name"], ".thp-table tbody tr");
+      await capture(page, suffix, "prices", ".thp-table", ["tbody input", "tbody .thp-num", "tbody .thp-name"], ".thp-table tbody tr", "tbody td:nth-child(5)");
       await awards(page, suffix);
       await page.locator('.sn-collapse[aria-pressed="true"]').click();
     }

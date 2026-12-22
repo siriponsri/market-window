@@ -43,7 +43,7 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
   },
   {
     title: ["อ่านกราฟตลาด", "Read the market chart"],
-    brief: ["กราฟใช้ข้อมูลโรงพยาบาลของ NHS England อาจใช้เวลาโหลด 10 ถึง 25 วินาที หรือนานกว่านั้น", "The chart uses NHS England hospital data. It can take 10 to 25 seconds or longer to load."],
+    brief: ["กราฟใช้ข้อมูลโรงพยาบาลของ NHS England อาจใช้เวลาโหลดตั้งแต่ 10 ถึงกว่า 25 วินาที", "The chart uses NHS England hospital data. It can take 10 to 25 seconds or longer to load."],
     href: live,
     points: [
       ["market", ["แท่งทึบคือข้อมูลย้อนหลังที่รายงานแล้ว", "Solid bars show reported historical data."]],
@@ -66,7 +66,7 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
   },
   {
     title: ["ดูคู่แข่งและสิทธิบัตร", "Review competitors and patents"],
-    brief: ["ดูรายการอนุมัติและวันที่จากข้อมูลที่หน้าจอแสดง", "Review the approvals and dates shown on the drug page."],
+    brief: ["ดูรายการอนุมัติและวันที่ในหน้าข้อมูลของยา", "Review the approvals and dates shown on the drug page."],
     href: live,
     points: [
       ["competitors", ["เปิดรายการทั้งหมดเพื่อดูผู้ถือ ANDA เพิ่มเติม", "Expand the full list to see more ANDA holders."]],

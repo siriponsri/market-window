@@ -52,14 +52,17 @@ function enableStep(step: HTMLElement, signal: AbortSignal) {
     const boxOf = (badge: HTMLButtonElement) => toPixels(mobile ? badge.dataset.phoneBox! : badge.dataset.box!);
     const target = badges.find(badge => Number(badge.dataset.point) === active);
     const box = target ? boxOf(target) : undefined;
+    const wideTable = ["prices", "awards"].includes(scene.dataset.scene!);
     const overview = ["search", "facts", "market"].includes(scene.dataset.scene!);
     const related = overview ? badges.map(boxOf) : [];
-    if (scene.dataset.context) related.push(toPixels(scene.dataset.context));
+    if (scene.dataset.context && !phone.matches) related.push(toPixels(scene.dataset.context));
     const startX = Math.min(box?.x ?? 0, ...related.map(mark => mark.x));
     const endX = Math.max((box?.x ?? 0) + (box?.w ?? 0), ...related.map(mark => mark.x + mark.w));
     const span = endX - startX;
+    // On phones the camera may zoom until the picture fills the width of the frame; wide tables zoom further to stay readable.
+    const limit = mobile ? Math.max(1.65, W / width) : phone.matches ? 2.4 : overview ? 1.4 : 1.65;
     const zoom = !focused || !box || reduced.matches ? 1 :
-      Math.max(1, Math.min(overview ? 1.4 : 1.65, (W - 48) / span, (H - 48) / box.h));
+      Math.max(1, Math.min(limit, (W - (mobile ? 24 : 48)) / span, (H - 48) / box.h));
     function offset(frame: number, image: number, point: number, length: number, keepCenter = false) {
       if (image * zoom <= frame) return (frame - image * zoom) / 2;
       const edge = frame - image * zoom;
@@ -68,7 +71,15 @@ function enableStep(step: HTMLElement, signal: AbortSignal) {
       const center = keepCenter ? (frame - image * zoom) / 2 : frame / 2 - (point + length / 2) * zoom;
       return clamp(center, min <= max ? min : edge, min <= max ? max : 0);
     }
-    const left = offset(W, width, startX, span);
+    let left = offset(W, width, startX, span);
+    if (!mobile && zoom > 1) {
+      // Start at the app's content edge when the target allows it, so row and field names stay whole.
+      const edge = W - width * zoom;
+      const content = -width * (wideTable ? 0.06 : 0.182) * zoom;
+      const min = Math.max(edge, 24 - startX * zoom);
+      const max = Math.min(0, W - 24 - endX * zoom);
+      if (min <= max) left = clamp(content, min, max);
+    }
     const top = offset(H, height, box?.y ?? 0, box?.h ?? 0, scene.dataset.scene === "market");
     const camera = scene.querySelector<HTMLElement>(".manual-camera")!;
     const centerX = (W - width) / 2;
@@ -90,12 +101,12 @@ function enableStep(step: HTMLElement, signal: AbortSignal) {
       const size = selected ? 26 : 22;
       const xs = [x - size - 7, x, right - size, right + 7, 2, W - size - 2];
       const ys = [y, y - size - 7, bottom + 7, bottom - size, 2, H - size - 2];
-      const candidates = xs.flatMap(bx => ys.map(by => [bx, by]));
+      const candidates = [...xs.flatMap(bx => ys.map(by => [bx, by])), [x - size - 2, y - size - 2]];
       const distance = ([bx, by]: number[]) => Math.hypot(bx - (x - size - 7), by - y);
       candidates.sort((a, b) => distance(a) - distance(b));
       const targetInView = x >= -1 && y >= -1 && right <= W + 1 && bottom <= H + 1;
-      const corner = (selected || targetInView) ? candidates.find(([bx, by]) => bx >= 1 && by >= 1 && bx + size <= W - 1 && by + size <= H - 1 &&
-        [...occupied, ...placed].every(rect => bx + size <= rect.left || by + size <= rect.top || bx >= rect.right || by >= rect.bottom)) : undefined;
+      const corner = (selected || (!focused && !phone.matches && targetInView)) ? candidates.find(([bx, by]) => bx >= 1 && by >= 1 && bx + size <= W - 1 && by + size <= H - 1 &&
+        (focused ? [occupied[badges.indexOf(badge)]] : [...occupied, ...placed]).every(rect => bx + size <= rect.left || by + size <= rect.top || bx >= rect.right || by >= rect.bottom)) : undefined;
       badge.style.visibility = corner ? "" : "hidden";
       if (corner) {
         const [bx, by] = corner;

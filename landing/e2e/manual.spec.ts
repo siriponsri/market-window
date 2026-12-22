@@ -26,12 +26,13 @@ test("starts in Thai, remembers English, and reaches the real app", async ({ pag
 test("keyboard hotspots, play, pause, next, previous and scroll progress", async ({ page }) => {
   await page.clock.install();
   await open(page, "en");
-  const step = page.locator("#step-1");
-  await step.locator(".manual-points button").first().click();
+  // Every badge is available while the picture is at rest; a focused point shows only its own.
+  const step = page.locator("#step-2");
   const hotspot = step.locator('.manual-hotspot[data-point="1"]');
   await hotspot.focus();
   await page.keyboard.press("Enter");
   await expect(hotspot).toHaveAttribute("aria-pressed", "true");
+  await expect(step.locator('.is-current .manual-hotspot[aria-pressed="false"]').first()).toBeHidden();
   await expect(step.locator(".manual-points button").nth(1)).toHaveAttribute("aria-pressed", "true");
   await step.getByRole("button", { name: "Previous", exact: true }).click();
   await expect(step.locator(".manual-points button").first()).toHaveAttribute("aria-pressed", "true");
