@@ -21,12 +21,12 @@ async function axeViolations(page: Page): Promise<string[]> {
   return results.violations.map((v) => `${v.id} (${v.impact ?? "n/a"}): ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
 }
 
-/** Links that leave the landing page, in DOM order. In-page anchors and the evidence document are excluded. */
+/** Links that leave the landing page, in DOM order. In-page anchors, the evidence document and the manual are excluded. */
 async function entryHrefs(page: Page): Promise<string[]> {
   return page.locator("a[href]").evaluateAll((els) =>
     els
       .map((el) => el.getAttribute("href") ?? "")
-      .filter((href) => !href.startsWith("#") && !href.startsWith("https://")),
+      .filter((href) => !href.startsWith("#") && !href.startsWith("https://") && href !== "/manual/"),
   );
 }
 
