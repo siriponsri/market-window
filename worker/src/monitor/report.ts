@@ -7,16 +7,18 @@ import {
   type ConfiguredProvider,
   type LlmProvider,
 } from "../llm";
+import { openRouterEstimate, WRITER_MAX_TOKENS } from "../llm/openrouter";
 import type { KvStore, WorkerEnv } from "../types";
 import { computeDiff } from "./diff";
-import { KEY, bangkokDate, kvGetJson, kvListKeys, kvPutJson, readLimits, redactSecrets } from "./kv";
+import { KEY, bangkokDate, kvGetJson, kvPutJson, readLimits, redactSecrets } from "./kv";
+import { callLedger, usdCharge, type Reservation } from "./ledger";
 import type { MonitorReport, MonitorSnapshot, ReportSections, SnapshotDiff, WatchItem } from "./model";
 import { fetchSnapshot } from "./snapshot";
 import {
   getReport,
   listWatchItems,
   saveReport,
-  saveWatchItem,
+  saveLastRun,
   selectDueItems,
 } from "./store";
 import { parseWriterJson, validateWriterOutput } from "./validate";
@@ -26,6 +28,7 @@ export interface RunDeps {
   /** Test injection: replace provider configuration with mock providers. */
   researchProvider?: ConfiguredProvider;
   writerProvider?: ConfiguredProvider;
+  clock?: () => Date;
 }
 
 const EMPTY_SECTIONS = (): ReportSections => ({ marketTrend: [], patentTrend: [], summary: [], nextActions: [] });
@@ -158,7 +161,6 @@ export async function runMonitorItem(
   item: WatchItem,
   now: Date = new Date(),
   deps: RunDeps = {},
-  batchReservations?: Set<string>,
 ): Promise<RunOutcome> {
   const limits = readLimits(env);
   const date = bangkokDate(now);
@@ -174,29 +176,52 @@ export async function runMonitorItem(
     return { report, item };
   }
   const { research, writer } = resolved;
-  if (env.MONITOR_PAID_RUNS_ENABLED !== "true" && !(deps.researchProvider && deps.writerProvider)) {
+  const mocked = Boolean(deps.researchProvider && deps.writerProvider);
+  if (env.MONITOR_PAID_RUNS_ENABLED !== "true" && !mocked) {
     const report = skipReport(item, date, now, "paid_runs_disabled", providersInfo, previous);
     await saveReport(kv, report);
     return { report, item };
   }
   providersInfo.research = providerUse(research, env);
   providersInfo.writer = providerUse(writer, env);
+  const dispatchDate = () => bangkokDate(deps.clock?.() ?? (mocked ? now : new Date()));
+  const dateChanged = () => skipReport(item, date, now, "reservation_date_changed", providersInfo, previous);
+  if (dispatchDate() !== date) return { report: dateChanged(), item };
 
-  // Cap check happens before any network or model call.
-  const reservation = KEY.llmReservation(date, item.id);
-  if (await kvGetJson<number>(kv, reservation)) {
-    return { report: skipReport(item, date, now, "run_already_attempted", providersInfo, previous), item };
+  const estimate = (provider: ConfiguredProvider, researchStep: boolean) => {
+    if (provider.providerId === "typhoon") return 0;
+    return provider.providerId === "openrouter" ? openRouterEstimate(provider.model, researchStep) : null;
+  };
+  const researchEstimate = estimate(research, true);
+  const writerEstimate = estimate(writer, false);
+  if (researchEstimate === null || writerEstimate === null) {
+    return { report: skipReport(item, date, now, "unknown_cost_estimate", providersInfo, previous), item };
   }
-  const reservations = new Set(await kvListKeys(kv, KEY.llmReservation(date, "")));
-  for (const key of batchReservations ?? []) reservations.add(key);
-  const plannedCalls = 2;
-  const usedBefore = reservations.size * plannedCalls;
-  if (usedBefore + plannedCalls > limits.maxLlmCallsPerDay) {
-    const report = skipReport(item, date, now, "llm_call_cap_reached", providersInfo, previous);
-    report.errors = [`Daily LLM call cap of ${limits.maxLlmCallsPerDay} reached; item skipped for ${date}.`];
-    await saveReport(kv, report);
+  let reservation: Reservation;
+  try {
+    reservation = await callLedger(env, {
+      action: "reserve", date, id: item.id, estimates: [researchEstimate, writerEstimate],
+    });
+  } catch {
+    return { report: skipReport(item, date, now, "ledger_unavailable", providersInfo, previous), item };
+  }
+  if (reservation !== "reserved") {
+    const report = skipReport(item, date, now, reservation, providersInfo, previous);
+    if (reservation === "llm_call_cap_reached") {
+      report.errors = [`Daily LLM call cap of ${limits.maxLlmCallsPerDay} reached; item skipped for ${date}.`];
+      await saveReport(kv, report);
+    }
     return { report, item };
   }
+  const settle = async (step: 0 | 1, estimate: number, cost: number | undefined): Promise<void> => {
+    if (estimate === 0 || cost === undefined) return;
+    const charge = usdCharge(cost);
+    if (!Number.isSafeInteger(charge) || charge < 0 || (cost > 0 && charge === 0)) {
+      throw new Error("Invalid reported cost");
+    }
+    const result = await callLedger(env, { action: "settle", date, id: item.id, step, cost: charge });
+    if (result !== "settled") throw new Error("Monitor spending ledger stopped paid calls");
+  };
 
   const snapshotFetcher = deps.fetchSnapshot ?? fetchSnapshot;
   let snapshot: MonitorSnapshot;
@@ -210,14 +235,9 @@ export async function runMonitorItem(
     return { report, item };
   }
   const diff = computeDiff(previous, snapshot, now);
-  // Reserve the full two-call budget before sending either request. A failure
-  // may still incur cost, so the reservation survives for the local day.
-  await kvPutJson(kv, reservation, plannedCalls, 2 * 24 * 60 * 60);
-  batchReservations?.add(reservation);
   let callCount = 0;
 
   // Research step.
-  callCount += 1;
   let researchText = "";
   let researchSources: Array<{ url: string; title: string }> = [];
   try {
@@ -225,7 +245,13 @@ export async function runMonitorItem(
     if (typeof researchFn !== "function") {
       throw new LlmError(research.providerId, "LLM_NO_WEB_SEARCH", "research provider has no web search");
     }
-    const result = await researchFn({ query: researchQueryFor(item.ingredient), maxSources: 6 });
+    if (dispatchDate() !== date) return { report: dateChanged(), item };
+    let cost: number | undefined;
+    callCount += 1;
+    const result = await researchFn({
+      query: researchQueryFor(item.ingredient), maxSources: 6, onCost: (usd) => { cost = usd; },
+    });
+    await settle(0, researchEstimate, cost);
     researchSources = result.sources
       .filter((source) => redactSecrets(source.url, env) === source.url)
       .map((source) => ({ ...source, title: redactSecrets(source.title, env) }));
@@ -243,19 +269,24 @@ export async function runMonitorItem(
   }
 
   // Writer step.
-  callCount += 1;
+  if (dispatchDate() !== date) {
+    const report = dateChanged();
+    report.callCount = callCount;
+    await saveReport(kv, report);
+    return { report, item };
+  }
   let writerText: string;
   try {
+    let cost: number | undefined;
+    const prompt = redactSecrets(writerUserPrompt(item.ingredient, snapshot, diff, researchText, researchSources), env);
+    callCount += 1;
     writerText = await writer.provider.complete({
       system: WRITER_SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: redactSecrets(writerUserPrompt(item.ingredient, snapshot, diff, researchText, researchSources), env),
-        },
-      ],
-      maxTokens: 2400,
+      messages: [{ role: "user", content: prompt }],
+      maxTokens: WRITER_MAX_TOKENS,
+      onCost: (usd) => { cost = usd; },
     });
+    await settle(1, writerEstimate, cost);
   } catch (error) {
     const code = error instanceof LlmError ? error.code : "LLM_ERROR";
     const report = skipReport(item, date, now, `writer_failed:${code}`, providersInfo, previous);
@@ -326,7 +357,7 @@ export async function runMonitorItem(
     lastRunAt: generatedAt,
     lastReportDate: date,
   };
-  await saveWatchItem(kv, updated);
+  await saveLastRun(kv, updated);
   return { report, item: updated };
 }
 
@@ -347,10 +378,9 @@ export async function runScheduledMonitor(
   if (!kv) return summary;
   const items = await listWatchItems(kv, now);
   const due = selectDueItems(items, now);
-  const batchReservations = new Set<string>();
   for (const item of due) {
-    if (await getReport(kv, item.id, summary.date) || await kvGetJson<number>(kv, KEY.llmReservation(summary.date, item.id))) continue;
-    const outcome = await runMonitorItem(env, kv, item, now, deps, batchReservations);
+    if (await getReport(kv, item.id, summary.date)) continue;
+    const outcome = await runMonitorItem(env, kv, item, now, deps);
     summary.processed += 1;
     if (outcome.report.skipped) summary.skipped += 1;
     summary.reports.push({

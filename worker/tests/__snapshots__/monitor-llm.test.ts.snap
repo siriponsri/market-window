@@ -192,7 +192,7 @@ exports[`LLM provider adapters build documented requests > OpenCode Zen uses the
 }
 `;
 
-exports[`LLM provider adapters build documented requests > OpenRouter uses chat completions and the openrouter:web_search server tool 1`] = `
+exports[`LLM provider adapters build documented requests > OpenRouter bounds research to a single Exa search and reports billed usage 1`] = `
 {
   "body": {
     "max_tokens": 256,
@@ -206,7 +206,25 @@ exports[`LLM provider adapters build documented requests > OpenRouter uses chat 
         "role": "user",
       },
     ],
-    "model": "openai/gpt-test",
+    "model": "openai/gpt-4.1-mini",
+    "plugins": [
+      {
+        "enabled": false,
+        "id": "web",
+      },
+    ],
+    "provider": {
+      "allow_fallbacks": false,
+      "max_price": {
+        "completion": 1.6,
+        "prompt": 0.4,
+        "request": 0,
+      },
+      "only": [
+        "OpenAI",
+      ],
+      "require_parameters": true,
+    },
   },
   "headerNames": [
     "authorization",
@@ -217,7 +235,7 @@ exports[`LLM provider adapters build documented requests > OpenRouter uses chat 
 }
 `;
 
-exports[`LLM provider adapters build documented requests > OpenRouter uses chat completions and the openrouter:web_search server tool 2`] = `
+exports[`LLM provider adapters build documented requests > OpenRouter bounds research to a single Exa search and reports billed usage 2`] = `
 {
   "body": {
     "max_tokens": 2048,
@@ -227,12 +245,27 @@ exports[`LLM provider adapters build documented requests > OpenRouter uses chat 
         "role": "user",
       },
     ],
-    "model": "openai/gpt-test",
-    "tools": [
+    "model": "openai/gpt-4.1-mini",
+    "plugins": [
       {
-        "type": "openrouter:web_search",
+        "engine": "exa",
+        "id": "web",
+        "max_results": 1,
+        "mode": "auto",
       },
     ],
+    "provider": {
+      "allow_fallbacks": false,
+      "max_price": {
+        "completion": 1.6,
+        "prompt": 0.4,
+        "request": 0,
+      },
+      "only": [
+        "OpenAI",
+      ],
+      "require_parameters": true,
+    },
   },
   "headerNames": [
     "authorization",

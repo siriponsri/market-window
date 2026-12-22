@@ -33,12 +33,14 @@ export interface CompleteRequest {
   messages: LlmMessage[];
   maxTokens?: number;
   signal?: AbortSignal;
+  onCost?: (usd: number) => void;
 }
 
 export interface ResearchRequest {
   query: string;
   maxSources?: number;
   signal?: AbortSignal;
+  onCost?: (usd: number) => void;
 }
 
 export interface ResearchSource {

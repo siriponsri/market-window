@@ -67,6 +67,8 @@ export interface WorkerEnv {
   /** Monitor: KV namespace binding (created by Main; placeholder id in wrangler.toml). */
   MONITOR_PAID_RUNS_ENABLED?: string;
   MONITOR_KV?: KvStore;
+  MONITOR_LEDGER?: import("./monitor/ledger").LedgerBinding;
+  MONITOR_MAX_USD_TOTAL?: string;
   /** Manual run route guard: Authorization: Bearer <ADMIN_TOKEN>. */
   ADMIN_TOKEN?: string;
   MONITOR_MAX_ACTIVE?: string;

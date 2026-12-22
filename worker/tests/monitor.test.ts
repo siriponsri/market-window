@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clearCache } from "../../app/src/lib/live/fetcher";
 import { handleRequest, resetWorkerStateForTests } from "../src/index";
 import { LlmError, type LlmProvider } from "../src/llm";
+import { METERED_MODEL, openRouterEstimate } from "../src/llm/openrouter";
+import { mockLedger } from "./monitor-ledger-fixture";
 import { computeDiff } from "../src/monitor/diff";
 import { handleScheduled, handleMonitorRequest, MONITOR_SOURCE } from "../src/monitor/handler";
 import { KEY, kvGetJson, readLimits } from "../src/monitor/kv";
@@ -9,6 +11,7 @@ import type { MonitorReport, MonitorSnapshot, SnapshotDiff, SnapshotEgp, WatchIt
 import { mockConfiguredProvider, runMonitorItem, runScheduledMonitor, type RunDeps } from "../src/monitor/report";
 import {
   addWatchItem,
+  getWatchItem,
   listReports,
   listWatchItems,
   nextRunAt,
@@ -78,7 +81,9 @@ function mockRxNav() {
 }
 
 function envWith(kv: KvStore, extra: Partial<WorkerEnv> = {}): WorkerEnv {
-  return { MONITOR_KV: kv, ALLOWED_ORIGINS: "https://app.example.test", ...extra };
+  const env: WorkerEnv = { MONITOR_KV: kv, ALLOWED_ORIGINS: "https://app.example.test", ...extra };
+  if (!("MONITOR_LEDGER" in extra)) env.MONITOR_LEDGER = mockLedger(env);
+  return env;
 }
 
 function emptySnapshot(query = "metformin", now = NOW): MonitorSnapshot {
@@ -171,7 +176,7 @@ const WEB_URL = "https://news.example.test/metformin-2026";
 
 function fakeWriter(output: unknown, calls?: { count: number }): LlmProvider {
   return {
-    id: "openai",
+    id: "typhoon",
     model: "writer-model",
     supportsResearch: true,
     async complete() {
@@ -189,8 +194,8 @@ function fakeResearch(text = "Metformin market grew 25 percent in Thailand in 20
   return {
     calls,
     provider: {
-      id: "openai",
-      model: "research-model",
+      id: "openrouter",
+      model: METERED_MODEL,
       supportsResearch: true,
       async complete() {
         return "";
@@ -562,7 +567,7 @@ describe("monitor pipeline, call cap and secret safety", () => {
   });
 
   function envFor(kv: MemoryKV, extra: Partial<WorkerEnv> = {}): WorkerEnv {
-    return envWith(kv, { ADMIN_TOKEN: "admin-secret-value", OPENAI_API_KEY: "sk-test-secret-key", ...extra });
+    return envWith(kv, { ADMIN_TOKEN: "admin-secret-value", OPENAI_API_KEY: "sk-test-secret-key", MONITOR_MAX_USD_TOTAL: "10", ...extra });
   }
 
   it("runs snapshot, diff, research and writer steps and stores the report", async () => {
@@ -586,8 +591,8 @@ describe("monitor pipeline, call cap and secret safety", () => {
     expect(outcome.report.callCount).toBe(2);
     expect(outcome.report.droppedCount).toBe(0);
     expect(outcome.report.providers).toEqual({
-      research: { provider: "openai", model: "research-model" },
-      writer: { provider: "openai", model: "writer-model" },
+      research: { provider: "openrouter", model: METERED_MODEL },
+      writer: { provider: "typhoon", model: "writer-model" },
     });
     expect(outcome.report.sections.marketTrend).toHaveLength(1);
     expect(outcome.report.diff.hasPrevious).toBe(false);
@@ -597,10 +602,9 @@ describe("monitor pipeline, call cap and secret safety", () => {
     // Recording a run must preserve the expiry set by the last user addition.
     const stored = await kvGetJson<MonitorReport>(kv, KEY.report("metformin", "2026-12-22"));
     expect(stored?.callCount).toBe(2);
-    expect(await kvGetJson<number>(kv, KEY.llmReservation("2026-12-22", "metformin"))).toBe(2);
     const history = await listReports(kv, "metformin");
     expect(history.map((entry) => entry.date)).toEqual(["2026-12-22"]);
-    const savedItem = await kvGetJson<WatchItem>(kv, KEY.watch("metformin"));
+    const savedItem = await getWatchItem(kv, "metformin");
     expect(savedItem?.lastReportDate).toBe("2026-12-22");
     expect(savedItem?.expiresAt).toBe("2027-01-20T23:00:00.000Z");
 
@@ -656,6 +660,98 @@ describe("monitor pipeline, call cap and secret safety", () => {
     expect(writerCalls.count).toBe(0);
     expect(snapshotCalls.count).toBe(0);
     expect(await kvGetJson<MonitorReport>(kv, KEY.report("metformin", "2026-12-22"))).not.toBeNull();
+  });
+
+  it("blocks providers when the ledger is missing or broken or the price is unknown", async () => {
+    const kv = new MemoryKV();
+    const env = envFor(kv);
+    const input = { ingredient: "metformin", frequency: "daily", weekday: null, ip: "ip", now: NOW };
+    const added = await addWatchItem(env, kv, input);
+    if (!added.ok) throw new Error(added.message);
+    const research = fakeResearch();
+    const deps = {
+      fetchSnapshot: async () => richSnapshot(),
+      researchProvider: mockConfiguredProvider(research.provider),
+      writerProvider: mockConfiguredProvider(fakeWriter(validWriterOutput())),
+    };
+    const noLedger = { ...env, MONITOR_LEDGER: undefined };
+    expect((await runMonitorItem(noLedger, kv, added.data.item, NOW, deps)).report.skipReason).toBe("ledger_unavailable");
+    expect(await addWatchItem(noLedger, kv, input)).toMatchObject({ ok: false, status: 503 });
+    const broken = { ...env, MONITOR_LEDGER: {
+      idFromName: () => ({}), get: () => ({ fetch: async () => { throw new Error("unavailable"); } }),
+    } };
+    expect((await runMonitorItem(broken, kv, added.data.item, NOW, deps)).report.skipReason).toBe("ledger_unavailable");
+    const unknown = await runMonitorItem(env, kv, added.data.item, NOW, {
+      ...deps, researchProvider: mockConfiguredProvider({ ...research.provider, model: "unknown" }),
+    });
+    expect(unknown.report.skipReason).toBe("unknown_cost_estimate");
+    expect(research.calls.count).toBe(0);
+  });
+
+  it("keeps the estimate when usage.cost is absent and charges zero USD for Typhoon", async () => {
+    const kv = new MemoryKV();
+    const estimate = openRouterEstimate(METERED_MODEL, true)!;
+    const env = envFor(kv, { MONITOR_MAX_USD_TOTAL: (estimate / 1e9).toFixed(9) });
+    const added = await addWatchItem(env, kv, { ingredient: "metformin", frequency: "daily", weekday: null, ip: "ip", now: NOW });
+    if (!added.ok) throw new Error(added.message);
+    const research = fakeResearch();
+    const writerCalls = { count: 0 };
+    const deps = {
+      fetchSnapshot: async () => richSnapshot(),
+      researchProvider: mockConfiguredProvider(research.provider),
+      writerProvider: mockConfiguredProvider(fakeWriter(validWriterOutput(), writerCalls)),
+    };
+    expect((await runMonitorItem(env, kv, added.data.item, NOW, deps)).report.callCount).toBe(2);
+    const later = await runMonitorItem(env, kv, { ...added.data.item, id: "other" }, new Date(+NOW + 86400000), deps);
+    expect(later.report.skipReason).toBe("usd_cap_reached");
+    expect(research.calls.count).toBe(1);
+    expect(writerCalls.count).toBe(1);
+  });
+
+  it("preserves a renewal made while a report is running", async () => {
+    const kv = new MemoryKV();
+    const env = envFor(kv);
+    const input = { ingredient: "metformin", frequency: "daily", weekday: null, ip: "ip", now: NOW };
+    const added = await addWatchItem(env, kv, input);
+    if (!added.ok) throw new Error(added.message);
+    await runMonitorItem(env, kv, added.data.item, NOW, {
+      fetchSnapshot: async () => {
+        const renewed = await addWatchItem(env, kv, { ...input, now: new Date(+NOW + 3600000), frequency: "weekly", weekday: 1 });
+        expect(renewed).toMatchObject({ ok: true, data: { existing: true } });
+        return richSnapshot();
+      },
+      researchProvider: mockConfiguredProvider(fakeResearch().provider),
+      writerProvider: mockConfiguredProvider(fakeWriter(validWriterOutput())),
+    });
+    expect(await getWatchItem(kv, added.data.item.id)).toMatchObject({
+      expiresAt: new Date(Date.parse(added.data.item.expiresAt) + 3600000).toISOString(),
+      frequency: "weekly", weekday: 1, lastReportDate: "2026-12-22",
+    });
+  });
+
+  it("does not dispatch the writer after the reservation's Bangkok date ends", async () => {
+    const kv = new MemoryKV();
+    const env = envFor(kv);
+    const added = await addWatchItem(env, kv, { ingredient: "metformin", frequency: "daily", weekday: null, ip: "ip", now: NOW });
+    if (!added.ok) throw new Error(added.message);
+    const before = new Date("2026-12-22T16:59:59.999Z");
+    let clock = before;
+    const writerCalls = { count: 0 };
+    const research: LlmProvider = {
+      ...fakeResearch().provider,
+      async research() {
+        clock = new Date("2026-12-22T17:00:00.000Z");
+        return { text: "", sources: [] };
+      },
+    };
+    const outcome = await runMonitorItem(env, kv, added.data.item, before, {
+      clock: () => clock,
+      fetchSnapshot: async () => richSnapshot(),
+      researchProvider: mockConfiguredProvider(research),
+      writerProvider: mockConfiguredProvider(fakeWriter(validWriterOutput(), writerCalls)),
+    });
+    expect(outcome.report).toMatchObject({ skipReason: "reservation_date_changed", callCount: 1 });
+    expect(writerCalls.count).toBe(0);
   });
 
   it("holds the booked budget through a failed call and resets it at Bangkok midnight", async () => {
@@ -722,7 +818,7 @@ describe("monitor pipeline, call cap and secret safety", () => {
     // Upstream failure message must not include the configured key.
     const calls = { count: 0 };
     const failing: LlmProvider = {
-      id: "openai",
+      id: "typhoon",
       model: "m",
       supportsResearch: true,
       async complete() {

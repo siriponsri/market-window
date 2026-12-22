@@ -7,8 +7,7 @@ export const KEY = {
   watch: (id: string) => `monitor:watch:${id}`,
   snapshot: (id: string) => `monitor:snapshot:${id}`,
   report: (id: string, date: string) => `monitor:report:${id}:${date}`,
-  addCounter: (ip: string, date: string) => `monitor:add:${ip}:${date}`,
-  llmReservation: (date: string, id: string) => `monitor:llm-reservation:${date}:${id}`,
+  lastRun: (id: string) => `monitor:last-run:${id}`,
 };
 
 export function intVar(value: string | undefined, fallback: number, min = 1, max = 10_000): number {

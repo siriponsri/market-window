@@ -4,7 +4,6 @@ import { resolveIngredient } from "../../../app/src/lib/live/rxnav";
 import type { KvStore, WorkerEnv } from "../types";
 import {
   KEY,
-  addDaysIso,
   bangkokCalendar,
   bangkokDate,
   bangkokRunTime,
@@ -12,8 +11,8 @@ import {
   kvGetJson,
   kvListKeys,
   kvPutJson,
-  readLimits,
 } from "./kv";
+import { callLedger } from "./ledger";
 import type { Frequency, MonitorReport, WatchItem } from "./model";
 
 export type StoreResult<T> =
@@ -74,7 +73,7 @@ export function isActive(item: WatchItem, now: Date): boolean {
   return !isExpired(item, now);
 }
 
-async function allWatchItems(kv: KvStore): Promise<WatchItem[]> {
+export async function allWatchItems(kv: KvStore): Promise<WatchItem[]> {
   const keys = await kvListKeys(kv, "monitor:watch:");
   const items: WatchItem[] = [];
   for (const key of keys) {
@@ -86,10 +85,10 @@ async function allWatchItems(kv: KvStore): Promise<WatchItem[]> {
 
 export async function listWatchItems(kv: KvStore, now: Date): Promise<WatchItem[]> {
   const items = await allWatchItems(kv);
-  return items.filter((item) => isActive(item, now));
+  return Promise.all(items.filter((item) => isActive(item, now)).map((item) => withLastRun(kv, item)));
 }
 
-export function sameIngredient(item: WatchItem, identity: IngredientIdentity): boolean {
+export function sameIngredient(item: Pick<WatchItem, "ingredient" | "rxcui">, identity: IngredientIdentity): boolean {
   if (identity.rxcui && item.rxcui && identity.rxcui === item.rxcui) return true;
   return item.ingredient.trim().toLowerCase() === identity.name.trim().toLowerCase();
 }
@@ -109,6 +108,8 @@ export interface AddWatchOutput {
 }
 
 export async function addWatchItem(env: WorkerEnv, kv: KvStore, input: AddWatchInput): Promise<StoreResult<AddWatchOutput>> {
+  const unavailable = { ok: false, status: 503, errorCode: "MONITOR_NOT_CONFIGURED", message: "Monitor ledger unavailable" } as const;
+  if (!env.MONITOR_LEDGER) return unavailable;
   const frequency = normaliseFrequency(input.frequency);
   if (!frequency) {
     return { ok: false, status: 400, errorCode: "INVALID_FREQUENCY", message: "frequency must be daily or weekly" };
@@ -124,105 +125,35 @@ export async function addWatchItem(env: WorkerEnv, kv: KvStore, input: AddWatchI
   if (!resolved.ok) {
     return { ok: false, status: 400, errorCode: "INVALID_INGREDIENT", message: resolved.message };
   }
-  const identity = resolved.identity;
-  const limits = readLimits(env);
-  const now = input.now;
-  const nowIso = now.toISOString();
-  const expiresAt = addDaysIso(nowIso, limits.ttlDays);
-  const all = await allWatchItems(kv);
-  const active = all.filter((item) => isActive(item, now));
-  const today = bangkokDate(now);
-  const counterKey = KEY.addCounter(input.ip || "local", today);
-
-  const duplicate = active.find((item) => sameIngredient(item, identity));
-  if (duplicate) {
-    // Duplicate returns the existing watch and refreshes its expiry.
-    const refreshed: WatchItem = {
-      ...duplicate,
-      frequency,
-      weekday: frequency === "weekly" ? (weekday as number) : null,
-      expiresAt: expiresAt > duplicate.expiresAt ? expiresAt : duplicate.expiresAt,
-    };
-    await kvPutJson(kv, KEY.watch(duplicate.id), refreshed);
-    const addedToday = (await kvGetJson<number>(kv, counterKey)) ?? 0;
-    return {
-      ok: true,
-      data: {
-        item: refreshed,
-        existing: true,
-        limits: {
-          maxActive: limits.maxActive,
-          addPerIpPerDay: limits.addPerIpPerDay,
-          ttlDays: limits.ttlDays,
-          activeCount: active.length,
-          addedToday,
-        },
-      },
-    };
+  try {
+    const result = await callLedger(env, {
+      action: "add", identity: resolved.identity, frequency,
+      weekday: frequency === "weekly" ? weekday : null,
+      ip: input.ip || "local", now: input.now.getTime(),
+    });
+    if (result.ok) result.data.item = await withLastRun(kv, result.data.item);
+    return result;
+  } catch {
+    return unavailable;
   }
+}
 
-  if (active.length >= limits.maxActive) {
-    return {
-      ok: false,
-      status: 429,
-      errorCode: "WATCHLIST_FULL",
-      message: `Watchlist limit reached (${limits.maxActive} active items)`,
-    };
-  }
-  const addedToday = (await kvGetJson<number>(kv, counterKey)) ?? 0;
-  if (addedToday >= limits.addPerIpPerDay) {
-    return {
-      ok: false,
-      status: 429,
-      errorCode: "ADD_LIMIT_REACHED",
-      message: `Daily add limit reached (${limits.addPerIpPerDay} per IP per day)`,
-      retryAfterSeconds: Math.ceil((bangkokRunTime(now) + DAY_MS - 6 * 60 * 60 * 1000 - now.getTime()) / 1000),
-    };
-  }
-
-  const baseId = slugifyIngredient(identity.name, identity.rxcui);
-  let id = baseId;
-  const usedIds = new Set(all.map((item) => item.id));
-  if (usedIds.has(id)) id = `${baseId}-${(identity.rxcui ?? "x").toLowerCase()}`;
-  if (usedIds.has(id)) id = `${baseId}-${now.getTime().toString(36)}`;
-
-  const item: WatchItem = {
-    id,
-    ingredient: identity.name,
-    rxcui: identity.rxcui,
-    frequency,
-    weekday: frequency === "weekly" ? (weekday as number) : null,
-    createdAt: nowIso,
-    expiresAt,
-    lastRunAt: null,
-    lastReportDate: null,
-  };
-  await kvPutJson(kv, KEY.watch(id), item);
-  const nextCount = addedToday + 1;
-  await kvPutJson(kv, counterKey, nextCount, 2 * 24 * 60 * 60);
-  return {
-    ok: true,
-    data: {
-      item,
-      existing: false,
-      limits: {
-        maxActive: limits.maxActive,
-        addPerIpPerDay: limits.addPerIpPerDay,
-        ttlDays: limits.ttlDays,
-        activeCount: active.length + 1,
-        addedToday: nextCount,
-      },
-    },
-  };
+async function withLastRun(kv: KvStore, item: WatchItem): Promise<WatchItem> {
+  const lastRun = await kvGetJson<Pick<WatchItem, "lastRunAt" | "lastReportDate">>(kv, KEY.lastRun(item.id));
+  return lastRun && (lastRun.lastReportDate ?? "") >= (item.lastReportDate ?? "") ? { ...item, ...lastRun } : item;
 }
 
 export async function getWatchItem(kv: KvStore, id: string): Promise<WatchItem | null> {
   const item = await kvGetJson<WatchItem>(kv, KEY.watch(id));
-  return item && typeof item.id === "string" ? item : null;
+  return item && typeof item.id === "string" ? withLastRun(kv, item) : null;
 }
 
 export async function saveWatchItem(kv: KvStore, item: WatchItem): Promise<void> {
   await kvPutJson(kv, KEY.watch(item.id), item);
+}
+
+export async function saveLastRun(kv: KvStore, item: WatchItem): Promise<void> {
+  await kvPutJson(kv, KEY.lastRun(item.id), { lastRunAt: item.lastRunAt, lastReportDate: item.lastReportDate });
 }
 
 /** Next scheduled run strictly after now, at 06:00 Bangkok time. */

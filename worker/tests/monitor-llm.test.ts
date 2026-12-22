@@ -12,7 +12,7 @@ import { createAnthropicProvider } from "../src/llm/anthropic";
 import { createGeminiProvider } from "../src/llm/gemini";
 import { createOpenAiProvider } from "../src/llm/openai";
 import { createOpenCodeZenProvider } from "../src/llm/opencode";
-import { createOpenRouterProvider } from "../src/llm/openrouter";
+import { createOpenRouterProvider, METERED_MODEL } from "../src/llm/openrouter";
 import { createThaiLlmProvider, THAILLM_DEFAULT_BASE_URL } from "../src/llm/thaillm";
 import { createTyphoonProvider } from "../src/llm/typhoon";
 import { createXaiProvider } from "../src/llm/xai";
@@ -224,14 +224,17 @@ describe("LLM provider adapters build documented requests", () => {
     expect(requestShape(search.calls[0])).toMatchSnapshot();
   });
 
-  it("OpenRouter uses chat completions and the openrouter:web_search server tool", async () => {
-    const provider = createOpenRouterProvider(SECRET, "openai/gpt-test");
+  it("OpenRouter bounds research to a single Exa search and reports billed usage", async () => {
+    const provider = createOpenRouterProvider(SECRET, METERED_MODEL);
+    const charge = vi.fn();
     const chat = stubFetch({ choices: [{ message: { content: "router" } }] });
-    expect(await provider.complete(completeReq)).toBe("router");
+    expect(await provider.complete({ ...completeReq, onCost: charge })).toBe("router");
+    expect(charge).not.toHaveBeenCalled();
     expect(requestShape(chat.calls[0])).toMatchSnapshot();
     expect(chat.calls[0].headers.authorization).toBe(`Bearer ${SECRET}`);
 
     const search = stubFetch({
+      usage: { cost: 0.012 },
       choices: [
         {
           message: {
@@ -246,8 +249,9 @@ describe("LLM provider adapters build documented requests", () => {
         },
       ],
     });
-    const result = await provider.research!({ query: "metformin generic launch", maxSources: 1 });
+    const result = await provider.research!({ query: "metformin generic launch", maxSources: 1, onCost: charge });
     expect(result.text).toBe("OpenRouter grounded answer");
+    expect(charge).toHaveBeenCalledExactlyOnceWith(0.012);
     expect(result.sources).toEqual([{ url: "https://news.example.test/o1", title: "O1" }]);
     expect(requestShape(search.calls[0])).toMatchSnapshot();
   });

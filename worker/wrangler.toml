@@ -16,6 +16,7 @@ ALLOWED_ORIGINS = "https://market-window.srihangpiboon-siri.workers.dev,http://l
 # MONITOR_MAX_ACTIVE = "10"
 # MONITOR_ADD_PER_IP_PER_DAY = "2"
 # MONITOR_MAX_LLM_CALLS_PER_DAY = "60"
+MONITOR_MAX_USD_TOTAL = "0"
 # MONITOR_TTL_DAYS = "30"
 
 # Monitor LLM configuration (secrets are set with `wrangler secret put`):
@@ -28,6 +29,14 @@ ALLOWED_ORIGINS = "https://market-window.srihangpiboon-siri.workers.dev,http://l
 # Scheduled monitor run: daily 23:00 UTC = 06:00 Bangkok on the following date.
 [triggers]
 crons = ["0 23 * * *"]
+
+[[durable_objects.bindings]]
+name = "MONITOR_LEDGER"
+class_name = "MonitorLedger"
+
+[[migrations]]
+tag = "monitor-ledger-v1"
+new_sqlite_classes = ["MonitorLedger"]
 
 # Monitor KV namespace. PLACEHOLDER ONLY: the Main creates the namespace with
 # `wrangler kv namespace create MONITOR_KV` and replaces the id below.

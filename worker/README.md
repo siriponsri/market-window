@@ -295,7 +295,7 @@ API keys in Worker secrets (never in responses, logs, KV values or errors).
 Limits (env vars, defaults in brackets): `MONITOR_MAX_ACTIVE` (10 active
 items), `MONITOR_ADD_PER_IP_PER_DAY` (2 new items per IP and Bangkok day),
 `MONITOR_MAX_LLM_CALLS_PER_DAY` (60 reserved model calls per Bangkok day), `MONITOR_TTL_DAYS`
-(30 days; items expire unless refreshed by a duplicate add or a successful run).
+(30 days; adding the same drug renews the watch).
 The public routes have no delete. A daily item runs every day; a weekly item
 runs on its Bangkok weekday with Sunday = 0. The Cron Trigger is `0 23 * * *` (23:00 UTC = 06:00
 Bangkok on the following date). Completed and skipped reports are reused if the same watch is requested again on that date. Each run: official snapshot (openFDA Orange Book, ANDA holders and
@@ -306,10 +306,15 @@ previous KV snapshot -> research step -> writer JSON -> deterministic validator
 needs at least one source; unknown official/web URLs are rejected) -> stored
 report with date, providers and models, call count and dropped count. When the
 daily call cap would be exceeded the item is skipped and the skip is recorded.
-Each attempted pipeline reserves both model call slots up front. Reports record
-the number of calls actually attempted. KV reservations and report lookup
-suppress visible replays, but KV has no atomic check-and-set across concurrent
-invocations. Enforce a provider-side spend limit before enabling paid runs.
+The SQLite-backed `MONITOR_LEDGER` Durable Object is available on Workers Free.
+It enforces active-watch capacity, daily adds (using a daily salted IP digest),
+and one AI run per watch and Bangkok date. It reserves both calls and their
+spending estimates atomically. `MONITOR_MAX_USD_TOTAL` is a lifetime cap
+(default USD 0). Known costs replace the estimates once per call. Crashes and
+missing usage keep the estimates charged. Typhoon consumes call quota at USD 0.
+The ledger seeds active watch slots from existing KV on the first add. For a
+cutover from a running legacy monitor, pause writes and AI runs, let KV converge,
+and cut over at Bangkok midnight. The new ledger starts with zero legacy spend.
 
 `wrangler.toml` contains the cron trigger and a clearly marked placeholder KV
 id (`<MONITOR_KV_NAMESPACE_ID_PLACEHOLDER_TO_BE_CREATED_BY_MAIN>`); the Main
@@ -321,10 +326,14 @@ and provider variable as a placeholder.
 
 ### Provider configuration (env only)
 
-Paid runs are disabled unless the operator explicitly sets
-`MONITOR_PAID_RUNS_ENABLED = "true"` and configures both provider/model pairs
-and their keys. A zero `MONITOR_MAX_LLM_CALLS_PER_DAY` blocks paid work even
-when enabled.
+Paid runs require `MONITOR_PAID_RUNS_ENABLED = "true"`, a positive USD cap,
+and configured provider/model pairs and keys. The only metered paid model is
+OpenRouter `openai/gpt-4.1-mini`. Research uses the documented one-shot Exa
+plugin with six results and capped output. Reservations cover the full model
+context, capped output and a search fee allowance. Settlement uses
+`usage.cost`. A cost above its estimate stops further paid reservations.
+Use a dedicated OpenRouter key with its own credit limit and keep dashboard
+plugin overrides disabled.
 
 `REPORT_RESEARCH_PROVIDER` + `REPORT_RESEARCH_MODEL` select the research step
 (must support web research); `REPORT_WRITER_PROVIDER` + `REPORT_WRITER_MODEL`
@@ -340,7 +349,7 @@ select the writer. Secrets: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
 | Anthropic (Claude) | `POST https://api.anthropic.com/v1/messages` | `x-api-key: <ANTHROPIC_API_KEY>` plus `anthropic-version: 2023-06-01` | `model` body field | `tools: [{ "type": "web_search_20250305", "name": "web_search", "max_uses": N }]`; sources in text `citations[]` and `web_search_tool_result` blocks | VERIFIED. <https://platform.claude.com/docs/en/api/messages>, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool> |
 | Gemini | `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` | `x-goog-api-key: <GEMINI_API_KEY>` | model is a URL path segment (no body model field) | `tools: [{ "google_search": {} }]`; sources in `candidates[0].groundingMetadata.groundingChunks[].web { uri, title }` | VERIFIED. <https://ai.google.dev/gemini-api/docs/text-generation>, <https://ai.google.dev/gemini-api/docs/google-search> |
 | xAI (Grok) | Chat `POST https://api.x.ai/v1/chat/completions`; research `POST https://api.x.ai/v1/responses` | `Authorization: Bearer <XAI_API_KEY>` | `model` body field; research uses Responses `input` + `tools: [{ "type": "web_search" }]` | Responses web-search tool; `url_citation` annotations | VERIFIED (chat OpenAI-compatible; web search per docs.grok.com). <https://docs.x.ai/docs/api-reference>, <https://docs.grok.com/developers/tools/web-search> |
-| OpenRouter | `POST https://openrouter.ai/api/v1/chat/completions` | `Authorization: Bearer <OPENROUTER_API_KEY>` | `model` body field | Server tool `tools: [{ "type": "openrouter:web_search" }]` (docs mark the `plugins: [{ id: "web" }]` / `:online` plugin deprecated); `url_citation` annotations | VERIFIED. <https://openrouter.ai/docs/guides/features/server-tools/web-search>, <https://openrouter.ai/docs/guides/features/plugins/web-search> |
+| OpenRouter | `POST https://openrouter.ai/api/v1/chat/completions` | Bearer | `model` | One-shot Exa web plugin, `max_results`, `max_tokens`; `usage.cost` | [Search](https://openrouter.ai/docs/guides/features/plugins/web-search), [usage](https://openrouter.ai/docs/cookbook/administration/usage-accounting) |
 | Typhoon | `POST https://api.opentyphoon.ai/v1/chat/completions` | `Authorization: Bearer <TYPHOON_API_KEY>` | `model` body field | None documented (client-side tool calling only), writer-only | VERIFIED API; no web search. <https://docs.opentyphoon.ai/en/api-reference/>, <https://docs.opentyphoon.ai/en/authentication/> |
 | OpenCode Zen | `POST https://opencode.ai/zen/v1/chat/completions` | `Authorization: Bearer <OPENCODE_API_KEY>` | `model` body field | None documented, writer-only | VERIFIED chat surface; no web search. <https://opencode.ai/docs/zen/> |
 | ThaiLLM | `POST https://api.thaillm.or.th/openthaigpt/v1/chat/completions` (override with `THAILLM_BASE_URL`) | `apikey: <THAILLM_API_KEY>` and `Authorization: Bearer <THAILLM_API_KEY>` | `model` body field | None documented, writer-only | UNVERIFIED: official platform <https://playground.thaillm.or.th/> exists (sign-in, Terms for ThaiLLM API Service) but its API reference is behind login; endpoint and auth are from public community examples only. |

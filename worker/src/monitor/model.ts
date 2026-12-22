@@ -72,7 +72,7 @@ export interface SnapshotOrangeBook {
 
 export interface SnapshotTrials {
   total: number;
-  recruitingCount: number;
+  recruitingCount: number | null;
   studies: Array<{
     nctId: string;
     title: string;
