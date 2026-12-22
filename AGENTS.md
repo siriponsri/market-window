@@ -8,6 +8,7 @@ This repository is public. Everything committed is published immediately.
 - Co-planner: GPT-6.2 Astra (high), for scope and methodology decisions.
 - Product Owner: Claude Sonnet 5.5 (medium), owns UI only: design, Svelte components, styling, copy and i18n (D51). Claude does not write back-end code or tests.
 - Executors: GPT-6.2 Sol through Codex (xhigh for code that decides results or architecture, high otherwise). Codex owns all back-end code (readers, Rust, data, gateway, MCP, A2A, build and packaging) and all tests (unit, e2e, accessibility, overflow, parity) (D51).
+- Exception (D127, owner, 22 Dec 2026, later than D51): Codex writes the interactive user manual page at `/manual/`, including its design, motion, styling, copy, screenshots and tests. Card effort is Sol Low. The Main (Claude Opus) reviews it. D51 still applies to the rest of the UI.
 - Owner: approves outward-facing steps, spending and scope.
 
 ## How to work
