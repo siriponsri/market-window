@@ -65,11 +65,11 @@ describe("proof figures come from the app summary, not from hand-typed HTML", ()
 });
 
 describe("public app entry", () => {
-  it("sends every entry link straight to the app route", () => {
+  it("sends every entry link straight to the app route, apart from the manual", () => {
     expect(APP_ROUTE).toBe("/app/");
     const entryHrefs = [...landingHtml.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)]
       .map((m) => m[1])
-      .filter((href) => !href.startsWith("#") && !href.startsWith("https://"));
+      .filter((href) => !href.startsWith("#") && !href.startsWith("https://") && href !== "/manual/");
     expect(entryHrefs.length).toBeGreaterThan(0);
     expect(entryHrefs).toEqual(entryHrefs.map(() => APP_ROUTE));
   });

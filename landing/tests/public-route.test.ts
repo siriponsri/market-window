@@ -29,25 +29,26 @@ describe("public route at /", () => {
     expect(text).not.toContain(strings["cta.app"].en);
   });
 
-  it("uses the app route as the only external entry in static and built HTML", () => {
+  it("links only to the app and the manual in static and built HTML", () => {
     for (const [name, html] of [["index.html", landingHtml], ...(builtHtml ? [["dist/index.html", builtHtml]] : [])] as Array<[string, string]>) {
       const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)]
         .map((m) => m[1])
         .filter((href) => !href.startsWith("#") && !href.startsWith("https://"));
       expect(hrefs.length, `${name} entry links`).toBeGreaterThan(0);
-      expect(new Set(hrefs), `${name} entry destinations`).toEqual(new Set([APP_ROUTE]));
+      expect(new Set(hrefs), `${name} entry destinations`).toEqual(new Set([APP_ROUTE, "/manual/"]));
       expect(html, `${name} Thai entry label`).toContain("เข้าใช้งานโปรแกรม");
     }
   });
 
-  it("builds one public HTML page and no intermediate page", () => {
+  it("builds the landing and the manual, and no other page", () => {
     expect(viteConfig).toContain('new URL("./index.html", import.meta.url)');
-    expect(viteConfig).not.toMatch(/new URL\("\.\/[a-z]+\/index\.html"/);
+    const inputs = [...viteConfig.matchAll(/new URL\("\.\/([a-z]+)\/index\.html"/g)].map((m) => m[1]);
+    expect(inputs).toEqual(["manual"]);
     if (builtHtml) {
       const extraPages = readdirSync(`${root}dist`, { withFileTypes: true })
         .filter((entry) => entry.isDirectory() && entry.name !== "assets" && entry.name !== "shots")
         .map((entry) => entry.name);
-      expect(extraPages, "dist has no second HTML page").toEqual([]);
+      expect(extraPages, "dist has no other HTML page").toEqual(["manual"]);
     }
   });
 
