@@ -104,7 +104,7 @@
           </div>
           <div class="live-fact">
             <dt>{tr("liveFactRecruiting")}</dt>
-            <dd>{trials?.data ? ts.recruitingCount : tr("liveUnavailable")}</dd>
+            <dd>{trials?.data && ts.recruitingCount !== null ? ts.recruitingCount : tr("liveUnavailable")}</dd>
           </div>
         </dl>
       {/if}

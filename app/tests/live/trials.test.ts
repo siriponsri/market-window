@@ -25,7 +25,8 @@ describe("ClinicalTrials.gov adapter", () => {
     expect(envelope.source).toBe(TRIALS_SOURCE);
     expect(envelope.url).toContain("query.intr=metformin");
     expect(envelope.url).toContain("countTotal=true");
-    expect(calls).toHaveLength(1);
+    expect(calls).toHaveLength(2);
+    expect(calls[1]).toContain("filter.overallStatus=RECRUITING");
     const data = envelope.data;
     expect(data?.query).toBe("metformin");
     expect(data?.studies).toHaveLength(5);
@@ -77,6 +78,22 @@ describe("ClinicalTrials.gov adapter", () => {
     expect(envelope.data?.total).toBe(4321);
     expect(envelope.data?.nextPageToken).toBe("tok");
     expect(envelope.data?.studies[0]).toMatchObject({ nctId: "NCT00000001", status: "RECRUITING", startDate: null });
+  });
+
+  it("asks the registry for the full recruiting count when the first page is a sample", async () => {
+    const page = { totalCount: 3166, nextPageToken: "tok", studies: metforminStudies.studies };
+    const reply = (count: { status?: number; body: unknown }) =>
+      makeFetch([
+        { match: (url) => url.includes("filter.overallStatus=RECRUITING"), ...count },
+        { match: (url) => url.includes("query.intr=metformin"), body: page },
+      ]).fetchImpl;
+    configureFetcher({ fetchImpl: reply({ body: { totalCount: 169, studies: [] } }) });
+    expect((await fetchTrials("metformin")).data?.recruitingTotal).toBe(169);
+    resetFetcher();
+    configureFetcher({ sleep: async () => {}, fetchImpl: reply({ status: 500, body: {} }) });
+    const failed = await fetchTrials("metformin");
+    expect(failed.data?.studies.length).toBeGreaterThan(0);
+    expect(failed.data?.recruitingTotal).toBeNull();
   });
 
   it("clamps pageSize and encodes the intervention name", async () => {

@@ -186,6 +186,8 @@ export interface TrialsData {
   query: string;
   studies: TrialRecord[];
   total: number;
+  /** Recruiting studies across the whole query. Null when only one page is loaded and the count failed. */
+  recruitingTotal?: number | null;
   nextPageToken: string | null;
 }
 

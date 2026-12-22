@@ -369,7 +369,8 @@ export function summariseOrangeBook(data: OrangeBookData | null): OrangeBookSumm
 
 export interface TrialsSummary {
   total: number;
-  recruitingCount: number;
+  /** Null when the registry count is unknown; never a count of one page alone. */
+  recruitingCount: number | null;
   trials: TrialRecord[];
 }
 
@@ -385,13 +386,16 @@ export function summariseTrials(data: TrialsData | null): TrialsSummary {
     seen.add(trial.nctId);
     unique.push(trial);
   }
-  const recruitingCount = unique.filter((trial) => trial.status.trim().toUpperCase() === "RECRUITING").length;
+  const total = data?.total ?? unique.length;
+  const loadedRecruiting = unique.filter((trial) => trial.status.trim().toUpperCase() === "RECRUITING").length;
+  const recruitingCount =
+    data?.recruitingTotal !== undefined ? data.recruitingTotal : total > unique.length ? null : loadedRecruiting;
   const trials = [...unique].sort((a, b) => {
     const aRecruiting = a.status.trim().toUpperCase() === "RECRUITING" ? 0 : 1;
     const bRecruiting = b.status.trim().toUpperCase() === "RECRUITING" ? 0 : 1;
     return aRecruiting - bRecruiting || trialSortDate(b).localeCompare(trialSortDate(a)) || a.nctId.localeCompare(b.nctId);
   });
-  return { total: data?.total ?? unique.length, recruitingCount, trials };
+  return { total, recruitingCount, trials };
 }
 
 export function trialStatusKey(status: string): Key | null {

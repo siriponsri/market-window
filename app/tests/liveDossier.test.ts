@@ -202,6 +202,12 @@ describe("live trials roll-up", () => {
     expect(summary.total).toBe(6);
   });
 
+  it("uses the registry recruiting count when only one page is loaded, and never the page count", () => {
+    const data = normaliseTrials(structuredClone(trialsApixaban));
+    expect(summariseTrials({ ...data, total: 3166, recruitingTotal: 169 }).recruitingCount).toBe(169);
+    expect(summariseTrials({ ...data, total: 3166, recruitingTotal: null }).recruitingCount).toBeNull();
+  });
+
   it("maps status and phase codes to bilingual keys and humanises the rest", () => {
     expect(trialStatusKey("RECRUITING")).toBe("liveStatusRecruiting");
     expect(trialStatusKey("ACTIVE_NOT_RECRUITING")).toBe("liveStatusActiveNotRecruiting");

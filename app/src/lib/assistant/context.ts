@@ -245,7 +245,7 @@ function trialsFacts(env: Envelope<TrialsData> | null, out: FactDraft[]): void {
   const summary = summariseTrials(env.data);
   out.push({
     ...meta,
-    text: `ClinicalTrials.gov query "${compact(env.data.query || "ingredient")}": ${summary.total} total, ${summary.trials.length} on this page, ${summary.recruitingCount} recruiting.`,
+    text: `ClinicalTrials.gov query "${compact(env.data.query || "ingredient")}": ${summary.total} total, ${summary.trials.length} on this page, ${summary.recruitingCount ?? "unknown number"} recruiting.`,
   });
   for (const trial of summary.trials.slice(0, MAX_TRIALS)) {
     out.push({ ...meta, text: trialText(trial), url: trial.url || env.url });
