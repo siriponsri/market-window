@@ -56,11 +56,11 @@ DeepSeek wins under rule 1. Hy4 Flash is the fallback.
 | DeepSeek V4.1 Flash 1214 | 5 | 65 of 69 (94%) | 2 | 0.00095 | 14.3 s, 38.7 s |
 | Claude Haiku 5.5 | 3 (three cut off) | not ranked | 0 | 0.00259 | not ranked |
 | Mistral 5 Flash | 0 (all cut off) | not ranked | not ranked | 0.00148 | not ranked |
-| Typhoon v2.5 30B | 0 (over 30 seconds) | not ranked | 0 | free | 104 to 163 s in the first four runs |
+| Typhoon v2.5 30B | 0 (over 30 seconds) | not ranked | 0 | free | about 132 s, 163 s |
 
 The foreign-word column was added after round B, when the Main noticed the problem while reading. It was not in the protocol.
 
-**Typhoon.** The four answers read before this section was written were valid and complete JSON, but each took between 104 and 163 seconds. The Worker stops at 30 seconds, so Typhoon does not qualify. Its Thai flows well, but it renders "generic drug" as "ยาจำลอง" and leaves fragments such as "ยา_generic". Its two remaining runs had not finished and cannot change the outcome.
+**Typhoon.** All six answers were valid and complete JSON, with 45 of 47 items kept, but each took between 104 and 163 seconds. The Worker stops at 30 seconds, so Typhoon does not qualify. Its Thai flows well, but it renders "generic drug" as "ยาจำลอง" and leaves fragments such as "ยา_generic".
 
 **Reading of the Thai (one reader, the Main).** GPT-6 Luna is careful and accurate. Hy4 Flash mixes English field names into sentences. DeepSeek gives good figures, but once attributed the Thai essential medicines list to the United States. Qwen has unnatural wording.
 
