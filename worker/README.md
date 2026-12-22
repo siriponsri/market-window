@@ -327,8 +327,11 @@ and provider variable as a placeholder.
 ### Provider configuration (env only)
 
 Paid runs require `MONITOR_PAID_RUNS_ENABLED = "true"`, a positive USD cap,
-and configured provider/model pairs and keys. The only metered paid model is
-OpenRouter `openai/gpt-4.1-mini`. Research uses the documented one-shot Exa
+and configured provider/model pairs and keys. The metered models are
+OpenRouter `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash-1214` and
+`tencent/hy4-flash`; their price ceilings are sent with every request. The
+[model comparison](../docs/evidence/MONITOR-MODEL-EVAL-20261222.md) explains the
+choice. Research uses the documented one-shot Exa
 plugin with six results and capped output. Reservations cover the full model
 context, capped output and a search fee allowance. Settlement uses
 `usage.cost`. A cost above its estimate stops further paid reservations.

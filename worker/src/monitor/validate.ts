@@ -1,8 +1,11 @@
 // Deterministic report validator.
-// - Every number in an item's Thai or English text must exist in the snapshot,
-//   the deterministic diff, or the cited research text.
+// - Every number in an item's Thai or English text must exist in the
+//   snapshot view given to the writer, the deterministic diff, or the cited
+//   research text.
 // - Every item needs at least one source; official sources must be snapshot
 //   sources and web sources must be URLs returned by the research provider.
+// - Text may not contain letters from a script the report never uses; low-cost
+//   models sometimes slip a Chinese or Russian word into Thai.
 // Failing items are dropped and counted, never repaired.
 
 import type {
@@ -13,6 +16,7 @@ import type {
   SourceKind,
   SourceRef,
 } from "./model";
+import { writerView } from "./writer-view";
 
 const THAI_DIGITS = "๐๑๒๓๔๕๖๗๘๙";
 const EASTERN_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -49,6 +53,8 @@ export interface ValidationContext {
   researchText: string;
   researchSourceUrls: string[];
 }
+
+const FOREIGN_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Cyrillic}]/u;
 
 export interface ValidationResult {
   sections: ReportSections;
@@ -110,7 +116,7 @@ const MAX_ITEMS_PER_SECTION = 30;
 
 export function validateWriterOutput(raw: Record<string, unknown>, context: ValidationContext): ValidationResult {
   const allowedNumbers = numberSet([
-    JSON.stringify(context.snapshot),
+    JSON.stringify(writerView(context.snapshot)),
     JSON.stringify(context.diff),
     context.researchText,
   ]);
@@ -147,6 +153,11 @@ export function validateWriterOutput(raw: Record<string, unknown>, context: Vali
       if (/https?:\/\/|\bwww\./iu.test(itemText)) {
         droppedCount += 1;
         droppedReasons.push("inline_source_url");
+        continue;
+      }
+      if (FOREIGN_SCRIPT.test(itemText)) {
+        droppedCount += 1;
+        droppedReasons.push("foreign_script");
         continue;
       }
       const numbers = extractNumbers(itemText);

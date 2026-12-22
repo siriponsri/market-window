@@ -8,7 +8,7 @@ import { computeDiff } from "../src/monitor/diff";
 import { handleScheduled, handleMonitorRequest, MONITOR_SOURCE } from "../src/monitor/handler";
 import { KEY, kvGetJson, readLimits } from "../src/monitor/kv";
 import type { MonitorReport, MonitorSnapshot, SnapshotDiff, SnapshotEgp, WatchItem } from "../src/monitor/model";
-import { mockConfiguredProvider, runMonitorItem, runScheduledMonitor, type RunDeps } from "../src/monitor/report";
+import { mockConfiguredProvider, runMonitorItem, runScheduledMonitor, writerUserPrompt, type RunDeps } from "../src/monitor/report";
 import {
   addWatchItem,
   getWatchItem,
@@ -18,6 +18,7 @@ import {
   selectDueItems,
 } from "../src/monitor/store";
 import { extractNumbers, parseWriterJson, validateWriterOutput } from "../src/monitor/validate";
+import { writerView } from "../src/monitor/writer-view";
 import type { KvStore, WorkerEnv } from "../src/types";
 
 class MemoryKV implements KvStore {
@@ -1057,5 +1058,87 @@ describe("monitor HTTP routes reuse CORS, rate limit and admin guard", () => {
 
     const direct = await handleMonitorRequest(new Request("https://api.example.test/api/monitor/watch"), envWith(kv), new URL("https://api.example.test/api/monitor/watch"), NOW);
     expect(direct.source).toBe(MONITOR_SOURCE);
+  });
+});
+
+describe("writer view of a large snapshot", () => {
+  const large: MonitorSnapshot = {
+    fetchedAt: "2026-12-22T00:00:00.000Z",
+    query: "metformin",
+    orangeBook: {
+      total: 465,
+      rld: null,
+      patents: Array.from({ length: 200 }, (_, index) => ({
+        patentNumber: String(8_000_000 + Math.floor(index / 2)),
+        expirationDate: index < 20 ? "2025-10-04" : `${2030 + (Math.floor(index / 2) % 9)}-01-01`,
+        drugSubstance: false,
+        drugProduct: true,
+        useCodes: ["U-493"],
+      })),
+      exclusivities: [{ code: "NPP", expirationDate: null }, { code: "M-1", expirationDate: "2027-06-20" }],
+      andaHolders: Array.from({ length: 200 }, (_, index) => ({
+        application: `ANDA ${index}`,
+        applicationNumber: String(index),
+        sponsorName: `Sponsor ${index}`,
+        approvalDate: index === 150 ? "2026-11-24" : "2010-01-01",
+        strengths: ["500MG"],
+      })),
+      approvedAndaHolderCount: 74,
+    },
+    trials: {
+      total: 3166,
+      recruitingCount: 169,
+      studies: Array.from({ length: 100 }, (_, index) => ({
+        nctId: `NCT${index}`, title: "Title ".repeat(60), status: "RECRUITING", sponsor: null, startDate: "2020-01", completionDate: null,
+      })),
+    },
+    nhs: { latestPeriod: "2026-10", isProvisional: true, months: [{ period: "2026-10", total: 2394274.3200000003 }], topVmps: [] },
+    egp: null,
+    thaiPrice: [{ id: "mp-1", nameEn: "Metformin", strength: "500 mg", dosageForm: "tab", unit: "1", priceThb: 0.4, match: "salt", rank: 1 }],
+    officialSources: [{ url: "https://api.fda.gov/drug/orangebook.json", label: "openFDA" }],
+    errors: [],
+  };
+
+  it("keeps NHS and Thai price data in the prompt as complete JSON", () => {
+    expect(JSON.stringify(large).length).toBeGreaterThan(18_000);
+    const prompt = writerUserPrompt("metformin", large, computeDiff(null, large, NOW), "", []);
+    const line = prompt.split("\n").find((entry) => entry.startsWith('{"today"')) as string;
+    const view = JSON.parse(line);
+    expect(view.nhsEnglandHospitalUse.monthlyQuantity).toEqual([{ period: "2026-10", total: 2394274 }]);
+    expect(view.thaiMedianPrices[0].priceThb).toBe(0.4);
+    expect(view.clinicalTrials.recruitingCount).toBe(169);
+  });
+
+  it("gives whole NHS totals in the diff, as in the view", () => {
+    const months = [{ period: "2026-09", total: 2347842.12 }, ...large.nhs!.months];
+    expect(computeDiff(null, { ...large, nhs: { ...large.nhs!, months } }, NOW).nhsVolumeChange)
+      .toMatchObject({ latestTotal: 2394274, previousTotal: 2347842, changePct: 1.98 });
+  });
+
+  it("lists each unexpired patent once and the newest approval first", () => {
+    const book = writerView(large).orangeBook as Record<string, never[]>;
+    expect(book.unexpiredPatentCount).toBe(90);
+    expect(book.nextPatentExpiries).toHaveLength(12);
+    expect(book.nextPatentExpiries[0]).toMatchObject({ expirationDate: "2030-01-01" });
+    expect(book.nextExclusivityExpiries).toEqual([{ code: "M-1", expirationDate: "2027-06-20" }]);
+    expect(book.latestAndaApprovals[0]).toMatchObject({ application: "ANDA 150" });
+  });
+
+  it("drops an item with a word in a foreign script", () => {
+    const sources = [{ ...large.officialSources[0], kind: "official" }];
+    const items = ["ตลาดที่成熟แล้ว", "ตลาดрынок", "ตลาด TNF-α"].map((text) => ({ text, textEn: "Market", sources }));
+    const result = validateWriterOutput({ summary: items }, {
+      snapshot: large, diff: computeDiff(large, large, NOW), researchText: "", researchSourceUrls: [],
+    });
+    expect(result.sections.summary.map((entry) => entry.text)).toEqual(["ตลาด TNF-α"]);
+    expect(result.droppedReasons).toEqual(["foreign_script", "foreign_script"]);
+  });
+
+  it("drops a number the writer was never shown", () => {
+    const item = (text: string) => ({ text, textEn: text, sources: [{ ...large.officialSources[0], kind: "official" }] });
+    const result = validateWriterOutput({ patentTrend: [item("74"), item("465")] }, {
+      snapshot: large, diff: { ...computeDiff(large, large, NOW) }, researchText: "", researchSourceUrls: [],
+    });
+    expect(result.sections.patentTrend.map((entry) => entry.text)).toEqual(["74"]);
   });
 });

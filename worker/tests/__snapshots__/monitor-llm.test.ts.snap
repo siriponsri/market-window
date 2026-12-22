@@ -206,7 +206,7 @@ exports[`LLM provider adapters build documented requests > OpenRouter bounds res
         "role": "user",
       },
     ],
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "plugins": [
       {
         "enabled": false,
@@ -214,16 +214,15 @@ exports[`LLM provider adapters build documented requests > OpenRouter bounds res
       },
     ],
     "provider": {
-      "allow_fallbacks": false,
       "max_price": {
-        "completion": 1.6,
-        "prompt": 0.4,
+        "completion": 0.5,
+        "prompt": 0.1,
         "request": 0,
       },
-      "only": [
-        "OpenAI",
-      ],
       "require_parameters": true,
+    },
+    "reasoning": {
+      "enabled": false,
     },
   },
   "headerNames": [
@@ -245,7 +244,7 @@ exports[`LLM provider adapters build documented requests > OpenRouter bounds res
         "role": "user",
       },
     ],
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "plugins": [
       {
         "engine": "exa",
@@ -255,16 +254,15 @@ exports[`LLM provider adapters build documented requests > OpenRouter bounds res
       },
     ],
     "provider": {
-      "allow_fallbacks": false,
       "max_price": {
-        "completion": 1.6,
-        "prompt": 0.4,
+        "completion": 0.5,
+        "prompt": 0.1,
         "request": 0,
       },
-      "only": [
-        "OpenAI",
-      ],
       "require_parameters": true,
+    },
+    "reasoning": {
+      "enabled": false,
     },
   },
   "headerNames": [

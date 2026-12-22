@@ -22,6 +22,7 @@ import {
   selectDueItems,
 } from "./store";
 import { parseWriterJson, validateWriterOutput } from "./validate";
+import { writerView } from "./writer-view";
 
 export interface RunDeps {
   fetchSnapshot?: (query: string, env: WorkerEnv, now: Date) => Promise<MonitorSnapshot>;
@@ -38,12 +39,13 @@ export const WRITER_SYSTEM_PROMPT = [
   "Return ONLY a JSON object with keys marketTrend, patentTrend, summary, nextActions.",
   "Each key is an array of items: { \"text\": Thai sentence(s), \"textEn\": English translation, \"sources\": [{ \"url\", \"label\", \"kind\": \"official\" | \"web\" }] }.",
   "Every item must cite at least one provided URL. Use kind official only for the official snapshot URLs listed, and kind web only for research URLs listed.",
-  "Use numbers only when they appear in the provided snapshot, diff or research text. Never invent a number, date, price, percentage or patent.",
-  "If evidence is missing, say so in words without numbers. Put all URLs in sources, never in the narrative. Keep each item short and specific. Do not use em dashes.",
+  "Use numbers only when they appear in the provided snapshot, diff or research text. Copy them exactly, adding only thousands separators: do not round, add up, calculate a change, convert units or convert years to the Buddhist Era. Never invent a number, date, price, percentage or patent.",
+  "Give the key figure with its period when the data has one. The NHS England figures cover hospitals only, not community pharmacies; say so. In Thai text call the snapshot ชุดข้อมูล, and use an English term only when it has no common Thai word. If evidence is missing, say so in words without numbers. Put all URLs in sources, never in the narrative. Write two or three items per key, most important first, and at most two short sentences per item and language. Do not use em dashes.",
 ].join(" ");
 
-export function researchQueryFor(ingredient: string): string {
+export function researchQueryFor(ingredient: string, now: Date): string {
   return [
+    `Today is ${bangkokDate(now)}.`,
     `Find recent market and patent developments for the active ingredient "${ingredient}".`,
     "Cover generic launches, patent litigation or expiry news, pricing or reimbursement changes, and Thailand or ASEAN market news.",
     "Cite the sources you used.",
@@ -57,7 +59,7 @@ export function writerUserPrompt(ingredient: string, snapshot: MonitorSnapshot, 
     `Ingredient: ${ingredient}`,
     "",
     "Official data snapshot (JSON, bounded):",
-    JSON.stringify(snapshot).slice(0, 18_000),
+    JSON.stringify(writerView(snapshot)).slice(0, 18_000),
     "",
     "Deterministic changes since the previous snapshot (JSON, bounded):",
     JSON.stringify(diff).slice(0, 8_000),
@@ -249,7 +251,7 @@ export async function runMonitorItem(
     let cost: number | undefined;
     callCount += 1;
     const result = await researchFn({
-      query: researchQueryFor(item.ingredient), maxSources: 6, onCost: (usd) => { cost = usd; },
+      query: researchQueryFor(item.ingredient, now), maxSources: 6, onCost: (usd) => { cost = usd; },
     });
     await settle(0, researchEstimate, cost);
     researchSources = result.sources

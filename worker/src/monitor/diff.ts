@@ -76,8 +76,8 @@ export function computeDiff(previous: MonitorSnapshot | null, current: MonitorSn
       diff.nhsVolumeChange = {
         latestPeriod: latest.period,
         previousPeriod: previousMonth.period,
-        latestTotal: latest.total,
-        previousTotal: previousMonth.total,
+        latestTotal: Math.round(latest.total),
+        previousTotal: Math.round(previousMonth.total),
         changePct: Math.round(((latest.total - previousMonth.total) / previousMonth.total) * 10000) / 100,
       };
     }
