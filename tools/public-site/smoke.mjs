@@ -31,7 +31,8 @@ for (const width of [390, 1366, 1920]) for (const lang of ["th","en"]) {
     if(u.origin!==site){errors.push(u.origin); return route.abort();}
     const path = resolve(dir, "."+u.pathname+(u.pathname.endsWith("/")?"index.html":""));
     assert(path.startsWith(dir+sep));
-    const rule = headers.find(s=>s.startsWith(u.pathname==="/" ? "/\n" : "/app/*\n"));
+    const scope = u.pathname==="/" ? "/" : u.pathname.startsWith("/manual/") ? "/manual/*" : "/app/*";
+    const rule = headers.find(s=>s.startsWith(scope+"\n"));
     const csp = rule.match(/Content-Security-Policy: (.+)/)[1];
     try {await route.fulfill({path,headers:{"Content-Security-Policy":csp}});}
     catch {errors.push(u.pathname);await route.abort();}
@@ -46,13 +47,21 @@ for (const width of [390, 1366, 1920]) for (const lang of ["th","en"]) {
     await page.screenshot({path:join(shots,name+"-"+lang+"-"+width+".png")});
   };
   await capture("landing");
+  await page.goto(site+"/manual/");
+  await page.locator("#manual-root.manual-ready").waitFor();
+  const note = page.locator("#step-2 .manual-points button").nth(1);
+  await note.click();
+  assert.equal(await note.getAttribute("aria-pressed"),"true");
+  await capture("manual");
+  await page.goto(site+"/");
   await page.locator('a[href="/app/"]').nth([390,1366,1920].indexOf(width)).click();
   await page.waitForURL(site+"/app/");
   const link=page.locator('a[href="#/monitor"]').first();
-  await link.waitFor();
-  await page.locator("#live-start-h").waitFor();
-  await page.locator("#prepared-h").waitFor();
+  await page.locator("#rank-h").waitFor();
+  await page.locator("#sample-h").waitFor();
   await capture("app");
+  // Phones keep the navigation in a drawer.
+  if(!(await link.isVisible())) await page.locator('[aria-controls="sidenav"]').click();
   await link.click();
   await page.getByTestId("monitor-page").waitFor();
   await page.waitForURL(site+"/app/#/monitor");
