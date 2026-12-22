@@ -81,7 +81,7 @@ After these fixes, metformin, sitagliptin and apixaban each produced a complete 
 | Research | DeepSeek V4.1 Flash 1214 | Hy4 Flash |
 | Writing | GPT-6 Luna | DeepSeek V4.1 Flash 1214 |
 
-Ten drugs with daily reports would cost about USD 0.09 a day, or about USD 2.8 a month. The Worker does not switch models by itself; a fallback is a configuration change. The owner decides.
+Ten drugs with daily reports would cost about USD 0.09 a day, or about USD 2.8 a month. The Worker does not switch models by itself; a fallback is a configuration change. The owner approved this proposal and a lifetime cap of USD 3 on 22 December 2026 (D128).
 
 Recorded OpenRouter spend, including the final check: USD 0.25 of the USD 5 cap.
 

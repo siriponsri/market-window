@@ -2,7 +2,7 @@
 
 ## 22 December 2026, Monitor models and redesign
 
-The [model comparison](docs/evidence/MONITOR-MODEL-EVAL-20261222.md) proposes DeepSeek V4.1 Flash 1214 for research and GPT-6 Luna for writing, at about USD 0.009 per report. The owner has not chosen yet. The comparison also exposed faults in the Worker's prompt, token limit and validator, fixed in 25d7cb4. Quotas and spending are atomic since 98fab83. Nothing from this work is deployed, by owner decision D127: the owner reviews the local copy first. The production Monitor KV, the provider keys and a spending cap above zero are still needed. The landing and dashboard redesign is in progress, followed by an interactive user manual.
+The [model comparison](docs/evidence/MONITOR-MODEL-EVAL-20261222.md) proposes DeepSeek V4.1 Flash 1214 for research and GPT-6 Luna for writing, at about USD 0.009 per report. The owner approved both models and a lifetime cap of USD 3 (D128); `worker/wrangler.toml` holds these settings. The comparison also exposed faults in the Worker's prompt, token limit and validator, fixed in 25d7cb4. Quotas and spending are atomic since 98fab83. Nothing from this work is deployed, by owner decision D127: the owner reviews the local copy first. The production Monitor KV, the OpenRouter key as a Worker secret and `MONITOR_PAID_RUNS_ENABLED` are still needed at deployment. The landing and dashboard redesign is in progress, followed by an interactive user manual.
 
 ## 21 December 2026, landing and monitoring
 
