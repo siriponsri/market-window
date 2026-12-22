@@ -15,6 +15,7 @@ export const strings = {
   "a11y.skip": { th: "ข้ามไปยังเนื้อหา", en: "Skip to content" },
   "lang.group": { th: "ภาษา", en: "Language" },
   "nav.group": { th: "เมนูหลัก", en: "Main" },
+  "nav.manual": { th: "คู่มือ", en: "Manual" },
   "nav.product": { th: "ผลิตภัณฑ์", en: "Product" },
   "nav.sources": { th: "แหล่งข้อมูล", en: "Sources" },
   "nav.proof": { th: "หลักฐาน", en: "Evidence" },

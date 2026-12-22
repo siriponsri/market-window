@@ -1,13 +1,22 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
+import { manualHtml } from "./src/manual/render";
 
-// Single public page: dist/index.html at the origin root, with the landing at /.
-// The dormant page source is deliberately not a build input.
 // Relative base keeps assets working when the folder is served under any origin root.
 export default defineConfig({
   base: "./",
-  plugins: [svelte()],
+  plugins: [svelte(), {
+    name: "market-window-manual",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        return html.includes("<!-- manual-content -->")
+          ? html.replace("<!-- manual-content -->", manualHtml())
+          : html;
+      },
+    },
+  }],
   publicDir: "public",
   server: { port: 4180, strictPort: true },
   preview: { port: 4181, strictPort: true },
@@ -20,6 +29,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         landing: fileURLToPath(new URL("./index.html", import.meta.url)),
+        manual: fileURLToPath(new URL("./manual/index.html", import.meta.url)),
       },
     },
   },

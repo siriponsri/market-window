@@ -26,12 +26,13 @@ const read = name => readFile(join(output, name), "utf8");
 const html = await read("index.html");
 assert.equal(html.match(/href="\/app\/"/g)?.length, 3);
 assert(!html.includes("/login/") && !(await readdir(output)).includes("login"));
+assert.match(await read("manual/index.html"), /id="manual-root"/);
 assert.match(await read("app/index.html"), /src="\.\/assets\//);
 const landing = (await read("_headers")).replaceAll("\r\n", "\n");
 const app = (await read("app/_headers")).replaceAll("\r\n", "\n");
 assert(landing.startsWith("/*\n") && app.startsWith("/*\n") && app.includes(api));
 // Keep the two CSP rules disjoint. Overlapping CSPs would block the API on /app/.
-const rules = landing.replace(/^\/\*$/m, "/") + "\n" +
+const rules = landing.replace(/^\/\*$/m, "/") + "\n" + landing.replace(/^\/\*$/m, "/manual/*") + "\n" +
   app.replace(/^\/\*$/m, "/app/*").replace(/^\/pack\/\*$/m, "/app/pack/*");
 await writeFile(join(output, "_headers"), rules);
 await rm(join(output, "app", "_headers"));
