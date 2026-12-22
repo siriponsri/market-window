@@ -1,5 +1,9 @@
 # Market Window handoff
 
+## 22 December 2026, Monitor models and redesign
+
+The [model comparison](docs/evidence/MONITOR-MODEL-EVAL-20261222.md) proposes DeepSeek V4.1 Flash 1214 for research and GPT-6 Luna for writing, at about USD 0.009 per report. The owner has not chosen yet. The comparison also exposed faults in the Worker's prompt, token limit and validator, fixed in 25d7cb4. Quotas and spending are atomic since 98fab83. Nothing from this work is deployed, by owner decision D127: the owner reviews the local copy first. The production Monitor KV, the provider keys and a spending cap above zero are still needed. The landing and dashboard redesign is in progress, followed by an interactive user manual.
+
 ## 21 December 2026, landing and monitoring
 
 Build the combined site with `node tools/public-site/build.mjs` and review the [integration receipt](docs/receipts/LANDING-1-MONITOR-1.md). The root links directly to /app/ without login. Monitor is at /app/#/monitor. The local checks used simulated services. Keep paid runs disabled. The KV binding, concurrency controls and production checks remain open.
