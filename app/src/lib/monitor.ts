@@ -221,6 +221,11 @@ export function formatReportDay(date: string, lang: Lang): string {
   }
 }
 
+/** Shows ISO dates inside report text the way the rest of the page writes dates, kept on one line. */
+export function localiseDates(text: string, lang: Lang): string {
+  return text.replace(/(?<![\w-])\d{4}-\d{2}-\d{2}(?![\w-])/g, (iso) => formatReportDay(iso, lang).replaceAll(" ", "\u00a0"));
+}
+
 export function nextRunForItem(item: Pick<WatchItemView, "frequency" | "weekday" | "nextRunAt">, now: Date = new Date()): string | null {
   if (typeof item.nextRunAt === "string" && Number.isFinite(Date.parse(item.nextRunAt))) return item.nextRunAt;
   const run = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 0, 0, 0));

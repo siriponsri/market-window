@@ -188,6 +188,12 @@ function applicationKey(applicationNumber: string, applicationType: string): str
   return `${applicationType.trim().toUpperCase()}:${applicationNumber.trim()}`;
 }
 
+/** First listed patent expiry on or after today (ISO date); null when every listed patent has expired. */
+export function nextPatentExpiry(patents: Pick<PatentRow, "expirationDate">[], today: string): string | null {
+  const upcoming = patents.map((patent) => patent.expirationDate).filter((date): date is string => date !== null && date >= today);
+  return upcoming.sort()[0] ?? null;
+}
+
 export function summariseOrangeBook(data: OrangeBookData | null): OrangeBookSummary {
   const records = data?.results ?? [];
   const productsWithRecord = records.flatMap((record) =>
@@ -521,7 +527,7 @@ export function formatPeriod(period: string, lang: Lang, withYear = true, timeZo
 }
 
 export function formatPeriodList(periods: string[], lang: Lang): string {
-  return periods.map((period) => formatPeriod(period, lang)).join(", ");
+  return periods.map((period) => formatPeriod(period, lang).replaceAll(" ", " ")).join(", ");
 }
 
 /** Trial dates can be a full day, a month (`YYYY-MM`) or a year; keep the precision the source gave. */

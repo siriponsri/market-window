@@ -111,7 +111,7 @@ html[lang="th"] .section-title { max-width: 22ch; letter-spacing: 0; }
 .text-link:hover { color: #fff; }
 
 /* Header */
-.site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: linear-gradient(180deg, rgba(11, 17, 36, 0.92), rgba(11, 17, 36, 0)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: linear-gradient(180deg, rgba(11, 17, 36, 0.98), rgba(11, 17, 36, 0.98)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .header-inner { max-width: var(--maxw); margin-inline: auto; padding: 14px var(--gutter); display: flex; align-items: center; gap: var(--s3); min-height: 76px; }
 .wordmark { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1875rem; text-decoration: none; white-space: nowrap; }
 .logo { width: 38px; height: 38px; flex: none; }
@@ -192,7 +192,7 @@ html[lang="th"] .hero-title { font-size: clamp(2.2rem, 3.55vw, 4.4rem); }
 
 /* 2. Product in use: each step is a composed row, copy on one side and the frame on the other */
 .tour { position: relative; padding: var(--s6) 0 var(--s5); background: linear-gradient(180deg, #0d1430, var(--ink-1) 40%, var(--ink-0)); }
-.tour-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--s5); row-gap: var(--s5); align-items: center; }
+.tour-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--s5); row-gap: var(--s5); align-items: center; }
 .tour-head { grid-column: 1 / -1; display: grid; gap: 0; max-width: 760px; }
 .tour .section-title { font-size: clamp(1.8rem, 1.8vw + 0.9rem, 2.7rem); max-width: 22ch; }
 .tour-stage, .tour-step { display: contents; }
@@ -234,7 +234,7 @@ html[lang="th"] .hero-title { font-size: clamp(2.2rem, 3.55vw, 4.4rem); }
   .tour-copy p { max-width: 46ch; }
 }
 @media (min-width: 981px) and (prefers-reduced-motion: reduce) {
-  .tour-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s5); }
+  .tour-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s5); }
   .tour-copy { grid-column: 1; margin-top: 0; }
   .frame { grid-column: 2; }
   .tour-step:nth-child(even) .tour-copy { grid-column: 2; }
@@ -244,20 +244,20 @@ html[lang="th"] .hero-title { font-size: clamp(2.2rem, 3.55vw, 4.4rem); }
 /* 3. Sources by question */
 .sources { padding: var(--s6) 0; background: var(--ink-0); }
 .questions { border-bottom: 1px solid var(--line); }
-.question { display: grid; grid-template-columns: 56px minmax(0, 3fr) minmax(0, 9fr); gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); align-items: start; }
+.question { display: grid; grid-template-columns: 56px minmax(0, 4fr) minmax(0, 8fr); gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); align-items: start; }
 .q-idx { font-size: 1rem; font-weight: 700; color: var(--coral); padding-top: 8px; }
 .q-title { font-size: clamp(1.4rem, 1vw + 1.1rem, 1.9rem); }
 .q-sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s2) var(--s3); }
-.q-sources li { display: grid; gap: 2px; }
+.q-sources li { display: grid; gap: 2px; align-content: start; }
 .src-name { font-weight: 700; font-size: 1.1875rem; color: var(--text); }
 .src-desc { color: var(--muted); font-size: 1.0625rem; }
 
 /* 4. Evidence */
 .proof { padding: var(--s6) 0; background: linear-gradient(180deg, var(--ink-0), var(--ink-1)); }
 .ledger { border-top: 1px solid var(--line-strong); }
-.ledger-row { display: grid; grid-template-columns: minmax(0, 3.2fr) repeat(3, minmax(0, 2fr)); gap: var(--s2); align-items: end; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.ledger-row { display: grid; grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 2.2fr)); gap: var(--s3); align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .ledger-head { align-items: start; padding: 14px 0; }
-.l-label { display: grid; gap: 2px; align-self: center; }
+.l-label { display: grid; gap: 2px; }
 .l-name { font-weight: 700; font-size: 1.1875rem; }
 .l-sub { color: var(--muted); font-size: 1rem; }
 .l-num { display: grid; gap: 0; justify-items: start; }
@@ -268,7 +268,7 @@ html[lang="th"] .hero-title { font-size: clamp(2.2rem, 3.55vw, 4.4rem); }
 .num-sub { color: var(--muted); font-size: 1rem; margin-top: 4px; }
 .cell-tag { display: none; font-size: 0.9375rem; color: var(--muted); font-weight: 600; }
 .ledger-lead { padding: 36px 0 40px; background: linear-gradient(90deg, rgba(159, 230, 216, 0.07), transparent 70%); }
-.ledger-lead .num { font-size: clamp(4.5rem, 8.4vw, 8.25rem); letter-spacing: -0.03em; }
+.ledger-lead .num { font-size: clamp(4.25rem, 7.4vw, 6.75rem); letter-spacing: -0.03em; }
 .ledger-lead .l-strong .num { color: var(--coral); text-shadow: 0 0 50px rgba(255, 122, 89, 0.35); }
 .proof-notes { margin-top: var(--s4); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s5); align-items: start; }
 .proof-findings { display: grid; gap: var(--s2); font-size: var(--fs-lead); color: var(--text); }
@@ -300,7 +300,7 @@ html[lang="th"] .close-title { font-size: clamp(2.2rem, 3vw + 1rem, 4rem); lette
 /* Footer */
 .site-footer { padding: var(--s4) 0 var(--s4); border-top: 1px solid var(--line); background: #080d1c; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); align-items: flex-start; }
-.footer-brand { display: grid; gap: 10px; max-width: 420px; }
+.footer-brand { display: grid; gap: 10px; max-width: 600px; }
 .footer-tagline { color: var(--muted); font-size: 1.0625rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; font-weight: 600; }
@@ -341,7 +341,7 @@ html[lang="th"] .close-title { font-size: clamp(2.2rem, 3vw + 1rem, 4rem); lette
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-@media (min-width: 1600px) { html { font-size: 18px; } html[lang="th"] { font-size: 19px; } }
+@media (min-width: 1600px) { html { font-size: 18px; } html[lang="th"] { font-size: 19px; } :root { --maxw: 1520px; } }
 @media (min-width: 1500px) { .scene { left: 58%; } }
 
 /* Minimal and elegant refinement: more air, lighter weight, hairlines, soft light. */

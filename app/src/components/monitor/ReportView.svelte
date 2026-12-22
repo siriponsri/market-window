@@ -4,6 +4,7 @@
   import {
     formatReportDay,
     isSafeHttpUrl,
+    localiseDates,
     providerLabel,
     type MonitorHistoryEntry,
     type MonitorReport,
@@ -26,9 +27,9 @@
   } = $props();
 
   const sections = [
+    { key: "summary", label: "monSectionSummary" },
     { key: "marketTrend", label: "monSectionMarket" },
     { key: "patentTrend", label: "monSectionPatent" },
-    { key: "summary", label: "monSectionSummary" },
     { key: "nextActions", label: "monSectionNext" },
   ] as const;
 </script>
@@ -36,12 +37,8 @@
 <section class="panel mon-panel" aria-labelledby="mon-report-h" data-testid="monitor-report">
   <div class="panel-head">
     <h2 id="mon-report-h">{t("monReportHeading")}</h2>
-    {#if report}
-      <button type="button" class="btn btn-2 btn-sm" onclick={onRetry}>{t("monRefresh")}</button>
-    {/if}
   </div>
   <div class="panel-body">
-    <p class="mon-notice" role="note" data-testid="monitor-notice">{t("monNotice")}</p>
     {#if loading}
       <p class="mon-note" role="status">{t("monLoading")}</p>
     {:else if error}
@@ -51,23 +48,16 @@
       <p class="mon-note" data-testid="monitor-no-report">{t("monNoReport")}</p>
     {:else}
       <header class="mon-report-head">
-        <h3 class="mon-report-title">{report.ingredient}</h3>
+        <h3 class="mon-report-title" lang="en">{report.ingredient}</h3>
         <p class="mon-report-date" data-testid="monitor-report-date">
           {t("monReportDate", { date: formatReportDay(report.date, ui.lang) })}
-        </p>
-        <p class="mon-providers" data-testid="monitor-providers">
-          <span>{t("monProviderResearch", { provider: providerLabel(report.providers.research, ui.lang) })}</span>
-          <span>{t("monProviderWriter", { provider: providerLabel(report.providers.writer, ui.lang) })}</span>
-        </p>
-        <p class="mon-meta">
-          <span>{t("monCalls", { n: report.callCount })}</span>
-          <span>{t("monDropped", { n: report.droppedCount })}</span>
         </p>
         {#if report.skipped}
           <p class="mon-skipped" role="status" data-testid="monitor-skipped">
             {t("monSkipped", { reason: report.skipReason ?? "" })}
           </p>
         {/if}
+        <p class="mon-notice" role="note" data-testid="monitor-notice">{t("monNotice")}</p>
       </header>
 
       {#each sections as section (section.key)}
@@ -80,7 +70,7 @@
               {#each report.sections[section.key] as item, index (`${section.key}-${index}`)}
                 {@const showThai = ui.lang === "th" ? Boolean(item.text.trim()) : !item.textEn.trim()}
                 <li class="mon-item">
-                  <p class="mon-item-text" lang={showThai ? "th" : "en"}>{showThai ? item.text : item.textEn}</p>
+                  <p class="mon-item-text" lang={showThai ? "th" : "en"}>{localiseDates(showThai ? item.text : item.textEn, showThai ? "th" : "en")}</p>
                   {#if item.sources.length > 0}
                     <ul class="mon-sources" aria-label={t("monSources")}>
                       {#each item.sources as source (`${source.kind}-${source.url}`)}
@@ -103,6 +93,16 @@
           {/if}
         </section>
       {/each}
+
+      <details class="mon-about" data-testid="monitor-about">
+        <summary>{t("monAbout")}</summary>
+        <ul data-testid="monitor-providers">
+          <li>{t("monProviderResearch", { provider: providerLabel(report.providers.research, ui.lang) })}</li>
+          <li>{t("monProviderWriter", { provider: providerLabel(report.providers.writer, ui.lang) })}</li>
+          <li>{t("monCalls", { n: report.callCount })}</li>
+          <li>{t("monDropped", { n: report.droppedCount })}</li>
+        </ul>
+      </details>
     {/if}
 
     {#if history.length > 0}
@@ -129,111 +129,103 @@
 </section>
 
 <style>
-  .mon-notice {
-    max-width: 74ch;
-    margin-bottom: var(--s3);
-    padding: 10px 12px;
-    font-size: var(--t-sm);
-    line-height: 1.5;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    background: var(--accent-soft, rgba(0, 0, 0, 0.04));
-    overflow-wrap: break-word;
-  }
-  .mon-report-head {
-    margin-bottom: var(--s3);
-  }
+  .panel-body { padding: var(--s5) var(--s6) var(--s6); }
+  .mon-report-head { display: grid; gap: 4px; }
   .mon-report-title {
     margin: 0;
-    font-size: var(--t-lg, 1.25rem);
+    font-size: clamp(1.75rem, 1.6vw + 1rem, 2.4rem);
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--head);
     overflow-wrap: break-word;
   }
+  .mon-report-title::first-letter { text-transform: uppercase; }
   .mon-report-date,
-  .mon-providers,
-  .mon-meta,
+  .mon-notice,
   .mon-skipped {
-    margin-top: 4px;
+    margin: 0;
     font-size: var(--t-sm);
-    color: var(--ink-2);
+    line-height: 1.6;
+    color: var(--muted);
     overflow-wrap: break-word;
   }
-  .mon-providers, .mon-meta { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
-  .mon-skipped {
-    color: var(--danger, #a4262c);
-  }
-  .mon-section {
-    margin-top: var(--s3);
-    padding-top: var(--s2);
-    border-top: 1px solid var(--line);
-  }
+  .mon-report-date { font-weight: 600; color: var(--ink-2); }
+  .mon-skipped { color: var(--danger, #a4262c); }
+  .mon-section { margin-top: var(--s6); }
   .mon-section h3,
   .mon-history h3 {
     margin: 0 0 var(--s2);
-    font-size: var(--t-md, 1rem);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--line);
+    font-size: 1.25rem;
+    font-weight: 600;
     color: var(--head);
   }
   .mon-items {
     list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
-    gap: var(--s2);
+    gap: var(--s5);
+    margin: var(--s4) 0 0;
+    padding: 0;
   }
-  .mon-item {
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow-wrap: break-word;
-  }
+  .mon-item { max-width: 78ch; overflow-wrap: break-word; }
   .mon-item-text {
     margin: 0;
-    font-size: var(--t-sm);
-    line-height: 1.6;
+    font-size: var(--t-lg);
+    line-height: 1.7;
     color: var(--ink);
+    text-wrap: pretty;
   }
   .mon-sources {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 14px;
-    margin: 8px 0 0;
+    gap: 6px var(--s4);
+    margin: 6px 0 0;
     padding: 0;
   }
   .mon-source {
     display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--t-xs);
+    align-items: baseline;
+    gap: 8px;
     min-width: 0;
+    font-size: 0.9375rem;
   }
   .mon-source a {
     color: var(--link, var(--head));
     overflow-wrap: anywhere;
   }
   .mon-badge {
-    display: inline-block;
-    padding: 1px 7px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    border-radius: 2px;
-    border: 1px solid var(--line);
+    flex: none;
+    padding: 1px 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: 6px;
     white-space: nowrap;
   }
-  .mon-badge-official {
-    color: var(--head);
-    border-color: var(--head);
+  .mon-badge-official { color: var(--head); background: var(--select); }
+  .mon-badge-web { color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .mon-about { margin-top: var(--s6); border-block: 1px solid var(--line); }
+  .mon-about summary {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
   }
-  .mon-badge-web {
-    color: var(--muted);
+  .mon-about ul {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0 0 var(--s4);
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
-  .mon-history {
-    margin-top: var(--s4, 24px);
-    padding-top: var(--s2);
-    border-top: 1px solid var(--line);
-  }
+  .mon-history { margin-top: var(--s5); }
+  .mon-history h3 { border: 0; padding: 0; font-size: var(--t-md); }
   .mon-history ul {
     list-style: none;
     display: flex;
@@ -242,11 +234,9 @@
     margin: 0;
     padding: 0;
   }
-  .mon-history .is-current {
-    border-color: var(--head);
-    font-weight: 700;
-  }
+  .mon-history .is-current { background: var(--select); font-weight: 700; }
   .mon-note {
+    margin: 0;
     font-size: var(--t-sm);
     color: var(--muted);
     overflow-wrap: break-word;
@@ -255,4 +245,5 @@
     font-size: var(--t-sm);
     color: var(--danger, #a4262c);
   }
+  @media (max-width: 640px) { .panel-body { padding: var(--s4); } }
 </style>

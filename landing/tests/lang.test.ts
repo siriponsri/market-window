@@ -8,6 +8,7 @@ import {
   isLang,
   otherLang,
   pickLang,
+  protectThai,
   readStoredLang,
   storeLang,
   translate,
@@ -155,5 +156,20 @@ describe("applyLanguage", () => {
     } as unknown as Document;
     expect(() => applyLanguage("en", doc)).not.toThrow();
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe("protectThai", () => {
+  const visible = (text: string) => text.replace(/[⁠​]/g, "").replace(/ /g, " ");
+
+  it("keeps a break between neighbouring compounds and none inside them", () => {
+    const out = protectThai("สามคำถามที่ต้องตอบก่อนลงทุน");
+    expect(out.split("​").map(visible)).toEqual(["สามคำถาม", "ที่ต้องตอบ", "ก่อนลงทุน"]);
+    expect(visible(out)).toBe("สามคำถามที่ต้องตอบก่อนลงทุน");
+  });
+
+  it("adds no break next to punctuation and keeps the product name on one line", () => {
+    expect(protectThai("(สิทธิบัตร)")).not.toContain("​");
+    expect(protectThai("Market Window")).toBe("Market Window");
   });
 });

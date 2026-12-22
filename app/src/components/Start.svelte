@@ -180,14 +180,13 @@
           <h2 id="rank-h">{tr("homeLiveTitle")}</h2>
         </div>
         <p class="lead-line">{tr("homeLiveLine")}</p>
-        <ol class="rank-list">
-          {#each LIVE_DRUGS as drug, i (drug)}
+        <ul class="rank-list">
+          {#each LIVE_DRUGS as drug (drug)}
             <li>
-              <span class="rk" aria-hidden="true">{i + 1}</span>
-              <a class="rk-name" lang="en" href={liveHash(drug, drug)}>{drug}</a>
+              <a class="rk-name" lang="en" href={liveHash(drug, drug)}>{drug}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </li>
           {/each}
-        </ol>
+        </ul>
       </section>
       {#if rankHits.length > 0}
         <section class="sample panel" aria-labelledby="sample-h">
@@ -240,12 +239,12 @@
 
       <section class="tasks" aria-labelledby="tasks-h">
         <h2 id="tasks-h">{tr("homeToolsTitle")}</h2>
-        <ol>
+        <ul>
           <li><a href={portfolioHash()}>{tr("startToolsImport")}</a></li>
           <li><a href="#/scout">{tr("startToolsScout")}</a></li>
           <li><a href="#/patent">{tr("startToolsPatent")}</a></li>
           <li><a href={replayHash()}>{tr("replayPromoLink")}</a></li>
-        </ol>
+        </ul>
       </section>
     </div>
   </div>
@@ -262,7 +261,7 @@
 <style>
   .home-band { padding: var(--s6) var(--s6) var(--s5); min-height: 260px; }
   .band-motif { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: 42%; pointer-events: none; }
-  .band-inner { position: relative; z-index: 1; max-width: 560px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .band-inner { position: relative; z-index: 1; max-width: 620px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .band-inner > :global(*) { min-width: 0; }
   .nb { white-space: nowrap; }
   .hs-row { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 14px; background: #fff; }
@@ -273,7 +272,7 @@
   .hs-go { flex: none; min-height: 48px; padding: 0 22px; background: #b23e30; color: #fff; }
   :global(html[lang="th"]) .home-band h1 { line-height: 1.4; }
   .home-band h1 { margin: 0; font-size: clamp(1.9rem, 2.4vw + 0.8rem, 2.9rem); line-height: 1.15; }
-  .band-lede { margin: 0; color: #dfe3f7; font-size: var(--t-lg); max-width: 52ch; }
+  .band-lede { margin: 0; color: #dfe3f7; font-size: var(--t-lg); }
   .home-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .home-search label { font-weight: 700; color: #f6f3fb; }
     .band-hint { margin: 0; color: #c9cfea; font-size: var(--t-sm); }
@@ -290,7 +289,7 @@
 
   .home-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); margin-top: var(--s5); align-items: start; }
   .home-main { display: grid; gap: var(--s4); min-width: 0; }
-  .lead-line { margin: 0; padding: var(--s3) var(--s4) 0; color: var(--ink-2); max-width: 60ch; }
+  .lead-line { margin: 0; padding: var(--s3) var(--s4) 0; color: var(--ink-2); }
   .sample-list { display: grid; }
   .sample-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); padding: 10px var(--s4); border-bottom: 1px solid var(--line); }
   .sample-list li:last-child { border-bottom: 0; }
@@ -303,23 +302,23 @@
   .mc-list a:hover b { text-decoration: underline; }
   .mc-list span { color: var(--muted); font-size: var(--t-sm); }
   .rank-list { display: grid; }
-  .rank-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 var(--s3); align-items: center; padding: 12px var(--s4); border-bottom: 1px solid var(--line); }
+  .rank-list li { border-bottom: 1px solid var(--line); }
   .rank-list li:last-child { border-bottom: 0; }
-  .rk { font-size: 1.9rem; font-weight: 700; color: var(--brand); line-height: 1; }
-  .rk-name { font-size: var(--t-lg); font-weight: 700; }
+  .rk-name { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--s4); color: var(--ink); font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+  .rk-name:hover { color: var(--link); }
+  .rk-name svg { width: 20px; height: 20px; flex: none; color: var(--muted); transition: transform 0.4s var(--ease); }
+  .rk-name:hover svg { transform: translateX(4px); }
   .home-side { display: grid; gap: var(--s5); }
   .monitor-card .panel-body { display: grid; gap: var(--s2); justify-items: start; }
   .mc-big { margin: 0; font-size: var(--t-xl); font-weight: 700; color: var(--head); line-height: 1.2; }
   .tasks h2 { margin: 0 0 var(--s2); font-size: var(--t-md); color: var(--muted); font-weight: 700; }
-  .tasks ol { list-style: decimal; padding-left: 1.6em; display: grid; gap: 2px; }
-  .tasks li::marker { color: var(--muted); font-weight: 700; }
+  .tasks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .tasks a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; }
   .icon-credit { margin-top: var(--s5); color: var(--muted); font-size: 14px; }
   @media (max-width: 1100px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 700px) {
     .home-band { padding: var(--s5) var(--s4); }
     .home-results { grid-template-columns: minmax(0, 1fr); }
-    .band-motif { opacity: 0.35; max-width: 100%; }
-    .rank-list li { grid-template-columns: 36px minmax(0, 1fr); padding-inline: var(--s3); }
+    .band-motif { display: none; }
   }
 </style>

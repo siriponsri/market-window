@@ -9,9 +9,10 @@
 
 import { fetchJson, localErrorEnvelope } from "./fetcher";
 
-// The NHSBSA CKAN host omits the CORS header on some responses (seen 21 Dec 2026, about one
-// request in three), which the browser reports as a network error; retry those more often.
-const NHS_FETCH = { retries: 3 };
+// The NHSBSA cache serves some copies that were stored without the CORS header (seen 21 and 22 Dec
+// 2026), which the browser reports as a network error. A retry with an extra query parameter skips
+// that cache; CKAN ignores the parameter.
+const NHS_FETCH = { retries: 3, retryParam: "_" };
 import type {
   CkanPackageResponse,
   CkanPackageResource,

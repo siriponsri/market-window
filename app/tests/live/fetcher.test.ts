@@ -244,6 +244,22 @@ describe("live fetcher", () => {
     expect(envelope.status).toBeUndefined();
   });
 
+  it("adds the retry parameter only after a network error and keeps the plain source URL", async () => {
+    const urls: string[] = [];
+    configureFetcher({
+      fetchImpl: async (input) => {
+        urls.push(input);
+        if (urls.length === 1) throw new TypeError("Failed to fetch");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      },
+    });
+    const envelope = await fetchJson<{ ok: boolean }>("https://example.test/cors?id=1", "S", { retryParam: "_" });
+    expect(urls[0]).toBe("https://example.test/cors?id=1");
+    expect(urls[1]).toMatch(/^https:\/\/example\.test\/cors\?id=1&_=\d+-1$/);
+    expect(envelope.data).toEqual({ ok: true });
+    expect(envelope.url).toBe("https://example.test/cors?id=1");
+  });
+
   it("times out a hanging request and reports the timeout", async () => {
     let calls = 0;
     configureFetcher({

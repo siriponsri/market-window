@@ -18,6 +18,7 @@ import {
   sanitiseSections,
   validateWatchForm,
   watchPath,
+  localiseDates,
 } from "../../src/lib/monitor";
 import { MONITOR_STRINGS, t, weekdayKey } from "../../src/lib/strings/monitor";
 
@@ -336,5 +337,13 @@ describe("monitor API client", () => {
     expect(limited.error).toContain("Daily add limit reached");
     expect(limited.errorCode).toBe("ADD_LIMIT_REACHED");
     expect(limited.status).toBe(429);
+  });
+});
+
+describe("localiseDates", () => {
+  it("writes ISO dates in the page format on one line and leaves identifiers alone", () => {
+    expect(localiseDates("expires 2031-02-24.", "en")).toBe("expires 24 Feb 2031.");
+    expect(localiseDates("หมดอายุ 2031-02-24", "th")).toContain(" 2574");
+    expect(localiseDates("ID-2031-02-24", "en")).toBe("ID-2031-02-24");
   });
 });

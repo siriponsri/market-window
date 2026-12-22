@@ -395,6 +395,8 @@ fieldset.decide input { width: 18px; height: 18px; accent-color: var(--accent-fi
 }
 
 @media print {
+  /* The print palette must apply at once: a colour transition would leave a dark theme half-faded on paper. */
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   .topbar, .rail, .skip, .drawer, .noprint, .crumb { display: none !important; }
   body { background: #fff; color: #000; }
   .legal { position: static; }
@@ -981,6 +983,8 @@ details.live-more > summary { font-size: var(--t-sm); font-weight: 700; color: v
 .live-panel .live-tablewrap { display: block; }
 .live-table { min-width: 620px; }
 .live-table-compact { min-width: 260px; }
+.live-table-fit { min-width: 520px; }
+.live-strengths { min-width: 9rem; }
 .live-table th { font-size: var(--t-sm); font-weight: 700; color: var(--muted); white-space: nowrap; }
 .live-table td { font-size: var(--t-sm); overflow-wrap: normal; word-break: normal; }
 .live-table th.num, .live-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }

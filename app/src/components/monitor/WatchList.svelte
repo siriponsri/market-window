@@ -120,7 +120,7 @@
     font-weight: 600;
   }
   .mon-table tr.is-selected td {
-    background: var(--accent-soft, rgba(0, 0, 0, 0.04));
+    background: var(--select);
   }
   .mon-note,
   .mon-muted {
@@ -142,6 +142,8 @@
       padding: var(--s2);
       border-bottom: 1px solid var(--line);
     }
+    .mon-table tr:last-child { border-bottom: 0; }
+    .mon-table tr.is-selected { background: var(--select); border-radius: var(--r-control, 10px); }
     .mon-table td { display: block; border: 0; padding: 4px; }
     .mon-ingredient, .mon-cadence, .mon-action { grid-column: 1 / -1; }
     .mon-date { font-variant-numeric: tabular-nums; }

@@ -47,17 +47,26 @@ export function storeLang(storage: Pick<Storage, "setItem"> | null | undefined, 
 
 // Thai compounds that the browser would otherwise split across lines ("สิทธิ" then "บัตร").
 // A word joiner (U+2060) between the two parts forbids the break without showing anything.
-const THAI_COMPOUNDS = ["สิทธิบัตร", "ชีวสมมูล", "วันที่", "ใบสั่งยา", "คู่แข่ง", "ผู้ถือสิทธิ์", "แหล่งข้อมูล", "แหล่งทางการ", "การตัดสินใจ", "ตัดสินใจ", "ผู้เข้าร่วม", "การทดลอง", "แชตบอท", "ที่ปรึกษา", "จดทะเบียน", "ความต้องการ", "การใช้ยา", "ตัวยาสำคัญ", "แหล่งอ้างอิง", "ข้อมูลสด", "รายสัปดาห์", "สามคำถาม", "ก่อนลงทุน"];
+const THAI_COMPOUNDS = ["สิทธิบัตร", "ชีวสมมูล", "วันที่", "ใบสั่งยา", "คู่แข่ง", "ผู้ถือสิทธิ์", "แหล่งข้อมูล", "แหล่งทางการ", "การตัดสินใจ", "ตัดสินใจ", "ผู้เข้าร่วม", "การทดลอง", "แชตบอท", "ที่ปรึกษา", "จดทะเบียน", "ความต้องการ", "การใช้ยา", "ตัวยาสำคัญ", "แหล่งอ้างอิง", "ข้อมูลสด", "รายสัปดาห์", "สามคำถาม", "ก่อนลงทุน", "ที่ต้องตอบ", "พร้อม", "ตามรอบ", "โรงพยาบาล", "ความแรง", "รายเดือน", "จ่ายออก", "บอกว่า", "ดึงมา", "ที่มีหลักฐาน", "หลักฐาน", "วันหมดอายุ", "บางส่วน", "ของคุณ"];
 const JOINER = String.fromCharCode(0x2060);
+// Joiners hide the word boundary from the Thai segmenter, so a zero-width space restores it between Thai letters.
+const BREAK = String.fromCharCode(0x200b);
+const THAI_NEIGHBOUR = /[\u0e01-\u0e4e]/;
 
 /** Joins the characters of known Thai compounds so a line break never lands inside one. */
 export function protectThai(text: string): string {
   let out = text;
   for (const word of THAI_COMPOUNDS) {
     if (!out.includes(word)) continue;
-    out = out.split(word).join(Array.from(word).join(JOINER));
+    const joined = Array.from(word).join(JOINER);
+    const parts = out.split(word);
+    out = parts.reduce((text, part) => {
+      const before = THAI_NEIGHBOUR.test(text.slice(-1)) ? BREAK : "";
+      const after = THAI_NEIGHBOUR.test(part.charAt(0)) ? BREAK : "";
+      return text + before + joined + after + part;
+    });
   }
-  return out;
+  return out.replaceAll("Market Window", "Market\u00a0Window");
 }
 
 export interface LangContext {

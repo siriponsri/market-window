@@ -76,6 +76,7 @@ export const MONITOR_STRINGS = {
   monProviderResearch: { en: "Research: {provider}", th: "ค้นคว้า: {provider}" },
   monProviderWriter: { en: "Writer: {provider}", th: "เขียน: {provider}" },
   monProviderNone: { en: "not recorded", th: "ไม่มีข้อมูล" },
+  monAbout: { en: "How this report was made", th: "ที่มาของรายงานฉบับนี้" },
   monCalls: { en: "Model calls: {n}", th: "เรียกโมเดล: {n} ครั้ง" },
   monDropped: { en: "Items dropped by validation: {n}", th: "รายการที่ถูกตัดโดยการตรวจสอบ: {n}" },
   monSkipped: { en: "This run was skipped: {reason}", th: "รอบนี้ถูกข้าม: {reason}" },

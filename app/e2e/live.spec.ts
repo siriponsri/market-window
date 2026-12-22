@@ -253,6 +253,8 @@ async function waitForLiveSections(page: Page) {
 }
 
 test("search, live dossier sections, reload and Back", async ({ page }) => {
+  // The next expiry depends on today; the first listed patent (21 Nov 2026) has already expired here.
+  await page.clock.setFixedTime(new Date("2026-12-20T10:00:00Z"));
   await installLiveMocks(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find the drug to study");
@@ -284,7 +286,7 @@ test("search, live dossier sections, reload and Back", async ({ page }) => {
   await expect(page.getByTestId("live-facts")).toContainText("ELIQUIS");
   await expect(page.getByTestId("live-facts")).toContainText("NDA 202155");
   await expect(page.getByTestId("live-facts")).toContainText("Approved ANDA holders");
-  await expect(page.getByTestId("live-facts")).toContainText("21 Nov 2026");
+  await expect(page.getByTestId("live-facts")).toContainText("21 May 2027");
   await expect(page.getByTestId("live-facts")).toContainText("24 Aug 2031");
   await expect(page.getByTestId("live-facts")).toContainText("Recruiting trials");
   await expect(page.getByTestId("live-facts")).toContainText("1");

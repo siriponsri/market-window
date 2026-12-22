@@ -225,7 +225,7 @@
 </section>
 
 <style>
-  .thp-more { margin-top: 12px; }
+  .thp-more { margin-top: 12px; align-self: start; justify-self: start; }
   .thp-caption {
     caption-side: top;
     padding: 0 0 var(--s2);

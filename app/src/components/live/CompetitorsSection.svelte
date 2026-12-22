@@ -26,14 +26,14 @@
 
 {#snippet table(list: typeof rows)}
   <div class="tablewrap live-tablewrap">
-    <table class="live-table">
+    <table class="live-table live-table-fit">
       <caption class="sr-only">{tr("liveSectionCompetitors")}</caption>
       <thead>
         <tr>
           <th scope="col">{tr("liveColHolder")}</th>
           <th scope="col">{tr("liveColApplication")}</th>
           <th scope="col" class="num">{tr("liveColApproval")}</th>
-          <th scope="col" class="num">{tr("liveColStrengths")}</th>
+          <th scope="col">{tr("liveColStrengths")}</th>
         </tr>
       </thead>
       <tbody>
@@ -42,7 +42,7 @@
             <td><span lang="en">{row.sponsorName}</span></td>
             <td class="live-id">{row.application}</td>
             <td class="num">{row.approvalDate ? formatDay(row.approvalDate, ui.lang) : tr("liveNone")}</td>
-            <td class="num"><span lang="en">{row.strengths.join(", ") || tr("liveNone")}</span></td>
+            <td class="live-strengths"><span lang="en">{row.strengths.join(", ") || tr("liveNone")}</span></td>
           </tr>
         {/each}
       </tbody>

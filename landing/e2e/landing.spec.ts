@@ -37,10 +37,12 @@ test.describe("landing page", () => {
 
     await expect(page.locator("html")).toHaveAttribute("lang", "th");
     expect(await page.evaluate(() => localStorage.getItem("mw-lang"))).toBe("th");
-    await expect(page.locator("h1")).toContainText("ตลาดยังรออยู่ไหม");
-    await expect(page.locator("h1")).toContainText("เมื่อยาของคุณพร้อมขาย");
+    // Hidden joiners and zero-width spaces only steer line breaks; compare the words.
+    const heading = await page.locator("h1").evaluate((el) => (el.textContent ?? "").replace(/[​⁠]/g, ""));
+    expect(heading).toContain("ตลาดยังรออยู่ไหม");
+    expect(heading).toContain("เมื่อยาของคุณพร้อมขาย");
     await expect(page.locator("#drug-q")).toBeVisible();
-    expect(await page.locator("#proof-title").evaluate((el) => (el.textContent ?? "").replace(/⁠/g, ""))).toBe("ถามแชตบอทไม่พอ");
+    expect(await page.locator("#proof-title").evaluate((el) => (el.textContent ?? "").replace(/[​⁠]/g, ""))).toBe("ถามแชตบอทไม่พอ");
     await expect(page.locator("#product")).toHaveAttribute("aria-labelledby", "tour-title");
     // Owner amendment: every entry link goes straight to the app, with no intermediate step.
     await expect(await entryHrefs(page)).toEqual([APP_ROUTE, APP_ROUTE, APP_ROUTE]);

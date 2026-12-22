@@ -8,6 +8,7 @@ import {
   formatTrialDate,
   humaniseCode,
   newestFetch,
+  nextPatentExpiry,
   resolveIngredientChoices,
   summariseOrangeBook,
   summariseTrials,
@@ -173,6 +174,13 @@ describe("live Orange Book roll-up", () => {
       "patent",
       "patent",
     ]);
+  });
+
+  it("picks the next expiry that is not already past", () => {
+    const { patents } = summariseOrangeBook(normaliseOrange(orangeEliquis));
+    expect(nextPatentExpiry(patents, "2026-11-21")).toBe("2026-11-21");
+    expect(nextPatentExpiry(patents, "2026-12-22")).toBe("2027-05-21");
+    expect(nextPatentExpiry(patents, "2032-01-01")).toBeNull();
   });
 
   it("is empty when the Orange Book has no match", () => {

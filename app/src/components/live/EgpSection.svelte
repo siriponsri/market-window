@@ -190,7 +190,7 @@
 </section>
 
 <style>
-  .egp-more { margin-top: 12px; }
+  .egp-more { margin-top: 12px; align-self: start; justify-self: start; }
   .egp-caption {
     caption-side: top;
     padding: 0 0 var(--s2);
@@ -218,7 +218,7 @@
   }
   .egp-table {
     width: 100%;
-    min-width: 960px;
+    min-width: 980px;
     border-collapse: collapse;
     table-layout: auto;
   }
@@ -250,10 +250,13 @@
   }
   .egp-project {
     font-weight: 600;
-    min-width: 16rem;
+    min-width: 13rem;
   }
   .egp-date {
     white-space: nowrap;
+  }
+  .egp-table .egp-winners {
+    min-width: 11rem;
   }
   .egp-winners > span {
     display: block;
@@ -307,6 +310,9 @@
     }
   }
   @media print {
+    .egp-table .egp-winners {
+      min-width: 0;
+    }
     .egp-tablewrap {
       overflow: visible;
     }

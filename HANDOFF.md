@@ -1,5 +1,15 @@
 # Market Window handoff
 
+## 22 December 2026, night: redesign reviewed
+
+The landing page and dashboard redesign (94b7868, Claude Sonnet) was reviewed by the Main. The review fixed Thai line breaks inside words, dates split across lines, uneven figure baselines, colour transitions caught in printed dossiers, and NHS chart requests that failed when a cached copy lacked the CORS header.
+
+Checks: landing vitest 30 passed and Playwright 8 passed; app vitest 563 passed and 27 skipped; svelte-check 0 errors; app Playwright 317 passed and 29 skipped.
+
+Known limits: the NHS chart takes 10 to 25 seconds or longer to load; e-GP was not configured in the model test; Thai official sources are mostly link only. Hy4 Flash, the approved fallback research model, has left the OpenCode Go catalog, so confirm that OpenRouter still offers it before deployment.
+
+Not deployed. Next: the owner reviews the screenshots and local copy, Codex builds the manual page, then the owner decides on deployment.
+
 ## 22 December 2026, Monitor models and redesign
 
 The [model comparison](docs/evidence/MONITOR-MODEL-EVAL-20261222.md) proposes DeepSeek V4.1 Flash 1214 for research and GPT-6 Luna for writing, at about USD 0.009 per report. The owner approved both models and a lifetime cap of USD 3 (D128); `worker/wrangler.toml` holds these settings. The comparison also exposed faults in the Worker's prompt, token limit and validator, fixed in 25d7cb4. Quotas and spending are atomic since 98fab83. Nothing from this work is deployed, by owner decision D127: the owner reviews the local copy first. The production Monitor KV, the OpenRouter key as a Worker secret and `MONITOR_PAID_RUNS_ENABLED` are still needed at deployment. The landing and dashboard redesign is in progress, followed by an interactive user manual.

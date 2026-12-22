@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Envelope, OrangeBookData, TrialsData } from "../../lib/live/index.ts";
   import { formatDay } from "../../lib/dates.ts";
-  import { formatFetchTime, summariseOrangeBook, summariseTrials } from "../../lib/liveDossier.ts";
+  import { formatFetchTime, nextPatentExpiry, summariseOrangeBook, summariseTrials } from "../../lib/liveDossier.ts";
   import { tr, ui } from "../../lib/state.svelte.ts";
   import SourceLine from "./SourceLine.svelte";
   import LiveSkeleton from "./LiveSkeleton.svelte";
@@ -32,6 +32,7 @@
 
   const loading = $derived(orangeLoading || trialsLoading);
   const ob = $derived(summariseOrangeBook(orange?.data ?? null));
+  const nextExpiry = $derived(nextPatentExpiry(ob.patents, new Date().toISOString().slice(0, 10)));
   const ts = $derived(summariseTrials(trials?.data ?? null));
   const empty = $derived(
     !orangeLoading &&
@@ -87,8 +88,8 @@
           <dd>{orange?.data ? ob.approvedAndaHolderCount : tr("liveUnavailable")}</dd>
         </div>
         <div class="fig fig-2">
-          <dt>{tr("liveFactEarliestExpiry")}</dt>
-          <dd>{orange?.data ? day(ob.earliestExpiry) : tr("liveUnavailable")}</dd>
+          <dt>{tr("liveFactNextExpiry")}</dt>
+          <dd>{!orange?.data ? tr("liveUnavailable") : nextExpiry || ob.patents.length === 0 ? day(nextExpiry) : tr("liveFactNoUpcomingExpiry")}</dd>
         </div>
         <div class="fig fig-3">
           <dt>{tr("liveFactLatestExpiry")}</dt>
@@ -117,7 +118,8 @@
   .sum-str { color: var(--muted); font-size: var(--t-md); }
   .sum-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 2px var(--s4); color: var(--muted); font-size: var(--t-sm); }
   .sum-figs { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); margin: var(--s3) 0 0; padding-top: var(--s4); border-top: 1px solid var(--line); }
-  .fig { display: grid; gap: 4px; align-content: start; }
+  /* Label row and figure row are shared, so a two-line label does not push its figure out of line. */
+  .fig { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 4px; align-items: baseline; }
   .fig dt { color: var(--ink-2); font-size: var(--t-sm); font-weight: 600; }
   .fig dd { margin: 0; font-weight: 700; color: var(--head); line-height: 1.05; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .fig-1 dd { font-size: clamp(2.6rem, 3.4vw + 1rem, 4.2rem); color: var(--brand); }

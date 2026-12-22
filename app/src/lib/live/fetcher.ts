@@ -9,6 +9,8 @@ export interface FetchJsonOptions {
   cache?: RequestCache;
   retries?: number;
   retryDelayMs?: number;
+  /** Query parameter added to retries after a network error, to skip a cached response without CORS headers. */
+  retryParam?: string;
 }
 
 export interface FetcherConfig {
@@ -133,7 +135,7 @@ interface OnceResult<T> {
   retryAfterMs: number | null;
 }
 
-async function requestOnce<T>(url: string, source: string, timeoutMs: number, requestCache?: RequestCache): Promise<OnceResult<T>> {
+async function requestOnce<T>(url: string, source: string, timeoutMs: number, requestCache?: RequestCache, requestUrl = url): Promise<OnceResult<T>> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let timedOut = false;
@@ -147,7 +149,7 @@ async function requestOnce<T>(url: string, source: string, timeoutMs: number, re
 
   try {
     const response = await Promise.race([
-      fetchImpl(url, { method: "GET", headers: { accept: "application/json" }, signal: controller.signal, ...(requestCache ? { cache: requestCache } : {}) }),
+      fetchImpl(requestUrl, { method: "GET", headers: { accept: "application/json" }, signal: controller.signal, ...(requestCache ? { cache: requestCache } : {}) }),
       timeout,
     ]);
     if (!response.ok) {
@@ -233,8 +235,9 @@ export function fetchJson<T>(url: string, source: string, options: FetchJsonOpti
   const promise = (async (): Promise<Envelope<T>> => {
     let attempt = 0;
     let waitedMs = 0;
+    let requestUrl = url;
     for (;;) {
-      const result = await requestOnce<T>(url, source, timeoutMs, options.cache);
+      const result = await requestOnce<T>(url, source, timeoutMs, options.cache, requestUrl);
       if (!result.retryable || attempt >= retries) return result.envelope;
       const is429 = result.envelope.status === 429;
       const delay =
@@ -249,6 +252,9 @@ export function fetchJson<T>(url: string, source: string, options: FetchJsonOpti
       if (delay > 0) await sleepFn(delay);
       waitedMs += delay;
       attempt += 1;
+      if (options.retryParam && result.envelope.status === undefined) {
+        requestUrl = `${url}${url.includes("?") ? "&" : "?"}${options.retryParam}=${nowFn().getTime()}-${attempt}`;
+      }
     }
   })();
 

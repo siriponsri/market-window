@@ -58,14 +58,14 @@ export const strings = {
     en: "One drug, three questions to answer before you invest",
   },
   "tour.lead": {
-    th: "ภาพหน้าจอจริงของ metformin ที่ดึงข้อมูลจากแหล่งทางการเมื่อวันที่ 22 ธันวาคม 2569",
-    en: "Real screens for metformin, with data fetched from the official sources on 22 December 2026.",
+    th: "ภาพหน้าจอจริงของ metformin ที่ดึงข้อมูลจากแหล่งทางการเมื่อวันที่ 22\u00a0ธันวาคม\u00a02569",
+    en: "Real screens for metformin, with data fetched from the official sources on 22 December 2026.",
   },
   "tour.steps": { th: "สามหัวข้อในหน้ายา", en: "Three sections of a drug page" },
   "tour.s1.h": { th: "ตลาด", en: "Market" },
   "tour.s1.p": {
-    th: "ปริมาณใบสั่งยารายเดือนของ NHS England พร้อมช่วงพยากรณ์ 80%",
-    en: "Monthly NHS England prescribing with an 80% forecast band.",
+    th: "ปริมาณยาที่โรงพยาบาลใน NHS England จ่ายออกรายเดือน พร้อมช่วงพยากรณ์ 80%",
+    en: "Medicines issued by NHS England hospitals each month, with an 80% forecast band.",
   },
   "tour.s2.h": { th: "คู่แข่ง", en: "Competitors" },
   "tour.s2.p": {
@@ -96,7 +96,7 @@ export const strings = {
   "sources.q4": { th: "ใครกำลังวิจัยอยู่", en: "Who is researching it now?" },
 
   "monitor.kicker": { th: "ติดตามต่อเนื่อง", en: "Follow-up" },
-  "monitor.title": { th: "รายงานตามรอบ ต่อยาหนึ่งตัว", en: "A report on a schedule, for each drug" },
+  "monitor.title": { th: "รายงานตามรอบ สำหรับยาแต่ละตัว", en: "A report on a schedule, for each drug" },
   "monitor.p": {
     th: "Monitor ส่งรายงานรายวันหรือรายสัปดาห์เกี่ยวกับตลาดและสิทธิบัตรของยาที่คุณเลือก ทุกข้อมีลิงก์ไปยังแหล่งอ้างอิง",
     en: "Monitor writes a daily or weekly report on the market and patents of the drugs you choose. Every item links to its source.",
@@ -127,8 +127,8 @@ export const strings = {
     en: "Clinical trials now recruiting participants",
   },
   "sources.nhs.desc": {
-    th: "จำนวนใบสั่งยารายเดือนสำหรับพยากรณ์ความต้องการ",
-    en: "Monthly prescribing volumes for demand forecasts",
+    th: "ปริมาณยาที่โรงพยาบาลจ่ายออกรายเดือน ใช้พยากรณ์ความต้องการ",
+    en: "Monthly hospital medicine issues, used for demand forecasts",
   },
   "sources.moph.desc": {
     th: "ราคากลางจัดซื้อของกระทรวงสาธารณสุข",
@@ -161,7 +161,7 @@ export const strings = {
   "proof.col.mw.sub": { th: "จากแหล่งทางการ", en: "from official sources" },
   "proof.noTools": { th: "ไม่ใช้เครื่องมือ", en: "no tools" },
   "proof.row.patents": { th: "สิทธิบัตรใน Orange Book", en: "Orange Book patents" },
-  "proof.row.sub": { th: "ต่อยาในชุดทดสอบ", en: "across the test drugs" },
+  "proof.row.sub": { th: "รวมทุกยาในชุดทดสอบ", en: "across the test drugs" },
   "proof.row.trials": { th: "การทดลองที่กำลังรับผู้เข้าร่วม", en: "Recruiting clinical trials" },
   "proof.row.anda": { th: "ผู้ถือสิทธิ์ ANDA", en: "ANDA holders" },
   "proof.row.anda.sub": { th: "ชื่อบริษัทหลังปรับรูปแบบแล้ว", en: "normalised company names" },
@@ -200,7 +200,7 @@ export const strings = {
   "footer.nav": { th: "ลิงก์ส่วนท้าย", en: "Footer" },
   "footer.tagline": {
     th: "ข้อมูลโอกาสทางยา จากสาธารณะ สู่การตัดสินใจที่มีหลักฐาน",
-    en: "Pharmaceutical opportunity intelligence, from public records to evidence-backed decisions.",
+    en: "Pharmaceutical opportunity intelligence, from public records to evidence\u2011backed decisions.",
   },
   "footer.proof": { th: "ผลการทดสอบ", en: "Evidence" },
   "footer.sources": { th: "แหล่งข้อมูล", en: "Sources" },

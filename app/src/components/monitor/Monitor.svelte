@@ -114,6 +114,11 @@
     void loadReport(selectedId, date);
   }
 
+  function refreshAll() {
+    void loadWatch();
+    if (selectedId) void loadIndex(selectedId);
+  }
+
   function retryReport() {
     if (!selectedId) return;
     if (selectedDate) void loadReport(selectedId, selectedDate);
@@ -169,24 +174,25 @@
   <header class="monitor-header">
     <h1>{t("monTitle")}</h1>
     <p class="monitor-subtitle">{t("monSubtitle")}</p>
-    <p class="monitor-notice" role="note" data-testid="monitor-page-notice">{t("monNotice")}</p>
+    {#if !selectedId}<p class="monitor-notice" role="note" data-testid="monitor-page-notice">{t("monNotice")}</p>{/if}
   </header>
+
+  <WatchForm
+    maxActive={limits.maxActive ?? 10}
+    activeCount={limits.activeCount ?? items.length}
+    addPerIp={limits.addPerIpPerDay ?? 2}
+    ttlDays={limits.ttlDays ?? 30}
+    onAdd={handleAdd}
+  />
 
   <div class="monitor-split">
     <div class="monitor-left">
-      <WatchForm
-        maxActive={limits.maxActive ?? 10}
-        activeCount={limits.activeCount ?? items.length}
-        addPerIp={limits.addPerIpPerDay ?? 2}
-        ttlDays={limits.ttlDays ?? 30}
-        onAdd={handleAdd}
-      />
       <WatchList
         {items}
         {selectedId}
         loading={loading}
         error={loadError}
-        onRetry={() => void loadWatch()}
+        onRetry={refreshAll}
         onSelect={selectItem}
       />
     </div>
@@ -216,7 +222,7 @@
     padding: var(--s4, 24px) var(--s3, 16px) var(--s5, 40px);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s3, 16px);
+    gap: var(--s5, 24px);
   }
   .monitor-header h1 {
     margin: 0;
@@ -236,19 +242,16 @@
   .monitor-notice {
     max-width: 74ch;
     margin-top: var(--s2);
-    padding: 10px 12px;
     font-size: var(--t-sm);
     line-height: 1.5;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    background: var(--accent-soft, rgba(0, 0, 0, 0.04));
+    color: var(--muted);
     overflow-wrap: break-word;
   }
-  .monitor-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s4); align-items: start; }
+  .monitor-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s5); align-items: start; }
   .monitor-left { display: grid; gap: var(--s3); min-width: 0; }
-  .monitor-right { min-width: 0; position: sticky; top: 76px; }
+  .monitor-right { min-width: 0; }
   .monitor-pick { margin: 0; padding: var(--s5); border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
-  @media (max-width: 1100px) { .monitor-split { grid-template-columns: minmax(0, 1fr); } .monitor-right { position: static; } }
+  @media (max-width: 1100px) { .monitor-split { grid-template-columns: minmax(0, 1fr); } }
   .monitor-disclaimer {
     max-width: 74ch;
     font-size: var(--t-xs);

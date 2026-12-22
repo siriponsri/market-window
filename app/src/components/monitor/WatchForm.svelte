@@ -54,7 +54,7 @@
   </div>
   <div class="panel-body">
     <form class="mon-form" onsubmit={submit} novalidate>
-      <div class="mon-field">
+      <div class="mon-field mon-name">
         <label for="mon-ingredient">{t("monIngredientLabel")}</label>
         <input
           id="mon-ingredient"
@@ -88,16 +88,14 @@
           </select>
         </div>
       {/if}
-      <p class="mon-schedule" data-testid="monitor-schedule">
-        {frequency === "daily" ? t("monDailyAt") : t("monWeekdayOn", { day: t(weekdayKey(weekday)) })}
-      </p>
       <button type="submit" class="btn btn-1 mon-submit" disabled={adding} data-testid="monitor-add">
         {adding ? t("monAdding") : t("monAdd")}
       </button>
     </form>
     <p class="mon-limitline">
-      <span class="mon-limits" data-testid="monitor-limits">{t("monLimits", { maxActive, addPerIp, ttlDays })}</span>
+      <span class="mon-schedule" data-testid="monitor-schedule">{frequency === "daily" ? t("monDailyAt") : t("monWeekdayOn", { day: t(weekdayKey(weekday)) })}</span>
       <span class="mon-active" data-testid="monitor-active-count">{t("monActiveCount", { active: activeCount, maxActive })}</span>
+      <span class="mon-limits" data-testid="monitor-limits">{t("monLimits", { maxActive, addPerIp, ttlDays })}</span>
     </p>
     {#if error}
       <p class="mon-error" role="alert" data-testid="monitor-form-error">{error}</p>
@@ -109,26 +107,11 @@
 </section>
 
 <style>
-  .mon-limitline { margin: 0; display: flex; flex-wrap: wrap; gap: 2px var(--s3); }
-  .mon-limits,
-  .mon-active {
-    max-width: 74ch;
-    font-size: var(--t-sm);
-    line-height: 1.5;
-    color: var(--ink-2);
-    overflow-wrap: break-word;
-  }
-  .mon-active {
-    margin-top: var(--s1);
-    font-weight: 600;
-    color: var(--head);
-  }
   .mon-form {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--s2) var(--s3);
-    margin-top: var(--s2);
+    gap: var(--s4) var(--s5);
   }
   .mon-field {
     display: flex;
@@ -139,6 +122,7 @@
     padding: 0;
     margin: 0;
   }
+  .mon-name { flex: 1 1 18rem; }
   .mon-field label,
   .mon-field legend {
     font-size: var(--t-sm);
@@ -147,61 +131,59 @@
   }
   .mon-field input[type="text"],
   .mon-field select {
-    min-height: 40px;
-    min-width: 11rem;
-    max-width: 100%;
-    padding: 8px 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 14px;
     font: inherit;
     color: var(--ink);
     background: var(--surface, transparent);
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    border: 1px solid var(--ctl, var(--line));
+    border-radius: var(--r-control, 10px);
   }
+  .mon-field select { min-width: 9rem; }
   .mon-frequency {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s2);
+    gap: 0 var(--s4);
   }
-  .mon-frequency legend {
-    width: 100%;
-  }
-  .mon-radio {
+  /* A floated legend takes part in the flex row, so its label lines up with the other fields. */
+  .mon-frequency legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; }
+  .mon-field .mon-radio {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    min-height: 48px;
     font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
   }
-  .mon-schedule {
-    flex: 1 1 12rem;
-    align-self: center;
+  .mon-submit { min-height: 48px; padding-inline: 22px; white-space: nowrap; }
+  .mon-limitline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--s5);
+    margin: 0;
     font-size: var(--t-sm);
-    color: var(--ink-2);
+    line-height: 1.6;
+    color: var(--muted);
   }
-  .mon-submit {
-    min-height: 40px;
-  }
+  .mon-limitline span { min-width: 0; overflow-wrap: break-word; }
+  .mon-active { font-weight: 600; color: var(--ink); }
   .mon-error {
-    margin-top: var(--s2);
     font-size: var(--t-sm);
     color: var(--danger, #a4262c);
     overflow-wrap: break-word;
   }
   .mon-ok {
-    margin-top: var(--s2);
     font-size: var(--t-sm);
     font-weight: 600;
     color: var(--head);
     overflow-wrap: break-word;
   }
+  @media (min-width: 1101px) { .mon-form { flex-wrap: nowrap; } }
   @media (max-width: 640px) {
-    .mon-field input[type="text"],
-    .mon-field select {
-      min-width: 0;
-      width: 100%;
-    }
-    .mon-field {
-      width: 100%;
-    }
+    .mon-field, .mon-submit { width: 100%; }
+    .mon-name { flex-basis: 100%; }
   }
 </style>
