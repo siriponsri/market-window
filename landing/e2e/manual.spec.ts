@@ -27,6 +27,7 @@ test("keyboard hotspots, play, pause, next, previous and scroll progress", async
   await page.clock.install();
   await open(page, "en");
   const step = page.locator("#step-1");
+  await step.locator(".manual-points button").first().click();
   const hotspot = step.locator('.manual-hotspot[data-point="1"]');
   await hotspot.focus();
   await page.keyboard.press("Enter");
@@ -53,7 +54,7 @@ test("reduced motion keeps the selected explanation available", async ({ page })
   await open(page);
   const step = page.locator("#step-1");
   await step.locator(".manual-points button").nth(1).click();
-  await expect(step.locator(".manual-scene:visible .manual-camera")).toHaveCSS("transform", "none");
+  await expect(step.locator(".manual-scene.is-current .manual-camera")).toHaveCSS("transform", "none");
   await expect(step.locator(".manual-points button").nth(1)).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -90,6 +91,95 @@ for (const lang of ["th", "en"]) {
       });
       expect(loaded).toBe(7);
       await page.screenshot({ path: info.outputPath(`manual-${lang}-${width}.png`), fullPage: true });
+    });
+  }
+}
+
+
+test("guided playback shows recorded app states and a pointer", async ({ page }) => {
+  await page.clock.install();
+  await open(page, "en");
+  const step = page.locator("#step-1");
+  const scene = step.locator(".is-current");
+  await expect(scene).toHaveAttribute("data-scene", "search-empty");
+  await step.getByRole("button", { name: "Play", exact: true }).click();
+  await page.clock.fastForward(800);
+  await expect(scene).toHaveAttribute("data-scene", "search-partial");
+  await page.clock.fastForward(800);
+  await expect(scene).toHaveAttribute("data-scene", "search");
+  await expect(step.locator(".manual-pointer")).toBeVisible();
+  await step.locator(".manual-stage").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(step.locator(".manual-count")).toHaveText("2 / 3");
+  await expect(step.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+});
+
+test("playing a second step pauses the first", async ({ page }) => {
+  await open(page, "en");
+  await page.locator("#step-1").evaluate(el => el.scrollIntoView({ behavior: "instant" }));
+  await page.locator('#step-1 [data-action="play"]').click();
+  await expect(page.locator('#step-1 [data-action="play"]')).toHaveAttribute("aria-label", "Pause");
+  await page.locator('#step-2 [data-action="play"]').dispatchEvent("click");
+  await expect(page.locator('#step-1 [data-action="play"]')).toHaveAttribute("aria-label", "Play");
+  await expect(page.locator('#step-2 [data-action="play"]')).toHaveAttribute("aria-label", "Pause");
+});
+
+for (const lang of ["th", "en"]) {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    test("every target fits at " + width + "px in " + lang, async ({ page }, info) => {
+      await page.setViewportSize({ width, height });
+      await open(page, lang);
+      await page.screenshot({ path: info.outputPath("opening.png") });
+      for (const step of await page.locator(".manual-step").all()) {
+        await step.evaluate(el => el.scrollIntoView({ behavior: "instant" }));
+        const frame = step.locator(".manual-visual");
+        if (width === 1440) expect((await frame.boundingBox())!.width).toBeGreaterThanOrEqual(880);
+        else expect((await frame.boundingBox())!.height).toBeLessThanOrEqual(height * 0.52 + 1);
+        const notes = await step.locator(".manual-points button").all();
+        for (const [index, note] of notes.entries()) {
+          await note.evaluate(el => (el as HTMLButtonElement).click());
+          await expect.poll(async () => (await note.boundingBox())!.y + (await note.boundingBox())!.height, {
+            message: await note.innerText(),
+          }).toBeLessThanOrEqual(height + 1);
+          const scene = frame.locator(".is-current");
+          const badge = scene.locator('.manual-hotspot[aria-pressed="true"]');
+          await expect(badge, await note.innerText()).toHaveCount(1);
+          await expect.poll(async () => badge.evaluate(el => {
+            const marker = el as HTMLButtonElement;
+            const scene = marker.closest(".manual-scene")!;
+            const camera = scene.querySelector(".manual-camera")!.getBoundingClientRect();
+            const frame = scene.getBoundingClientRect();
+            const mobile = matchMedia("(max-width: 620px)").matches && scene.querySelector("source");
+            const [x, y, w, h] = (mobile ? marker.dataset.phoneBox! : marker.dataset.box!).split(",").map(Number);
+            const target = {
+              left: camera.left + camera.width * x / 100,
+              top: camera.top + camera.height * y / 100,
+              right: camera.left + camera.width * (x + w) / 100,
+              bottom: camera.top + camera.height * (y + h) / 100,
+            };
+            const badge = marker.getBoundingClientRect();
+            const glow = scene.querySelector(".manual-spotlight")!.getBoundingClientRect();
+            return {
+              visible: getComputedStyle(marker).visibility === "visible",
+              outlined: Math.abs(glow.left - target.left + 5) <= 2 && Math.abs(glow.top - target.top + 5) <= 2 &&
+                Math.abs(glow.right - target.right - 5) <= 2 && Math.abs(glow.bottom - target.bottom - 5) <= 2,
+              measured: w > 0 && h > 0,
+              inside: target.left >= frame.left - 1 && target.top >= frame.top - 1 &&
+                target.right <= frame.right + 1 && target.bottom <= frame.bottom + 1,
+              separate: badge.right <= target.left + 1 || badge.left >= target.right - 1 ||
+                badge.bottom <= target.top + 1 || badge.top >= target.bottom - 1,
+            };
+          }), { message: await note.innerText() }).toEqual({ visible: true, outlined: true, measured: true, inside: true, separate: true });
+          if (index === Math.floor(notes.length / 2)) {
+            await scene.locator("img").evaluate(async img => {
+              (img as HTMLImageElement).loading = "eager";
+              await (img as HTMLImageElement).decode();
+            });
+            await page.waitForTimeout(650);
+            await page.screenshot({ path: info.outputPath((await step.getAttribute("id")) + ".png") });
+          }
+        }
+      }
     });
   }
 }

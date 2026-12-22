@@ -79,10 +79,10 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
     brief: ["ตั้งรอบติดตามหรือเลือกยาที่อยู่ในรายการเพื่ออ่านรายงาน", "Set a reporting schedule or choose an existing drug to read its report."],
     href: monitor,
     points: [
-      ["monitor", ["กรอกชื่อยาในแบบฟอร์มเพิ่มรายการ", "Enter the drug name in the add form."]],
+      ["monitor-typed", ["กรอกชื่อยาในแบบฟอร์มเพิ่มรายการ", "Enter the drug name in the add form."]],
       ["monitor", ["เลือกทุกวันหรือทุกสัปดาห์ ถ้าเลือกทุกสัปดาห์ให้ระบุวัน แล้วกดเพิ่มในรายการติดตาม", "Choose daily or weekly. For weekly reports, choose the weekday, then select Add to watch list."]],
       ["monitor", ["ข้อจำกัด: ติดตามได้สูงสุด 10 รายการ เพิ่มใหม่ได้ 2 รายการต่อวัน หมดอายุใน 30 วันหากไม่มีการอัปเดต ผู้ใช้ทั่วไปไม่สามารถลบรายการได้", "Limits: up to 10 active items, 2 new per day, 30 days until expiry unless refreshed. Additions cannot be deleted by the public."]],
-      ["report", ["เลือกดูรายงานของยาในรายการติดตาม", "Choose View report for a drug in the watch list."]],
+      ["watch", ["เลือกดูรายงานของยาในรายการติดตาม", "Choose View report for a drug in the watch list."]],
       ["report", ["เปิดแหล่งอ้างอิงและตรวจว่ารองรับข้อความในรายงาน", "Open the citations and check that they support the report."]],
     ],
   },
@@ -92,7 +92,7 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
     href: monitor,
     points: [
       ["limits", ["ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)", "Use the results for decision support only. Qualified counsel determines freedom to operate."]],
-      ["report", ["ตรวจสรุปจาก AI กับแหล่งอ้างอิงก่อนนำไปใช้", "Check the AI summary against its cited sources before relying on it."]],
+      ["report-summary", ["ตรวจสรุปจาก AI กับแหล่งอ้างอิงก่อนนำไปใช้", "Check the AI summary against its cited sources before relying on it."]],
     ],
   },
 ];
@@ -115,3 +115,9 @@ export const tools: [string, Copy][] = [
   ["Portfolio", ["นำเข้ารายชื่อยาของคุณและตรวจรายการที่จับคู่", "Import your drug list and review the matches."]],
   ["Historical replay", ["เปิดกรณีย้อนหลังเพื่อดูผลในชุดทดสอบ", "Open historical cases to inspect the benchmark results."]],
 ];
+
+export const openingScenes: Record<string, string[]> = {
+  "step-1": ["search-empty", "search-partial"],
+  "step-5": ["competitors-closed"],
+  "step-6": ["monitor-empty"],
+};

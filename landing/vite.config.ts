@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { manualHtml } from "./src/manual/render";
+import { manualHtml } from "./src/manual/render.ts";
 
 // Relative base keeps assets working when the folder is served under any origin root.
 export default defineConfig({

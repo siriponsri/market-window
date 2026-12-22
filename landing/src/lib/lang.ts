@@ -1,4 +1,4 @@
-import { strings, type Lang, type StringKey } from "../strings";
+import { strings, type Lang, type StringKey } from "../strings.ts";
 
 // The landing and /app/ share one origin and one language preference.
 export const LANG_STORAGE_KEY = "mw-lang";
