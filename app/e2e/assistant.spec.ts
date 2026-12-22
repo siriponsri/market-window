@@ -211,6 +211,7 @@ async function installOpenRouterMocks(page: Page): Promise<OpenRouterState> {
 
 async function openPanel(page: Page) {
   await page.goto("/#/live/metformin");
+  await page.locator("details.live-ask > summary").click();
   await expect(page.getByTestId("live-facts")).toBeVisible();
   const panel = page.getByTestId("live-assistant");
   await expect(panel).toBeVisible();
@@ -303,6 +304,7 @@ test("remember on this device survives reload and forget clears storage", async 
   expect(await page.evaluate((name) => localStorage.getItem(name), REMEMBER_STORAGE_KEY)).toBe(TEST_KEY);
 
   await page.reload();
+  await page.locator("details.live-ask > summary").click();
   await expect(page.getByTestId("live-assistant")).toBeVisible();
   const reloaded = page.getByTestId("live-assistant");
   await expect(reloaded.getByTestId("assistant-key")).toHaveValue(TEST_KEY);

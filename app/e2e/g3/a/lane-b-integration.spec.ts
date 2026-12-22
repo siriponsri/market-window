@@ -77,6 +77,8 @@ const routes = {
 } as const;
 
 async function navigate(page: Page, route: keyof typeof routes) {
+  const viewport = page.viewportSize();
+  if (viewport && viewport.width < 900) await page.getByRole("button", { name: /Open menu|เปิดเมนู/ }).click();
   // Navigate the production dossier rail in either locale.
   const link = page.locator('a[href="' + fixtureDossier.slice(1) + "/" + route + '"]').first();
   await link.focus();

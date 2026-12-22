@@ -139,11 +139,11 @@ test("comparison table and measured block render from evidence in EN and TH", as
   await page.goto("/#/compare");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Why not just ask a chatbot?");
-  const navLink = page.locator("header.topbar").getByRole("link", { name: "Why not a chatbot?" });
+  const navLink = page.locator("aside.sidenav").getByRole("link", { name: "Why not a chatbot?" });
   await expect(navLink).toBeVisible();
   await expect(navLink).toHaveAttribute("href", "#/compare");
   await expect(navLink).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("header.topbar").getByRole("link", { name: "Market Window" })).toBeVisible();
+  await expect(page.locator("aside.sidenav").getByRole("link", { name: "Market Window" })).toBeVisible();
 
   const compare = page.getByTestId("cmp-compare");
   await expect(compare.locator("tbody tr")).toHaveCount(7);
@@ -203,8 +203,8 @@ test("comparison table and measured block render from evidence in EN and TH", as
   // Thai draft.
   await page.goto("/?lang=th&theme=light#/compare");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ทำไมไม่ถามแชตบอทไปเลย");
-  await expect(page.locator("header.topbar").getByRole("link", { name: "ทำไมไม่ถามแชตบอท" })).toBeVisible();
-  await expect(page.locator("header.topbar .wordmark")).toHaveAttribute("aria-label", "Market Window");
+  await expect(page.locator("aside.sidenav").getByRole("link", { name: "ทำไมไม่ถามแชตบอท" })).toBeVisible();
+  await expect(page.locator("aside.sidenav .wordmark")).toHaveAttribute("aria-label", "Market Window");
   const compareTh = page.getByTestId("cmp-compare");
   await expect(compareTh.locator("tbody tr")).toHaveCount(7);
   await expect(compareTh).toContainText("สิทธิบัตร Orange Book พร้อมวันหมดอายุ");

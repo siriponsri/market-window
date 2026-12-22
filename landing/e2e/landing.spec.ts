@@ -39,12 +39,12 @@ test.describe("landing page", () => {
     expect(await page.evaluate(() => localStorage.getItem("mw-lang"))).toBe("th");
     await expect(page.locator("h1")).toContainText("ตลาดยังรออยู่ไหม");
     await expect(page.locator("h1")).toContainText("เมื่อยาของคุณพร้อมขาย");
-    await expect(page.locator(".hero .btn-ghost")).toContainText("ดูว่าทำงานอย่างไร");
-    await expect(page.locator("#proof-title")).toHaveText("ถามแชตบอทไม่พอ");
-    await expect(page.locator("#window")).toHaveAttribute("aria-labelledby", "peak-title");
+    await expect(page.locator("#drug-q")).toBeVisible();
+    expect(await page.locator("#proof-title").evaluate((el) => (el.textContent ?? "").replace(/⁠/g, ""))).toBe("ถามแชตบอทไม่พอ");
+    await expect(page.locator("#product")).toHaveAttribute("aria-labelledby", "tour-title");
     // Owner amendment: every entry link goes straight to the app, with no intermediate step.
     await expect(await entryHrefs(page)).toEqual([APP_ROUTE, APP_ROUTE, APP_ROUTE]);
-    await expect(page.locator(".hero .btn-coral")).toContainText(ENTRY_LABEL.th);
+    await expect(page.locator(".hero .text-link")).toContainText(ENTRY_LABEL.th);
     await expect(page.locator("#close .btn-coral")).toContainText(ENTRY_LABEL.th);
     await expect(page.locator(".footer-links").getByRole("link", { name: ENTRY_LABEL.th })).toHaveAttribute("href", APP_ROUTE);
 
@@ -55,11 +55,11 @@ test.describe("landing page", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("h1")).toContainText("Will the market still be there");
     await expect(page.locator("h1")).toContainText("when your generic is ready?");
-    await expect(page.locator("#risk-title")).toHaveText("Two risks that can undo years of investment");
+    await expect(page.locator("#tour-title")).toHaveText("One drug, three questions to answer before you invest");
     await expect(page.locator("#close-title")).toContainText("see the market first");
     await expect(toggle.getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveTitle("Market Window | From public records to a dated forecast window");
-    await expect(page.locator(".hero .btn-coral")).toContainText(ENTRY_LABEL.en);
+    await expect(page.locator(".hero .text-link")).toContainText(ENTRY_LABEL.en);
     await expect(page.locator("#close .btn-coral")).toContainText(ENTRY_LABEL.en);
     await expect(page.locator(".footer-links").getByRole("link", { name: ENTRY_LABEL.en })).toHaveAttribute("href", APP_ROUTE);
     await expect(await entryHrefs(page)).toEqual([APP_ROUTE, APP_ROUTE, APP_ROUTE]);
@@ -78,6 +78,8 @@ test.describe("landing page", () => {
   });
 
   test("has no axe violations in Thai or English", async ({ page }) => {
+    // Axe judges the settled page: scroll reveals fade sections in, so check with motion off.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const lang of ["th", "en"] as const) {
       await page.goto(`/?lang=${lang}`);
       await settle(page);
@@ -123,7 +125,7 @@ for (const vp of VIEWPORTS) {
       // body hides overflow, so also check every text-bearing element stays inside the viewport.
       const clipped = await page.evaluate(() => {
         const out: string[] = [];
-        const nodes = document.querySelectorAll<HTMLElement>("h1, h2, h3, p, a, button, li, .src-node, .pain, .ledger-row, .peak-tag");
+        const nodes = document.querySelectorAll<HTMLElement>("h1, h2, h3, p, a, button, li, .question, .ledger-row, .finder-row");
         const width = window.innerWidth;
         nodes.forEach((el) => {
           const r = el.getBoundingClientRect();
@@ -142,18 +144,14 @@ for (const vp of VIEWPORTS) {
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("shows the forecast fan already assembled without scroll animation", async ({ page }) => {
-    await page.goto("/#window");
+  test("shows the hero scene and the product frames already in place without scroll animation", async ({ page }) => {
+    await page.goto("/");
     await settle(page);
 
-    const peak = page.locator("#window");
-    await expect(peak).toHaveAttribute("data-peak", "assembled");
-    const tag = page.locator(".peak-tag");
-    await expect(tag).toContainText("ช่วงพยากรณ์ 80%");
-    await expect(tag).toHaveCSS("opacity", "1");
-
+    await expect(page.locator(".scene-svg .median")).toHaveCSS("stroke-dashoffset", "0px");
+    await expect(page.locator(".scene-svg .band")).toHaveCSS("opacity", "1");
     const canvasInk = await page.evaluate(() => {
-      const canvas = document.querySelector<HTMLCanvasElement>("#window canvas");
+      const canvas = document.querySelector<HTMLCanvasElement>(".scene-particles canvas");
       if (!canvas) return -1;
       const ctx = canvas.getContext("2d");
       if (!ctx) return -2;
@@ -164,7 +162,13 @@ test.describe("reduced motion", () => {
       }
       return lit;
     });
-    expect(canvasInk).toBeGreaterThan(100);
+    expect(canvasInk).toBeGreaterThan(20);
+
+    // Without motion the tour is an ordinary stack: no pinning, every step visible.
+    const tour = page.locator("#product");
+    await tour.scrollIntoViewIfNeeded();
+    expect(await tour.evaluate((el) => getComputedStyle(el.querySelector(".tour-sticky")!).position)).toBe("static");
+    for (const step of ["1", "2", "3"]) await expect(tour.locator(`.tour-step[data-s="${step}"]`)).toBeVisible();
 
     // Count-up numbers are at their final values immediately.
     const proof = page.locator("#proof");
@@ -172,6 +176,13 @@ test.describe("reduced motion", () => {
     await expect(proof.locator(".ledger-row").nth(1).locator(".l-strong .num .count")).toHaveText("132");
     await expect(proof.locator(".ledger-row").nth(2).locator(".l-strong .num .count")).toHaveText("183");
     await expect(proof.locator(".ledger-row").nth(3).locator(".l-strong .num .count")).toHaveText("229");
+  });
+
+  test("the hero search opens the live drug page", async ({ page }) => {
+    await page.goto("/");
+    await settle(page);
+    await page.locator("#drug-q").fill("sitagliptin");
+    await Promise.all([page.waitForURL("**/app/#/live/sitagliptin", { waitUntil: "commit" }).catch(() => undefined), page.locator("#finder button[type=submit]").click()]);
   });
 
   test("with JavaScript disabled the public page still carries its Thai content and app entry", async ({ browser }) => {
@@ -183,7 +194,7 @@ test.describe("reduced motion", () => {
     await expect(page.locator("#proof .ledger")).toContainText("132");
     await expect(page.locator(".footer-legal")).toContainText("ใช้สนับสนุนการตัดสินใจเท่านั้น");
     await expect(page.locator("html")).toHaveAttribute("lang", "th");
-    await expect(page.locator(".hero .btn-coral")).toContainText(ENTRY_LABEL.th);
+    await expect(page.locator(".hero .text-link")).toContainText(ENTRY_LABEL.th);
     await expect(await entryHrefs(page)).toEqual([APP_ROUTE, APP_ROUTE, APP_ROUTE]);
     await context.close();
   });

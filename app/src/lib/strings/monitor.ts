@@ -7,6 +7,7 @@ import { ui } from "../state.svelte.ts";
 type Entry = { en: string; th: string };
 
 export const MONITOR_STRINGS = {
+  monPickHint: { en: "Select a drug on the left to read its latest report.", th: "เลือกยาทางซ้ายเพื่ออ่านรายงานล่าสุด" },
   monNav: { en: "Monitor", th: "ติดตาม" },
   monTitle: { en: "Market and patent watch", th: "ติดตามแนวโน้มตลาดและสิทธิบัตร" },
   monSubtitle: {
@@ -41,9 +42,10 @@ export const MONITOR_STRINGS = {
   monAdd: { en: "Add to watch list", th: "เพิ่มในรายการติดตาม" },
   monAdding: { en: "Adding", th: "กำลังเพิ่ม" },
   monLimits: {
-    en: "Limits: up to {maxActive} active items in total, {addPerIp} new items per network address per day, {ttlDays} days before an item expires unless refreshed. Additions cannot be deleted by the public.",
-    th: "ข้อจำกัด: ติดตามได้สูงสุด {maxActive} รายการ, เพิ่มใหม่ได้ {addPerIp} รายการต่อเครือข่ายต่อวัน, รายการหมดอายุใน {ttlDays} วันถ้าไม่มีการอัปเดต และผู้ใช้ทั่วไปไม่สามารถลบรายการได้",
+    en: "Limits: up to {maxActive} active items, {addPerIp} new per day, {ttlDays} days until expiry unless refreshed.",
+    th: "ข้อจำกัด: ติดตามได้สูงสุด {maxActive} รายการ เพิ่มใหม่ได้ {addPerIp} รายการต่อวัน หมดอายุใน {ttlDays} วันหากไม่มีการอัปเดต",
   },
+  monNoDelete: { en: "Additions cannot be deleted by the public.", th: "ผู้ใช้ทั่วไปไม่สามารถลบรายการได้" },
   monActiveCount: { en: "{active} of {maxActive} active items used", th: "ใช้ไป {active} จาก {maxActive} รายการ" },
   monDuplicate: {
     en: "This ingredient is already watched. Showing the existing item.",

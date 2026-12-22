@@ -142,8 +142,26 @@
     return { ok: true, existing: data.existing };
   }
 
+  function wanted(): string | null {
+    return new URLSearchParams(location.hash.split("?")[1] ?? "").get("watch");
+  }
+  function newest(list: WatchItemView[]): WatchItemView | null {
+    const dated = list.filter((item) => item.lastReportDate);
+    dated.sort((a, b) => String(b.lastRunAt ?? b.lastReportDate).localeCompare(String(a.lastRunAt ?? a.lastReportDate)));
+    return dated[0] ?? null;
+  }
   onMount(() => {
-    void loadWatch();
+    void (async () => {
+      await loadWatch();
+      const pick = items.find((item) => item.id === wanted()) ?? newest(items);
+      if (pick && !selectedId) selectItem(pick.id);
+    })();
+    const onHash = () => {
+      const id = wanted();
+      if (id && items.some((item) => item.id === id)) selectItem(id);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   });
 </script>
 
@@ -154,42 +172,47 @@
     <p class="monitor-notice" role="note" data-testid="monitor-page-notice">{t("monNotice")}</p>
   </header>
 
-  <div class="monitor-grid">
-    <WatchForm
-      maxActive={limits.maxActive ?? 10}
-      activeCount={limits.activeCount ?? items.length}
-      addPerIp={limits.addPerIpPerDay ?? 2}
-      ttlDays={limits.ttlDays ?? 30}
-      onAdd={handleAdd}
-    />
-    <WatchList
-      {items}
-      {selectedId}
-      loading={loading}
-      error={loadError}
-      onRetry={() => void loadWatch()}
-      onSelect={selectItem}
-    />
+  <div class="monitor-split">
+    <div class="monitor-left">
+      <WatchForm
+        maxActive={limits.maxActive ?? 10}
+        activeCount={limits.activeCount ?? items.length}
+        addPerIp={limits.addPerIpPerDay ?? 2}
+        ttlDays={limits.ttlDays ?? 30}
+        onAdd={handleAdd}
+      />
+      <WatchList
+        {items}
+        {selectedId}
+        loading={loading}
+        error={loadError}
+        onRetry={() => void loadWatch()}
+        onSelect={selectItem}
+      />
+    </div>
+    <div class="monitor-right">
+      {#if selectedId}
+        <ReportView
+          {report}
+          {history}
+          loading={reportLoading}
+          error={reportError}
+          onSelectDate={selectDate}
+          onRetry={retryReport}
+        />
+      {:else}
+        <p class="monitor-pick">{t("monPickHint")}</p>
+      {/if}
+    </div>
   </div>
 
-  {#if selectedId}
-    <ReportView
-      {report}
-      {history}
-      loading={reportLoading}
-      error={reportError}
-      onSelectDate={selectDate}
-      onRetry={retryReport}
-    />
-  {/if}
-
-  <p class="monitor-disclaimer">{t("monDisclaimer")}</p>
+  <p class="monitor-disclaimer">{t("monDisclaimer")} {t("monNoDelete")}</p>
 </div>
 
 <style>
   .monitor-page {
-    max-width: 1100px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: var(--s4, 24px) var(--s3, 16px) var(--s5, 40px);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -221,12 +244,11 @@
     background: var(--accent-soft, rgba(0, 0, 0, 0.04));
     overflow-wrap: break-word;
   }
-  .monitor-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s3, 16px);
-    min-width: 0;
-  }
+  .monitor-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s4); align-items: start; }
+  .monitor-left { display: grid; gap: var(--s3); min-width: 0; }
+  .monitor-right { min-width: 0; position: sticky; top: 76px; }
+  .monitor-pick { margin: 0; padding: var(--s5); border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+  @media (max-width: 1100px) { .monitor-split { grid-template-columns: minmax(0, 1fr); } .monitor-right { position: static; } }
   .monitor-disclaimer {
     max-width: 74ch;
     font-size: var(--t-xs);

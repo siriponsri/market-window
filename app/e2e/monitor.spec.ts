@@ -178,6 +178,7 @@ for (const width of [1920, 1366, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await mockWorker(page, { items: [ITEM], addCalls: 0 });
     await page.goto("/#/");
+    if (width < 900) await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("link", { name: "Monitor", exact: true }).click();
     await expect(page).toHaveURL(/#\/monitor$/);
     await expect(page.getByRole("link", { name: "Monitor", exact: true })).toHaveAttribute("aria-current", "page");
@@ -187,6 +188,7 @@ for (const width of [1920, 1366, 390]) {
     await page.screenshot({ path: testInfo.outputPath("en.png"), fullPage: true });
 
     await page.getByRole("button", { name: "ไทย", exact: true }).click();
+    if (width < 900) await page.getByRole("button", { name: "เปิดเมนู" }).click();
     await expect(page.getByRole("link", { name: "ติดตาม", exact: true })).toHaveAttribute("aria-current", "page");
     await expect(page.getByTestId("monitor-item")).toContainText("ทุกวันจันทร์ เวลา 06:00 น. ตามเวลาไทย");
     await expect(page.getByTestId("monitor-section-marketTrend")).toContainText("ปริมาณการใช้เมทฟอร์มิน");

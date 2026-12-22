@@ -51,7 +51,7 @@
   }
 </script>
 
-{#snippet patentsTable()}
+{#snippet patentsTable(list: typeof patents)}
   <div class="tablewrap live-tablewrap">
     <table class="live-table">
       <caption class="sr-only">{tr("liveSectionPatents")}</caption>
@@ -65,7 +65,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each patents as patent (patent.patentNumber)}
+        {#each list as patent (patent.patentNumber)}
           <tr>
             <td class="live-id">
               {#if googlePatentsUrl(patent.patentNumber)}
@@ -97,42 +97,6 @@
       {#if env}<LiveError env={env} onRetry={onRetry} />{/if}
     {:else}
       <EnvelopeNotices env={env} shown={data.results.length} total={env.total ?? data.total} onRetry={onRetry} />
-      {#if patents.length === 0}
-        <p class="live-empty" role="status">{tr("livePatentsNone")}</p>
-      {:else if patents.length > 12}
-        <details class="more live-more" open={printing} data-testid="live-patents-details">
-          <summary>{tr("liveShowTable", { n: patents.length })}</summary>
-          {@render patentsTable()}
-        </details>
-      {:else}
-        {@render patentsTable()}
-      {/if}
-
-      <h3 class="live-subhead">{tr("liveExclusivityTitle")}</h3>
-      {#if exclusivities.length === 0}
-        <p class="small">{tr("liveExclusivitiesNone")}</p>
-      {:else}
-        <div class="tablewrap live-tablewrap">
-          <table class="live-table live-table-compact">
-            <caption class="sr-only">{tr("liveExclusivityTitle")}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{tr("liveColCode")}</th>
-                <th scope="col" class="num">{tr("liveColExpiry")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each exclusivities as item (`${item.code}-${item.expirationDate ?? ""}`)}
-                <tr>
-                  <td class="live-id">{item.code}</td>
-                  <td class="num">{item.expirationDate ? formatDay(item.expirationDate, ui.lang) : tr("liveNone")}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
-      {/if}
-
       {#if timelineInfo}
         <h3 class="live-subhead">{tr("liveTimelineTitle")}</h3>
         <div
@@ -159,6 +123,68 @@
             <li><span class="live-sw live-sw-excl" aria-hidden="true"></span>{tr("liveExclusivityTitle")}</li>
           </ul>
         </div>
+      {/if}
+
+      {#if patents.length === 0}
+        <p class="live-empty" role="status">{tr("livePatentsNone")}</p>
+      {:else}
+        {@render patentsTable(patents.slice(0, 5))}
+        {#if patents.length > 5}
+          <details class="more live-more" open={printing} data-testid="live-patents-details">
+            <summary>{tr("liveMoreRows", { n: patents.length - 5 })}</summary>
+            {@render patentsTable(patents.slice(5))}
+          </details>
+        {/if}
+      {/if}
+
+      <h3 class="live-subhead">{tr("liveExclusivityTitle")}</h3>
+      {#if exclusivities.length === 0}
+        <p class="small">{tr("liveExclusivitiesNone")}</p>
+      {:else}
+        {#if exclusivities.length > 5}
+          <details class="more live-more" open={printing} data-testid="live-exclusivities-details">
+            <summary>{tr("liveMoreRows", { n: exclusivities.length })}</summary>
+        <div class="tablewrap live-tablewrap">
+          <table class="live-table live-table-compact">
+            <caption class="sr-only">{tr("liveExclusivityTitle")}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{tr("liveColCode")}</th>
+                <th scope="col" class="num">{tr("liveColExpiry")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each exclusivities as item (`${item.code}-${item.expirationDate ?? ""}`)}
+                <tr>
+                  <td class="live-id">{item.code}</td>
+                  <td class="num">{item.expirationDate ? formatDay(item.expirationDate, ui.lang) : tr("liveNone")}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+          </details>
+        {:else}
+        <div class="tablewrap live-tablewrap">
+          <table class="live-table live-table-compact">
+            <caption class="sr-only">{tr("liveExclusivityTitle")}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{tr("liveColCode")}</th>
+                <th scope="col" class="num">{tr("liveColExpiry")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each exclusivities as item (`${item.code}-${item.expirationDate ?? ""}`)}
+                <tr>
+                  <td class="live-id">{item.code}</td>
+                  <td class="num">{item.expirationDate ? formatDay(item.expirationDate, ui.lang) : tr("liveNone")}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+        {/if}
       {/if}
 
       <p class="live-note">{tr("livePatentNote")}</p>

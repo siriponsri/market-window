@@ -10,7 +10,7 @@ test("sealed edition shows the S3 panel, W14, S5 and S7/S7b", async ({ page }, i
   await expect(page.getByTestId("rp-header")).toHaveCount(0);
   await expect.soft(page.locator("main .meta")).toContainText(/Evidence as of.*3 Dec 2026/);
   await expect.soft(page.locator('.rail [aria-current="page"]')).toHaveAttribute("href", /\/research$/);
-  await expect.soft(page.locator('header [aria-current="page"]')).toHaveAttribute("href", "#/");
+  await expect.soft(page.locator('.sidenav-groups [aria-current="page"]')).toHaveAttribute("href", "#/");
 
   for (const [field, number] of Object.entries({
     pairs: "304", origins: "8", ingredient_clusters: "38",

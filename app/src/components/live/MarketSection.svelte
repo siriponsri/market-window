@@ -3,7 +3,6 @@
   import { forecastForVmp, formatPeriod, formatPeriodList } from "../../lib/liveDossier.ts";
   import { tr, ui } from "../../lib/state.svelte.ts";
   import SourceLine from "./SourceLine.svelte";
-  import LiveSkeleton from "./LiveSkeleton.svelte";
   import LiveError from "./LiveError.svelte";
   import EnvelopeNotices from "./EnvelopeNotices.svelte";
   import LiveMarketChart from "./LiveMarketChart.svelte";
@@ -42,7 +41,14 @@
   <div class="panel-body">
     {#if env}<SourceLine env={env} />{/if}
     {#if loading}
-      <LiveSkeleton rows={6} />
+      <div class="nhs-loading" role="status" aria-live="polite">
+        <svg viewBox="0 0 400 120" aria-hidden="true" focusable="false">
+          <line x1="0" y1="110" x2="400" y2="110" class="nl-axis"/>
+          <path class="nl-line" d="M0 84 C40 70 60 96 100 78 S160 50 200 60 S280 34 320 40 S380 26 400 24"/>
+          <rect class="nl-win" x="250" y="8" width="90" height="102"/>
+        </svg>
+        <p>{tr("liveNhsLoading")}</p>
+      </div>
     {:else if !env || !data}
       {#if env}<LiveError env={env} onRetry={onRetry} />{/if}
     {:else if vmps.length === 0}
@@ -90,3 +96,15 @@
     {/if}
   </div>
 </section>
+
+<style>
+  .nhs-loading { display: grid; grid-template-columns: minmax(160px, 320px) minmax(0, 1fr); gap: var(--s4); align-items: center; padding: var(--s3) 0; }
+  .nhs-loading p { margin: 0; color: var(--ink-2); font-size: var(--t-md); max-width: 46ch; }
+  .nhs-loading svg { width: 100%; height: auto; }
+  .nl-axis { stroke: var(--line); stroke-width: 2; }
+  .nl-line { fill: none; stroke: var(--bar); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: nl-draw 2.4s ease-out forwards; }
+  .nl-win { fill: var(--select); opacity: 0.7; }
+  @keyframes nl-draw { 0% { stroke-dashoffset: 520; } 70%, 100% { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .nl-line { animation: none; stroke-dashoffset: 0; } }
+  @media (max-width: 600px) { .nhs-loading { grid-template-columns: minmax(0, 1fr); } }
+</style>

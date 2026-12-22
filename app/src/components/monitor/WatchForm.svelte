@@ -53,12 +53,6 @@
     <h2 id="mon-add-h">{t("monAddHeading")}</h2>
   </div>
   <div class="panel-body">
-    <p class="mon-limits" data-testid="monitor-limits">
-      {t("monLimits", { maxActive, addPerIp, ttlDays })}
-    </p>
-    <p class="mon-active" data-testid="monitor-active-count">
-      {t("monActiveCount", { active: activeCount, maxActive })}
-    </p>
     <form class="mon-form" onsubmit={submit} novalidate>
       <div class="mon-field">
         <label for="mon-ingredient">{t("monIngredientLabel")}</label>
@@ -101,6 +95,10 @@
         {adding ? t("monAdding") : t("monAdd")}
       </button>
     </form>
+    <p class="mon-limitline">
+      <span class="mon-limits" data-testid="monitor-limits">{t("monLimits", { maxActive, addPerIp, ttlDays })}</span>
+      <span class="mon-active" data-testid="monitor-active-count">{t("monActiveCount", { active: activeCount, maxActive })}</span>
+    </p>
     {#if error}
       <p class="mon-error" role="alert" data-testid="monitor-form-error">{error}</p>
     {/if}
@@ -111,6 +109,7 @@
 </section>
 
 <style>
+  .mon-limitline { margin: 0; display: flex; flex-wrap: wrap; gap: 2px var(--s3); }
   .mon-limits,
   .mon-active {
     max-width: 74ch;
@@ -128,8 +127,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--s3);
-    margin-top: var(--s3);
+    gap: var(--s2) var(--s3);
+    margin-top: var(--s2);
   }
   .mon-field {
     display: flex;
@@ -149,7 +148,7 @@
   .mon-field input[type="text"],
   .mon-field select {
     min-height: 40px;
-    min-width: 14rem;
+    min-width: 11rem;
     max-width: 100%;
     padding: 8px 10px;
     font: inherit;
@@ -174,7 +173,8 @@
     font-weight: 500;
   }
   .mon-schedule {
-    flex-basis: 100%;
+    flex: 1 1 12rem;
+    align-self: center;
     font-size: var(--t-sm);
     color: var(--ink-2);
   }

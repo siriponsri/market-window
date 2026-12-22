@@ -3,23 +3,18 @@ import { test, expect, type Page } from '@playwright/test';
 const drug = 'FICTIONAL%20SAMPLE%201';
 const target = '2016-01-02';
 const route = `#/drug/${drug}?target=${target}`;
-test('next action appears only when needed and focuses the date input', async ({ page }) => {
+test('the legal sentence sits in the flow, so the date input is never covered and no extra action is needed', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/?lang=th&theme=light${route}`);
   const input = page.getByTestId('target-input');
-  const cta = page.getByTestId('target-cta');
-  await expect(cta).toBeVisible();
-  const button = await cta.boundingBox();
-  const footer = await page.locator('footer.legal').boundingBox();
+  await expect(input).toBeVisible();
+  await expect(page.getByTestId('target-cta')).toHaveCount(0);
+  const position = await page.locator('footer.legal').evaluate((el) => getComputedStyle(el).position);
+  expect(position).toBe('static');
+  await input.scrollIntoViewIfNeeded();
   const inputBox = await input.boundingBox();
-  expect(inputBox!.y + inputBox!.height).toBeGreaterThan(footer!.y);
-  expect(button!.y + button!.height).toBeLessThanOrEqual(footer!.y);
-  await cta.click();
-  await expect(input).toBeFocused();
-  await expect(cta).toHaveCount(0);
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(cta).toHaveCount(0);
+  const footer = await page.locator('footer.legal').boundingBox();
+  expect(inputBox!.y + inputBox!.height).toBeLessThanOrEqual(footer!.y + 1);
 });
 async function open(page: Page) {
   await page.goto(`/?lang=en&theme=light${route}`);

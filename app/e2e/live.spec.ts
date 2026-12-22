@@ -255,24 +255,22 @@ async function waitForLiveSections(page: Page) {
 test("search, live dossier sections, reload and Back", async ({ page }) => {
   await installLiveMocks(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open one drug");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find the drug to study");
 
-  // Live search is on the Start page and in the top bar; both are labelled "Type a drug name".
-  await expect(page.locator("header.topbar").getByRole("searchbox", { name: "Type a drug name" })).toBeVisible();
-  const search = page.locator("main").getByRole("searchbox", { name: "Type a drug name" });
-  await search.fill("metformin");
-  await search.press("Enter");
+  // One search on the Start page: prepared cases and live lookup in two groups. The top bar search is hidden there.
+  await expect(page.locator("header.topbar").getByRole("searchbox", { name: "Type a drug name" })).toHaveCount(0);
+  await page.locator("#home-q").fill("metformin");
+  await page.locator("#home-results .rg").nth(1).getByRole("link", { name: /metformin/ }).first().click();
 
   await expect(page).toHaveURL(/#\/live\/metformin\?typed=metformin$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("metformin");
-  await expect(page.locator("main .page-header")).toContainText("Live data");
-  await expect(page.locator("main .page-header")).toContainText("Typed name: metformin");
-  await expect(page.locator("main .page-header")).toContainText(/Newest fetch: 20 Dec 2026/);
+  await expect(page.getByTestId("live-facts")).toContainText("Live data");
+  await expect(page.getByTestId("live-facts")).toContainText("Typed name: metformin");
+  await expect(page.getByTestId("live-facts")).toContainText(/Newest fetch: 20 Dec 2026/);
 
   // Sections in the main design order.
   const headings = await page.locator(".live-page h2").allTextContents();
   expect(headings).toEqual([
-    "Key facts",
     "Market: NHS England monthly issues",
     "Thai public-sector median prices",
     "Thai e-GP procurement awards",
@@ -347,14 +345,14 @@ test("search, live dossier sections, reload and Back", async ({ page }) => {
   // Reload keeps the live page and its typed name.
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("metformin");
-  await expect(page.locator("main .page-header")).toContainText("Typed name: metformin");
+  await expect(page.getByTestId("live-facts")).toContainText("Typed name: metformin");
   await waitForLiveSections(page);
   await expect(page.getByTestId("live-facts")).toContainText("ELIQUIS");
 
   // Back returns to the Start page.
   await page.goBack();
   await expect(page).toHaveURL(/\/(\?.*)?$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open one drug");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find the drug to study");
 });
 
 test("top bar search resolves a brand name to its ingredient", async ({ page }) => {
@@ -366,7 +364,7 @@ test("top bar search resolves a brand name to its ingredient", async ({ page }) 
 
   await expect(page).toHaveURL(/#\/live\/apixaban\?typed=Eliquis$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("apixaban");
-  await expect(page.locator("main .page-header")).toContainText("Typed name: Eliquis");
+  await expect(page.getByTestId("live-facts")).toContainText("Typed name: Eliquis");
   await waitForLiveSections(page);
   await expect(page.getByTestId("live-competitors").locator("tbody tr")).toHaveCount(2);
 });
@@ -374,13 +372,10 @@ test("top bar search resolves a brand name to its ingredient", async ({ page }) 
 test("several matching ingredients show a short pick list", async ({ page }) => {
   await installLiveMocks(page);
   await page.goto("/");
-  const search = page.locator("main").getByRole("searchbox", { name: "Type a drug name" });
-  await search.fill("dual");
-  await search.press("Enter");
-
-  const pick = page.getByRole("group", { name: "Choose the ingredient" });
+  await page.locator("#home-q").fill("dual");
+  const pick = page.locator("#home-results .rg").nth(1);
   await expect(pick).toBeVisible();
-  const buttons = pick.getByRole("button");
+  const buttons = pick.getByRole("link");
   await expect(buttons).toHaveCount(2);
   await expect(buttons.nth(0)).toContainText("metformin");
   await expect(buttons.nth(1)).toContainText("apixaban");
@@ -388,7 +383,7 @@ test("several matching ingredients show a short pick list", async ({ page }) => 
 
   await expect(page).toHaveURL(/#\/live\/apixaban\?typed=dual$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("apixaban");
-  await expect(page.locator("main .page-header")).toContainText("Typed name: dual");
+  await expect(page.getByTestId("live-facts")).toContainText("Typed name: dual");
 });
 
 test("empty states for every section", async ({ page }) => {
@@ -447,18 +442,18 @@ test("long tables sit behind named disclosures and print opens them", async ({ p
   const trialsDetails = page.getByTestId("live-trials-details");
   await expect(competitorsDetails).toBeVisible();
   await expect(trialsDetails).toBeVisible();
-  await expect(competitorsDetails.locator("summary")).toHaveText("Show table (16 rows)");
+  await expect(competitorsDetails.locator("summary")).toHaveText("Show 11 more rows");
   await expect(trialsDetails.locator("summary")).toHaveText("Show table (17 rows)");
   await expect(competitorsDetails).toHaveJSProperty("open", false);
   await expect(trialsDetails).toHaveJSProperty("open", false);
-  await expect(page.getByTestId("live-competitors").locator("tbody")).not.toBeVisible();
+  await expect(competitorsDetails.locator("tbody")).not.toBeVisible();
   await expect(page.getByTestId("live-scientific").locator("tbody")).not.toBeVisible();
 
   // Print media opens every disclosure and restores the reader's closed state afterwards.
   await page.emulateMedia({ media: "print" });
   await expect(competitorsDetails).toHaveJSProperty("open", true);
   await expect(trialsDetails).toHaveJSProperty("open", true);
-  await expect(page.getByTestId("live-competitors").locator("tbody")).toBeVisible();
+  await expect(competitorsDetails.locator("tbody")).toBeVisible();
   await page.emulateMedia({ media: "screen" });
   await expect(competitorsDetails).toHaveJSProperty("open", false);
   await expect(trialsDetails).toHaveJSProperty("open", false);

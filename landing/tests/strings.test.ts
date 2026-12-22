@@ -54,7 +54,7 @@ describe("strings", () => {
 
   it("keeps Thai and English values distinct where a translation is expected", () => {
     // Proper nouns and short labels may be identical; body copy should not be.
-    const checkKeys: StringKey[] = ["hero.title.l1", "hero.sub", "risk.a.p", "proof.caveat.body", "close.sub"];
+    const checkKeys: StringKey[] = ["hero.title.l1", "hero.sub", "monitor.p", "proof.caveat.body", "close.sub"];
     for (const key of checkKeys) {
       expect(strings[key].th).not.toBe(strings[key].en);
       expect(/[\u0E00-\u0E7F]/.test(strings[key].th), `${key}.th contains Thai`).toBe(true);

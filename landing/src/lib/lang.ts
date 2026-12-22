@@ -45,6 +45,21 @@ export function storeLang(storage: Pick<Storage, "setItem"> | null | undefined, 
   }
 }
 
+// Thai compounds that the browser would otherwise split across lines ("สิทธิ" then "บัตร").
+// A word joiner (U+2060) between the two parts forbids the break without showing anything.
+const THAI_COMPOUNDS = ["สิทธิบัตร", "ชีวสมมูล", "วันที่", "ใบสั่งยา", "คู่แข่ง", "ผู้ถือสิทธิ์", "แหล่งข้อมูล", "แหล่งทางการ", "การตัดสินใจ", "ตัดสินใจ", "ผู้เข้าร่วม", "การทดลอง", "แชตบอท", "ที่ปรึกษา", "จดทะเบียน", "ความต้องการ", "การใช้ยา", "ตัวยาสำคัญ", "แหล่งอ้างอิง", "ข้อมูลสด", "รายสัปดาห์", "สามคำถาม", "ก่อนลงทุน"];
+const JOINER = String.fromCharCode(0x2060);
+
+/** Joins the characters of known Thai compounds so a line break never lands inside one. */
+export function protectThai(text: string): string {
+  let out = text;
+  for (const word of THAI_COMPOUNDS) {
+    if (!out.includes(word)) continue;
+    out = out.split(word).join(Array.from(word).join(JOINER));
+  }
+  return out;
+}
+
 export interface LangContext {
   lang: Lang;
   storage: Pick<Storage, "getItem" | "setItem"> | null;
@@ -69,7 +84,18 @@ export function applyLanguage(lang: Lang, doc: Document): void {
 
   doc.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n ?? "";
-    if (hasKey(key)) el.textContent = translate(lang, key);
+    if (hasKey(key)) el.textContent = lang === "th" ? protectThai(translate(lang, key)) : translate(lang, key);
+  });
+  doc.querySelectorAll<HTMLElement>("[data-i18n-ph]").forEach((el) => {
+    const key = el.dataset.i18nPh ?? "";
+    if (hasKey(key)) el.setAttribute("placeholder", translate(lang, key));
+  });
+  doc.querySelectorAll<HTMLImageElement>("img[data-shot]").forEach((img) => {
+    img.setAttribute("src", `/shots/metformin-${img.dataset.shot}-${lang}.png`);
+  });
+  doc.querySelectorAll<HTMLElement>("[data-i18n-alt]").forEach((el) => {
+    const key = el.dataset.i18nAlt ?? "";
+    if (hasKey(key)) el.setAttribute("alt", translate(lang, key));
   });
   doc.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((el) => {
     const key = el.dataset.i18nAria ?? "";

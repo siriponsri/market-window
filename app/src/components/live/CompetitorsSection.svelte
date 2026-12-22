@@ -24,7 +24,7 @@
   const rows = $derived(summariseOrangeBook(data).andaHolders);
 </script>
 
-{#snippet table()}
+{#snippet table(list: typeof rows)}
   <div class="tablewrap live-tablewrap">
     <table class="live-table">
       <caption class="sr-only">{tr("liveSectionCompetitors")}</caption>
@@ -37,7 +37,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each rows as row (row.application)}
+        {#each list as row (row.application)}
           <tr>
             <td><span lang="en">{row.sponsorName}</span></td>
             <td class="live-id">{row.application}</td>
@@ -64,13 +64,14 @@
       <EnvelopeNotices env={env} shown={data.results.length} total={env.total ?? data.total} onRetry={onRetry} />
       {#if rows.length === 0}
         <p class="live-empty" role="status">{tr("liveNoAnda")}</p>
-      {:else if rows.length > 12}
-        <details class="more live-more" open={printing} data-testid="live-competitors-details">
-          <summary>{tr("liveShowTable", { n: rows.length })}</summary>
-          {@render table()}
-        </details>
       {:else}
-        {@render table()}
+        {@render table(rows.slice(0, 5))}
+        {#if rows.length > 5}
+          <details class="more live-more" open={printing} data-testid="live-competitors-details">
+            <summary>{tr("liveMoreRows", { n: rows.length - 5 })}</summary>
+            {@render table(rows.slice(5))}
+          </details>
+        {/if}
       {/if}
     {/if}
   </div>

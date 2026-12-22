@@ -9,8 +9,8 @@
     type TrialsData,
   } from "../../lib/live/index.ts";
   import { formatFetchTime, newestFetch } from "../../lib/liveDossier.ts";
+  import { onMount } from "svelte";
   import { tr, ui } from "../../lib/state.svelte.ts";
-  import PageHeader from "../PageHeader.svelte";
   import FactsSection from "./FactsSection.svelte";
   import MarketSection from "./MarketSection.svelte";
   import ThaiPriceSection from "./ThaiPriceSection.svelte";
@@ -106,25 +106,47 @@
 
   const newest = $derived(newestFetch([orange, trials, scmd]));
   const typedName = $derived(typed.trim() || ingredient);
+  const sections = $derived([
+    { id: "market", label: tr("liveNavMarket") },
+    { id: "thai", label: tr("liveNavThai") },
+    { id: "comp", label: tr("liveNavComp") },
+    { id: "pat", label: tr("liveNavPat") },
+    { id: "trials", label: tr("liveNavTrials") },
+    { id: "ask", label: tr("liveNavAsk") },
+  ]);
+  let active = $state("market");
+  function jump(id: string) {
+    const el = document.getElementById("sec-" + id);
+    if (!el) return;
+    if (id === "ask" && el instanceof HTMLDetailsElement) el.open = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  onMount(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      let current = "market";
+      for (const section of sections) {
+        const el = document.getElementById("sec-" + section.id);
+        if (el && el.getBoundingClientRect().top <= 150) current = section.id;
+      }
+      active = current;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", onScroll);
+  });
 </script>
-
-<PageHeader title={ingredient} titleLang="en">
-  {#snippet pretitle()}
-    <p class="live-pretitle">
-      <span class="live-mode-label">{tr("liveModeLabel")}</span>
-      <a href="#/">{tr("liveBackToPacks")}</a>
-    </p>
-  {/snippet}
-  {#snippet meta()}
-    <p class="meta live-header-meta">
-      <span>{tr("liveTypedName", { name: typedName })}</span>
-      <span>{newest ? tr("liveNewestFetch", { time: formatFetchTime(newest, ui.lang) }) : tr("liveFetching")}</span>
-    </p>
-  {/snippet}
-</PageHeader>
 
 <div class="live-page" data-testid="live-dossier">
   <FactsSection
+    {ingredient}
+    {typedName}
+    newest={newest ? formatFetchTime(newest, ui.lang) : null}
     {orange}
     {trials}
     {orangeLoading}
@@ -132,14 +154,30 @@
     onRetryOrange={retryOrange}
     onRetryTrials={retryTrials}
   />
-  <MarketSection env={scmd} loading={scmdLoading} onRetry={retryScmd} {printing} />
-  <ThaiPriceSection ingredient={ingredient} />
-  <EgpSection ingredient={ingredient} />
-  <CompetitorsSection env={orange} loading={orangeLoading} onRetry={retryOrange} {printing} />
-  <PatentsSection env={orange} loading={orangeLoading} onRetry={retryOrange} {printing} />
-  <ScientificSection env={trials} loading={trialsLoading} onRetry={retryTrials} {printing} />
+  <nav class="live-nav" aria-label={tr("liveNavLabel")}>
+    {#each sections as section (section.id)}
+      <button type="button" class:on={active === section.id} aria-current={active === section.id ? "true" : undefined} onclick={() => jump(section.id)}>{section.label}</button>
+    {/each}
+  </nav>
+  <div class="live-sec" id="sec-market">
+    <MarketSection env={scmd} loading={scmdLoading} onRetry={retryScmd} {printing} />
+  </div>
+  <div class="live-row" id="sec-thai">
+    <ThaiPriceSection ingredient={ingredient} />
+    <EgpSection ingredient={ingredient} />
+  </div>
+  <div class="live-row live-row-ci">
+    <div class="live-sec" id="sec-comp"><CompetitorsSection env={orange} loading={orangeLoading} onRetry={retryOrange} {printing} /></div>
+    <div class="live-sec" id="sec-pat"><PatentsSection env={orange} loading={orangeLoading} onRetry={retryOrange} {printing} /></div>
+  </div>
+  <div class="live-sec" id="sec-trials">
+    <ScientificSection env={trials} loading={trialsLoading} onRetry={retryTrials} {printing} />
+  </div>
   {#if !printing}
-    <AssistantPanel dossier={{ ingredient, typed, orange, trials, scmd }} />
+    <details class="live-ask" id="sec-ask">
+      <summary>{tr("liveAskTitle")}</summary>
+      <AssistantPanel dossier={{ ingredient, typed, orange, trials, scmd }} />
+    </details>
   {/if}
   <NextStepsSection />
 </div>

@@ -45,7 +45,7 @@ describe("public route at /", () => {
     expect(viteConfig).not.toMatch(/new URL\("\.\/[a-z]+\/index\.html"/);
     if (builtHtml) {
       const extraPages = readdirSync(`${root}dist`, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && entry.name !== "assets")
+        .filter((entry) => entry.isDirectory() && entry.name !== "assets" && entry.name !== "shots")
         .map((entry) => entry.name);
       expect(extraPages, "dist has no second HTML page").toEqual([]);
     }
