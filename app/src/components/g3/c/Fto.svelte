@@ -25,7 +25,7 @@
       factDone: "Verified or locked",
       factDoneSub: "for the scope and revision shown",
       factOpen: "Waiting on a lookup or evidence",
-      factOpenSub: "parent, matching evidence or national record",
+      factOpenSub: "claim text, matching evidence or national record",
       factReopen: "Reopened by a changed source",
       factReopenSub: "needs a new verification",
       reopenTitle: "Rows reopened by a changed source",
@@ -57,6 +57,7 @@
       route: "Route",
       claim: "Claim",
       claimNone: "Not a claim row. This is a comparison of scope.",
+      claimMissing: "The claim text for this patent is not in our source yet. Read it in the official USPTO record.",
       claimNoneThai: "Not a claim row. This is a national record lookup.",
       origLang: "Original text, English",
       fictionalSpan: "Fictional span",
@@ -71,12 +72,34 @@
       statusReopened: "Reopened, source changed",
       statusRejected: "Rejected as support",
       statusParent: "Parent lookup needed",
+      statusClaim: "Claim text needed",
       statusUnresolved: "Unresolved, for counsel",
       statusOther: "Status as recorded",
       dsOriginal: "original comparison entry",
       dsSuperseding: "superseding comparison entry",
       dsScope: "application scope comparison",
       dsUnresolved: "unresolved",
+      dsListed: "Expiry listed by the US FDA",
+      dsNotSearched: "Thai record not searched yet",
+      listedAs: "Listed as",
+      type_substance: "drug substance",
+      type_product: "drug product",
+      type_use: "method of use",
+      type_none: "no type given by the FDA",
+      shortened: "Shortened. Read the full claim at the source.",
+      drawingNote: "[drawing] marks a structure or figure shown in the original. Some drawings may have no mark.",
+      usNote: "The United States rows come from the FDA Orange Book. They are not Thai patents. The Orange Book leaves out manufacturing process patents and most biological products, so a short list does not mean there are no other patents.",
+      showMore: "Show {n} more",
+      shownOf: "Showing {a} of {n}",
+      indexTitle: "Choose a drug to review",
+      indexMeta: "{n} drugs with an unexpired US listing",
+      indexFilter: "Find a drug by name",
+      indexNone: "No drug matches this name.",
+      colDrug: "Drug",
+      colPatents: "US patents listed",
+      colFirst: "First expiry",
+      colLast: "Last expiry",
+      colReviewed: "Verified or locked",
       edition: "Evidence edition",
       dated: "Dated",
       assigned: "Assigned to",
@@ -91,6 +114,7 @@
       nextVerify: "Verify against the original span",
       nextLock: "Lock the verified row",
       nextParent: "Look up the parent claim",
+      nextClaim: "Look up the claim text",
       nextEvidence: "Find evidence for the intended presentation",
       nextThai: "Look up the Thai record with the national authority",
       nextNone: "None",
@@ -103,6 +127,7 @@
       reasonVerified: "Already verified for this scope.",
       reasonRejected: "Cannot verify: the evidence is for another presentation.",
       reasonParent: "Cannot verify: the parent claim text is missing.",
+      reasonClaim: "Cannot verify: there is no claim text to check.",
       reasonUnresolved: "Cannot verify: the national record is unresolved.",
       reasonLock: "Lock is disabled until this revision is verified.",
       reasonNoReferral: "No outstanding referral on this row.",
@@ -180,7 +205,7 @@
       factDone: "ยืนยันแล้วหรือล็อกแล้ว",
       factDoneSub: "ตามขอบเขตและฉบับที่แสดง",
       factOpen: "รอการค้นหาหรือหลักฐาน",
-      factOpenSub: "ข้อถือสิทธิแม่ หลักฐานที่ตรงกัน หรือระเบียนของชาติ",
+      factOpenSub: "ข้อความข้อถือสิทธิ หลักฐานที่ตรงกัน หรือระเบียนของชาติ",
       factReopen: "เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
       factReopenSub: "ต้องยืนยันใหม่",
       reopenTitle: "แถวที่เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
@@ -212,6 +237,7 @@
       route: "ทางให้ยา",
       claim: "ข้อถือสิทธิ",
       claimNone: "ไม่ใช่แถวข้อถือสิทธิ เป็นการเทียบขอบเขต",
+      claimMissing: "แหล่งข้อมูลของเรายังไม่มีข้อความข้อถือสิทธิของสิทธิบัตรนี้ โปรดอ่านจากบันทึกทางการของ USPTO",
       claimNoneThai: "ไม่ใช่แถวข้อถือสิทธิ เป็นการค้นระเบียนของชาติ",
       origLang: "ข้อความเดิม ภาษาอังกฤษ",
       fictionalSpan: "ข้อความสมมติ",
@@ -226,12 +252,34 @@
       statusReopened: "เปิดซ้ำ แหล่งข้อมูลเปลี่ยน",
       statusRejected: "ไม่รับเป็นหลักฐานสนับสนุน",
       statusParent: "ต้องค้นข้อถือสิทธิแม่",
+      statusClaim: "ต้องหาข้อความข้อถือสิทธิ",
       statusUnresolved: "ยังไม่ได้ข้อสรุป ส่งที่ปรึกษากฎหมาย",
       statusOther: "สถานะตามที่บันทึก",
       dsOriginal: "รายการเปรียบเทียบเดิม",
       dsSuperseding: "รายการเปรียบเทียบที่แทนที่",
       dsScope: "การเปรียบเทียบขอบเขตใบสมัคร",
       dsUnresolved: "ยังไม่ได้ข้อสรุป",
+      dsListed: "วันหมดอายุตามรายการของ FDA สหรัฐฯ",
+      dsNotSearched: "ยังไม่ได้ค้นระเบียนไทย",
+      listedAs: "ประเภทในรายการ",
+      type_substance: "ตัวยาสำคัญ",
+      type_product: "ผลิตภัณฑ์ยา",
+      type_use: "วิธีใช้",
+      type_none: "FDA ไม่ได้ระบุประเภท",
+      shortened: "ข้อความถูกย่อ อ่านฉบับเต็มได้ที่แหล่งข้อมูล",
+      drawingNote: "[drawing] คือตำแหน่งของภาพโครงสร้างหรือรูปในต้นฉบับ บางภาพอาจไม่มีเครื่องหมายนี้",
+      usNote: "แถวของสหรัฐอเมริกามาจาก Orange Book ของ FDA ไม่ใช่สิทธิบัตรไทย และ Orange Book ไม่รวมสิทธิบัตรกรรมวิธีการผลิตกับยาชีววัตถุส่วนใหญ่ รายการที่สั้นจึงไม่ได้แปลว่าไม่มีสิทธิบัตรอื่น",
+      showMore: "แสดงเพิ่มอีก {n} รายการ",
+      shownOf: "แสดง {a} จาก {n} รายการ",
+      indexTitle: "เลือกยาที่ต้องการตรวจ",
+      indexMeta: "{n} ตัวยาที่มีรายการสิทธิบัตรสหรัฐฯ ซึ่งยังไม่หมดอายุ",
+      indexFilter: "ค้นหายาจากชื่อ",
+      indexNone: "ไม่พบยาที่ตรงกับชื่อนี้",
+      colDrug: "ยา",
+      colPatents: "สิทธิบัตรสหรัฐฯ ในรายการ",
+      colFirst: "หมดอายุแรกสุด",
+      colLast: "หมดอายุหลังสุด",
+      colReviewed: "ยืนยันหรือล็อกแล้ว",
       edition: "รุ่นหลักฐาน",
       dated: "ลงวันที่",
       assigned: "มอบหมายให้",
@@ -246,6 +294,7 @@
       nextVerify: "ยืนยันเทียบกับข้อความเดิม",
       nextLock: "ล็อกแถวที่ยืนยันแล้ว",
       nextParent: "ค้นข้อถือสิทธิแม่",
+      nextClaim: "ค้นข้อความข้อถือสิทธิ",
       nextEvidence: "หาหลักฐานสำหรับรูปแบบผลิตภัณฑ์ที่ตั้งใจไว้",
       nextThai: "ค้นระเบียนของไทยกับหน่วยงานของชาติ",
       nextNone: "ไม่มี",
@@ -258,6 +307,7 @@
       reasonVerified: "ยืนยันตามขอบเขตนี้แล้ว",
       reasonRejected: "ยืนยันไม่ได้: หลักฐานเป็นของรูปแบบผลิตภัณฑ์อื่น",
       reasonParent: "ยืนยันไม่ได้: ไม่มีข้อความของข้อถือสิทธิแม่",
+      reasonClaim: "ยืนยันไม่ได้: ไม่มีข้อความข้อถือสิทธิให้ตรวจ",
       reasonUnresolved: "ยืนยันไม่ได้: ระเบียนของชาติยังไม่ได้ข้อสรุป",
       reasonLock: "ปุ่มล็อกใช้ไม่ได้จนกว่าจะยืนยันฉบับนี้",
       reasonNoReferral: "แถวนี้ไม่มีงานส่งต่อที่ค้างอยู่",
@@ -335,10 +385,49 @@
     solution: { en: "solution", th: "สารละลาย" },
     oral: { en: "oral", th: "ทางปาก" },
     ophthalmic: { en: "ophthalmic", th: "ทางตา" },
+    intravenous: { en: "intravenous", th: "ทางหลอดเลือดดำ" },
+    subcutaneous: { en: "subcutaneous", th: "ใต้ผิวหนัง" },
+    intramuscular: { en: "intramuscular", th: "เข้ากล้ามเนื้อ" },
+    topical: { en: "topical", th: "ทาภายนอก" },
+    inhalation: { en: "inhalation", th: "สูดพ่น" },
+    intravitreal: { en: "intravitreal", th: "เข้าวุ้นตา" },
+    injection: { en: "injection", th: "ฉีด" },
+    intrathecal: { en: "intrathecal", th: "เข้าช่องไขสันหลัง" },
+    nasal: { en: "nasal", th: "ทางจมูก" },
+    transdermal: { en: "transdermal", th: "ผ่านผิวหนัง" },
+    otic: { en: "otic", th: "ทางหู" },
+    intrauterine: { en: "intrauterine", th: "ในโพรงมดลูก" },
+    capsule: { en: "capsule", th: "แคปซูล" },
+    powder: { en: "powder", th: "ผง" },
+    granule: { en: "granule", th: "แกรนูล" },
+    cream: { en: "cream", th: "ครีม" },
+    pellets: { en: "pellets", th: "เพลเลต" },
+    suspension: { en: "suspension", th: "ยาแขวนตะกอน" },
+    injectable: { en: "injectable", th: "ยาฉีด" },
+    gel: { en: "gel", th: "เจล" },
+    emulsion: { en: "emulsion", th: "อิมัลชัน" },
+    ointment: { en: "ointment", th: "ขี้ผึ้ง" },
+    spray: { en: "spray", th: "สเปรย์" },
+    film: { en: "film", th: "ฟิล์ม" },
+    liquid: { en: "liquid", th: "ของเหลว" },
+    foam: { en: "foam", th: "โฟม" },
+    patch: { en: "patch", th: "แผ่นแปะ" },
+    gas: { en: "gas", th: "แก๊ส" },
+    aerosol: { en: "aerosol", th: "ละอองลอย" },
+    implant: { en: "implant", th: "ยาฝัง" },
+    lotion: { en: "lotion", th: "โลชัน" },
+    metered: { en: "metered", th: "ปรับขนาดต่อครั้ง" },
+    "solution/drops": { en: "solution/drops", th: "สารละลายชนิดหยด" },
+    "suspension/drops": { en: "suspension/drops", th: "ยาแขวนตะกอนชนิดหยด" },
+    "for solution": { en: "for solution", th: "สำหรับละลาย" },
+    "for suspension": { en: "for suspension", th: "สำหรับเตรียมยาแขวนตะกอน" },
+    "extended release": { en: "extended release", th: "ออกฤทธิ์นาน" },
+    "delayed release": { en: "delayed release", th: "ปลดปล่อยช้า" },
+    "orally disintegrating": { en: "orally disintegrating", th: "แตกตัวในปาก" },
     TH: { en: "Thailand", th: "ไทย" },
     US: { en: "United States", th: "สหรัฐอเมริกา" },
   };
-  const word = (v: string) => WORD[v]?.[lang] ?? v;
+  const word = (v: string) => WORD[v]?.[lang] ?? v.split(/([;,] )/).map((part) => WORD[part]?.[lang] ?? part).join("");
   const ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"] as const;
   const roleName = (r: string) => (r === "Patent analyst" ? t.roleAnalyst : r === "Regulatory affairs" ? t.roleRegulatory : r === "Counsel" ? t.roleCounsel : r);
   const TASK_TH: Record<string, string> = {
@@ -354,6 +443,7 @@
     "fto.verified": { en: "Lock the verified row for this scope", th: "ล็อกแถวที่ยืนยันแล้วสำหรับขอบเขตนี้" },
     "fto.reopened": { en: "Reverify the revised evidence", th: "ยืนยันหลักฐานที่แก้ไขใหม่อีกครั้ง" },
     "fto.parent-missing": { en: "Locate the original parent claim", th: "ค้นหาข้อถือสิทธิแม่ฉบับเดิม" },
+    "fto.claim-missing": { en: "Locate the original claim text", th: "ค้นหาข้อความข้อถือสิทธิฉบับเดิม" },
     "fto.rejected": { en: "Find evidence for the tablet presentation", th: "หาหลักฐานสำหรับผลิตภัณฑ์รูปแบบยาเม็ด" },
     "fto.unresolved": { en: "Verify Thai patent status with the national authority", th: "ตรวจสถานะสิทธิบัตรในไทยกับหน่วยงานของชาติ" },
   };
@@ -361,7 +451,7 @@
   const taskText = (label: string, key?: string | null) =>
     (key && KEY_TEXT[key]?.[lang]) || (lang === "th" ? TASK_TH[label] ?? label : label);
   const taskKey = (tk: unknown) => (tk && typeof tk === "object" && "labelKey" in tk && typeof (tk as { labelKey?: unknown }).labelKey === "string" ? (tk as { labelKey: string }).labelKey : null);
-  const dsText = (v: string) => ({ "original comparison entry": t.dsOriginal, "superseding comparison entry": t.dsSuperseding, "application scope comparison": t.dsScope, unresolved: t.dsUnresolved } as Record<string, string>)[v] ?? v;
+  const dsText = (v: string) => ({ "original comparison entry": t.dsOriginal, "superseding comparison entry": t.dsSuperseding, "application scope comparison": t.dsScope, unresolved: t.dsUnresolved, "listed expiry": t.dsListed, "not searched": t.dsNotSearched } as Record<string, string>)[v] ?? v;
 
   const view = $derived(model.status === "ready" ? model.view : null);
 
@@ -399,10 +489,39 @@
   const allSources = $derived((view?.sources ?? []) as RichSource[]);
   const rows = $derived<ProjectedRow[]>(view?.rows ?? []);
   const statusOf = (r: ProjectedRow) => str(r.reviewStatus);
+  const listedType = (r: ProjectedRow) => {
+    const kinds = arr(r.listedTypes).map((kind) => (kind === "substance" ? t.type_substance : kind === "product" ? t.type_product : t.type_use));
+    const codes = arr(r.useCodes);
+    return (kinds.join(", ") || t.type_none) + (codes.length ? ` (${codes.join(", ")})` : "");
+  };
+
+  // Without a drug, many drugs share this page. It lists the drugs first, and the review happens one drug at a time.
+  let limit = $state(10);
+  let find = $state("");
+  const drugs = $derived.by(() => {
+    if (drugId) return [];
+    const groups = new Map<string, ProjectedRow[]>();
+    for (const r of rows) if (r.kind === "claimReview") groups.set(str(r.drugId), [...(groups.get(str(r.drugId)) ?? []), r]);
+    if (groups.size < 2) return [];
+    return [...groups].map(([id, own]) => {
+      const dates = own.map((r) => str(r.statusDate)).sort();
+      return { id, name: drugName(id), count: own.length, first: dates[0], last: dates.at(-1)!,
+        done: own.filter((r) => ["verified", "locked"].includes(statusOf(r))).length };
+    }).sort((a, b) => a.name.localeCompare(b.name));
+  });
+  // A review row is tall, so fewer of them open at once.
+  const PAGE = $derived(drugs.length ? 25 : 10);
+  const found = $derived(drugs.filter((d) => d.name.toLowerCase().includes(find.trim().toLowerCase())));
+  const visible = $derived(rows.slice(0, limit));
+  $effect(() => {
+    void drugId;
+    void find;
+    limit = PAGE;
+  });
   const taskOf = (r: ProjectedRow) => view?.openTasks.find((x) => x.rowId === r.id);
 
   const doneCount = $derived(rows.filter((r) => ["verified", "locked"].includes(statusOf(r))).length);
-  const openCount = $derived(rows.filter((r) => ["rejected", "parent-missing", "unresolved"].includes(statusOf(r))).length);
+  const openCount = $derived(rows.filter((r) => ["rejected", "parent-missing", "claim-missing", "unresolved"].includes(statusOf(r))).length);
   const reopened = $derived(rows.filter((r) => statusOf(r) === "reopened"));
   const thaiRow = $derived(rows.find((r) => r.kind === "thaiReview" && statusOf(r) === "unresolved"));
   const syntheticSeen = $derived(rows.some((r) => r.synthetic === true));
@@ -415,6 +534,7 @@
       case "reopened": return { text: t.statusReopened, tone: "gap" };
       case "rejected": return { text: t.statusRejected, tone: "gap" };
       case "parent-missing": return { text: t.statusParent, tone: "gap" };
+      case "claim-missing": return { text: t.statusClaim, tone: "gap" };
       case "unresolved": return { text: t.statusUnresolved, tone: "outline" };
       case "unreviewed": return { text: t.statusUnreviewed, tone: "plain" };
       default: return { text: t.statusOther, tone: "plain" };
@@ -428,6 +548,7 @@
       case "reopened": return t.statusReopened;
       case "rejected": return t.statusRejected;
       case "parent-missing": return t.statusParent;
+      case "claim-missing": return t.statusClaim;
       case "unresolved": return t.statusUnresolved;
       case "unreviewed": return t.statusUnreviewed;
       default: return t.statusOther;
@@ -438,6 +559,7 @@
       case "verify": return t.nextVerify;
       case "lock": return t.nextLock;
       case "lookup-parent": return t.nextParent;
+      case "lookup-claim": return t.nextClaim;
       case "seek-matching-evidence": return t.nextEvidence;
       case "lookup": return t.nextThai;
       case "none": return t.nextNone;
@@ -455,6 +577,7 @@
       case "verified": return t.reasonVerified;
       case "rejected": return t.reasonRejected;
       case "parent-missing": return t.reasonParent;
+      case "claim-missing": return t.reasonClaim;
       case "unresolved": return t.reasonUnresolved;
       default: return null;
     }
@@ -619,15 +742,16 @@
   </div>
 {/if}
 
-{#if model.status === "ready" && view && (view.status === "available" || view.status === "partial") && rows.length > 0}
+{#if model.status === "ready" && view && (view.status === "available" || view.status === "partial") && rows.length > 0 && !drugs.length}
   <section class="lead" aria-labelledby="fto-lead-h" data-testid="fto-lead">
     <h2 id="fto-lead-h">{t.leadTitle}</h2>
     <p class="lead-scope" data-testid="fto-lead-scope">
-      {fill(t.leadScope, { drug: scopeDrug || t.leadDrugUnknown, n: rows.length, act: scopeActText || t.notApplicable, territory: scopeTerritoryText || t.notApplicable })}
+      {fill(t.leadScope, { drug: scopeDrug ? drugName(scopeDrug) : t.leadDrugUnknown, n: rows.length, act: scopeActText || t.notApplicable, territory: scopeTerritoryText || t.notApplicable })}
       {#if earlier}{fill(t.leadEarlier, { d: day(applied), id: str(view.edition.id) })}{:else}{fill(t.leadEvidence, { id: str(view.edition.id), d: day(str(view.edition.asOf)) })}{/if}
     </p>
     <p class="lead-counsel" data-testid="fto-lead-counsel"><strong>{t.counselLabel}:</strong> {#each counselState.split('ข้อสรุป') as part, i}{#if i}<span class="keep-th">ข้อสรุป</span>{/if}{part}{/each}</p>
     <p class="lead-note">{t.counselNote}</p>
+    {#if rows.some((r) => r.datedStatus === "listed expiry")}<p class="lead-note" data-testid="fto-us-note">{t.usNote}</p>{/if}
     {#if incompatibleRows.length}
       <div class="lead-warn" role="status" data-testid="fto-incompatible-evidence">
         <p class="lead-warn-title"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg><strong>{t.incompatTitle}</strong></p>
@@ -648,7 +772,7 @@
   </section>
 {/if}
 
-{#if onscope}
+{#if onscope && !drugs.length}
   <section class="panel scope mt" aria-labelledby="fto-scope-h" data-testid="fto-scope">
     <div class="panel-head"><h2 id="fto-scope-h">{t.scopeTitle}</h2></div>
     <div class="panel-body">
@@ -703,6 +827,41 @@
 
       <p class="sr-only" role="status" aria-live="polite" data-testid="fto-live">{live}</p>
 
+      {#if drugs.length}
+        <section class="panel mt5" aria-labelledby="fto-index-h" data-testid="fto-index">
+          <div class="panel-head"><h2 id="fto-index-h">{t.indexTitle}</h2><span class="panel-meta">{fill(t.indexMeta, { n: drugs.length })}</span></div>
+          <div class="panel-body">
+            <p class="small">{t.usNote}</p>
+            <p class="scoperow mt"><label for="fto-find">{t.indexFilter}</label><input id="fto-find" type="search" autocomplete="off" bind:value={find} /></p>
+          </div>
+          {#if found.length}
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.indexTitle })}>
+              <table class="rows">
+                <caption class="sr-only">{t.indexTitle}</caption>
+                <thead><tr><th scope="col">{t.colDrug}</th><th scope="col">{t.colPatents}</th><th scope="col">{t.colFirst}</th><th scope="col">{t.colLast}</th><th scope="col">{t.colReviewed}</th></tr></thead>
+                <tbody>
+                  {#each found.slice(0, limit) as d (d.id)}
+                    <tr>
+                      <td data-label={t.colDrug}><a href={drugHash(d.id, "fto")} lang="en">{d.name}</a></td>
+                      <td data-label={t.colPatents}>{d.count}</td>
+                      <td data-label={t.colFirst}>{day(d.first)}</td>
+                      <td data-label={t.colLast}>{day(d.last)}</td>
+                      <td data-label={t.colReviewed}>{d.done}/{d.count}</td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          {:else}
+            <p class="empty">{t.indexNone}</p>
+          {/if}
+          {#if found.length > limit}
+            <p class="more-rows"><button type="button" class="btn btn-2 btn-sm" onclick={() => (limit += PAGE)} data-testid="fto-more">{fill(t.showMore, { n: Math.min(PAGE, found.length - limit) })}</button>
+              <span class="small" role="status">{fill(t.shownOf, { a: limit, n: found.length })}</span></p>
+          {/if}
+        </section>
+      {:else}
       <section class="panel mt5" aria-labelledby="fto-tab-h">
         <div class="panel-head"><h2 id="fto-tab-h">{t.tableTitle}</h2><span class="panel-meta">{t.tableMeta}</span></div>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -714,7 +873,7 @@
               <th scope="col">{t.colStatus}</th><th scope="col">{t.colReviewer}</th><th scope="col">{t.colAction}</th>
             </tr></thead>
             <tbody>
-              {#each rows as r (r.id)}
+              {#each visible as r (r.id)}
                 {@const st = statusTag(r)}
                 {@const need = str(r.parentClaimNumber)}
                 {@const vr = verifyReason(r)}
@@ -728,7 +887,8 @@
                   </td>
                   <td data-label={t.colFeature}>
                     <span lang="en">{str(r.feature)}</span>
-                    <span class="small block">{t.form}: {word(str(r.form))}, {t.route}: {word(str(r.route))}</span>
+                    {#if Array.isArray(r.listedTypes)}<span class="small block">{t.listedAs}: {listedType(r)}</span>{/if}
+                    {#if str(r.form)}<span class="small block">{t.form}: {word(str(r.form))}, {t.route}: {word(str(r.route))}</span>{/if}
                   </td>
                   <td data-label={t.colClaim} class="claimcell">
                     {#if nonEmpty(r.originalClaimNumber)}
@@ -736,9 +896,11 @@
                       {#if nonEmpty(r.originalClaimSpan)}
                         <blockquote class="quote" lang="en">{str(r.originalClaimSpan)}</blockquote>
                         <span class="small block">{t.origLang}{#if r.synthetic === true}. <span class="tag st-neutral">{t.fictionalSpan}</span>{/if}</span>
+                        {#if r.claimShortened === true}<span class="small block">{t.shortened}</span>{/if}
+                        {#if str(r.originalClaimSpan).includes("[drawing]")}<span class="small block">{t.drawingNote}</span>{/if}
                       {/if}
                     {:else}
-                      <span class="small">{r.kind === "thaiReview" ? t.claimNoneThai : t.claimNone}</span>
+                      <span class="small">{r.kind === "thaiReview" ? t.claimNoneThai : statusOf(r) === "claim-missing" ? t.claimMissing : t.claimNone}</span>
                     {/if}
                   </td>
                   <td data-label={t.colParent}>
@@ -755,7 +917,7 @@
                   </td>
                   <td data-label={t.colStatus}>
                     <span class="tag st-{st.tone}" data-testid="row-status">{#if st.tone === "ok"}<svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{:else if st.tone === "gap"}<svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{:else if st.tone === "navy"}<svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{/if}{st.text}</span>
-                    <span class="small block">{dsText(str(r.datedStatus))}, {t.dated} {str(r.statusDate) ? day(str(r.statusDate)) : "-"}</span>
+                    <span class="small block">{dsText(str(r.datedStatus))}{#if r.datedStatus === "listed expiry"}:{:else}, {t.dated}{/if} {str(r.statusDate) ? day(str(r.statusDate)) : "-"}</span>
                     {#if statusOf(r)}<span class="small block code-line">{t.statusCode}: <code lang="en">{statusOf(r)}</code></span>{/if}
                     <span class="small block">{t.edition}: <span lang="en">{str(r.evidenceEdition)}</span></span>
                   </td>
@@ -812,7 +974,12 @@
             </tbody>
           </table>
         </div>
+        {#if rows.length > limit}
+          <p class="more-rows"><button type="button" class="btn btn-2 btn-sm" onclick={() => (limit += PAGE)} data-testid="fto-more">{fill(t.showMore, { n: Math.min(PAGE, rows.length - limit) })}</button>
+            <span class="small" role="status">{fill(t.shownOf, { a: limit, n: rows.length })}</span></p>
+        {/if}
       </section>
+      {/if}
 
       {#if referral}
         <section class="panel mt5 referral" aria-labelledby="fto-ref-h" data-testid="referral-preview">
@@ -842,6 +1009,7 @@
     <details class="more basis mt">
       <summary>{t.basisTitle}</summary>
       <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
+      {#if !drugs.length}
       <h3 class="cov">{t.tasksTitle}</h3>
       {#if view.openTasks.length === 0}
         <p class="small">{t.noTasks}</p>
@@ -863,6 +1031,7 @@
             </tbody>
           </table>
         </div>
+      {/if}
       {/if}
     </details>
   {/if}
@@ -919,6 +1088,8 @@
   .fb .sub { display: block; font-size: var(--t-md); font-weight: 400; color: var(--muted); }
   .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
 
+  .more-rows { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s2); }
+  .scoperow #fto-find { width: min(32ch, 100%); }
   .scoperow { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
   .scoperow label { font-weight: 700; font-size: var(--t-md); }
   .scoperow input { min-width: 0; width: 12ch; min-height: 40px; font-size: var(--t-md); }
@@ -930,9 +1101,18 @@
   table th { font-weight: 700; text-align: center; }
   table .hash { text-align: center; }
   .ftotab td { min-width: 0; }
+  @media (min-width: 641px) {
+    .ftotab th:nth-child(1) { width: 10%; }
+    .ftotab th:nth-child(2) { width: 12%; }
+    .ftotab th:nth-child(3) { width: 28%; }
+    .ftotab th:nth-child(4) { width: 8%; }
+    .ftotab th:nth-child(5) { width: 13%; }
+    .ftotab th:nth-child(6) { width: 9%; }
+    .ftotab th:nth-child(7) { width: 20%; }
+  }
   .claimcell { min-width: 200px; }
   .actcell { min-width: 230px; display: table-cell; }
-  .quote { margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-md); color: var(--ink); }
+  .quote { overflow-wrap: anywhere; margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-md); color: var(--ink); }
   .rolepick { display: block; margin: 6px 0; }
   .rolepick select { width: 100%; min-height: 40px; font-size: var(--t-md); }
   .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }

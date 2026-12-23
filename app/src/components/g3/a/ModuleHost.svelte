@@ -78,6 +78,7 @@
         horizon: 24,
       };
       const view = await api.readModule(asked);
+      if (slug === "fto" && !drugId) await nameDrugs(asked, view);
       if (mine === readSeq) {
         query = asked;
         model = { status: "ready", view };
@@ -85,6 +86,15 @@
     } catch (error) {
       if (mine === readSeq) model = { status: "unavailable", reason: "failed", message: error instanceof Error ? error.message : String(error) };
     }
+  }
+
+  /** The FTO list names many drugs at once. The ranked roster carries their names; without it the list shows codes. */
+  async function nameDrugs(asked: ModuleQuery, view: ModuleView) {
+    if (!api || !view.rows.some((row) => row.drugId && !drugNames[String(row.drugId)])) return;
+    try {
+      const roster = await api.readModule({ ...asked, module: "scout", territory: defaultModuleTerritory("scout"), evidenceCutoff: undefined });
+      for (const row of roster.rows) if (row.displayName) drugNames[row.id] = String(row.displayName);
+    } catch { /* The codes stay. */ }
   }
 
   // A new view or drug starts from the current evidence again.

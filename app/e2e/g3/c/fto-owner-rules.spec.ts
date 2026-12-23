@@ -7,7 +7,7 @@ test.describe('FTO owner rules', () => {
   for (const width of [390, 1366, 1920]) {
     test(`Thai lead and table words stay on one line (${width})`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/?lang=th#/drug/U%3AU188XYD42P/fto');
+      await page.goto('/?lang=th#/drug/U%3A53AXN4NNHX/fto');
       await expect(page.getByTestId('fto-lead')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       const splits = await page.evaluate(() => {
@@ -41,34 +41,54 @@ test.describe('FTO owner rules', () => {
     });
   }
   for (const lang of ['en', 'th'] as const) {
-    const url = `/?lang=${lang}#/drug/U%3AU188XYD42P/fto`;
-    test(`lead, incompatible evidence, statuses and disclaimer (${lang})`, async ({ page }) => {
+    const url = `/?lang=${lang}#/drug/U%3A53AXN4NNHX/fto`;
+    test(`lead, statuses and disclaimer (${lang})`, async ({ page }) => {
       await page.goto(url);
-      const lead = page.getByTestId('fto-lead');
-      await expect(lead).toBeVisible();
+      await expect(page.getByTestId('fto-lead')).toBeVisible();
       await expect(page.getByTestId('fto-lead-scope')).toBeVisible();
       await expect(page.getByTestId('fto-lead-counsel')).toBeVisible();
-      const warning = page.getByTestId('fto-incompatible-evidence');
-      await expect(warning).toContainText(lang === 'en' ? 'rejected as support for this scope' : 'ไม่รับเป็นหลักฐานสนับสนุนขอบเขตนี้');
-      expect(await warning.evaluate(el => !!(el.compareDocumentPosition(document.querySelector('[data-testid="fto-scope"]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-      const status = page.getByTestId('row-status').first();
-      const code = status.locator('..').locator('.code-line');
+      await expect(page.getByTestId('fto-incompatible-evidence')).toHaveCount(0);
+      const code = page.getByTestId('row-status').first().locator('..').locator('.code-line');
       await expect(code).toBeVisible();
       expect(await code.evaluate(el => getComputedStyle(el).display)).toBe('block');
       await expect(page.locator('main button.btn:not(.btn-2):visible')).toHaveCount(1);
       await expect(page.getByTestId('fto-disclaimer')).toBeVisible();
     });
 
+    test(`a row without claim text says so and cannot be verified (${lang})`, async ({ page }) => {
+      await page.goto(url);
+      await expect(page.locator('main tr[data-row]')).toHaveCount(10);
+      await page.getByTestId('fto-more').click();
+      await page.getByTestId('fto-more').click();
+      await expect(page.locator('main tr[data-row]')).toHaveCount(30);
+      const row = page.locator('tr[data-row="U:53AXN4NNHX/US12778894"]');
+      await expect(row).toHaveAttribute('data-status', 'claim-missing');
+      await expect(row).toContainText(lang === 'en' ? 'The claim text for this patent is not in our source yet.' : 'แหล่งข้อมูลของเรายังไม่มีข้อความข้อถือสิทธิของสิทธิบัตรนี้');
+      await expect(row.locator('[data-act="verify"]')).toBeDisabled();
+      await expect(row.getByTestId('verify-reason')).toBeVisible();
+    });
+
+    test(`the list of drugs shows names, not codes (${lang})`, async ({ page }) => {
+      await page.goto(`/?lang=${lang}#/fto`);
+      const index = page.getByTestId('fto-index');
+      await expect(index.locator('tbody tr')).toHaveCount(25);
+      await expect(index.locator('tbody a').filter({ hasText: /^U:/ })).toHaveCount(0);
+      await page.locator('#fto-find').fill('semaglutide');
+      await expect(index.locator('tbody tr')).toHaveCount(1);
+      await expect(index.locator('tbody a')).toHaveAttribute('href', /U%3A53AXN4NNHX\/fto/);
+      await expect(page.getByRole('main')).not.toContainText(/fictional|สมมติ/i);
+    });
+
     test(`no unresolved rows (${lang})`, async ({ page, request }) => {
       const original = JSON.parse(readFileSync('pins.json', 'utf8')).g3 as string;
       const base = `/g3/${original}`;
       const read = async (name: string) => (await request.get(`${base}/${name}`)).json();
-      const fixture = await read('c/fto-fixture.json');
-      for (const snapshot of fixture.snapshots) snapshot.rows = snapshot.rows.filter((row: { kind: string }) => row.kind !== 'thaiReview');
+      const evidence = await read('c/fto.json');
+      evidence.rows = evidence.rows.filter((row: { kind: string }) => row.kind !== 'thaiReview');
       const hash = (body: string) => createHash('sha256').update(body).digest('hex');
-      const fixtureBody = JSON.stringify(fixture);
+      const evidenceBody = JSON.stringify(evidence);
       const lane = await read('c/manifest.json');
-      lane.members['fto-fixture.json'] = { sha256: hash(fixtureBody), size_bytes: Buffer.byteLength(fixtureBody) };
+      lane.members['fto.json'] = { sha256: hash(evidenceBody), size_bytes: Buffer.byteLength(evidenceBody) };
       const laneBody = JSON.stringify(lane);
       const root = await read('manifest.json');
       root.lanes.c = { sha256: hash(laneBody), size_bytes: Buffer.byteLength(laneBody) };
@@ -80,7 +100,7 @@ test.describe('FTO owner rules', () => {
       await page.route(`**/g3/${pin}/**`, async route => {
         const url = route.request().url(), suffix = url.split(`/g3/${pin}/`)[1];
         const body = suffix === 'manifest.json' ? rootBody : suffix === 'c/manifest.json' ? laneBody :
-          suffix === 'c/fto-fixture.json' ? fixtureBody : undefined;
+          suffix === 'c/fto.json' ? evidenceBody : undefined;
         if (body !== undefined) await route.fulfill({ status: 200, contentType: 'application/json', body });
         else await route.fulfill({ response: await route.fetch({ url: url.replace(pin, original) }) });
       });

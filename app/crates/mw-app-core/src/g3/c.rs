@@ -80,6 +80,8 @@ fn review_row(row: &Value, evidence: &Value, history: &[Value]) -> Value {
         ("rejected", "seek-matching-evidence")
     } else if row["parentClaimNumber"].is_string() && row["parentAvailable"] != true {
         ("parent-missing", "lookup-parent")
+    } else if row["kind"] == "claimReview" && text(row, "originalClaimSpan").is_empty() {
+        ("claim-missing", "lookup-claim")
     } else if current.is_some_and(|entry| entry["lockedAt"].is_string()) {
         ("locked", "none")
     } else if current.is_some_and(|entry| entry["verifiedAt"].is_string()) {
@@ -107,6 +109,7 @@ fn task(row: &Value) -> Option<Value> {
     let status = text(row, "reviewStatus");
     let label = match status {
         "parent-missing" => "Locate the original parent claim",
+        "claim-missing" => "Locate the original claim text",
         "rejected" => "Find evidence for the tablet presentation",
         "unresolved" => "Verify Thai patent status with the national authority",
         "reopened" => "Reverify the revised evidence",
@@ -129,6 +132,7 @@ fn matches(row: &Value, query: &Value, cutoff: &str) -> bool {
         && (query["drugId"].is_null() || query["drugId"] == row["drugId"])
         && (row["territory"] == territory || row["territory"] == "GLOBAL"
             || (query["module"] == "scientific" && territory == "TH" && row["scientificReference"] == true)
+            || (query["module"] == "fto" && territory == "TH" && row["territory"] == "US")
             || (query["module"] == "patent" && ["TH", "US"].contains(&territory)
                 && ["usGrant", "thaiLookup", "listedConstraintRevision"].contains(&kind)))
 }
@@ -163,7 +167,10 @@ fn read(
     };
     match module {
         "scientific" => {
-            for name in ["scientific-fixture.json", "chembl.json", "trials.json"] {
+            if !real_pack(members, edition) {
+                include(members.get("scientific-fixture.json").unwrap_or(&Value::Null), |_| true);
+            }
+            for name in ["chembl.json", "trials.json"] {
                 include(members.get(name).unwrap_or(&Value::Null), |_| true);
             }
             include(members.get("orange-book.json").unwrap_or(&Value::Null), |row| {
@@ -174,12 +181,13 @@ fn read(
             for name in ["patent.json", "orange-book.json", "patent-bq.json"] {
                 include(members.get(name).unwrap_or(&Value::Null), |_| true);
             }
-            if let Some(evidence) = snapshot(members, "patent-editions.json", cutoff) {
+            let editions = snapshot(members, "patent-editions.json", cutoff);
+            if let Some(evidence) = editions.filter(|_| !real_pack(members, edition)) {
                 include(evidence, |_| true);
             }
         }
         "fto" => {
-            if let Some(evidence) = snapshot(members, "fto-fixture.json", cutoff) {
+            if let Some(evidence) = fto_evidence(members, edition, cutoff) {
                 include(evidence, |_| true);
             }
         }
@@ -220,6 +228,19 @@ fn read(
     view
 }
 
+/// The packs named in `fto.json` hold real drugs, so they never show the fictional rows.
+fn real_pack(members: &BTreeMap<String, Value>, edition: &Value) -> bool {
+    members.get("fto.json").is_some_and(|listed| list(listed, "baseDigests").contains(&edition["baseDigest"]))
+}
+
+fn fto_evidence<'a>(members: &'a BTreeMap<String, Value>, edition: &Value, cutoff: &str) -> Option<&'a Value> {
+    if real_pack(members, edition) {
+        members.get("fto.json")
+    } else {
+        snapshot(members, "fto-fixture.json", cutoff)
+    }
+}
+
 fn failure(code: &str, field: &str, row_id: &str, message: &str) -> Value {
     json!({"ok": false, "errors": [
         {"code": code, "field": field, "rowId": row_id, "message": message, "disclaimer": DISCLAIMER}
@@ -247,7 +268,7 @@ fn act(
     if action["module"] != "fto" {
         return error("unsupported_action", "module", "This action requires the FTO workspace.");
     }
-    let evidence = snapshot(members, "fto-fixture.json", text(edition, "asOf")).unwrap_or(&Value::Null);
+    let evidence = fto_evidence(members, edition, text(edition, "asOf")).unwrap_or(&Value::Null);
     let Some(seed) = list(evidence, "rows").iter().find(|item| item["id"] == row_id) else {
         return error("row_unavailable", "rowId", "Select an available FTO row.");
     };
@@ -454,26 +475,28 @@ mod tests {
         let session = Session::open(&dir, &pins_from_json(pins).unwrap()).unwrap();
         let mut records = LocalRecords::new();
 
-        let mut original = query("fto", "2026-11-27", "TH");
-        original["drugId"] = json!("U:U188XYD42P");
-        original["evidenceCutoff"] = json!("2026-11-29");
-        let view = g3::read_lane(&session, &original, pins, stage.as_deref(), &records).unwrap();
-        for id in ["fictional-feature-a", "fictional-feature-b"] {
-            let row = find(&view, id);
-            for name in ["verify", "lock"] {
-                let input = action(name, row, "Counsel");
-                let result = g3::run_local_action(&session, &original, &input, pins, stage.as_deref(), &mut records).unwrap();
-                assert_eq!(result["ok"], true);
-            }
+        let mut fto = query("fto", "2026-11-27", "TH");
+        fto["drugId"] = json!("U:53AXN4NNHX");
+        let view = g3::read_lane(&session, &fto, pins, stage.as_deref(), &records).unwrap();
+        assert_eq!(list(&view, "rows").len(), 30);
+        assert!(list(&view, "rows").iter().all(|row| row["synthetic"] == false));
+        let missing = find(&view, "U:53AXN4NNHX/US12778894");
+        assert_eq!(missing["reviewStatus"], "claim-missing");
+        let input = action("verify", missing, "Counsel");
+        let refused = g3::run_local_action(&session, &fto, &input, pins, stage.as_deref(), &mut records).unwrap();
+        assert_eq!(refused["errors"][0]["code"], "verification_blocked");
+        let row = list(&view, "rows").iter().find(|row| row["reviewStatus"] == "unreviewed").unwrap();
+        for name in ["verify", "lock"] {
+            let input = action(name, row, "Counsel");
+            let result = g3::run_local_action(&session, &fto, &input, pins, stage.as_deref(), &mut records).unwrap();
+            assert_eq!(result["ok"], true);
         }
-        original.as_object_mut().unwrap().remove("evidenceCutoff");
-        let current = g3::read_lane(&session, &original, pins, stage.as_deref(), &records).unwrap();
-        assert_eq!(find(&current, "fictional-feature-a")["reviewStatus"], "reopened");
-        assert_eq!(find(&current, "fictional-feature-b")["reviewStatus"], "locked");
+        let current = g3::read_lane(&session, &fto, pins, stage.as_deref(), &records).unwrap();
+        assert_eq!(find(&current, text(row, "id"))["reviewStatus"], "locked");
         let mut scientific = query("scientific", "2026-11-27", "TH");
         scientific["drugId"] = json!("U:U188XYD42P");
         let view = g3::read_lane(&session, &scientific, pins, stage.as_deref(), &records).unwrap();
-        assert_eq!(view["edition"]["id"], "mw-g3-c/5");
+        assert_eq!(view["edition"]["id"], "mw-g3-c/6");
         assert_eq!(list(&view, "rows").iter().filter(|row| row["kind"] == "assay"
             && row["synthetic"] == false).count(), 190);
         assert_eq!(list(&view, "rows").iter().filter(|row| row["scientificReference"] == true).count(), 2);

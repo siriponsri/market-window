@@ -83,10 +83,12 @@ fn read(dir: Option<&Path>, name: &str, cap: usize) -> Result<Option<Vec<u8>>> {
         "c/manifest.json" => include_bytes!("../../../../../data-pack/g3/c/manifest.json"),
         "c/patent.json" => include_bytes!("../../../../../data-pack/g3/c/patent.json"),
         "c/patent-editions.json" => include_bytes!("../../../../../data-pack/g3/c/patent-editions.json"),
+        "c/fto.json" => include_bytes!("../../../../../data-pack/g3/c/fto.json"),
         "c/fto-fixture.json" => include_bytes!("../../../../../data-pack/g3/c/fto-fixture.json"),
         "c/scientific-fixture.json" => include_bytes!("../../../../../data-pack/g3/c/scientific-fixture.json"),
         "c/chembl.json" => include_bytes!("../../../../../data-pack/g3/c/chembl.json"),
         "c/orange-book.json" => include_bytes!("../../../../../data-pack/g3/c/orange-book.json"),
+        "c/trials.json" => include_bytes!("../../../../../data-pack/g3/c/trials.json"),
         _ => return Ok(None),
     };
     Ok(Some(bytes.to_vec()))

@@ -42,6 +42,7 @@ interface Evidence {
   availableFrom?: string;
   rows: EvidenceRow[];
   sources: LaneCSourceRef[];
+  baseDigests?: string[];
   memberCoverage?: LaneCView["memberCoverage"];
 }
 
@@ -71,7 +72,7 @@ interface Review {
 }
 
 const REVIEW_ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"];
-const SCIENCE_MEMBERS = ["scientific-fixture.json", "chembl.json", "trials.json"];
+const SCIENCE_MEMBERS = ["chembl.json", "trials.json"];
 
 function member(context: LaneContext, name: string): Evidence | undefined {
   return context.members[name] as Evidence | undefined;
@@ -83,6 +84,15 @@ function snapshots(context: LaneContext, name: string): Evidence[] {
 
 function asOf(context: LaneContext, name: string, cutoff: string): Evidence | undefined {
   return snapshots(context, name).filter((item) => item.availableFrom! <= cutoff).at(-1);
+}
+
+/** The packs named in `fto.json` hold real drugs, so they never show the fictional rows. */
+function realPack(context: LaneContext): boolean {
+  return member(context, "fto.json")?.baseDigests?.includes(context.edition.baseDigest) ?? false;
+}
+
+function ftoEvidence(context: LaneContext, cutoff: string): Evidence | undefined {
+  return realPack(context) ? member(context, "fto.json") : asOf(context, "fto-fixture.json", cutoff);
 }
 
 function sourceProjection(rows: EvidenceRow[], sources: LaneCSourceRef[]): LaneCSourceRef[] {
@@ -130,6 +140,9 @@ function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, sto
   } else if (row.parentClaimNumber && !row.parentAvailable) {
     reviewStatus = "parent-missing";
     reviewAction = "lookup-parent";
+  } else if (row.kind === "claimReview" && !row.originalClaimSpan) {
+    reviewStatus = "claim-missing";
+    reviewAction = "lookup-claim";
   } else if (current?.lockedAt) {
     reviewStatus = "locked";
     reviewAction = "none";
@@ -151,6 +164,7 @@ function task(row: EvidenceRow): LaneCTask | undefined {
   const owner = typeof row.owner === "string" ? row.owner : "Patent analyst";
   const labels: Record<string, string> = {
     "parent-missing": "Locate the original parent claim",
+    "claim-missing": "Locate the original claim text",
     rejected: "Find evidence for the tablet presentation",
     unresolved: "Verify Thai patent status with the national authority",
     reopened: "Reverify the revised evidence",
@@ -176,6 +190,7 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
       && (query.drugId == null || row.drugId === query.drugId)
       && (row.territory === query.territory || row.territory === "GLOBAL"
         || (query.module === "scientific" && query.territory === "TH" && row.scientificReference === true)
+        || (query.module === "fto" && query.territory === "TH" && row.territory === "US")
         || (query.module === "patent" && ["TH", "US"].includes(query.territory)
           && ["usGrant", "thaiLookup", "listedConstraintRevision"].includes(row.kind))))
       .map((row) => query.module === "fto"
@@ -185,15 +200,16 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
   };
 
   if (query.module === "scientific") {
+    if (!realPack(context)) include(member(context, "scientific-fixture.json"));
     for (const name of SCIENCE_MEMBERS) include(member(context, name));
     include(member(context, "orange-book.json"), (row) => row.scientificReference === true);
   } else if (query.module === "patent") {
     include(member(context, "patent.json"));
     include(member(context, "orange-book.json"));
     include(member(context, "patent-bq.json"));
-    include(asOf(context, "patent-editions.json", cutoff));
+    if (!realPack(context)) include(asOf(context, "patent-editions.json", cutoff));
   } else if (query.module === "fto") {
-    include(asOf(context, "fto-fixture.json", cutoff));
+    include(ftoEvidence(context, cutoff));
   }
 
   const openTasks = rows.flatMap((row) => {
@@ -235,7 +251,7 @@ function act(action: LocalAction, context: LaneContext, storage: LocalRecords): 
   if (action.module !== "fto") {
     return failure("unsupported_action", "module", rowId, "This action requires the FTO workspace.");
   }
-  const evidence = asOf(context, "fto-fixture.json", context.edition.asOf);
+  const evidence = ftoEvidence(context, context.edition.asOf);
   const seed = evidence?.rows.find((item) => item.id === rowId) as ReviewRow | undefined;
   if (!seed || !evidence) return failure("row_unavailable", "rowId", rowId, "Select an available FTO row.");
   const row = reviewRow(seed, evidence, context, storage);

@@ -3,20 +3,14 @@ import { expect, test } from '@playwright/test';
 test.describe('Patent owner rules', () => {
   test.skip(process.env.MW_E2E_G3C !== '1', 'Requires the admitted lane C pack');
   for (const lang of ['en', 'th'] as const) {
-    test(`recorded scope, revision and source drawer (${lang})`, async ({ page }) => {
+    test(`recorded scope and source drawer (${lang})`, async ({ page }) => {
       await page.goto(`/?lang=${lang}#/drug/U%3AU188XYD42P/patent`);
       const lead = page.locator('main .scope-lead');
       await expect(lead).toBeVisible();
       await expect(lead).toContainText(lang === 'en' ? 'as of' : 'ณ วันที่');
       await expect(page.locator('main .finding')).toContainText(lang === 'en' ? 'Thai lookups unresolved' : 'การค้นหาในไทยที่ยังไม่ได้ข้อสรุป');
-      expect(await lead.evaluate(el => !!(el.compareDocumentPosition(document.querySelector('[data-testid="revision"]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-      const revision = page.getByTestId('revision').filter({ has: page.locator('input[value="earlier"]') }).first();
-      await revision.locator('summary').click();
-      const date = revision.getByTestId('listed-date');
-      const current = await date.getAttribute('data-edition');
-      await revision.locator('input[value="earlier"]').check();
-      await expect(date).not.toHaveAttribute('data-edition', current!);
-      const citation = revision.locator('button.cite').first();
+      expect(await lead.evaluate(el => !!(el.compareDocumentPosition(document.querySelector('[data-testid="patent-facts"]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+      const citation = page.getByTestId('patent-table').locator('button.cite').first();
       await citation.click();
       const drawer = page.getByTestId('g3c-drawer');
       await expect(drawer).toHaveAttribute('aria-hidden', 'false');

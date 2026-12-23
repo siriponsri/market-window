@@ -147,7 +147,7 @@ describe("shared G3 registration", () => {
   };
   const named = process.env.MW_FULL_PACK_DIR;
   const namedQuery: ModuleQuery = {
-    ...query, module: "fto", drugId: "U:U188XYD42P", release: "track-a-20261127", cutoff: "2026-11-27",
+    ...query, module: "fto", drugId: "U:53AXN4NNHX", release: "track-a-20261127", cutoff: "2026-11-27",
   };
   const core = process.env.MW_APP_JSON;
 

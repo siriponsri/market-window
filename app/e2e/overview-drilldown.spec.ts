@@ -1,8 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Links appear only for modules with data. These two drugs have market records and no patent or FTO records.
-const drug = process.env.MW_E2E_FULL === '1' ? 'U%3AJHC049LO86' : 'FICTIONAL%20SAMPLE%201';
-const modules = ['market'];
+// Links appear only for modules with data. Both drugs have market records; the real one also has FTO records.
+const FULL = process.env.MW_E2E_FULL === '1';
+const drug = FULL ? 'U%3AJHC049LO86' : 'FICTIONAL%20SAMPLE%201';
+const modules = FULL ? ['market', 'fto'] : ['market'];
 const target = '2016-01-02';
 const route = `#/drug/${drug}?target=${target}`;
 test('the legal sentence sits in the flow, so the date input is never covered and no extra action is needed', async ({ page }) => {
