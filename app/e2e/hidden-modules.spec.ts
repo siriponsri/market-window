@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 const FULL = process.env.MW_E2E_FULL === '1';
-// Iopanoic acid has no prepared evidence. The second real drug has competitor, regulatory and FTO records.
-const NONE = FULL ? 'IOPANOIC%20ACID' : 'FICTIONAL%20SAMPLE%202';
+// The first real drug has no prepared evidence. The second has competitor, regulatory and FTO records.
+const NONE = FULL ? 'U%3A2PU6O23V1G' : 'FICTIONAL%20SAMPLE%202';
 const SOME = FULL ? 'U%3A08W5N2C97Q' : 'FICTIONAL%20SAMPLE%201';
 const ALWAYS = ['overview', 'research', 'locator', 'scout', 'studio'];
 const SHOWN = FULL ? ['competitor', 'regulatory', 'fto'] : ['market', 'competitor', 'regulatory'];
@@ -28,7 +28,7 @@ for (const width of [1440, 390]) {
       await page.goto(`/?lang=${lang}#/drug/${NONE}/market`);
       const empty = page.getByTestId('g3-empty-view');
       await expect(empty.locator('h1')).toBeVisible();
-      if (FULL) await expect(page.getByTestId('g3-empty-live')).toHaveAttribute('href', /^#\/live\/iopanoic%20acid$/i);
+      if (FULL) await expect(page.getByTestId('g3-empty-live')).toHaveAttribute('href', /^#\/live\/sutilains$/i);
       else await expect(page.getByTestId('g3-empty-live')).toHaveCount(0);
       await expect(page.locator('.rail use[href="#i-market"]')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

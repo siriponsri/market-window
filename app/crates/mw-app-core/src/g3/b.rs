@@ -52,7 +52,7 @@ pub fn read_module(query: &Value, context: &LaneContext) -> Value {
     let territory = query["territory"].as_str().unwrap_or("").trim().to_ascii_uppercase();
     let cutoff = query["cutoff"].as_str().filter(|value| iso_date(value));
     if let Some(cutoff) = cutoff {
-        let entries = ["modules.json", "captured-observations.json"].into_iter()
+        let entries = ["modules.json", "captured-observations.json", "us-products.json"].into_iter()
             .filter_map(|name| context.members.get(name))
             .filter(|member| member["schema"] == "mw-g3b/1")
             .filter_map(|member| member["entries"].as_array())

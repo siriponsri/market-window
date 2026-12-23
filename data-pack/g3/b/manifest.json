@@ -1,8 +1,8 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "b",
-  "edition": "mw-g3-b/3",
-  "asOf": "2026-12-20",
+  "edition": "mw-g3-b/4",
+  "asOf": "2026-12-23",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
@@ -27,6 +27,10 @@
     "orange-book.json": {
       "sha256": "865f5c85f9d6f433d2f8c9f410cf0c40259073341b07af88408a1a0b796433a2",
       "size_bytes": 301567
+    },
+    "us-products.json": {
+      "sha256": "1aa99579b84583afbbf41389a34cd5596f8788d4cb32ef30f43773f233d351d5",
+      "size_bytes": 1882450
     }
   }
 }

@@ -3,6 +3,7 @@ import json
 import pytest
 
 from build_g3b import HERE, cms_series, competitors, digest, fixture_entries, resolve_awards
+from us_products import NOT_WITHDRAWN, entries, matched
 
 
 def fixture():
@@ -67,6 +68,35 @@ def test_orange_book_never_joins_across_product_keys():
                    for records in orange[name].values() for record in records)
         assert sum(map(len, orange[name].values())) == orange["counts"][name]["admittedRows"]
     assert all(record["drugId"] in orange["seedIngredients"] for rows in orange["products"].values() for record in rows)
+
+def product(number, **changes):
+    row = {"Ingredient": "ALPHA HYDROCHLORIDE", "DF;Route": "TABLET;ORAL", "Trade_Name": "ALPHA", "Strength": "5MG",
+           "Appl_Type": "N", "Appl_No": number, "Product_No": "001", "Approval_Date": "Jan 8, 2015", "Type": "RX",
+           "Applicant_Full_Name": "ALPHA CO"}
+    return dict(row, **changes)
+
+
+def test_us_products_match_exact_ingredient_and_keep_status():
+    rows = [
+        product("000001"),
+        product("000002", Appl_Type="A", Type="DISCN", Applicant_Full_Name="BETA CO", Strength="5MG  " + NOT_WITHDRAWN),
+        product("000003", Ingredient="ALPHA HYDROCHLORIDE; BETA"),
+        product("000001", Product_No="002", Approval_Date="Approved Prior to Jan 1, 1982"),
+    ]
+    found = [entry["row"] for entry in entries(rows, {"N000001": "U:1"}, {"capturedAt": "2026-12-23"})]
+    assert [row["id"] for row in found] == ["orange-book:NDA000001-001", "orange-book:ANDA000002-001",
+                                            "orange-book:NDA000001-002", "orange-book:NDA000001-001:applicant",
+                                            "orange-book:ANDA000002-001:applicant"]
+    assert [row["registrationDate"] for row in found[:3]] == ["2015-01-08", "2015-01-08", None]
+    assert found[1]["marketingStatus"] == "discontinued" and found[1]["notWithdrawnForSafety"]
+    assert found[1]["strength"] == "5MG" and found[1]["launchDate"] is None
+    assert found[3]["presentationIds"] == ["orange-book:NDA000001-001", "orange-book:NDA000001-002"]
+
+
+def test_us_products_reject_an_ingredient_shared_by_two_drugs():
+    with pytest.raises(ValueError, match="share the ingredient"):
+        list(matched([product("000001"), product("000004")], {"N000001": "U:1", "N000004": "U:2"}))
+
 
 def test_only_explicit_same_lot_amendment_supersedes():
     row = fixture()["market"]["awards"][0]

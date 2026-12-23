@@ -21,12 +21,13 @@
       summaryCovers: "Covers {pres} presentations and {roles} role records in this view.",
       answerTitle: "Roles recorded for this drug",
       answerMeta: "Counted by role, never merged",
-      answerSentence: "Presentations, holders and manufacturers are counted from separate rows. A trial sponsor is a pipeline lead, not a holder.",
+      answerSentence: "Presentations, applicants, holders and manufacturers are counted from separate rows. A trial sponsor is a pipeline lead, not a holder.",
       cPres: "Presentations",
       cHolder: "Holders",
       cMan: "Manufacturers",
       cLead: "Pipeline leads",
-      cPresSub: "Strength, form and route each count once",
+      cPresSub: "Each registered product and strength counts once",
+      cApplicantSub: "Applicants, distinct by name and scope",
       cHolderSub: "Registration holders, distinct by name and scope",
       cManSub: "Manufacturers, distinct by name and scope",
       cLeadSub: "Trial sponsors with a trial ID",
@@ -38,19 +39,32 @@
       scopedChip: "Captured sample, full coverage not measured",
       back: "Back to the dossier",
       presTitle: "Presentations",
-      presMeta: "One row per strength, form and route",
-      colStrength: "Strength",
+      presMeta: "One row per registered product and strength",
+      colProduct: "Product and strength",
+      colMarket: "Listing status",
       colFormRoute: "Form and route",
       colAuthority: "Authority",
-      colReg: "Registration date",
+      colReg: "Registration or approval date",
       colLaunch: "Commercial launch",
       colSource: "Source",
       noLaunch: "No documented launch",
-      noLaunchNote: "No source records a launch date. A registration is not a launch.",
+      noLaunchNote: "No source records a launch date for the rows marked so. A registration or an approval is not a launch.",
+      before1982: "Before 1982",
+      noDate: "Not recorded",
+      rx: "Prescription",
+      otc: "Over the counter",
+      discontinued: "Discontinued",
+      noStatus: "Not reported",
+      notWithdrawn: "FDA determined that it was not withdrawn for safety or effectiveness reasons",
+      usScope: "US rows come from the FDA Orange Book and match the ingredient text exactly. Combinations, other salts and most biological products are left out, so a missing generic here does not prove that none exists.",
+      usStatus: "Discontinued means FDA lists the product outside its active section. FDA gives no exact day for approvals before 1982.",
+      linked: "{n} presentations",
+      showAll: "Show all {n} presentations",
+      showFewer: "Show fewer presentations",
       form: "Form",
       route: "Route",
       rolesTitle: "Companies by role",
-      rolesMeta: "Original names, one row per role",
+      rolesMeta: "Original names, one row per company and role",
       colRole: "Role",
       colName: "Original name",
       colCountry: "Country",
@@ -67,7 +81,7 @@
       glossTitle: "What each role means",
       glossHolder: "Holder: the party named as holding the registration.",
       glossMan: "Manufacturer: the party named as making the product.",
-      glossApplicant: "Applicant: the party that applied. It may differ from the holder.",
+      glossApplicant: "Applicant: the party that applied. For US products it is the applicant that FDA lists now. It may differ from the holder.",
       glossSponsor: "Trial sponsor: the party named as sponsoring a registered trial. It is a pipeline lead, not a market holder.",
       glossAssignee: "Recorded assignee: the party named in a recorded assignment. It is not a statement of present ownership.",
       aliasTitle: "Name matches awaiting review",
@@ -112,12 +126,13 @@
       summaryCovers: "ครอบคลุมรูปแบบผลิตภัณฑ์ {pres} รายการ และบันทึกบทบาท {roles} รายการในมุมมองนี้",
       answerTitle: "บทบาทที่บันทึกไว้สำหรับยานี้",
       answerMeta: "นับตามบทบาท ไม่รวมกัน",
-      answerSentence: "รูปแบบผลิตภัณฑ์ ผู้ถือทะเบียน และผู้ผลิต นับจากแถวที่แยกกัน ผู้สนับสนุนการทดลองคือผู้นำในไปป์ไลน์ ไม่ใช่ผู้ถือทะเบียน",
+      answerSentence: "รูปแบบผลิตภัณฑ์ ผู้ยื่นคำขอ ผู้ถือทะเบียน และผู้ผลิต นับจากแถวที่แยกกัน ผู้สนับสนุนการทดลองคือผู้นำในไปป์ไลน์ ไม่ใช่ผู้ถือทะเบียน",
       cPres: "รูปแบบผลิตภัณฑ์",
       cHolder: "ผู้ถือทะเบียน",
       cMan: "ผู้ผลิต",
       cLead: "ผู้นำในไปป์ไลน์",
-      cPresSub: "แต่ละความแรง รูปแบบยา และทางให้ยา นับหนึ่งครั้ง",
+      cPresSub: "ผลิตภัณฑ์แต่ละทะเบียนและแต่ละความแรงนับหนึ่งครั้ง",
+      cApplicantSub: "ผู้ยื่นคำขอ แยกตามชื่อและขอบเขต",
       cHolderSub: "ผู้ถือทะเบียน แยกตามชื่อและขอบเขต",
       cManSub: "ผู้ผลิต แยกตามชื่อและขอบเขต",
       cLeadSub: "ผู้สนับสนุนการทดลองที่มีรหัสการทดลอง",
@@ -129,19 +144,32 @@
       scopedChip: "ตัวอย่างที่เก็บมา ยังไม่ได้วัดความครอบคลุมทั้งหมด",
       back: "กลับไปแฟ้มข้อมูลยา",
       presTitle: "รูปแบบผลิตภัณฑ์",
-      presMeta: "หนึ่งแถวต่อความแรง รูปแบบยา และทางให้ยา",
-      colStrength: "ความแรง",
+      presMeta: "หนึ่งแถวต่อหนึ่งทะเบียนและหนึ่งความแรง",
+      colProduct: "ผลิตภัณฑ์และความแรง",
+      colMarket: "สถานะในรายการ",
       colFormRoute: "รูปแบบยาและทางให้ยา",
       colAuthority: "หน่วยงาน",
-      colReg: "วันที่ขึ้นทะเบียน",
+      colReg: "วันที่ขึ้นทะเบียนหรืออนุมัติ",
       colLaunch: "การวางจำหน่ายเชิงพาณิชย์",
       colSource: "แหล่งที่มา",
       noLaunch: "ไม่มีเอกสารยืนยันการวางจำหน่าย",
-      noLaunchNote: "ไม่มีแหล่งข้อมูลใดบันทึกวันวางจำหน่าย การขึ้นทะเบียนไม่ใช่การวางจำหน่าย",
+      noLaunchNote: "แถวที่ระบุเช่นนี้ไม่มีแหล่งข้อมูลใดบันทึกวันวางจำหน่าย การขึ้นทะเบียนหรือการอนุมัติไม่ใช่การวางจำหน่าย",
+      before1982: "ก่อนปี 2525",
+      noDate: "ไม่ได้บันทึก",
+      rx: "ยาตามใบสั่งแพทย์",
+      otc: "ยาที่ซื้อได้เอง",
+      discontinued: "เลิกจำหน่าย",
+      noStatus: "ไม่ได้รายงาน",
+      notWithdrawn: "FDA พิจารณาแล้วว่าไม่ได้ถอนเพราะเหตุด้านความปลอดภัยหรือประสิทธิผล",
+      usScope: "แถวของสหรัฐฯ มาจาก FDA Orange Book โดยจับคู่ชื่อตัวยาที่ตรงกันทุกตัวอักษร จึงไม่รวมยาสูตรผสม เกลือชนิดอื่น และยาชีววัตถุส่วนใหญ่ การไม่พบยาสามัญในหน้านี้จึงไม่ได้พิสูจน์ว่าไม่มี",
+      usStatus: "เลิกจำหน่าย หมายถึง FDA จัดผลิตภัณฑ์ไว้นอกรายการที่ยังใช้งาน และ FDA ไม่ได้ระบุวันที่แน่นอนสำหรับการอนุมัติก่อนปี 2525 (ค.ศ. 1982)",
+      linked: "{n} รูปแบบผลิตภัณฑ์",
+      showAll: "แสดงรูปแบบผลิตภัณฑ์ทั้งหมด {n} รายการ",
+      showFewer: "แสดงรูปแบบผลิตภัณฑ์น้อยลง",
       form: "รูปแบบยา",
       route: "ทางให้ยา",
       rolesTitle: "บริษัทตามบทบาท",
-      rolesMeta: "ชื่อเดิม หนึ่งแถวต่อบทบาท",
+      rolesMeta: "ชื่อเดิม หนึ่งแถวต่อบริษัทและบทบาท",
       colRole: "บทบาท",
       colName: "ชื่อเดิม",
       colCountry: "ประเทศ",
@@ -158,7 +186,7 @@
       glossTitle: "ความหมายของแต่ละบทบาท",
       glossHolder: "ผู้ถือทะเบียน: ผู้ที่ระบุว่าถือทะเบียน",
       glossMan: "ผู้ผลิต: ผู้ที่ระบุว่าผลิตผลิตภัณฑ์",
-      glossApplicant: "ผู้ยื่นคำขอ: ผู้ที่ยื่นคำขอ อาจไม่ใช่ผู้ถือทะเบียน",
+      glossApplicant: "ผู้ยื่นคำขอ: ผู้ที่ยื่นคำขอ สำหรับผลิตภัณฑ์ในสหรัฐฯ คือผู้ยื่นที่ FDA ระบุในปัจจุบัน อาจไม่ใช่ผู้ถือทะเบียน",
       glossSponsor: "ผู้สนับสนุนการทดลอง: ผู้ที่ระบุว่าสนับสนุนการทดลองที่ลงทะเบียนไว้ เป็นผู้นำในไปป์ไลน์ ไม่ใช่ผู้ถือทะเบียนในตลาด",
       glossAssignee: "ผู้รับโอนที่บันทึกไว้: ผู้ที่ระบุในบันทึกการโอน ไม่ใช่ข้อความยืนยันความเป็นเจ้าของในปัจจุบัน",
       aliasTitle: "ชื่อที่รอการตรวจสอบ",
@@ -207,27 +235,44 @@
     SG: { en: "Singapore", th: "สิงคโปร์" },
   };
   const countryName = (c: string) => COUNTRY[c]?.[lang] ?? c;
-  const FORM: Record<string, { en: string; th: string }> = {
-    Tablet: { en: "Tablet", th: "ยาเม็ด" },
-    Oral: { en: "Oral", th: "ทางปาก" },
+  // The registers write these terms in capitals. A term without a Thai entry keeps the source wording.
+  const TERM_TH: Record<string, string> = {
+    TABLET: "ยาเม็ด", "TABLET, FILM COATED": "ยาเม็ดเคลือบฟิล์ม", "TABLET, EXTENDED RELEASE": "ยาเม็ดออกฤทธิ์นาน",
+    "TABLET, DELAYED RELEASE": "ยาเม็ดออกฤทธิ์ช้า", "TABLET, ORALLY DISINTEGRATING": "ยาเม็ดแตกตัวในปาก",
+    CAPSULE: "แคปซูล", "CAPSULE, EXTENDED RELEASE": "แคปซูลออกฤทธิ์นาน", "CAPSULE, DELAYED RELEASE": "แคปซูลออกฤทธิ์ช้า",
+    SOLUTION: "สารละลาย", "SOLUTION/DROPS": "สารละลายหยด", "FOR SOLUTION": "สำหรับเตรียมสารละลาย", SUSPENSION: "ยาแขวนตะกอน",
+    "FOR SUSPENSION": "สำหรับเตรียมยาแขวนตะกอน", INJECTABLE: "ยาฉีด", "INJECTION, SOLUTION": "สารละลายสำหรับฉีด", POWDER: "ยาผง",
+    GRANULE: "แกรนูล", CREAM: "ครีม", OINTMENT: "ขี้ผึ้ง", GEL: "เจล", LOTION: "โลชัน", SUPPOSITORY: "ยาเหน็บ",
+    ORAL: "ทางปาก", INJECTION: "ฉีด", SUBCUTANEOUS: "ฉีดใต้ผิวหนัง", INTRAVENOUS: "ฉีดเข้าหลอดเลือดดำ",
+    INTRAMUSCULAR: "ฉีดเข้ากล้ามเนื้อ", TOPICAL: "ใช้ภายนอก", OPHTHALMIC: "ทางตา", INHALATION: "สูดดม", NASAL: "ทางจมูก",
+    TRANSDERMAL: "ผ่านผิวหนัง", VAGINAL: "ทางช่องคลอด", RECTAL: "ทางทวารหนัก", OTIC: "ทางหู",
   };
-  const word = (v: string) => FORM[v]?.[lang] ?? v;
+  const word = (v: string) => (lang === "th" ? TERM_TH[v.toUpperCase()] : undefined) ?? (v === v.toUpperCase() ? v.charAt(0) + v.slice(1).toLowerCase() : v);
 
   const view = $derived(model.status === "ready" ? model.view : null);
   const sourcesOf = (r: ProjectedRow): RichSource[] => (Array.isArray(r.sourceRefs) ? (r.sourceRefs as RichSource[]) : []);
 
-  interface Pres { id: string; country: string; authority: string; form: string; route: string; strength: string; reg: string; launch: string | null; row: ProjectedRow }
-  interface Role { id: string; kind: string; role: string; country: string; name: string; trialId: string; presIds: string[]; row: ProjectedRow }
+  interface Pres { id: string; country: string; authority: string; form: string; route: string; strength: string; name: string; application: string; status: string; notWithdrawn: boolean; reg: string; launch: string | null; row: ProjectedRow }
+  interface Role { id: string; kind: string; role: string; country: string; name: string; trialId: string; presIds: string[]; rows: ProjectedRow[] }
   interface Alias { id: string; country: string; name: string; candidate: string; status: string; row: ProjectedRow }
 
   const rows = $derived(view?.rows ?? []);
+  const STATUS_LABEL = $derived<Record<string, string>>({ prescription: t.rx, "over-the-counter": t.otc, discontinued: t.discontinued });
   const pres = $derived<Pres[]>(rows.filter((r) => r.kind === "presentation").map((r) => ({
     id: r.id, country: str(r.country), authority: str(r.authority), form: str(r.form), route: str(r.route), strength: str(r.strength),
+    name: str(r.originalName), application: str(r.application), status: str(r.marketingStatus), notWithdrawn: r.notWithdrawnForSafety === true,
     reg: str(r.registrationDate), launch: str(r.launchDate) || null, row: r,
-  })));
+  })).sort((a, b) => Number(a.status === "discontinued") - Number(b.status === "discontinued")));
+  // A long list opens with a few rows from each country, so no country hides behind another.
+  const LONG = 12;
+  const PER_COUNTRY = 6;
+  let expandedFor = $state<string | null>(null);
+  const expanded = $derived(expandedFor !== null && expandedFor === drugId);
+  const shownPres = $derived(expanded || pres.length <= LONG ? pres : pres.filter((p) => pres.filter((x) => x.country === p.country).indexOf(p) < PER_COUNTRY));
+  const hasOrangeBook = $derived(pres.some((p) => p.application));
   const roles = $derived<Role[]>(rows.filter((r) => r.kind === "company-role" || r.kind === "pipeline-lead").map((r) => ({
     id: r.id, kind: str(r.kind), role: str(r.role), country: str(r.country), name: str(r.originalName), trialId: str(r.trialId),
-    presIds: Array.isArray(r.presentationIds) ? (r.presentationIds as unknown[]).filter((x): x is string => typeof x === "string") : [], row: r,
+    presIds: Array.isArray(r.presentationIds) ? (r.presentationIds as unknown[]).filter((x): x is string => typeof x === "string") : [], rows: [r],
   })));
   const aliases = $derived<Alias[]>(rows.filter((r) => r.kind === "alias-proposal").map((r) => ({
     id: r.id, country: str(r.country), name: str(r.originalName), candidate: str(r.candidateName), status: str(r.status), row: r,
@@ -236,11 +281,21 @@
   const ROLE_ORDER = ["holder", "manufacturer", "applicant", "recorded-assignee", "sponsor"];
   const roleName = (r: Role) => (r.kind === "pipeline-lead" || r.role === "sponsor" ? t.roleSponsor : ({ holder: t.roleHolder, manufacturer: t.roleMan, applicant: t.roleApplicant, "recorded-assignee": t.roleAssignee } as Record<string, string>)[r.role] ?? t.roleOther);
   const roleKey = (r: Role) => (r.kind === "pipeline-lead" ? "sponsor" : r.role);
-  const sortedRoles = $derived([...roles].sort((a, b) => ROLE_ORDER.indexOf(roleKey(a)) - ROLE_ORDER.indexOf(roleKey(b))));
+  // A register repeats a company once per product. The page shows it once per role, as the counts do.
+  const grouped = $derived.by(() => {
+    const seen = new Map<string, Role>();
+    for (const r of roles) {
+      const key = JSON.stringify([r.kind, r.role, r.country, r.name, r.trialId]);
+      const same = seen.get(key);
+      seen.set(key, same ? { ...same, presIds: [...new Set([...same.presIds, ...r.presIds])], rows: [...same.rows, ...r.rows] } : r);
+    }
+    return [...seen.values()];
+  });
+  const sortedRoles = $derived([...grouped].sort((a, b) => ROLE_ORDER.indexOf(roleKey(a)) - ROLE_ORDER.indexOf(roleKey(b))));
 
   // The reader computes the counts (view.counts). Only a reader that sends none gets the listed-row figure, and then the page says so.
   const supplied = $derived((view as unknown as { counts?: Record<string, number> } | null)?.counts ?? null);
-  const listed = (key: string) => roles.filter((r) => roleKey(r) === key && (key === "sponsor" ? r.kind === "pipeline-lead" : r.kind === "company-role")).length;
+  const listed = (key: string) => grouped.filter((r) => roleKey(r) === key && (key === "sponsor" ? r.kind === "pipeline-lead" : r.kind === "company-role")).length;
   const count = (key: string) => supplied?.[key] ?? (key === "presentations" ? pres.length : listed(key));
 
   const activeSources = $derived(view?.sources ?? []);
@@ -249,13 +304,13 @@
 
   const presLabel = (id: string) => {
     const p = pres.find((x) => x.id === id);
-    return p ? `${p.strength} ${word(p.form)}` : id;
+    return p ? [p.name, p.strength, word(p.form)].filter(Boolean).join(" ") : id;
   };
   const taskFor = (rowId: string): OpenTask | undefined => view?.openTasks.find((x) => x.rowId === rowId);
 
   let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
-  function openSource(event: Event, heading: string, row: ProjectedRow) {
-    drawer = { heading, entries: [{ label: heading, sources: sourcesOf(row) }], trigger: event.currentTarget as HTMLElement };
+  function openSource(event: Event, heading: string, ...from: ProjectedRow[]) {
+    drawer = { heading, entries: [{ label: heading, sources: from.flatMap(sourcesOf) }], trigger: event.currentTarget as HTMLElement };
   }
   const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || rows.some((r) => sourcesOf(r).some((s) => s.synthetic)));
 
@@ -266,6 +321,10 @@
     };
   });
 </script>
+
+{#snippet linked(r: Role)}
+  <ul class="plainlist">{#each r.presIds as id (id)}<li class="ident">{presLabel(id)}</li>{/each}</ul>
+{/snippet}
 
 <PageHeader title={t.title}>
   {#snippet pretitle()}
@@ -299,7 +358,7 @@
           <div><dt>{t.sourceHead}</dt><dd class="ident" lang="en">{sourceNames || t.noSources}</dd></div>
           <div><dt>{t.summaryDate}</dt><dd><span class="num">{view.edition.asOf ? day(view.edition.asOf) : "-"}</span></dd></div>
           <div><dt>{t.coverageHead}</dt><dd>{coverageNotes || t.coverageNone}</dd></div>
-          <div><dt>{t.coversHead}</dt><dd>{fill(t.summaryCovers, { pres: pres.length, roles: roles.length })}</dd></div>
+          <div><dt>{t.coversHead}</dt><dd>{fill(t.summaryCovers, { pres: pres.length, roles: grouped.length })}</dd></div>
         </dl>
       {/if}
     </section>
@@ -321,11 +380,12 @@
           <div class="panel-body">
             <dl class="facts mt" data-testid="competitor-counts">
               <div class="row"><dt>{t.cPres}<small>{t.cPresSub}</small></dt><dd class="num" data-testid="count-presentations">{count("presentations")}</dd><dd class="who"></dd></div>
+              <div class="row"><dt>{t.cApplicant}<small>{t.cApplicantSub}</small></dt><dd class="num" data-testid="count-applicant">{count("applicant")}</dd><dd class="who"></dd></div>
               <div class="row"><dt>{t.cHolder}<small>{t.cHolderSub}</small></dt><dd class="num" data-testid="count-holder">{count("holder")}</dd><dd class="who"></dd></div>
               <div class="row"><dt>{t.cMan}<small>{t.cManSub}</small></dt><dd class="num" data-testid="count-manufacturer">{count("manufacturer")}</dd><dd class="who"></dd></div>
               <div class="row"><dt>{t.cLead}<small>{t.cLeadSub}</small></dt><dd class="num" data-testid="count-lead">{count("sponsor")}</dd><dd class="who"></dd></div>
             </dl>
-            <p class="small mt">{t.otherRoles}: {t.cApplicant} <b class="inline-num" data-testid="count-applicant">{count("applicant")}</b>, {t.cAssignee} <b class="inline-num" data-testid="count-assignee">{count("recorded-assignee")}</b></p>
+            <p class="small mt">{t.otherRoles}: {t.cAssignee} <b class="inline-num" data-testid="count-assignee">{count("recorded-assignee")}</b></p>
             {#if !supplied}<p class="small mt" data-testid="counts-from-rows">{t.countsFromRows}</p>{/if}
           </div>
         </section>
@@ -339,29 +399,38 @@
             <div class="twrap" tabindex="0" role="region" aria-label={region(t.presTitle)}>
               <table class="rows" data-testid="competitor-presentations">
                 <caption class="sr-only">{t.presTitle}</caption>
-                <thead><tr><th scope="col">{t.colStrength}</th><th scope="col">{t.colFormRoute}</th><th scope="col">{t.colAuthority}</th><th scope="col" class="num">{t.colReg}</th><th scope="col" class="num">{t.colLaunch}</th><th scope="col">{t.colSource}</th></tr></thead>
+                <thead><tr><th scope="col">{t.colProduct}</th><th scope="col">{t.colFormRoute}</th><th scope="col">{t.colAuthority}</th>{#if hasOrangeBook}<th scope="col">{t.colMarket}</th>{/if}<th scope="col" class="num">{t.colReg}</th><th scope="col" class="num">{t.colLaunch}</th><th scope="col">{t.colSource}</th></tr></thead>
                 <tbody>
-                  {#each pres as p (p.id)}
+                  {#each shownPres as p (p.id)}
                     <tr>
-                      <td data-label={t.colStrength}><b class="ident" lang="en">{p.strength}</b></td>
+                      <td data-label={t.colProduct}><b class="ident" lang="en">{p.name || p.strength}</b>{#if p.name}<span class="block ident" lang="en">{p.strength}</span>{/if}</td>
                       <td data-label={t.colFormRoute}>{word(p.form)}, {word(p.route)}</td>
-                      <td data-label={t.colAuthority}><span lang="en">{p.authority}</span> ({countryName(p.country)})</td>
-                      <td data-label={t.colReg} class="num">{p.reg ? day(p.reg) : "-"}</td>
+                      <td data-label={t.colAuthority}><span><span lang="en">{p.authority}</span> ({countryName(p.country)})</span>{#if p.application}<span class="block ident" lang="en">{p.application}</span>{/if}</td>
+                      {#if hasOrangeBook}
+                        <td data-label={t.colMarket} data-status={p.status || undefined}>{STATUS_LABEL[p.status] ?? t.noStatus}{#if p.notWithdrawn}<span class="small block">{t.notWithdrawn}</span>{/if}</td>
+                      {/if}
+                      <td data-label={t.colReg} class="num">{p.reg ? day(p.reg) : p.application ? t.before1982 : t.noDate}</td>
                       <td data-label={t.colLaunch} class:num={p.launch !== null}>
                         {#if p.launch}
                           <b>{day(p.launch)}</b>
                         {:else}
                           <span class="status-text st-none" data-testid="no-launch"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>{t.noLaunch}</span>
-                          <span class="small block">{t.noLaunchNote}</span>
                         {/if}
                       </td>
                       <td data-label={t.colSource}>
-                        {#if sourcesOf(p.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${p.strength} ${p.form}` })} onclick={(e) => openSource(e, `${p.strength} ${p.form}`, p.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
+                        {#if sourcesOf(p.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: presLabel(p.id) })} onclick={(e) => openSource(e, presLabel(p.id), p.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
                       </td>
                     </tr>
                   {/each}
                 </tbody>
               </table>
+            </div>
+            {#if pres.length > LONG}
+              <p class="more-rows"><button type="button" class="btn btn-2" data-testid="presentations-toggle" aria-expanded={expanded} onclick={() => (expandedFor = expanded ? null : (drugId ?? null))}>{expanded ? t.showFewer : fill(t.showAll, { n: pres.length })}</button></p>
+            {/if}
+            <div class="notes" data-testid="presentation-notes">
+              {#if pres.some((p) => !p.launch)}<p>{t.noLaunchNote}</p>{/if}
+              {#if hasOrangeBook}<p>{t.usStatus}</p><p>{t.usScope}</p>{/if}
             </div>
           {/if}
         </section>
@@ -383,11 +452,11 @@
                       <td data-label={t.colName}><b lang={nameLang(r.name)}>{r.name}</b></td>
                       <td data-label={t.colCountry}>{countryName(r.country)}</td>
                       <td data-label={t.colPres}>
-                        {#if r.presIds.length}<ul class="plainlist">{#each r.presIds as id (id)}<li class="ident" lang="en">{presLabel(id)}</li>{/each}</ul>{:else}<span class="small">{t.noLink}</span>{/if}
+                        {#if r.presIds.length > 4}<details class="linked"><summary>{fill(t.linked, { n: r.presIds.length })}</summary>{@render linked(r)}</details>{:else if r.presIds.length}{@render linked(r)}{:else}<span class="small">{t.noLink}</span>{/if}
                       </td>
                       <td data-label={t.colTrial}>{#if r.trialId}<span class="ident" lang="en">{r.trialId}</span>{:else}<span class="small">{t.noTrial}</span>{/if}</td>
                       <td data-label={t.colSource}>
-                        {#if sourcesOf(r.row).length}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${roleName(r)} ${r.name}` })} onclick={(e) => openSource(e, `${roleName(r)}: ${r.name}`, r.row)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
+                        {#if r.rows.some((x) => sourcesOf(x).length)}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: `${roleName(r)} ${r.name}` })} onclick={(e) => openSource(e, `${roleName(r)}: ${r.name}`, ...r.rows)}>{t.colSource}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}
                       </td>
                     </tr>
                   {/each}
@@ -518,6 +587,11 @@
   .role-text { color: var(--ink); }
   .sponsor-role { color: var(--head); font-weight: 700; }
   .plainlist li { padding: 1px 0; overflow-wrap: break-word; }
+  .notes { padding: var(--s3) var(--s4); max-width: 88ch; }
+  .notes p { margin: 0 0 var(--s2); font-size: var(--t-md); }
+  .notes p:last-child { margin-bottom: 0; }
+  .more-rows { margin: 0; padding: var(--s3) var(--s4) 0; }
+  .linked > summary { cursor: pointer; min-height: 32px; font-weight: 600; color: var(--head); }
   .gloss { padding: 0 var(--s4) var(--s3); }
 
   table.rows { width: 100%; border-collapse: collapse; font-size: var(--t-md); }
@@ -535,11 +609,13 @@
 
   @media (max-width: 640px) {
     .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .rows, .rows tbody, .rows tr, .rows td { display: block; width: 100%; }
-    .rows tbody tr { border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
-    .rows tbody td, table.rows tbody tr:last-child td { border: 0; padding: 4px var(--s4); }
-    .rows thead th.num, .rows tbody td.num { text-align: left; white-space: normal; }
-    .rows td::before { content: attr(data-label); display: block; font-size: var(--t-md); font-weight: 600; color: var(--muted); }
+    .rows, .rows tbody, .rows tr { display: block; width: 100%; }
+    .rows tbody tr { border-bottom: 1px solid var(--ink); padding: var(--s2) 0; }
+    /* The label sits beside its value, so a long list stays readable on a phone. */
+    table.rows tbody td, table.rows tbody tr:last-child td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s3); border: 0; padding: 4px var(--s4); }
+    table.rows tbody td.num { text-align: left; white-space: normal; }
+    .rows td::before { content: attr(data-label); grid-row: span 3; font-size: var(--t-md); font-weight: 600; color: var(--muted); }
+    .rows td > :global(*) { grid-column: 2; justify-self: start; min-width: 0; max-width: 100%; }
     .facts .row { grid-template-columns: minmax(0, 1fr) auto; }
     .facts dd.who { display: none; }
   }

@@ -8,8 +8,8 @@ import { adapter } from "../../../src/lib/g3/b/index.ts";
 import { baseEdition, openSidecar } from "../../../src/lib/g3/a/registry.ts";
 import { openPack } from "../../../src/lib/packReader.ts";
 
-const [binaryPath, scratchPath] = process.argv.slice(2);
-if (!binaryPath || !scratchPath) throw new Error("Usage: node tests/g3/b/parity.mjs CORE_BINARY SCRATCH_DIR");
+const [binaryPath, scratchPath, fullPack] = process.argv.slice(2);
+if (!binaryPath || !scratchPath) throw new Error("Usage: node tests/g3/b/parity.mjs CORE_BINARY SCRATCH_DIR [REAL_PACK_DIR]");
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const packDir = join(root, "data-pack/fixtures/replay-v1/default");
@@ -37,26 +37,37 @@ const pins = JSON.parse(readFileSync(join(root, "app/pins.json"), "utf-8"));
 pins.g3 = digest(rootManifest);
 writeFileSync(pinsPath, JSON.stringify(pins));
 
-const pack = await openPack(readAt(packDir), Object.values(pins.packs));
-const installed = baseEdition(pack);
-const base = {
-  drugId: "FICTIONAL SAMPLE 1", territory: "ALL", release: pack.metadata.release_id,
-  cutoff: pack.metadata.cutoff, horizon: 24, evidenceCutoff: "2026-11-30",
-};
-for (const patch of [
+async function compare(packDir, drugId, evidenceCutoff, patches) {
+  const pack = await openPack(readAt(packDir), Object.values(pins.packs));
+  const installed = baseEdition(pack);
+  const base = {
+    drugId, territory: "ALL", release: pack.metadata.release_id,
+    cutoff: pack.metadata.cutoff, horizon: 24, evidenceCutoff,
+  };
+  for (const patch of patches) {
+    const query = { ...base, ...patch };
+    const context = await openSidecar(readAt(g3Dir), pins.g3, "b", installed, query.evidenceCutoff);
+    const web = await adapter.readModule({ ...query, cutoff: query.evidenceCutoff }, context);
+    const native = JSON.parse(execFileSync(resolve(binaryPath),
+      [packDir, pinsPath, "g3-read", JSON.stringify(query)],
+      { encoding: "utf-8", maxBuffer: 1 << 26, env: { ...process.env, MW_G3_DIR: g3Dir } }));
+    deepStrictEqual(web, native);
+    console.log(`PASS ${query.drugId} ${query.module} ${query.territory} ${query.evidenceCutoff} ${web.rows.length} rows`);
+  }
+}
+
+await compare(packDir, "FICTIONAL SAMPLE 1", "2026-11-30", [
   { module: "market" },
   { module: "market", evidenceCutoff: "2026-06-29" },
   { module: "competitor" },
   { module: "competitor", territory: "US" },
   { module: "regulatory" },
   { module: "regulatory", territory: "SG" },
-]) {
-  const query = { ...base, ...patch };
-  const context = await openSidecar(readAt(g3Dir), pins.g3, "b", installed, query.evidenceCutoff);
-  const web = await adapter.readModule({ ...query, cutoff: query.evidenceCutoff }, context);
-  const native = JSON.parse(execFileSync(resolve(binaryPath),
-    [packDir, pinsPath, "g3-read", JSON.stringify(query)],
-    { encoding: "utf-8", env: { ...process.env, MW_G3_DIR: g3Dir } }));
-  deepStrictEqual(web, native);
-  console.log(`PASS ${query.module} ${query.territory} ${query.evidenceCutoff}`);
+]);
+if (fullPack) {
+  // The drug with the most US products, with the day before the capture, and one with a few rows from each country.
+  await compare(fullPack, "U:OYN3CCI6QE", "2026-12-23", [
+    { module: "competitor" }, { module: "competitor", territory: "US" }, { module: "competitor", evidenceCutoff: "2026-12-22" },
+  ]);
+  await compare(fullPack, "U:08W5N2C97Q", "2026-12-23", [{ module: "competitor" }]);
 }
