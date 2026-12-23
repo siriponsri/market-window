@@ -39,7 +39,7 @@ const app = (await read("app/_headers")).replaceAll("\r\n", "\n");
 assert(landing.startsWith("/*\n") && app.startsWith("/*\n") && app.includes(api));
 // Keep the two CSP rules disjoint. Overlapping CSPs would block the API on /app/.
 const rules = landing.replace(/^\/\*$/m, "/") + "\n" + landing.replace(/^\/\*$/m, "/manual/*") + "\n" +
-  app.replace(/^\/\*$/m, "/app/*").replace(/^\/pack\/\*$/m, "/app/pack/*");
+  app.replace(/^\/\*$/m, "/app/*").replace(/^\/(pack|assets|g3)\/\*$/gm, "/app/$1/*");
 await writeFile(join(output, "_headers"), rules);
 await rm(join(output, "app", "_headers"));
 // Monitor reports cite the Thai price file at its address from when the app was at the site root.

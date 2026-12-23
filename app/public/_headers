@@ -4,3 +4,7 @@
   Referrer-Policy: no-referrer
 /pack/*
   Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/g3/*
+  Cache-Control: public, max-age=31536000, immutable
