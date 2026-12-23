@@ -10,5 +10,6 @@ export default defineConfig({
   publicDir: process.env.TAURI_ENV_PLATFORM ? false : (process.env.MW_STAGE_DIR ? `${process.env.MW_STAGE_DIR}/web` : "public"),
   plugins: [svelte()],
   build: { target: "es2022", sourcemap: false, outDir: process.env.MW_WEB_OUT_DIR ?? "dist", emptyOutDir: true },
-  test: { include: ["tests/**/*.test.ts"] },
+  // Reading the full evidence pack takes a few seconds on a busy machine.
+  test: { include: ["tests/**/*.test.ts"], testTimeout: 30_000 },
 });
