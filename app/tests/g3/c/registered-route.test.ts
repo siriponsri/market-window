@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
 import { webBackend } from "../../../src/lib/backend";
 import type { LocalRecords, ModuleQuery } from "../../../src/lib/g3";
 import { dirReader, FULL_PACK_DIR } from "../../helpers";
+import pins from "../../../pins.json";
 
 const sidecar = fileURLToPath(new URL("../../../../data-pack/g3", import.meta.url));
 const drugId = "U:U188XYD42P";
@@ -16,6 +18,14 @@ function backend() {
   return webBackend(dirReader(FULL_PACK_DIR), undefined, undefined, dirReader(sidecar), () => records);
 }
 
+describe("G3 lane compatibility", () => {
+  it.each(["a", "b", "c"])("lane %s names every current pack by its full digest", (lane) => {
+    const descriptor = JSON.parse(readFileSync(`${sidecar}/${lane}/manifest.json`, "utf8"));
+    const { "historical-replay-v1": _replay, ...packs } = pins.packs;
+    expect([...descriptor.compatibleBaseDigests].sort()).toEqual(Object.values(packs).sort());
+  });
+});
+
 describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
   it("opens verified current Scientific and Patent views and preserves the earlier cutoff", async () => {
     const client = backend();
@@ -23,7 +33,7 @@ describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
     const base = { drugId, release: summary.release_id, cutoff: summary.cutoff, territory: "TH", horizon: 24 } as const;
     const scientific = await client.g3.readModule({ ...base, module: "scientific" });
     expect(scientific.status).toBe("partial");
-    expect(scientific.edition.id).toBe("mw-g3-c/4");
+    expect(scientific.edition.id).toBe("mw-g3-c/5");
     expect(scientific.rows.filter((row) => row.kind === "assay" && row.synthetic === false)).toHaveLength(190);
     expect(scientific.rows.filter((row) => row.scientificReference === true)).toHaveLength(2);
     expect(scientific.rows.filter((row) => row.kind === "trial" && row.synthetic !== true)).toHaveLength(14);

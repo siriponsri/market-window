@@ -943,7 +943,7 @@
   .rej h3 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
   .srcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
   .srccard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: normal; word-break: normal; }
-  .srccard a, .srccard code { overflow-wrap: anywhere; }
+  .srccard :global(a), .srccard code { overflow-wrap: anywhere; }
   .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-md); }
   .kv dt { color: var(--muted); font-size: var(--t-md); font-weight: 600; padding-top: 2px; }
   .kv dd { overflow-wrap: break-word; min-width: 0; }

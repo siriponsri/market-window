@@ -94,14 +94,10 @@
 
   const xTicks = $derived.by(() => {
     if (n === 0) return [] as { index: number; label: string; anchor: "start" | "middle" | "end" }[];
-    const step = Math.max(1, Math.ceil(n / (narrow ? 4 : 6)));
-    const indices: number[] = [];
-    for (let index = 0; index < n; index += step) indices.push(index);
     const last = n - 1;
-    if (indices[indices.length - 1] !== last) {
-      if (last - indices[indices.length - 1] < Math.max(1, Math.round(step / 2))) indices[indices.length - 1] = last;
-      else indices.push(last);
-    }
+    // Even spacing keeps the edge labels, which grow inwards, clear of their neighbours.
+    const gaps = Math.min(narrow ? 2 : 5, last);
+    const indices = [...new Set(Array.from({ length: gaps + 1 }, (_, at) => (gaps ? Math.round((at * last) / gaps) : 0)))];
     return indices.map((index, at): { index: number; label: string; anchor: "start" | "middle" | "end" } => {
       const anchor: "start" | "middle" | "end" = at === 0 && index === 0 ? "start" : index === last ? "end" : "middle";
       return {

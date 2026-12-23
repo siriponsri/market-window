@@ -473,7 +473,7 @@ mod tests {
         let mut scientific = query("scientific", "2026-11-27", "TH");
         scientific["drugId"] = json!("U:U188XYD42P");
         let view = g3::read_lane(&session, &scientific, pins, stage.as_deref(), &records).unwrap();
-        assert_eq!(view["edition"]["id"], "mw-g3-c/4");
+        assert_eq!(view["edition"]["id"], "mw-g3-c/5");
         assert_eq!(list(&view, "rows").iter().filter(|row| row["kind"] == "assay"
             && row["synthetic"] == false).count(), 190);
         assert_eq!(list(&view, "rows").iter().filter(|row| row["scientificReference"] == true).count(), 2);

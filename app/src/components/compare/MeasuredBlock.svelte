@@ -66,7 +66,7 @@
       <p>
         {tr("cmpModelsLabel")}
         {#each H2H_SUMMARY.models as model, index (model)}
-          {#if index > 0}, {/if}<span class="cmp-model" lang="en">{model}</span>
+          {#if index > 0}{", "}{/if}<span class="cmp-model" lang="en">{model}</span>
         {/each}
       </p>
       <p>{tr("cmpSpend", {
@@ -92,14 +92,14 @@
       <table class="cmp-table cmp-table-measured">
         <caption class="cmp-caption">{tr("cmpMeasuredTableCaption")}</caption>
         <colgroup>
-          <col style="width: 24%" />
-          <col style="width: 17%" />
-          <col style="width: 9%" />
-          <col style="width: 10%" />
-          <col style="width: 9%" />
-          <col style="width: 10%" />
-          <col style="width: 10%" />
-          <col style="width: 11%" />
+          <col width="24%" />
+          <col width="17%" />
+          <col width="9%" />
+          <col width="10%" />
+          <col width="9%" />
+          <col width="10%" />
+          <col width="10%" />
+          <col width="11%" />
         </colgroup>
         <thead>
           <tr>

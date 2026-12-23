@@ -1071,6 +1071,7 @@ details.live-more > summary { font-size: var(--t-sm); font-weight: 700; color: v
 .cmp-table-measured th.num, .cmp-table-measured td.num {
   text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
+.cmp-table-measured thead th.num { white-space: normal; }
 .cmp-table-compare { min-width: 860px; }
 .cmp-table-measured { min-width: 900px; }
 .cmp-table-results { min-width: 720px; }

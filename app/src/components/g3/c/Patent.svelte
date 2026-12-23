@@ -249,6 +249,14 @@
     },
   };
   const t = $derived(S[lang]);
+  // Task labels come from the reader in English.
+  const TASK_TH: Record<string, string> = {
+    "Verify the Thai patent record": "ยืนยันระเบียนสิทธิบัตรไทย",
+    "Verify Thai registration with Thai FDA": "ยืนยันการขึ้นทะเบียนยากับ อย. ไทย",
+  };
+  const OWNER_TH: Record<string, string> = { "Patent analyst": "นักวิเคราะห์สิทธิบัตร", "Regulatory affairs": "งานกำกับดูแลด้านทะเบียน" };
+  const taskText = (v: string) => (lang === "th" ? (TASK_TH[v] ?? v) : v);
+  const ownerText = (v: string) => (lang === "th" ? (OWNER_TH[v] ?? v) : v);
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const nonEmpty = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v : null);
@@ -416,7 +424,7 @@
           {#if view.openTasks.length === 0}
             <p>{t.noTasks}</p>
           {:else}
-            <ul class="plainlist tasklist">{#each view.openTasks as tk (tk.id)}<li lang="en">{tk.label}{#if tk.owner} ({tk.owner}){/if}</li>{/each}</ul>
+            <ul class="plainlist tasklist">{#each view.openTasks as tk (tk.id)}<li>{taskText(tk.label)}{#if tk.owner}{" "}({ownerText(tk.owner)}){/if}</li>{/each}</ul>
           {/if}
         </div>
         <p class="boundary"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>

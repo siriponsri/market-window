@@ -12,7 +12,7 @@ REVISED = "2026-11-30"
 BASE_DIGESTS = [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
-    "5fc86cbb59b3ad3c310ab31bba8e516ddffbba7f1756ef7",
+    "5fc86cbb59b3ad3c310ab31bba8d0979ef6bfdb9a6b8e516ddffbba7f1756ef7",
 ]
 DISCLAIMER = "Decision support only. Qualified counsel determines freedom to operate."
 

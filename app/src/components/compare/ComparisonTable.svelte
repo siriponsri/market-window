@@ -22,10 +22,10 @@
       <table class="cmp-table cmp-table-compare">
         <caption class="cmp-caption">{tr("cmpCompareCaption")}</caption>
         <colgroup>
-          <col style="width: 20%" />
-          <col style="width: 26%" />
-          <col style="width: 30%" />
-          <col style="width: 24%" />
+          <col width="20%" />
+          <col width="26%" />
+          <col width="30%" />
+          <col width="24%" />
         </colgroup>
         <thead>
           <tr>

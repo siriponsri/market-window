@@ -307,9 +307,9 @@
           <table class="cmp-table cmp-table-results" data-testid="cmp-results">
             <caption class="cmp-caption">{tr("cmpResultsCaption")}</caption>
             <colgroup>
-              <col style="width: 22%" />
-              <col style="width: 40%" />
-              <col style="width: 38%" />
+              <col width="22%" />
+              <col width="40%" />
+              <col width="38%" />
             </colgroup>
             <thead>
               <tr>

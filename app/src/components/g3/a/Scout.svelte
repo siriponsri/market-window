@@ -36,6 +36,8 @@
       colM3: "Model estimate (M3)",
       colScore: "Preference score",
       colParts: "W, T, F",
+      showAll: "Show all {n} drugs",
+      showFewer: "Show fewer",
       rankValue: "{r} of {n}",
       tie: "Tied with {k} other",
       tieMany: "Tied with {k} others",
@@ -106,6 +108,8 @@
       colM3: "ค่าประมาณของแบบจำลอง (M3)",
       colScore: "คะแนนความเหมาะสม",
       colParts: "W, T, F",
+      showAll: "แสดงยาทั้งหมด {n} รายการ",
+      showFewer: "แสดงน้อยลง",
       rankValue: "{r} จาก {n}",
       tie: "เท่ากับอีก {k} รายการ",
       tieMany: "เท่ากับอีก {k} รายการ",
@@ -212,6 +216,10 @@
   );
 
   const DEFAULTS = { W: "0.50", T: "0.25", F: "0.25" };
+  const INITIAL_ROWS = 20;
+  let showAll = $state(false);
+  const visibleRows = $derived(showAll ? rows : rows.slice(0, INITIAL_ROWS));
+
   let weights = $state({ ...DEFAULTS });
   let targetDate = $state("");
   let applied = $state<{ W: string; T: string; F: string } | null>(null);
@@ -265,14 +273,15 @@
   }
 
   const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
-  const partText = (v: number | null) => (v === null ? t.unknown : String(v));
+  const partText = (v: number | null) => (v === null ? t.unknown : String(Math.round(v * 1000) / 1000));
+  const tenth = (v: number) => Math.round(v * 10) / 10;
   const scoreText = (r: Row) =>
     r.state === "no_composite"
       ? t.noComposite
       : r.state === "needs_evidence" && r.lower !== null && r.upper !== null
-        ? fill(t.range, { a: r.lower, b: r.upper })
+        ? fill(t.range, { a: tenth(r.lower), b: tenth(r.upper) })
         : r.points !== null
-          ? fill(t.points, { p: r.points })
+          ? fill(t.points, { p: tenth(r.points) })
           : t.unknown;
   const tieText = (r: Row) => (r.tieSize > 1 ? fill(r.tieSize > 2 ? t.tieMany : t.tie, { k: r.tieSize - 1 }) : t.noTie);
 
@@ -343,7 +352,7 @@
                 </tr>
               </thead>
               <tbody>
-                {#each rows as r (r.id)}
+                {#each visibleRows as r (r.id)}
                   <tr data-testid="scout-row" data-state={r.state}>
                     <td data-label={t.colDrug}>
                       {#if r.drugId}<a class="drug" lang="en" href={href(r.drugId)}>{#each r.name.split(/(\S+\s+\d+)$/) as part, i}{#if i === 1}<span class="name-end">{part}</span>{:else}{part}{/if}{/each}</a>{:else}<span lang="en">{r.name}</span>{/if}
@@ -388,6 +397,11 @@
               </tbody>
             </table>
           </div>
+          {#if rows.length > INITIAL_ROWS}
+            <button type="button" class="btn btn-2 btn-sm mt" aria-expanded={showAll} data-testid="scout-more" onclick={() => (showAll = !showAll)}>
+              {showAll ? t.showFewer : fill(t.showAll, { n: rows.length })}
+            </button>
+          {/if}
         {/if}
       </section>
 

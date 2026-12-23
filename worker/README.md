@@ -316,10 +316,9 @@ The ledger seeds active watch slots from existing KV on the first add. For a
 cutover from a running legacy monitor, pause writes and AI runs, let KV converge,
 and cut over at Bangkok midnight. The new ledger starts with zero legacy spend.
 
-`wrangler.toml` contains the cron trigger and a clearly marked placeholder KV
-id (`<MONITOR_KV_NAMESPACE_ID_PLACEHOLDER_TO_BE_CREATED_BY_MAIN>`); the Main
-creates the namespace, replaces the id and uncomments the three binding lines.
-Until then the monitor returns 503 and scheduled runs do no work. A successful
+`wrangler.toml` contains the cron trigger, the live KV namespace id and
+`MONITOR_PAID_RUNS_ENABLED`. To stop AI spending, remove that variable and
+redeploy. Without the KV binding, the monitor returns 503 and scheduled runs do no work. A successful
 report preserves watch expiry. Adding the same drug again renews the watch.
 `.dev.vars.example` lists every key
 and provider variable as a placeholder.

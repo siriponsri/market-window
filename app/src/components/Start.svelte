@@ -191,7 +191,7 @@
       {#if rankHits.length > 0}
         <section class="sample panel" aria-labelledby="sample-h">
           <div class="panel-head">
-            <h2 id="sample-h">{tr("homeSampleTitle")}</h2>
+            <h2 id="sample-h">{tr(isSample ? "homeSampleTitle" : "homeGroupPrepared")}</h2>
             <span class="panel-meta">{isSample ? tr("homeSampleTag") : tr("homeRankTitle")}</span>
           </div>
           <ol class="sample-list">

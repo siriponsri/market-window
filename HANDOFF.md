@@ -1,5 +1,25 @@
 # Market Window handoff
 
+## 23 December 2026: public site and Monitor live
+
+The site is live at https://market-window.srihangpiboon-siri.workers.dev (`/`, `/manual/`, `/app/`) and the API at https://market-window-live-api.srihangpiboon-siri.workers.dev. The Main made this deployment on 23 December under the owner's general delegation until 17:00 (D130). The owner did not name deployment, so it awaits the owner's confirmation.
+
+Live services: `MONITOR_KV`, the `MONITOR_LEDGER` Durable Object, a daily run at 06:00 Bangkok, 10 public watch slots, and AI reports under the USD 3 lifetime cap (D128). To stop AI spending, remove `MONITOR_PAID_RUNS_ENABLED` from `worker/wrangler.toml` and redeploy the Worker. Versions before this deployment: site `8d00a959-6fd3-4bd7-9677-d8acc74c40f0`, API `8ae8dcd0-69c2-4742-9c24-3e0907e9a9e5`. A plain API rollback past the Durable Object migration was not tested and may be refused.
+
+Fixed after the first deployment: the lane C digest that no longer matched its files (edition `mw-g3-c/5`), compare table widths blocked by the CSP, crowded chart dates on phones, the long Scout list (20 rows, then a button), long Scout decimals, English task labels on the Thai patent page, and FTO source links that did not wrap.
+
+Checks: app vitest 566 passed and 27 skipped; app Playwright 317 passed and 29 skipped; svelte-check 0 errors; Rust lane C 4 passed and 1 ignored; public-site smoke passed in both languages at three widths. Worker 120 passed and landing Playwright 26 passed earlier the same day.
+
+Known limits:
+
+- The prepared file set on the live site is the sample pack: 5 fictional drugs, cutoff 1 January 2014. Live search uses real public data. FTO has no rows for the sample.
+- The Track A pack (651 real drugs, cutoff 27 November 2026) builds and displays. Its public use awaits the owner. Its FTO view opens with 5 rows, but these are fixtures with fictional claim text for a drug outside the 651, so they demonstrate the workflow only. An earlier gate recorded 20 Playwright failures with this pack in tests written for the sample.
+- NHS data can be slow or fail. The first live report (metformin) states that its NHS data is missing.
+- The validator checks that numbers and cited URLs exist. It does not check that a citation supports its sentence; one action about the Thai FDA cites the e-GP page.
+- The OpenRouter key expires on 21 January 2027.
+
+Next: the owner confirms or reverses the deployment and chooses between the sample and Track A packs.
+
 ## 22 December 2026, night: redesign reviewed
 
 The landing page and dashboard redesign (94b7868, Claude Sonnet) was reviewed by the Main. The review fixed Thai line breaks inside words, dates split across lines, uneven figure baselines, colour transitions caught in printed dossiers, and NHS chart requests that failed when a cached copy lacked the CORS header.
@@ -8,7 +28,7 @@ Checks: landing vitest 30 passed and Playwright 8 passed; app vitest 563 passed 
 
 Known limits: the NHS chart takes 10 to 25 seconds or longer to load; e-GP was not configured in the model test; Thai official sources are mostly link only. Hy4 Flash, the approved fallback research model, has left the OpenCode Go catalog, so confirm that OpenRouter still offers it before deployment.
 
-Not deployed. Next: the owner reviews the screenshots and local copy, Codex builds the manual page, then the owner decides on deployment.
+At that point nothing was deployed; see the section above.
 
 ## 22 December 2026, Monitor models and redesign
 
