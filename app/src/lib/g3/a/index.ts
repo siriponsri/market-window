@@ -87,7 +87,7 @@ const seedReview = (value: 0 | 1 | null, component: "T" | "F"): ComponentReview 
 
 function scoutProjection(row: RankRow, rosterSize: number, capacity: number, result: ReturnType<typeof preference>, T: unknown, F: unknown) {
   const status = result.ok ? result.data.status : "ineligible";
-  return { ...row, drugId: row.id, rank: row.nativeRank, m3: row.native, label: "Model estimate (M3)",
+  return { ...row, drugId: row.id, rank: row.nativeRank, m3: row.calibrated, label: "Model estimate (M3)",
     rosterSize, capacity, W: row.midrank ? row.midrank.numerator / row.midrank.denominator : null,
     wState: row.midrank ? "defined" : "undefined", T, F,
     state: status === "complete" ? "complete" : status === "needs-evidence" ? "needs_evidence" : "no_composite",

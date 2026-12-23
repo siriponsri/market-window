@@ -359,6 +359,8 @@ test("axe WCAG 2.2 AA: compare page in EN and TH, and with checked results", asy
   await runSampleCheck(page);
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // The button fades back from its disabled colours. Measure the settled state.
+    await Promise.all([...document.querySelectorAll(".cmp-actions .btn")].flatMap((el) => el.getAnimations()).map((a) => a.finished));
   });
   const summaryWithResults = await axeViolations(page);
   expect(summaryWithResults, summaryWithResults.join("\n")).toEqual([]);

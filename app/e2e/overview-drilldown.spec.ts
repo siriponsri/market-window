@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const drug = 'FICTIONAL%20SAMPLE%201';
+const drug = process.env.MW_E2E_FULL === '1' ? 'U%3ANDU3J18APO' : 'FICTIONAL%20SAMPLE%201';
 const target = '2016-01-02';
 const route = `#/drug/${drug}?target=${target}`;
 test('the legal sentence sits in the flow, so the date input is never covered and no extra action is needed', async ({ page }) => {
@@ -134,7 +134,9 @@ for (const module of ['market', 'patent', 'fto'] as const) {
 }
 
 test('market dataset selection survives source drawer and locale switch', async ({ page }) => {
-  await page.goto(`/?lang=en&theme=light#/drug/${drug}/market?target=${target}`);
+  // Market records ship for the sample drug only, with either pack.
+  const marketDrug = 'FICTIONAL%20SAMPLE%201';
+  await page.goto(`/?lang=en&theme=light#/drug/${marketDrug}/market?target=${target}`);
   const select = page.getByTestId('pk-select');
   await expect(select.locator('option')).toHaveCount(12);
   const value = await select.locator('option').nth(1).getAttribute('value');

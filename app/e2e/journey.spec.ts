@@ -14,7 +14,7 @@ test("search, open a dossier, enter a target, switch language and theme", async 
 
   const box = page.getByRole("searchbox", { name: SEARCH_LABEL.en, exact: true });
   if (FULL) {
-    await expect(page.getByText(/Top of the review queue at 24 months/)).toBeVisible();
+    await expect(page.locator("#sample-h")).toBeVisible();
     await box.fill("semaglutide");
   } else {
     await box.fill("sample 3");
@@ -25,6 +25,9 @@ test("search, open a dossier, enter a target, switch language and theme", async 
   await first.click();
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  // Real drugs lead on to live data; fictional ones have none.
+  if (FULL) await expect(page.getByTestId("ov-link-live")).toHaveAttribute("href", /^#\/live\/semaglutide$/i);
+  else await expect(page.getByTestId("ov-link-live")).toHaveCount(0);
   await page.getByTestId("forecast-details").locator("summary").click();
   for (const months of [12, 24]) {
     await expect(page.getByTestId(`estimate-${months}`)).toContainText(ESTIMATE_LABEL.en);

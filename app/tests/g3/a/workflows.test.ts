@@ -117,6 +117,8 @@ describe("staged and private", () => {
       expect.objectContaining({ id: "review", unitPrice: "105", copiedFrom: { id: "base", version: 1 } }),
     ]));
     const before = await first.g3.readModule(query);
+    // The page labels this number as calibrated, as the overview does.
+    for (const row of before.rows) expect(row.m3).toBe(row.calibrated);
     expect(await first.g3.runLocalAction({ module: "scout", action: "calculate", payload: {
       drugId: "FICTIONAL SAMPLE 1", target: "2027-01-01", weights: { W: "0.7", T: "0.2", F: "0.1" },
     } })).toMatchObject({ ok: true, data: { tieRule: "ascending_m3_midrank_then_dossier_id" } });

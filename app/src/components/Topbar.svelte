@@ -1,6 +1,6 @@
 <script lang="ts">
   import { nav, setDrawer } from "../lib/nav.svelte.ts";
-  import { route, setLang, setTheme, tr, ui } from "../lib/state.svelte.ts";
+  import { drugName, route, setLang, setTheme, tr, ui } from "../lib/state.svelte.ts";
   import { t as monitorText } from "../lib/strings/monitor.ts";
   import { t3c } from "../lib/strings/live3c.ts";
   import DrugSearch from "./live/DrugSearch.svelte";
@@ -8,7 +8,7 @@
   const title = $derived.by(() => {
     const r = route.current;
     if (r.name === "live") return r.ingredient;
-    if (r.name === "drug") return r.id;
+    if (r.name === "drug") return drugName(r.id);
     if (r.name === "monitor") return monitorText("monNav");
     if (r.name === "compare") return tr("cmpNav");
     if (r.name === "passages") return t3c("psgNav");

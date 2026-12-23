@@ -3,7 +3,7 @@
   import type { Backend, DossierView } from "../lib/backend.ts";
   import { nameOf } from "../lib/label.ts";
   import { formatDay } from "../lib/dates.ts";
-  import { armOverviewFocus, drugHash, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
+  import { armOverviewFocus, drugHash, liveHash, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
   import PageHeader from "./PageHeader.svelte";
@@ -257,6 +257,12 @@
           data-testid="ov-link-fto"
           onclick={(event) => rememberReturn(event, "ov-link-fto", "fto")}>{tr("ftoEvidence")}</a>
       </p>
+      {#if view.release.kind === "track_a" && view.drug.display_name}
+        <div class="ov-live">
+          <a class="btn btn-2" href={liveHash(view.drug.display_name)} data-testid="ov-link-live">{tr("dossierLive")}</a>
+          <p class="small">{tr("dossierLiveLine")}</p>
+        </div>
+      {/if}
     </section>
 
     <details class="more" data-testid="case-details">
@@ -321,6 +327,16 @@
     flex-wrap: wrap;
     gap: var(--s2) var(--s5);
     margin: var(--s2) 0 0;
+  }
+  .ov-live {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2) var(--s4);
+    margin-top: var(--s4);
+  }
+  .ov-live p {
+    margin: 0;
   }
   .ov-evidence-links a {
     font-size: max(1rem, 16px);

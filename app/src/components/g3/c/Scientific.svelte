@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageHeader from "../../PageHeader.svelte";
-  import { tr } from "../../../lib/state.svelte.ts";
+  import { drugName, tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
@@ -496,7 +496,7 @@
 </PageHeader>
 {#if drugId}
   <div class="case-bar mt">
-    <p class="case-id"><code class="ident" lang="en">{drugId}</code></p>
+    <p class="case-id"><code class="ident" lang="en">{drugName(drugId)}</code></p>
     <p class="small"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
   </div>
 {/if}

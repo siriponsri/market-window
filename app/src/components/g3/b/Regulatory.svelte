@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageHeader from "../../PageHeader.svelte";
-  import { tr } from "../../../lib/state.svelte.ts";
+  import { drugName, tr } from "../../../lib/state.svelte.ts";
   import type { OpenTask, ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
@@ -366,7 +366,7 @@
   {/snippet}
 </PageHeader>
 {#if drugId}
-  <p class="scope-line"><span class="ident" lang="en">{drugId}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
+  <p class="scope-line"><span class="ident" lang="en">{drugName(drugId)}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
 {/if}
 
 {#if model.status === "loading"}

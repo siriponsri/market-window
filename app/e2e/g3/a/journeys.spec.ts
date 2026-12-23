@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const sentinel = "MW_PRIVATE_PORTFOLIO_904261";
 const studioDrug = process.env.MW_E2E_FULL === "1" ? "U:NDU3J18APO" : "FICTIONAL SAMPLE 1";
+const [rowA, rowB] = process.env.MW_E2E_FULL === "1" ? ["dolutegravir", "semaglutide"] : ["FICTIONAL SAMPLE 1", "FICTIONAL SAMPLE 2"];
 const dossier = "#/drug/" + encodeURIComponent(studioDrug);
 
 for (const lang of ["en", "th"]) {
@@ -11,7 +12,7 @@ for (const lang of ["en", "th"]) {
     await page.goto(`/?lang=${lang}#/portfolio`);
     await page.locator("details.paste summary").click();
     // The default roster has unique names; a mismatched presentation is its supported ambiguous case.
-    await page.locator("#pf-paste").fill('ingredient,form\nFICTIONAL SAMPLE 1,unlisted form\n"bad"quote,issue\nFICTIONAL SAMPLE 2,\n');
+    await page.locator("#pf-paste").fill(`ingredient,form\n${rowA},unlisted form\n"bad"quote,issue\n${rowB},\n`);
     await page.locator(".import-submit").click();
     const rows = page.getByTestId("portfolio-row");
     await expect(rows).toHaveCount(3);
@@ -22,7 +23,7 @@ for (const lang of ["en", "th"]) {
     await expect(rows.nth(1)).toHaveAttribute("data-status", "parse_error");
     await expect(rows.nth(1)).toContainText(lang === "th" ? "อ่านบรรทัดนี้เป็นระเบียน CSV หนึ่งรายการไม่ได้" : "The line could not be read as one CSV record.");
     await expect(rows.nth(2)).toHaveAttribute("data-status", "known");
-    await expect(rows.nth(2)).toContainText("FICTIONAL SAMPLE 2");
+    await expect(rows.nth(2)).toContainText(rowB);
   });
 }
 
@@ -34,7 +35,7 @@ test("Portfolio groups a localized file input and pasted preview with local-only
   await expect(page.locator("details.format")).not.toHaveAttribute("open", "");
   await expect(page.getByText(/ไม่ส่งออกผ่านเครือข่าย/)).toBeVisible();
   await page.locator("details.paste summary").click();
-  await page.locator("#pf-paste").fill('ingredient,note\nFICTIONAL SAMPLE 1,example\nmissing,unmatched\n"bad"quote,issue\n');
+  await page.locator("#pf-paste").fill(`ingredient,note\n${rowA},example\nmissing,unmatched\n"bad"quote,issue\n`);
   await page.locator(".import-submit").click();
   const rows = page.getByTestId("portfolio-row");
   await expect(rows).toHaveCount(3);

@@ -3,7 +3,7 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
   let { model, lang, drugId, target = "" }: ViewProps = $props();
@@ -361,7 +361,7 @@
 </PageHeader>
 <p class="lede mt">{t.lede}</p>
 {#if drugId}
-  <p class="case-line"><span class="case-label">{t.caseLabel}</span> <span class="hash" lang="en">{drugId}</span></p>
+  <p class="case-line"><span class="case-label">{t.caseLabel}</span> <span class="hash" lang="en">{drugName(drugId)}</span></p>
 {/if}
 {#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 

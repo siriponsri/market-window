@@ -139,6 +139,8 @@ export const STRINGS = {
   modRegulatory: { en: "Regulatory", th: "กำกับดูแล" },
   evidenceAssumptions: { en: "Evidence and assumptions", th: "หลักฐานและสมมติฐาน" },
   forecastInMarket: { en: "Forecast in Market", th: "พยากรณ์ในหน้าตลาด" },
+  dossierLive: { en: "Open live data for this drug", th: "เปิดข้อมูลสดของยานี้" },
+  dossierLiveLine: { en: "Market, competitors, patents and trials from official sources, fetched when you open the page.", th: "ข้อมูลตลาด คู่แข่ง สิทธิบัตร และการทดลองจากแหล่งทางการ ดึงใหม่เมื่อเปิดหน้า" },
   ftoEvidence: { en: "FTO evidence", th: "หลักฐาน FTO" },
   modPatent: { en: "Patent", th: "สิทธิบัตร" },
   modFto: { en: "FTO Workspace", th: "พื้นที่ทำงาน FTO" },

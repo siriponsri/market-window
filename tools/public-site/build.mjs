@@ -2,6 +2,7 @@
 import { mkdtemp, mkdir, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve, join } from "node:path";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 
@@ -9,6 +10,11 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const parent = join(root, "local-data", "public-site");
 await mkdir(parent, { recursive: true });
 const output = await mkdtemp(join(parent, "build-"));
+// The public site ships the 651-drug pack (D131). Pass --sample to assemble the fictional fixture instead.
+const wanted = process.argv.includes("--sample") ? "replay-v1" : "track-a-v1-names";
+const pins = JSON.parse(await readFile(join(root, "app/pins.json"), "utf8"));
+const staged = createHash("sha256").update(await readFile(join(root, "app/public/pack/manifest.json"))).digest("hex");
+assert.equal(staged, pins.packs[wanted], "app/public/pack is not " + wanted + ". Stage it with app/scripts/stage-pack.mjs first.");
 const api = "https://market-window-live-api.srihangpiboon-siri.workers.dev";
 for (const project of ["landing", "app"]) {
   const cwd = join(root, project);

@@ -3,7 +3,7 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import ExtLink from "../../ExtLink.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
@@ -603,7 +603,7 @@
 <p class="legal-note mt" data-testid="fto-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{DISCLAIMER[lang]}</span></p>
 {#if drugId || (view && syntheticSeen)}
   <p class="chips">
-    {#if drugId}<span class="chip" lang="en">{drugId}</span>{/if}
+    {#if drugId}<span class="chip" lang="en">{drugName(drugId)}</span>{/if}
     {#if view && syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
   </p>
 {/if}

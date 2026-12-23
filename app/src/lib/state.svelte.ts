@@ -140,6 +140,9 @@ export function replayHash(id = ""): string {
 }
 
 export const route = $state<{ current: Route }>({ current: { name: "start" } });
+/** Display names by drug id, filled when a drug page opens. Until then a page shows the id. */
+export const drugNames = $state<Record<string, string>>({});
+export const drugName = (id: string) => drugNames[id] ?? id;
 
 export function syncRoute(): void {
   route.current = parseHash(location.hash);

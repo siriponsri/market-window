@@ -1,8 +1,32 @@
 # Market Window handoff
 
-## 23 December 2026: public site and Monitor live
+## 23 December 2026, evening: 651 real drugs live (D131)
 
-The site is live at https://market-window.srihangpiboon-siri.workers.dev (`/`, `/manual/`, `/app/`) and the API at https://market-window-live-api.srihangpiboon-siri.workers.dev. The Main made this deployment on 23 December under the owner's general delegation until 17:00 (D130). The owner did not name deployment, so it awaits the owner's confirmation.
+The owner confirmed the deployment and asked for the real drugs (D131). The public site now serves the Track A pack: 651 real drugs, cutoff 27 November 2026. Site version `47856068-851c-49ff-bbde-b376e30e5491`, build `build-3SIcSH`. The previous version, with the sample pack, is `f14db868-fce8-4129-9cd7-ef9c099a5d09`. The API Worker did not change.
+
+`tools/public-site/build.mjs` now refuses any pack in `app/public/pack` except `track-a-v1-names`; `--sample` allows the sample pack. Stage a pack from `app/` with `node scripts/stage-pack.mjs <pack folder or fixture> web`. Run Playwright with `MW_E2E_FULL=1` when the real pack is staged.
+
+Fixed before release:
+
+- Scout showed the raw M3 score under the label "Calibrated". It now shows the calibrated value, as the overview does (edoxaban: 14.2%, previously 11.7%). Ranks do not change.
+- Drug pages showed codes such as `U:NDU3J18APO`. The top bar and six module pages now show the drug name.
+- Edoxaban's Scout score uses invented T and F values from the lane A example. Its row now says so.
+- The overview of each real drug has a button to its live data.
+- The four "met" pictures in the manual were retaken. `capture-manual.mjs --search` retakes only the search pictures.
+
+Checks: vitest 566 passed and 27 skipped; svelte-check 0 errors; Playwright 286 passed and 60 skipped with the real pack, 317 passed and 29 skipped with the sample; smoke passed. On the live site, seven pages were checked in English at 1440 px and Thai at 390 px, with no sideways scrolling or script errors. One NHS request failed there; that source is known to be unreliable.
+
+Known limits with real drugs:
+
+- The prepared competitor, regulatory, patent, FTO and scientific pages have no data for many drugs. No real drug has prepared market records, and the Market page shows the NHS paracetamol forecast for every drug. The live-data button is the way to current data.
+- The five FTO rows and the patent cases are examples for drugs outside the 651, and are labelled as such. Business Studio opens edoxaban with labelled example scenarios.
+- The research evidence page is very long on phones.
+
+Next: decide whether to hide prepared pages that have no data for the drug, and replace the FTO examples with reviewed rows.
+
+## 23 December 2026, morning: public site and Monitor live
+
+The site is live at https://market-window.srihangpiboon-siri.workers.dev (`/`, `/manual/`, `/app/`) and the API at https://market-window-live-api.srihangpiboon-siri.workers.dev. The Main made this deployment on 23 December under the owner's general delegation until 17:00 (D130). The owner confirmed it that evening (D131).
 
 Live services: `MONITOR_KV`, the `MONITOR_LEDGER` Durable Object, a daily run at 06:00 Bangkok, 10 public watch slots, and AI reports under the USD 3 lifetime cap (D128). To stop AI spending, remove `MONITOR_PAID_RUNS_ENABLED` from `worker/wrangler.toml` and redeploy the Worker. Versions before this deployment: site `8d00a959-6fd3-4bd7-9677-d8acc74c40f0`, API `8ae8dcd0-69c2-4742-9c24-3e0907e9a9e5`. A plain API rollback past the Durable Object migration was not tested and may be refused.
 
@@ -18,7 +42,7 @@ Known limits:
 - The validator checks that numbers and cited URLs exist. It does not check that a citation supports its sentence; one action about the Thai FDA cites the e-GP page.
 - The OpenRouter key expires on 21 January 2027.
 
-Next: the owner confirms or reverses the deployment and chooses between the sample and Track A packs.
+The first two limits describe the sample pack and are superseded by the section above.
 
 ## 22 December 2026, night: redesign reviewed
 

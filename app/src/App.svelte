@@ -3,7 +3,8 @@
   import { createBackend, type Backend } from "./lib/backend.ts";
   import type { PackSummary } from "./lib/view.ts";
   import { formatDay } from "./lib/dates.ts";
-  import { consumeOverviewFocus, route, syncRoute, tr, ui } from "./lib/state.svelte.ts";
+  import { nameOf } from "./lib/label.ts";
+  import { consumeOverviewFocus, drugNames, route, syncRoute, tr, ui } from "./lib/state.svelte.ts";
   import Topbar from "./components/Topbar.svelte";
   import SideNav from "./components/SideNav.svelte";
   import { initNav, nav } from "./lib/nav.svelte.ts";
@@ -44,6 +45,14 @@
   });
 
   const inDossier = $derived(route.current.name === "drug");
+
+  $effect(() => {
+    const current = route.current;
+    if (pack.status !== "ready" || current.name !== "drug") return;
+    backend.dossier(current.id).then((found) => {
+      if (found) drugNames[current.id] = nameOf(found.drug);
+    }, () => {});
+  });
 
   // Focus the destination heading once after an intentional drill-down from an Overview
   // evidence link. Module headings can appear after their data loads, so wait with a
