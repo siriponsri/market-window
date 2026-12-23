@@ -67,6 +67,9 @@ for (const width of [390, 1366, 1920]) for (const lang of ["th","en"]) {
   await page.waitForURL(site+"/app/#/monitor");
   await page.waitForLoadState("networkidle");
   await capture("monitor");
+  await page.goto(site+"/?old#/monitor");
+  await page.waitForURL(site+"/app/#/monitor");
+  await page.getByTestId("monitor-page").waitFor();
   assert(watches>0,JSON.stringify(errors));
   assert.deepEqual(errors,[]);
   console.log("PASS",lang,width,height);

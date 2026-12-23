@@ -12,7 +12,7 @@ workers_dev = true
 [vars]
 ALLOWED_ORIGINS = "https://market-window.srihangpiboon-siri.workers.dev,http://localhost:5173,http://localhost:4173"
 # Monitor limits (defaults match worker/src/monitor/kv.ts):
-# MONITOR_PAID_RUNS_ENABLED = "true"  # Final switch: set when the owner approves deployment.
+MONITOR_PAID_RUNS_ENABLED = "true"  # Enabled 23 Dec 2026 by the Main under owner delegation (D130). Remove to stop AI spending.
 # MONITOR_MAX_ACTIVE = "10"
 # MONITOR_ADD_PER_IP_PER_DAY = "2"
 # MONITOR_MAX_LLM_CALLS_PER_DAY = "60"
@@ -44,8 +44,7 @@ class_name = "MonitorLedger"
 tag = "monitor-ledger-v1"
 new_sqlite_classes = ["MonitorLedger"]
 
-# Monitor KV namespace. PLACEHOLDER ONLY: the Main creates the namespace with
-# `wrangler kv namespace create MONITOR_KV` and replaces the id below.
-# [[kv_namespaces]]
-# binding = "MONITOR_KV"
-# id = "<MONITOR_KV_NAMESPACE_ID_PLACEHOLDER_TO_BE_CREATED_BY_MAIN>"
+# Monitor KV namespace, created 23 Dec 2026.
+[[kv_namespaces]]
+binding = "MONITOR_KV"
+id = "e173adee55724dfdb34b67cf4933c1c2"

@@ -36,4 +36,6 @@ const rules = landing.replace(/^\/\*$/m, "/") + "\n" + landing.replace(/^\/\*$/m
   app.replace(/^\/\*$/m, "/app/*").replace(/^\/pack\/\*$/m, "/app/pack/*");
 await writeFile(join(output, "_headers"), rules);
 await rm(join(output, "app", "_headers"));
+// Monitor reports cite the Thai price file at its address from when the app was at the site root.
+await writeFile(join(output, "_redirects"), "/thai/* /app/thai/:splat 301\n");
 console.log(output);
