@@ -192,7 +192,8 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
         || (query.module === "scientific" && query.territory === "TH" && row.scientificReference === true)
         || (query.module === "fto" && query.territory === "TH" && row.territory === "US")
         || (query.module === "patent" && ["TH", "US"].includes(query.territory)
-          && ["usGrant", "thaiLookup", "listedConstraintRevision"].includes(row.kind))))
+          && ["usGrant", "thaiLookup", "listedConstraintRevision", "orangeBookPatentListing",
+            "orangeBookExclusivity"].includes(row.kind))))
       .map((row) => query.module === "fto"
         ? reviewRow(row as ReviewRow, evidence, context, storage)
         : { ...row, evidenceEdition: evidence.edition }));
@@ -207,6 +208,7 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
     include(member(context, "patent.json"));
     include(member(context, "orange-book.json"));
     include(member(context, "patent-bq.json"));
+    include(member(context, "us-listings.json"));
     if (!realPack(context)) include(asOf(context, "patent-editions.json", cutoff));
   } else if (query.module === "fto") {
     include(ftoEvidence(context, cutoff));

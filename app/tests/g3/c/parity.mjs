@@ -50,6 +50,9 @@ for (const patch of [
   { module: "patent", territory: "US" },
   { module: "fto" },
   { module: "fto", evidenceCutoff: "2026-11-29" },
+  ...["U:C4XNY919FW", "U:1326R5J1IA", "U:7M19191IKG"].flatMap(drugId => ["TH", "US"].map(territory =>
+    ({ module: "patent", drugId, territory, evidenceCutoff: "2026-12-23" }))),
+  { module: "patent", drugId: "U:C4XNY919FW", territory: "US", evidenceCutoff: "2026-12-22" },
 ]) {
   const query = { ...base, ...patch };
   const context = await openSidecar(readAt(g3Dir), pins.g3, "c", installed, query.evidenceCutoff);
@@ -59,5 +62,5 @@ for (const patch of [
     [packDir, pinsPath, "g3-read", JSON.stringify(query)],
     { encoding: "utf-8", maxBuffer: 8 * 1024 * 1024, env: { ...process.env, MW_G3_DIR: g3Dir } }));
   deepStrictEqual(web, native);
-  console.log(`PASS ${query.module} ${query.territory} ${query.evidenceCutoff}`);
+  console.log(`PASS ${query.module} ${query.territory} ${query.evidenceCutoff} ${web.rows?.length ?? 0} rows`);
 }

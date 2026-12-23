@@ -1,7 +1,7 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "c",
-  "edition": "mw-g3-c/6",
+  "edition": "mw-g3-c/7",
   "asOf": "2026-12-23",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
@@ -46,6 +46,10 @@
     "fto.json": {
       "sha256": "66e133f063817b6fcf9a99f07b38ca643cfd9cf84df270fec139a765413200d3",
       "size_bytes": 3470229
+    },
+    "us-listings.json": {
+      "sha256": "cdd7f7d95780c024b1020f080474c3d730f87f880eaf707f5eb195cf67db33f0",
+      "size_bytes": 3474928
     }
   }
 }

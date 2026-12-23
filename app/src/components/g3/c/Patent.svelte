@@ -3,8 +3,9 @@
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import { drugHash, drugName, moduleShown, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
+  import UsListings, { exclusivitiesOf, isUsListing, patentsOf } from "./UsListings.svelte";
 
   let { model, lang, drugId, target = "" }: ViewProps = $props();
 
@@ -105,13 +106,21 @@
       revNoPrior: "No earlier edition is recorded for this row.",
       revDateRole: "Date role",
       revSynthetic: "Fictional fixture row",
-      obTitle: "Orange Book rows",
-      obMeta: "Patent and exclusivity listings, US only",
-      obPatent: "Patent listing",
-      obExcl: "Exclusivity",
-      obProduct: "Product",
-      obListed: "Listed",
-      obFlags: "Flags",
+      listedLede: "The US patents and exclusivities that FDA lists for this drug's own applications, with the dates and scope that each applicant reported. A Thai status is never inferred from a US record.",
+      listedSummary: "FDA lists {p} {patents} and {x} {exclusivities} for this drug's own US applications, in the Orange Book edition of {ed}.",
+      patentOne: "US patent",
+      patentMany: "US patents",
+      exclusivityOne: "US exclusivity",
+      exclusivityMany: "US exclusivities",
+      listedThai: "No Thai patent search is recorded for this drug, so its patent position in Thailand is unknown.",
+      listedCopy: "Applicants report the dates and FDA publishes them without checking them. A listing does not say whether a patent is valid or would be infringed.",
+      factPatents: "US patents listed",
+      factExclusivities: "US exclusivities listed",
+      factAhead: "{n} with a date that has not passed",
+      factLastPatent: "Latest listed patent expiry",
+      factLastPatentSub: "without listings that have a removal request",
+      factLastExclusivity: "Latest listed exclusivity end",
+      factLastExclusivitySub: "a separate right from patents",
       tasksTitle: "Open tasks",
       noTasks: "No open task for this view.",
       basisTitle: "Edition and sources",
@@ -224,13 +233,21 @@
       revNoPrior: "ไม่มีรุ่นก่อนหน้าที่บันทึกไว้สำหรับแถวนี้",
       revDateRole: "บทบาทของวันที่",
       revSynthetic: "แถวตัวอย่างสมมติ",
-      obTitle: "แถว Orange Book",
-      obMeta: "รายการสิทธิบัตรและสิทธิผูกขาดข้อมูล เฉพาะสหรัฐฯ",
-      obPatent: "รายการสิทธิบัตร",
-      obExcl: "สิทธิผูกขาดข้อมูล",
-      obProduct: "ผลิตภัณฑ์",
-      obListed: "ขึ้นบัญชี",
-      obFlags: "เครื่องหมาย",
+      listedLede: "สิทธิบัตรและสิทธิผูกขาดตลาดของสหรัฐฯ ที่ FDA ขึ้นบัญชีไว้สำหรับคำขอของยานี้ พร้อมวันที่และขอบเขตตามที่ผู้ยื่นคำขอแจ้ง สถานะในไทยไม่เคยถูกอนุมานจากระเบียนของสหรัฐฯ",
+      listedSummary: "FDA ขึ้นบัญชี{patents} {p} รายการ และ{exclusivities} {x} รายการ สำหรับคำขอของยานี้ ใน Orange Book รุ่นวันที่ {ed}",
+      patentOne: "สิทธิบัตรสหรัฐฯ",
+      patentMany: "สิทธิบัตรสหรัฐฯ",
+      exclusivityOne: "สิทธิผูกขาดตลาด",
+      exclusivityMany: "สิทธิผูกขาดตลาด",
+      listedThai: "ไม่มีการบันทึกการค้นสิทธิบัตรไทยของยานี้ จึงยังไม่ทราบสถานะสิทธิบัตรในไทย",
+      listedCopy: "ผู้ยื่นคำขอเป็นผู้แจ้งวันที่ และ FDA เผยแพร่โดยไม่ได้ตรวจสอบ การขึ้นบัญชีไม่ได้บอกว่าสิทธิบัตรมีผลสมบูรณ์หรือไม่ หรือจะมีการละเมิดหรือไม่",
+      factPatents: "สิทธิบัตรสหรัฐฯ ที่ขึ้นบัญชี",
+      factExclusivities: "สิทธิผูกขาดตลาดที่ขึ้นบัญชี",
+      factAhead: "ยังไม่เลยวันที่ตามบัญชี {n} รายการ",
+      factLastPatent: "วันสิ้นอายุสิทธิบัตรที่ไกลที่สุด",
+      factLastPatentSub: "ไม่รวมรายการที่มีคำขอถอนออกจากบัญชี",
+      factLastExclusivity: "วันสิ้นสุดสิทธิผูกขาดที่ไกลที่สุด",
+      factLastExclusivitySub: "เป็นสิทธิที่แยกจากสิทธิบัตร",
       tasksTitle: "งานที่ยังเปิดอยู่",
       noTasks: "ไม่มีงานที่เปิดอยู่สำหรับมุมมองนี้",
       basisTitle: "รุ่นข้อมูลและแหล่งที่มา",
@@ -275,7 +292,14 @@
   const grants = $derived(rows.filter((r) => r.kind === "usGrant"));
   const lookups = $derived(rows.filter((r) => r.kind === "thaiLookup"));
   const revisions = $derived(rows.filter((r) => r.kind === "listedConstraintRevision"));
-  const obRows = $derived(rows.filter((r) => r.kind === "orangeBookPatentListing" || r.kind === "orangeBookExclusivity"));
+  const listings = $derived(rows.filter(isUsListing));
+  const patents = $derived(patentsOf(listings));
+  const exclusivities = $derived(exclusivitiesOf(listings));
+  // Most drugs have FDA listings only, without a US grant record or a Thai lookup.
+  const listedOnly = $derived(listings.length > 0 && grants.length === 0 && lookups.length === 0);
+  const listingEdition = $derived(allSources.find((s) => arr(listings[0]?.sourceIds).includes(s.sourceId))?.edition ?? "");
+  const viewDate = $derived(str(view?.edition.asOf));
+  const lastPatent = $derived(patents.map((p) => p.keptDate).sort().at(-1) ?? "");
   const lookupOf = (g: ProjectedRow) => {
     const id = str((g.family as Record<string, unknown> | undefined)?.thaiLookupId);
     return lookups.find((l) => l.id === id);
@@ -359,7 +383,7 @@
     {:else}<p>{tr("railMarketPatents")}</p>{/if}
   {/snippet}
 </PageHeader>
-<p class="lede mt">{t.lede}</p>
+<p class="lede mt">{listedOnly ? t.listedLede : t.lede}</p>
 {#if drugId}
   <p class="case-line"><span class="case-label">{t.caseLabel}</span> <span class="hash" lang="en">{drugName(drugId)}</span></p>
 {/if}
@@ -390,11 +414,16 @@
         <p class="scope-lead">
           {#if rows.length === 0}
             {fill(t.scopeEmpty, { date: day(str(view.edition.asOf)), ed: str(view.edition.id) })}
+          {:else if listedOnly}
+            {fill(t.listedSummary, { p: patents.length, x: exclusivities.length, patents: patents.length === 1 ? t.patentOne : t.patentMany, exclusivities: exclusivities.length === 1 ? t.exclusivityOne : t.exclusivityMany, ed: day(listingEdition) })}
           {:else}
             {fill(t.scopeSummary, { leads: grants.length, cases: cases.length, leadNoun: grants.length === 1 ? t.leadOne : t.leadMany, caseNoun: cases.length === 1 ? t.caseOne : t.caseMany, date: day(str(view.edition.asOf)), ed: str(view.edition.id) })}
           {/if}
         </p>
-        {#if rows.length > 0}
+        {#if listedOnly}
+          <p class="finding">{t.listedThai}</p>
+          <p class="answer-copy">{t.listedCopy}</p>
+        {:else if rows.length > 0}
           {#if lookups.length === 0}
             <p class="finding">{t.scopeThaiNoLookup}</p>
           {:else}
@@ -409,7 +438,14 @@
             {#if replaySeen}<p class="status-line">{t.replayChip}</p>{/if}
           </div>
         {/if}
-        {#if rows.length > 0}
+        {#if listedOnly}
+          <dl class="fb" data-testid="us-listing-facts">
+            <div><dt>{t.factPatents}<span class="sub">{fill(t.factAhead, { n: patents.filter((p) => p.date >= viewDate).length })}</span></dt><dd class="fig">{patents.length}</dd></div>
+            <div><dt>{t.factLastPatent}<span class="sub">{t.factLastPatentSub}</span></dt><dd class="fig">{lastPatent ? day(lastPatent) : "-"}</dd></div>
+            <div><dt>{t.factExclusivities}<span class="sub">{fill(t.factAhead, { n: exclusivities.filter((x) => x.date >= viewDate).length })}</span></dt><dd class="fig">{exclusivities.length}</dd></div>
+            <div><dt>{t.factLastExclusivity}<span class="sub">{t.factLastExclusivitySub}</span></dt><dd class="fig">{exclusivities[0] ? day(exclusivities[0].date) : "-"}</dd></div>
+          </dl>
+        {:else if rows.length > 0}
           <dl class="fb" data-testid="patent-facts">
             <div><dt>{t.factLeads}<span class="sub">{t.factLeadsSub}</span></dt><dd class="fig" data-testid="fact-leads">{grants.length}</dd></div>
             <div><dt>{t.factCases}<span class="sub">{t.factCasesSub}</span></dt><dd class="fig" data-testid="fact-cases">{cases.length}</dd></div>
@@ -601,29 +637,8 @@
         </section>
       {/if}
 
-      {#if obRows.length}
-        <section class="panel mt5" aria-labelledby="pt-ob-h">
-          <div class="panel-head"><h2 id="pt-ob-h">{t.obTitle}</h2><span class="panel-meta">{t.obMeta}</span></div>
-          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-          <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.obTitle })}>
-            <table class="rows" data-testid="ob-table">
-              <caption class="sr-only">{t.obTitle}</caption>
-              <thead><tr><th scope="col">{t.obProduct}</th><th scope="col">{t.obPatent}</th><th scope="col">{t.obListed}</th><th scope="col">{t.obFlags}</th><th scope="col">{t.colSource}</th></tr></thead>
-              <tbody>
-                {#each obRows as r (r.id)}
-                  <tr>
-                    <td data-label={t.obProduct}><span lang="en">{str(r.tradeName) || str(r.identity)}</span><span class="small block" lang="en">{str(r.strength)} {str(r.form)}, {str(r.route)}</span></td>
-                    <td data-label={t.obPatent}>{#if r.kind === "orangeBookExclusivity"}{t.obExcl}: <span lang="en">{str(r.exclusivityCode)}</span>{:else}<span class="hash" lang="en">{str(r.listedPatentNumber)}</span>{/if}</td>
-                    <td data-label={t.obListed}>{str(r.listedDate) ? day(str(r.listedDate)) : "-"}</td>
-                    <td data-label={t.obFlags} lang="en">{[r.useCode && `use ${str(r.useCode)}`, r.drugSubstanceFlag && "DS", r.drugProductFlag && "DP", r.delistFlag && "delist"].filter(Boolean).join(", ") || "-"}</td>
-                    <td data-label={t.colSource}>{#if hasSource(r)}<button type="button" class="cite" aria-label={fill(t.sourceFor, { what: str(r.listedPatentNumber) || str(r.exclusivityCode) })} onclick={(e) => openEntries(e, str(r.tradeName) || str(r.identity), [{ label: t.listingSource, sources: sourcesFor(r.sourceIds, allSources) }])}>{t.source}</button>{:else}<span class="small">{t.noRowSource}</span>{/if}</td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      {/if}
+      <UsListings {patents} {exclusivities} {lang} asOf={viewDate} {drugId} {allSources} onsource={openEntries}
+        ftoHref={drugId && moduleShown(drugId, "fto") ? drugHash(drugId, "fto", target) : ""} />
     {/if}
 
     <details class="more basis mt">

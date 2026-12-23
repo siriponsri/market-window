@@ -8,6 +8,7 @@ Decision support only. Qualified counsel determines freedom to operate.
 | `patent-editions.json`, `fto-fixture.json`, `scientific-fixture.json` | Market Window, Apache-2.0 for original fictional examples. | Synthetic spans are identified on every affected row. The FTO comparison cites the US court order and FDA letter as link-only public sources and retains factual presentation scope. |
 | `fto.json` | Listing facts: US Food and Drug Administration, Orange Book. Claim text: Google Patents Public Data by IFI CLAIMS Patent Services and Google, CC BY 4.0, read through the `patgr-data/us-patent-claims` index on Hugging Face at a pinned commit. | One row for each pack drug and unexpired listed US patent. The claim is the first independent claim, cut at 600 characters and marked when longer. Drawings are replaced with "[drawing]". No other patent prose, inventor names or legal judgment. Patents without a claim in the index have no claim text. |
 | `orange-book.json`, when admitted | US Food and Drug Administration, Orange Book. FDA-published structured facts. Applicant-supplied fields retain their listing provenance. | Exact keyed presentations, patent listings and exclusivity rows. The release date reflects acquisition of the source edition. |
+| `us-listings.json` | US Food and Drug Administration, Orange Book. FDA-published structured facts that applicants submit. | Every patent and exclusivity line of the pack drugs' own US applications, including dates that have passed and patents with a delisting request. Products share a row only when FDA gives them the same date, flags and use codes. Each source reference names the exact file lines. |
 | `chembl.json`, when admitted | ChEMBL, European Molecular Biology Laboratory, European Bioinformatics Institute. CC BY-SA 3.0. The official ChEMBL 37 SQLite archive supplies the projection. The extract and adaptations retain the same licence. | Separate extract of molecule hierarchy, activity, assay and target facts. Values, relation operators and units retain their source representation. No source assay narrative or efficacy estimates. |
 | `trials.json`, when admitted | ClinicalTrials.gov, U.S. National Library of Medicine. Registry factual fields with attribution and original record links under its Terms and Conditions. | Bounded field projection. Narrative, attachments, personal fields and results content excluded. Endpoint entries keep kind, ordinal and a locator, plus a time window when it has a simple factual form. |
 | `patent-bq.json`, when admitted | Google and IFI CLAIMS Patent Services, Google Patents Public Datasets, CC BY 4.0. | Exact Q1 grant matches and scoped Q2 bibliographic facts only. Exclude sampled Q0 rows from evidence, text, names of individuals and any unverified Thai national-status claim. |
@@ -32,7 +33,7 @@ For FTO actions provide `{ rowId, revision, role }`. Use the returned revision a
 | Module | Row kinds and available fields |
 | --- | --- |
 | Scientific | "molecule" and "assay" preserve molecule and parent IDs, assay, target and document IDs, standard type, relation, value and unit. "presentation" carries independent FDA identity, form, route and strength when "scientificReference" is true. "trial" carries design, population, endpoint metadata and "hasResults". The technical feasibility task belongs to R&D. |
-| Patent | "usGrant" carries US publication, kind, dated listings and "family.thaiLookupId". "thaiLookup" has search scope and separate Thai patent and registration statuses. "listedConstraintRevision" includes "supersedes" only in the revised edition. FDA listing and exclusivity rows are scoped to the associated US presentation. |
+| Patent | "usGrant" carries US publication, kind, dated listings and "family.thaiLookupId". "thaiLookup" has search scope and separate Thai patent and registration statuses. "listedConstraintRevision" includes "supersedes" only in the revised edition. FDA listing and exclusivity rows are scoped to the associated US presentation, or to one US application and its product numbers in `us-listings.json`. Both kinds also appear in the Thai view with territory "US". |
 | FTO | "claimReview", "scopeCheck" and "thaiReview" carry territory, intended act, route and feature, documented sources, dated status and per-row "reviewAction". "revision" is required for actions on a row. The row statuses distinguish unreviewed, verified, locked, reopened, rejected, parent-missing, claim-missing and unresolved. The real rows in `fto.json` serve the Track A packs. The fictional rows serve only the sample pack. |
 
 ## Reader metadata
@@ -54,6 +55,14 @@ py -3.12 -B data-pack/g3/c/check_fto.py local-data/fto/claims.jsonl <folder of U
 ```
 
 The check compares the captured claims with the USPTO release of PatentsView claims (DOI 10.5281/zenodo.15062183), which ends with 2024. A new Orange Book edition changes the revision of every US row, so it reopens every verified row. After a rebuild, assign a new sidecar revision and update the hashes in the lane manifest, the root manifest and `app/pins.json`.
+
+## US listings rebuild
+
+The listings come from the same Orange Book archive as the FTO rows. Rebuild both from one edition.
+
+```powershell
+py -3.12 -B data-pack/g3/c/us_listings.py <orange-book.zip> <pack> --edition <date> --captured <date>
+```
 
 ## ChEMBL 37 offline rebuild
 

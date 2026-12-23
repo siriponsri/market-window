@@ -79,6 +79,7 @@ for (const [lane, pin] of Object.entries(g3.lanes)) {
 
 if (!["web", "desktop", "both"].includes(where)) throw new Error(`Unknown staging target ${where}`);
 const staged = process.env.MW_STAGE_DIR && resolve(process.env.MW_STAGE_DIR);
+const scratch = staged || join(root, "node_modules");
 const targets = [];
 if (where === "web" || where === "both") targets.push(staged ? join(staged, "web") : join(root, "public"));
 if (where === "desktop" || where === "both") targets.push(staged ? join(staged, "desktop") : join(root, "src-tauri/resources"));
@@ -102,7 +103,8 @@ function stageSidecars(target) {
     }
     return;
   }
-  const next = mkdtempSync(join(editions, ".staging-"));
+  // A running dev server watches public/, and Windows refuses to rename a watched folder.
+  const next = mkdtempSync(join(scratch, ".g3-staging-"));
   try {
     for (const name of g3Files) {
       mkdirSync(dirname(join(next, name)), { recursive: true });
@@ -110,7 +112,7 @@ function stageSidecars(target) {
     }
     renameSync(next, active);
   } finally {
-    if (existsSync(next) && dirname(next) === resolve(editions)) rmSync(next, { recursive: true });
+    if (existsSync(next) && dirname(next) === resolve(scratch)) rmSync(next, { recursive: true });
   }
 }
 

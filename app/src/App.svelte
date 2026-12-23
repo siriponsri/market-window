@@ -8,6 +8,7 @@
   import Topbar from "./components/Topbar.svelte";
   import SideNav from "./components/SideNav.svelte";
   import { initNav, nav } from "./lib/nav.svelte.ts";
+  import { onNavigate, trackScroll } from "./lib/scroll.ts";
   import Start from "./components/Start.svelte";
   import Dossier from "./components/Dossier.svelte";
   import Replay from "./components/Replay.svelte";
@@ -36,12 +37,21 @@
     }
   }
 
+  function onHashChange(event: HashChangeEvent) {
+    syncRoute();
+    onNavigate(event);
+  }
+
   onMount(() => {
     initNav();
     syncRoute();
+    const stopTracking = trackScroll();
     void load();
-    window.addEventListener("hashchange", syncRoute);
-    return () => window.removeEventListener("hashchange", syncRoute);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      stopTracking();
+      window.removeEventListener("hashchange", onHashChange);
+    };
   });
 
   const inDossier = $derived(route.current.name === "drug");

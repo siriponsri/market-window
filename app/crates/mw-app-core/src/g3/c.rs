@@ -134,7 +134,8 @@ fn matches(row: &Value, query: &Value, cutoff: &str) -> bool {
             || (query["module"] == "scientific" && territory == "TH" && row["scientificReference"] == true)
             || (query["module"] == "fto" && territory == "TH" && row["territory"] == "US")
             || (query["module"] == "patent" && ["TH", "US"].contains(&territory)
-                && ["usGrant", "thaiLookup", "listedConstraintRevision"].contains(&kind)))
+                && ["usGrant", "thaiLookup", "listedConstraintRevision", "orangeBookPatentListing",
+                    "orangeBookExclusivity"].contains(&kind)))
 }
 
 fn read(
@@ -178,7 +179,7 @@ fn read(
             });
         }
         "patent" => {
-            for name in ["patent.json", "orange-book.json", "patent-bq.json"] {
+            for name in ["patent.json", "orange-book.json", "patent-bq.json", "us-listings.json"] {
                 include(members.get(name).unwrap_or(&Value::Null), |_| true);
             }
             let editions = snapshot(members, "patent-editions.json", cutoff);
@@ -496,7 +497,7 @@ mod tests {
         let mut scientific = query("scientific", "2026-11-27", "TH");
         scientific["drugId"] = json!("U:U188XYD42P");
         let view = g3::read_lane(&session, &scientific, pins, stage.as_deref(), &records).unwrap();
-        assert_eq!(view["edition"]["id"], "mw-g3-c/6");
+        assert_eq!(view["edition"]["id"], "mw-g3-c/7");
         assert_eq!(list(&view, "rows").iter().filter(|row| row["kind"] == "assay"
             && row["synthetic"] == false).count(), 190);
         assert_eq!(list(&view, "rows").iter().filter(|row| row["scientificReference"] == true).count(), 2);

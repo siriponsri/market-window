@@ -33,7 +33,7 @@ describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
     const base = { drugId, release: summary.release_id, cutoff: summary.cutoff, territory: "TH", horizon: 24 } as const;
     const scientific = await client.g3.readModule({ ...base, module: "scientific" });
     expect(scientific.status).toBe("partial");
-    expect(scientific.edition.id).toBe("mw-g3-c/6");
+    expect(scientific.edition.id).toBe("mw-g3-c/7");
     expect(scientific.rows.filter((row) => row.kind === "assay" && row.synthetic === false)).toHaveLength(190);
     expect(scientific.rows.filter((row) => row.scientificReference === true)).toHaveLength(2);
     expect(scientific.rows.filter((row) => row.kind === "trial" && row.synthetic !== true)).toHaveLength(14);
