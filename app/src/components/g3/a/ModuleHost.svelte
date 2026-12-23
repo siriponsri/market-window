@@ -25,12 +25,13 @@
 <script lang="ts">
   import type { Component } from "svelte";
   import type { Backend } from "../../../lib/backend.ts";
-  import type { G3Api, ModuleQuery, ModuleViewScope } from "../../../lib/g3/index.ts";
+  import { EVIDENCE_MODULES, type G3Api, type ModuleQuery, type ModuleViewScope } from "../../../lib/g3/index.ts";
   import { defaultModuleTerritory, moduleViewScope } from "../../../lib/g3/a/registry.ts";
   import type { PackSummary } from "../../../lib/view.ts";
-  import { G3_SLUGS, tr, ui, type G3Slug } from "../../../lib/state.svelte.ts";
+  import { drugNames, G3_SLUGS, tr, ui, type G3Slug } from "../../../lib/state.svelte.ts";
   import type { Key } from "../../../lib/i18n.ts";
   import MissingView from "./MissingView.svelte";
+  import EmptyView from "./EmptyView.svelte";
 
   // Views register by file name. A view for slug `market` is any components/g3/{a,b,c}/Market.svelte
   // (the lower-cased file name must equal the slug). Nothing imports a sibling view directly, so a
@@ -142,6 +143,10 @@
       });
   });
 
+  // An old link can still reach a page the menu hides. An earlier evidence date chosen on the page keeps its own view.
+  const noData = $derived(Boolean(drugId) && (EVIDENCE_MODULES as readonly string[]).includes(slug) && !evidenceCutoff &&
+    model.status === "ready" && model.view.status === "unavailable");
+
   const name = $derived(tr(NAMES[slug]));
   const back = $derived(drugId ? `#/drug/${encodeURIComponent(drugId)}${target ? `?target=${target}` : ""}` : "#/");
   const backLabel = $derived(drugId ? tr("backToOverview") : tr("backToSearch"));
@@ -153,6 +158,8 @@
   <MissingView {name} {slug} {back} {backLabel} {drugId} />
 {:else if loaded.status === "error"}
   <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{loaded.message}</code></p></div>
+{:else if noData}
+  <EmptyView {name} {slug} {back} {drugId} liveName={summary.kind === "track_a" ? drugNames[drugId] : undefined} />
 {:else}
   {@const View = loaded.view}
   <View {model} lang={ui.lang} {drugId} {target} {onaction} {onscope} territory={scope.territory} evidenceCutoff={scope.evidenceCutoff} release={scope.release} />

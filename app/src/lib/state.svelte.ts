@@ -3,6 +3,7 @@
 import { translate, type Key } from "./i18n.ts";
 import type { Lang } from "./dates.ts";
 import type { DrawerCite } from "./contract.ts";
+import { EVIDENCE_MODULES } from "./g3/index.ts";
 import type { Field, Trace } from "./research/index.ts";
 
 export type Theme = "light" | "dark";
@@ -143,6 +144,14 @@ export const route = $state<{ current: Route }>({ current: { name: "start" } });
 /** Display names by drug id, filled when a drug page opens. Until then a page shows the id. */
 export const drugNames = $state<Record<string, string>>({});
 export const drugName = (id: string) => drugNames[id] ?? id;
+
+/** Evidence modules with no data, by drug id, filled when a drug page opens. */
+export const emptyModules = $state<Record<string, readonly string[]>>({});
+/** Whether to link to a module. An evidence module stays out until the check shows it has data for this drug. */
+export function moduleShown(id: string, module: string): boolean {
+  if (!(EVIDENCE_MODULES as readonly string[]).includes(module)) return true;
+  return emptyModules[id] ? !emptyModules[id].includes(module) : false;
+}
 
 export function syncRoute(): void {
   route.current = parseHash(location.hash);

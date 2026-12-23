@@ -4,7 +4,7 @@
   import type { PackSummary } from "./lib/view.ts";
   import { formatDay } from "./lib/dates.ts";
   import { nameOf } from "./lib/label.ts";
-  import { consumeOverviewFocus, drugNames, route, syncRoute, tr, ui } from "./lib/state.svelte.ts";
+  import { consumeOverviewFocus, drugNames, emptyModules, route, syncRoute, tr, ui } from "./lib/state.svelte.ts";
   import Topbar from "./components/Topbar.svelte";
   import SideNav from "./components/SideNav.svelte";
   import { initNav, nav } from "./lib/nav.svelte.ts";
@@ -52,6 +52,14 @@
     backend.dossier(current.id).then((found) => {
       if (found) drugNames[current.id] = nameOf(found.drug);
     }, () => {});
+  });
+
+  // Links to evidence pages without data for this drug stay hidden. If the check fails, every page is linked.
+  const openDrug = $derived(route.current.name === "drug" ? route.current.id : "");
+  $effect(() => {
+    const id = openDrug;
+    if (pack.status !== "ready" || !id) return;
+    backend.g3.emptyModules(id).then((found) => (emptyModules[id] = found), () => (emptyModules[id] = []));
   });
 
   // Focus the destination heading once after an intentional drill-down from an Overview

@@ -443,6 +443,11 @@ export const STRINGS = {
   printHidden: { en: "Historical replay as of {date}. Outcome not revealed.", th: "เล่นซ้ำย้อนหลัง ณ วันที่ {date} ยังไม่เปิดผล" },
   printRevealed: { en: "This page contains a revealed historical outcome. Historical replay as of {date}.", th: "หน้านี้มีผลย้อนหลังที่เปิดแล้ว เล่นซ้ำย้อนหลัง ณ วันที่ {date}" },
   navPortfolio: { en: "Portfolio", th: "พอร์ตโฟลิโอ" },
+  g3EmptyTitle: { en: "{name}: no prepared data for this drug", th: "{name}: ยังไม่มีข้อมูลที่เตรียมไว้ของยานี้" },
+  g3EmptyBody: {
+    en: "Nothing has been collected for this drug on this page. That does not mean there is nothing to find.",
+    th: "หน้านี้ยังไม่ได้รวบรวมข้อมูลของยานี้ ซึ่งไม่ได้แปลว่าไม่มีข้อมูลอยู่จริง",
+  },
   g3MissingTitle: { en: "The {name} view is not part of this build", th: "ยังไม่มีมุมมอง {name} ในรุ่นนี้" },
   g3MissingBody: {
     en: "This view is registered under a fixed address but its component has not been assembled into this build yet. Nothing is shown here, so nothing on this page can be mistaken for a finding.",

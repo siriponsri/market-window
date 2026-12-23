@@ -3,7 +3,7 @@
   import type { Backend, DossierView } from "../lib/backend.ts";
   import { nameOf } from "../lib/label.ts";
   import { formatDay } from "../lib/dates.ts";
-  import { armOverviewFocus, drugHash, liveHash, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
+  import { armOverviewFocus, drugHash, liveHash, moduleShown, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
   import PageHeader from "./PageHeader.svelte";
@@ -126,6 +126,13 @@
     };
   });
 
+  const EVIDENCE_LINKS = [
+    { module: "market", label: "forecastInMarket" },
+    { module: "patent", label: "modPatent" },
+    { module: "fto", label: "ftoEvidence" },
+  ] as const;
+  const evidenceLinks = $derived(EVIDENCE_LINKS.filter(({ module }) => moduleShown(id, module)));
+
   // Same rounding as the Facts rows, so the two presentations cannot disagree.
   const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 
@@ -177,6 +184,7 @@
   {@const label = nameOf(view.drug)}
   {@const nameCite = view.citations.find((c) => c.n === view.drug.name_cite)}
   {@const lastHorizon = view.horizons[1]}
+  {@const hasLive = view.release.kind === "track_a" && Boolean(view.drug.display_name)}
   <div class="dossier-overview" bind:this={overviewEl}>
     <PageHeader title={label} titleLang="en">
       {#snippet pretitle()}
@@ -241,29 +249,27 @@
     </div>
     <Facts {view} />
 
+    {#if evidenceLinks.length || hasLive}
     <section class="ov-evidence" aria-labelledby="ov-evidence-h">
       <h2 id="ov-evidence-h">{tr("evidenceAssumptions")}</h2>
-      <p class="ov-evidence-links">
-        <a
-          href={drugHash(id, "market", target)}
-          data-testid="ov-link-market"
-          onclick={(event) => rememberReturn(event, "ov-link-market", "market")}>{tr("forecastInMarket")}</a>
-        <a
-          href={drugHash(id, "patent", target)}
-          data-testid="ov-link-patent"
-          onclick={(event) => rememberReturn(event, "ov-link-patent", "patent")}>{tr("modPatent")}</a>
-        <a
-          href={drugHash(id, "fto", target)}
-          data-testid="ov-link-fto"
-          onclick={(event) => rememberReturn(event, "ov-link-fto", "fto")}>{tr("ftoEvidence")}</a>
-      </p>
-      {#if view.release.kind === "track_a" && view.drug.display_name}
+      {#if evidenceLinks.length}
+        <p class="ov-evidence-links">
+          {#each evidenceLinks as { module, label } (module)}
+            <a
+              href={drugHash(id, module, target)}
+              data-testid={`ov-link-${module}`}
+              onclick={(event) => rememberReturn(event, `ov-link-${module}`, module)}>{tr(label)}</a>
+          {/each}
+        </p>
+      {/if}
+      {#if hasLive}
         <div class="ov-live">
           <a class="btn btn-2" href={liveHash(view.drug.display_name)} data-testid="ov-link-live">{tr("dossierLive")}</a>
           <p class="small">{tr("dossierLiveLine")}</p>
         </div>
       {/if}
     </section>
+    {/if}
 
     <details class="more" data-testid="case-details">
       <summary>{tr("caseDetailsTitle")}</summary>

@@ -106,7 +106,7 @@ type Options = {
   calculate?(method: "studio" | "preference", input: unknown): Promise<ActionResult>;
 };
 
-export function makeLaneA({ base, sidecar, records, currentQuery, calculate }: Options): G3Api {
+export function makeLaneA({ base, sidecar, records, currentQuery, calculate }: Options): Omit<G3Api, "emptyModules"> {
   const list = <T>(key: string): T[] => {
     const value = records.get(key);
     return Array.isArray(value) ? value as T[] : [];

@@ -99,7 +99,7 @@ test("source drawer opens from a citation and Escape returns focus", async ({ pa
 });
 
 test("Market opens from the dossier and links back to the overview", async ({ page }) => {
-  await page.goto("/#/drug/" + encodeURIComponent(FULL ? "AIR POLYMER TYPE A" : "FICTIONAL SAMPLE 1"));
+  await page.goto("/#/drug/" + encodeURIComponent(FULL ? "U:JHC049LO86" : "FICTIONAL SAMPLE 1"));
   await page.getByRole("link", { name: "Market", exact: true }).click();
   await expect(page).toHaveURL(/\/market$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Market");

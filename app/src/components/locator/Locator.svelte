@@ -2,7 +2,7 @@
   import PageHeader from "../PageHeader.svelte";
   import { onMount } from "svelte";
   import { formatDay } from "../../lib/dates.ts";
-  import { drugHash, tr, ui } from "../../lib/state.svelte.ts";
+  import { drugHash, moduleShown, tr, ui } from "../../lib/state.svelte.ts";
   import type { Key } from "../../lib/i18n.ts";
   import { unresolvedCount } from "../../lib/locator/contract.ts";
   import { syntheticBundle } from "../../lib/edition/synthetic.svelte.ts";
@@ -98,7 +98,7 @@
     <h2><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>{tr("fcWithheldTitle")}</h2>
     <p>{tr("fcWithheldBody")}</p>
     <ul class="plainlist">{#each binding.reasons as reason}<li lang="en">{reason}</li>{/each}</ul>
-    <p><a href={drugHash(id, "market")}>{tr("fcMarketLink")}</a></p>
+    {#if moduleShown(id, "market")}<p><a href={drugHash(id, "market")}>{tr("fcMarketLink")}</a></p>{/if}
   </div>
 {:else}
   {#if pack.synthetic}
@@ -218,7 +218,7 @@
             {/if}
           </dl>
           {#if !pack.synthetic}<p class="rp-note" data-testid="loc-real-limit">{tr("locRealLimit")}</p>{/if}
-          <p class="rp-note"><a href={drugHash(id, "market")} data-testid="loc-market-link">{tr("fcMarketLink")}</a></p>
+          {#if moduleShown(id, "market")}<p class="rp-note"><a href={drugHash(id, "market")} data-testid="loc-market-link">{tr("fcMarketLink")}</a></p>{/if}
         </div>
       </section>
     </aside>

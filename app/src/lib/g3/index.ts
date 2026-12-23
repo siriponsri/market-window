@@ -10,6 +10,9 @@ export const PATENT_REPLAY_ROUTE = "#/patent";
 export const PORTFOLIO_ROUTE = "#/portfolio";
 export const FTO_DISCLAIMER = "Decision support only. Qualified counsel determines freedom to operate.";
 export type DossierModule = typeof DOSSIER_MODULES[number];
+/** Modules that only show prepared evidence, so they are blank for a drug without any. */
+export const EVIDENCE_MODULES = ["market", "competitor", "scientific", "regulatory", "patent", "fto"] as const;
+export type EvidenceModule = typeof EVIDENCE_MODULES[number];
 export type ModuleId = DossierModule | "portfolio";
 
 export interface ModuleQuery {
@@ -92,6 +95,8 @@ export type ActionResult<Data = unknown> =
 
 export interface G3Api {
   readModule(query: ModuleQuery): Promise<ModuleView>;
+  /** Prepared evidence modules that hold no row for this drug. A module that fails to open is not listed. */
+  emptyModules(drugId: string): Promise<EvidenceModule[]>;
   runLocalAction(action: LocalAction): Promise<ActionResult>;
 }
 

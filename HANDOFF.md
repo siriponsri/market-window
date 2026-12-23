@@ -1,5 +1,18 @@
 # Market Window handoff
 
+## 23 December 2026, night: pages without data are hidden (D132)
+
+The owner approved hiding each prepared page that has no data for the open drug. Live as site version `e0d500f8-5a1d-4f1b-b574-206030f7ed46`, build `build-QElHoi`. The previous version is `47856068-851c-49ff-bbde-b376e30e5491`. The API Worker did not change.
+
+- The drug menu, the overview links and the Locator's market link show a Market, Competitor, Scientific, Regulatory, Patent or FTO page only when it has data for that drug. Overview, Research evidence, Evidence locator, Scout and Studio always show, as do the site-wide Patent and FTO links.
+- An old link to a hidden page says there is no prepared data and links to the live data and the overview (`EmptyView.svelte`).
+- A page that fails verification stays in the menu, so a fault is not mistaken for missing data. If the check itself fails, every page is linked.
+- Read through the app for all 651 drugs: Competitor and Regulatory have data for 59, Market for 1 (alogliptin), and Patent, FTO and Scientific for none. 591 drugs have none of the six.
+- The NHS England forecast panel sits on the Market page, so among the 651 drugs only alogliptin still links to it. Its 12 medicines were never chosen by drug. The live-data page is unchanged.
+- The web app now reads each evidence lane once per evidence date instead of once per page.
+
+Checks: vitest 586 passed and 8 skipped with the real pack, 567 passed and 27 skipped without it; svelte-check 0 errors. Playwright with the real pack: 288 passed, 60 skipped. Playwright with the sample: 317 passed, 29 skipped, 2 failed (the print-media research test and the Thai wrap test of the Locator at 390 px). Both then passed 6 of 6 repeats with no code change; the cause was not found. Smoke passed. The live site was checked with three drugs in both languages at 1440 and 390 px.
+
 ## 23 December 2026, evening: 651 real drugs live (D131)
 
 The owner confirmed the deployment and asked for the real drugs (D131). The public site now serves the Track A pack: 651 real drugs, cutoff 27 November 2026. Site version `47856068-851c-49ff-bbde-b376e30e5491`, build `build-3SIcSH`. The previous version, with the sample pack, is `f14db868-fce8-4129-9cd7-ef9c099a5d09`. The API Worker did not change.
@@ -18,7 +31,7 @@ Checks: vitest 566 passed and 27 skipped; svelte-check 0 errors; Playwright 286 
 
 Known limits with real drugs:
 
-- The prepared competitor, regulatory, patent, FTO and scientific pages have no data for many drugs. No real drug has prepared market records, and the Market page shows the NHS paracetamol forecast for every drug. The live-data button is the way to current data.
+- The prepared competitor, regulatory, patent, FTO and scientific pages have no data for many drugs. Corrected on 23 December: one real drug, alogliptin, has prepared market records. Pages without data are now hidden (D132, above). The live-data button is the way to current data.
 - The five FTO rows and the patent cases are examples for drugs outside the 651, and are labelled as such. Business Studio opens edoxaban with labelled example scenarios.
 - The research evidence page is very long on phones.
 
