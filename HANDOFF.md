@@ -1,5 +1,24 @@
 # Market Window handoff
 
+## 24 December 2026, after midnight: US products and Orange Book listings live (D134)
+
+Live as site version `eb3190d4-edcc-4569-87a8-001de09272d8`, build `build-xagPRe`, app code at commit `4296bdb`. Roll back to `4d88802d-ddd8-4705-8e33-de37fcc29069` (the FTO release). The API Worker did not change.
+
+- Competitor lists US products and applicants for 649 drugs (1,489 presentations).
+- Patent lists each drug's own US patents and exclusivities for 391 drugs: 3,109 patent rows (2,399 patents) and 714 exclusivity rows. All of it is from the Orange Book edition of 11 December 2026.
+- Read through the app for all 651 drugs: Competitor has data for 650, Patent 391, FTO 373, Regulatory 59, Market 1 and Scientific 0. Only `U:2PU6O23V1G` has none of the six.
+- Followed links open at the top of the page. Back and Forward return to the position the reader left (`app/src/lib/scroll.ts`). Before this, Back missed the position on long pages in 20 of 20 measured runs.
+- `stage-pack.mjs` no longer fails while a dev server watches `app/public`.
+
+Checks: Playwright 331 passed and 41 skipped with the real pack, 321 passed and 45 skipped with the sample. Vitest 586 passed, 8 skipped; its limit is now 30 seconds, because tests that read the full pack sometimes passed 5 seconds on a busy machine. Rust G3 12 passed; both parity scripts passed; svelte-check 0 errors; smoke passed. The live site was checked in both languages at 1440 and 390 px.
+
+Known limits:
+
+- One first visit from this computer showed no table after 30 seconds. The next 50 fresh visits all loaded, on average in 2.3 seconds and at most in 17.5. A slow download is the likely cause, not a confirmed one.
+- US products are matched by exact ingredient text, so few generics appear (24 generic products on 7 drugs). A missing generic does not prove that none exists.
+- Do not set a long `Cache-Control` in `_headers`. Cloudflare also adds it to 404 responses. It was live for a few minutes and then reverted; repeat visits were not faster.
+- The Orange Book rows have no automatic refresh.
+
 ## 23 December 2026, late night: real FTO evidence live (D133, D134)
 
 Live as site version `4d88802d-ddd8-4705-8e33-de37fcc29069`, build `build-lysFxB`, commit `f95a5fc`. The previous version is `e0d500f8-5a1d-4f1b-b574-206030f7ed46`. The API Worker did not change.
