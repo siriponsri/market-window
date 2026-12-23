@@ -1,5 +1,26 @@
 # Market Window handoff
 
+## 23 December 2026, late night: real FTO evidence live (D133, D134)
+
+Live as site version `4d88802d-ddd8-4705-8e33-de37fcc29069`, build `build-lysFxB`, commit `f95a5fc`. The previous version is `e0d500f8-5a1d-4f1b-b574-206030f7ed46`. The API Worker did not change.
+
+- FTO shows unexpired US patents listed in the Orange Book (edition 11 December 2026) with the text of the first independent claim: 2,354 US rows, 2,306 patents, 373 drugs. Each drug also has one open Thai lookup row. 28 patents have no claim text and say so.
+- The real pack no longer shows the fictional moxifloxacin rows on the Patent and Scientific pages (D134). Other packs keep the fixtures. The rule is the `baseDigests` list in `data-pack/g3/c/fto.json`.
+- The desktop core did not embed `c/trials.json`, so it refused every lane C page. Fixed.
+- Prepared evidence pages now exist for 384 of 651 drugs, up from 60. 267 have none.
+
+Refresh: `acquire_fto.py` captures, `build_fto.py` builds, `check_fto.py` compares with the USPTO release (all in `data-pack/g3/c/`). Sources and licences are in `RIGHTS.md` there.
+
+Checks: all 1,975 claims granted from 2006 to 2024 match the USPTO text, ignoring case, punctuation and drawing marks. Vitest 586 passed; Rust G3 12 passed; svelte-check 0 errors. Playwright with the real pack: 311 passed, 45 skipped. With the sample: 319 passed, 34 skipped. Four tests rewritten after the full real run pass with the real pack. Smoke passed. The live site was checked in both languages at 1440 and 390 px.
+
+Known limits:
+
+- Grants after 2024 are outside the USPTO release. Eight were compared with the patent PDFs: no conflict was found, but 12275715 is mostly formulas and is not confirmed character by character. Older grants, before 2006, were not compared with the USPTO text.
+- The Orange Book leaves out process patents and most biological products. A short list does not mean there are no other patents.
+- There is no automatic refresh. A new Orange Book edition reopens every verified row.
+
+Run Playwright with `MW_E2E_FULL=1 MW_E2E_G3C=1` for the real pack and with neither flag for the sample.
+
 ## 23 December 2026, night: pages without data are hidden (D132)
 
 The owner approved hiding each prepared page that has no data for the open drug. Live as site version `e0d500f8-5a1d-4f1b-b574-206030f7ed46`, build `build-QElHoi`. The previous version is `47856068-851c-49ff-bbde-b376e30e5491`. The API Worker did not change.
