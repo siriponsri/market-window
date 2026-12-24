@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
   import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
@@ -463,7 +464,7 @@
               <thead><tr><th scope="col"><span class="keep">{t.sourceHead}</span></th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td><SourceCell source={s} /></td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>

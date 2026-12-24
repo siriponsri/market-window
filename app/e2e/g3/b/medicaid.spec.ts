@@ -30,6 +30,6 @@ for (const lang of ["en", "th"]) for (const width of [1440, 390]) {
     }));
     expect(boxes).toHaveLength(17);
     for (let i = 1; i < boxes.length; i++) expect(boxes[i][0]).toBeGreaterThan(boxes[i - 1][1]);
-    await expect(page.getByTestId("coverage-by-source")).not.toContainText(/cms, cms/);
+    await expect(page.getByTestId("coverage-by-source")).not.toContainText(/th-median-price|th-essential-medicines|: cms|, cms|wdi/);
   });
 }

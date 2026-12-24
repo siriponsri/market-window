@@ -1,9 +1,12 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
+  import { sourceName } from "../../../lib/sourceNames.ts";
   import PageHeader from "../../PageHeader.svelte";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
   import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import Documents from "../../Documents.svelte";
   import ExtLink from "../../ExtLink.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
@@ -664,8 +667,9 @@
   }
 
   let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
+  const labelOf = (id: string) => { const s = sourcesFor([id], allSources)[0]; return s ? sourceName(s) : id; };
   function openSource(event: Event, r: ProjectedRow) {
-    const entries = arr(r.sourceIds).map((id) => ({ label: id, sources: sourcesFor([id], allSources) }));
+    const entries = arr(r.sourceIds).map((id) => ({ label: labelOf(id), sources: sourcesFor([id], allSources) }));
     drawer = { heading: `${str(r.feature)}, ${str(r.evidenceEdition)}`, entries, trigger: event.currentTarget as HTMLElement };
   }
   const rowSources = (r: ProjectedRow) => sourcesFor(r.sourceIds, allSources);
@@ -730,7 +734,7 @@
     {#if view && syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
   </p>
 {/if}
-{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
+{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p><Documents items={[{ kind: "fto", subject: drugId }]} />{/if}
 
 {#if view && view.status !== "available"}
   <div class="notice" role="status" data-testid="fto-evidence-status">
@@ -959,7 +963,7 @@
                         <div class="srcs">
                           {#each srcs as s (s.sourceId)}
                             <article class="srccard">
-                              <b lang="en">{s.issuer ?? s.sourceId}</b>
+                              <b lang="en">{s.issuer ?? sourceName(s)}</b>
                               {#if s.publicDate}<span class="small">{t.pub} {day(s.publicDate)}</span>{/if}
                               <span class="small" lang="en">{s.locator}</span>
                               {#if s.url}<ExtLink href={s.url}>{s.url.replace(/^https:\/\//, "")}</ExtLink>{/if}
@@ -994,7 +998,7 @@
               <dt>{t.refEvidence}</dt><dd lang="en">{str(referral.data.evidenceEdition)}</dd>
               {#if referral.data.synthetic === true}<dt></dt><dd><span class="tag st-neutral">{t.refSynthetic}</span></dd>{/if}
               <dt>{t.refSources}</dt>
-              <dd>{#if refSources.length}<ul class="plainlist">{#each refSources as s (s.sourceId)}<li lang="en">{s.sourceId}, {s.locator.length > 90 ? s.locator.slice(0, 90) + "..." : s.locator}</li>{/each}</ul>{:else}-{/if}</dd>
+              <dd>{#if refSources.length}<ul class="plainlist">{#each refSources as s (s.sourceId)}<li lang="en">{sourceName(s)}, {s.locator.length > 90 ? s.locator.slice(0, 90) + "..." : s.locator}</li>{/each}</ul>{:else}-{/if}</dd>
             </dl>
             <p class="mt btns">
               <button type="button" class="btn btn-sm" onclick={copyReferral}>{t.refCopy}</button>
@@ -1026,7 +1030,7 @@
             <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
             <tbody>
               {#each allSources as s (s.sourceId + s.locator + s.sha256)}
-                <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                <tr><td><SourceCell source={s} /></td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
               {/each}
             </tbody>
           </table>

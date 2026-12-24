@@ -1,5 +1,7 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
+  import Documents from "../../Documents.svelte";
   import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "./ModuleHost.svelte";
@@ -302,6 +304,7 @@
   {#if view?.rows.some((r) => r.synthetic)}<span class="chip">{t.synthetic}</span>{/if}
 </p>
 <p class="local-note mt">{t.localNote}</p>
+<Documents items={[{ kind: "portfolio", subject: "12" }, { kind: "portfolio", subject: "24" }]} />
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
@@ -448,7 +451,7 @@
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td><SourceCell source={s} /></td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>

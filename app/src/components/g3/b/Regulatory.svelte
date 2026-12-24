@@ -1,4 +1,6 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
+  import { sourceName } from "../../../lib/sourceNames.ts";
   import PageHeader from "../../PageHeader.svelte";
   import { drugName, tr } from "../../../lib/state.svelte.ts";
   import type { OpenTask, ProjectedRow } from "../../../lib/g3/index.ts";
@@ -46,6 +48,8 @@
       form: "Form",
       route: "Route",
       edition: "Edition",
+      licence: "Registration number",
+      application: "Reference application",
       kindPsg: "Product-specific guidance",
       kindReg: "Registration",
       kindCand: "Candidate record",
@@ -147,6 +151,8 @@
       form: "รูปแบบยา",
       route: "ทางให้ยา",
       edition: "รุ่น",
+      licence: "เลขทะเบียน",
+      application: "คำขอยาอ้างอิง",
       kindPsg: "แนวทางเฉพาะผลิตภัณฑ์",
       kindReg: "การขึ้นทะเบียน",
       kindCand: "รายการผู้สมัคร",
@@ -244,6 +250,12 @@
     row: r, sources: Array.isArray(r.sourceRefs) ? (r.sourceRefs as RichSource[]) : [],
   })));
 
+  /** The number a reader needs to find this one record at the authority. */
+  function recordOf(r: Reg): string {
+    const licence = /^hsa:(SIN[0-9A-Z]+)$/.exec(r.id)?.[1];
+    if (licence) return `${t.licence}: ${licence}`;
+    return str(r.row.applicationNumber) ? `${t.application}: ${str(r.row.applicationNumber)}` : "";
+  }
   const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, candidate: t.kindCand, "regional-guidance": t.kindRegional, "essential-medicine": t.kindList } as Record<string, string>)[k] ?? k;
   type Tone = "draft" | "ok" | "gap" | "neutral";
   function statusOf(r: Reg): { text: string; tone: Tone } {
@@ -308,7 +320,7 @@
   }
   const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || regs.some((r) => r.sources.some((s) => s.synthetic)));
   const activeSources = $derived(view?.sources ?? []);
-  const sourceNames = $derived([...new Set(activeSources.map((s) => `${s.sourceId} (${s.edition})`))].join(", "));
+  const sourceNames = $derived([...new Set(activeSources.map((s) => `${sourceName(s)} (${s.edition})`))].join(", "));
   const coverageNotes = $derived([...new Set(activeSources.map((s) => coverageLabel(lang, s as RichSource)).filter((x): x is string => Boolean(x)))].join(", "));
 
   // Referral preview: the host passes the verified territory, evidence date and edition. Nothing here is sent anywhere.
@@ -475,7 +487,7 @@
                   {@const task = taskFor(r.id)}
                   <tr data-row={r.id} data-country={r.country} class:sel={selected === r.id} aria-current={selected === r.id ? "true" : undefined} bind:this={rowEls[r.id]}>
                     <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span class="ident" lang="en">{r.authority}</span></span></td>
-                    <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
+                    <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}{#if recordOf(r)}<span class="small block">{recordOf(r)}</span>{/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
                     <td data-label={t.colStatus}>
                       {#if st.tone === "draft"}
                         <span class="status-text st-gap" data-testid="status-draft"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
@@ -488,7 +500,7 @@
                         <span class="status-text st-neutral">{st.text}</span>
                       {/if}
                     </td>
-                    <td data-label={t.colForm}>{[r.form, r.route].filter(Boolean).map(word).join(", ")}</td>
+                    <td data-label={t.colForm}>{[r.form, r.route].filter(Boolean).map(word).join(", ")}{#if str(r.row.strength)}<span class="small block" lang="en">{str(r.row.strength)}</span>{/if}</td>
                     <td data-label={t.colReview}>
                       {#if rv.length === 0}
                         <span class="small">{t.noneOpen}</span>
@@ -535,7 +547,7 @@
                   <dt>{t.refTasks}</dt>
                   <dd>{#if referral.tasks.length}<ul class="plainlist">{#each referral.tasks as x (x.id)}<li lang="en">{x.label}{#if x.owner} ({x.owner}){/if}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
                   <dt>{t.refSources}</dt>
-                  <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li class="ident" lang="en">{s.sourceId}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                  <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li class="ident" lang="en">{sourceName(s)}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
                 </dl>
                 <p class="mt btns">
                   <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
@@ -566,7 +578,7 @@
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td data-label={t.sourceHead} class="source-id" lang="en">{s.sourceId} ({s.edition})</td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
+                  <tr><td data-label={t.sourceHead} class="source-id"><SourceCell source={s} /></td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>

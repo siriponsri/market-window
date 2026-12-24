@@ -28,6 +28,9 @@ for (const project of ["landing", "app"]) {
   const run = spawnSync(process.execPath, ["--input-type=module", "-e", script], { cwd, env, stdio:"inherit" });
   if (run.status !== 0) throw run.error ?? new Error(project + " build failed");
 }
+// Older editions stay in the staging folder. Only the pinned one is released.
+for (const name of await readdir(join(output, "app/g3")))
+  if (name !== pins.g3) await rm(join(output, "app/g3", name), { recursive: true });
 const read = name => readFile(join(output, name), "utf8");
 const html = await read("index.html");
 assert.equal(html.match(/href="\/app\/"/g)?.length, 3);

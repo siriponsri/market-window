@@ -1,4 +1,6 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
+  import { sourceName } from "../../../lib/sourceNames.ts";
   import PageHeader from "../../PageHeader.svelte";
   import { drugName, tr } from "../../../lib/state.svelte.ts";
   import type { OpenTask, ProjectedRow } from "../../../lib/g3/index.ts";
@@ -225,6 +227,8 @@
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
   const region = (what: string) => (lang === "th" ? `ตาราง: ${what} เลื่อนไปด้านข้างได้` : `Table: ${what}. Scrolls sideways.`);
   const str = (v: unknown) => (typeof v === "string" ? v : "");
+  /** The Singapore register joins several manufacturers with "&&". */
+  const names = (v: unknown) => str(v).replaceAll("&&", "; ");
   const day = (v: string) => formatDay(v, lang);
   const thaiText = (v: string) => /[฀-๿]/.test(v);
   const nameLang = (v: string) => (thaiText(v) ? "th" : "en");
@@ -271,7 +275,7 @@
   const shownPres = $derived(expanded || pres.length <= LONG ? pres : pres.filter((p) => pres.filter((x) => x.country === p.country).indexOf(p) < PER_COUNTRY));
   const hasOrangeBook = $derived(pres.some((p) => p.application));
   const roles = $derived<Role[]>(rows.filter((r) => r.kind === "company-role" || r.kind === "pipeline-lead").map((r) => ({
-    id: r.id, kind: str(r.kind), role: str(r.role), country: str(r.country), name: str(r.originalName), trialId: str(r.trialId),
+    id: r.id, kind: str(r.kind), role: str(r.role), country: str(r.country), name: names(r.originalName), trialId: str(r.trialId),
     presIds: Array.isArray(r.presentationIds) ? (r.presentationIds as unknown[]).filter((x): x is string => typeof x === "string") : [], rows: [r],
   })));
   const aliases = $derived<Alias[]>(rows.filter((r) => r.kind === "alias-proposal").map((r) => ({
@@ -299,7 +303,7 @@
   const count = (key: string) => supplied?.[key] ?? (key === "presentations" ? pres.length : listed(key));
 
   const activeSources = $derived(view?.sources ?? []);
-  const sourceNames = $derived([...new Set(activeSources.map((s) => `${s.sourceId} (${s.edition})`))].join(", "));
+  const sourceNames = $derived([...new Set(activeSources.map((s) => `${sourceName(s)} (${s.edition})`))].join(", "));
   const coverageNotes = $derived([...new Set(activeSources.map((s) => coverageLabel(lang, s as RichSource)).filter((x): x is string => Boolean(x)))].join(", "));
 
   const presLabel = (id: string) => {
@@ -521,7 +525,7 @@
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td data-label={t.sourceHead} class="source-id" lang="en">{s.sourceId} ({s.edition})</td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
+                  <tr><td data-label={t.sourceHead} class="source-id"><SourceCell source={s} /></td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>

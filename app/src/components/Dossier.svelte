@@ -7,6 +7,7 @@
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
   import PageHeader from "./PageHeader.svelte";
+  import Documents from "./Documents.svelte";
 
   let { backend, id, target }: { backend: Backend; id: string; target: string } = $props();
 
@@ -199,6 +200,7 @@
         </p>
       {/snippet}
     </PageHeader>
+    {#if view.release.kind === "track_a"}<Documents items={[{ kind: "dossier", subject: view.drug.drug_id }, { kind: "fto", subject: view.drug.drug_id }]} />{/if}
     <div class="printonly print-record-head">
       <b>{tr("printRecordTitle")}</b>
       <span>{tr("printRecordDate", { date: formatDay(view.window.cutoff, ui.lang) })}</span>

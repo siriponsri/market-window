@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import { sourceLabel } from "../../../lib/sourceNames.ts";
   import type { SourceRef } from "../../../lib/g3/index.ts";
 
   /** Source fields the readers may add beyond the interface. Every one is optional and shown only when present. */
@@ -34,6 +35,7 @@
       close: "Close",
       edition: "Edition",
       locator: "Locator",
+      sourceId: "Source ID",
       hash: "SHA-256",
       issuer: "Issuer",
       captured: "Captured",
@@ -53,6 +55,7 @@
       close: "ปิด",
       edition: "รุ่น",
       locator: "ตำแหน่งอ้างอิง",
+      sourceId: "รหัสแหล่งข้อมูล",
       hash: "SHA-256",
       issuer: "ผู้เผยแพร่",
       captured: "เก็บข้อมูลเมื่อ",
@@ -113,7 +116,8 @@
           {:else}
             {#each entry.sources as s, j (j)}
               <dl>
-                <dt>{t.title}</dt><dd lang="en">{s.sourceId}{#if s.synthetic}<span class="tag tag-model syn">{t.synthetic}</span>{/if}</dd>
+                <dt>{t.title}</dt><dd lang="en">{sourceLabel(s)}{#if s.synthetic}<span class="tag tag-model syn">{t.synthetic}</span>{/if}</dd>
+                <dt>{t.sourceId}</dt><dd class="hash" lang="en">{s.sourceId}</dd>
                 <dt>{t.edition}</dt><dd lang="en">{s.edition}</dd>
                 <dt>{t.locator}</dt><dd class="hash" lang="en">{s.locator}</dd>
                 <dt>{t.hash}</dt><dd class="hash">{s.sha256}</dd>
