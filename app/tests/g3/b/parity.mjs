@@ -75,4 +75,8 @@ if (fullPack) {
     { module: "market" }, { module: "market", territory: "US" }, { module: "market", evidenceCutoff: "2026-12-23" },
     { module: "regulatory" }, { module: "regulatory", evidenceCutoff: "2026-12-23" },
   ]);
+  // National Medicaid totals beside Thai prices, with the day before their capture.
+  await compare(fullPack, "U:53AXN4NNHX", "2026-12-24", [
+    { module: "market" }, { module: "market", territory: "US" }, { module: "market", evidenceCutoff: "2026-12-23" },
+  ]);
 }

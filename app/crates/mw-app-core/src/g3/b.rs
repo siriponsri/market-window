@@ -42,6 +42,33 @@ fn competitor_counts(rows: &[Value]) -> Value {
     counts
 }
 
+/// The national Medicaid file keeps one list per measure. Each quarter becomes an ordinary market point here.
+fn medicaid_entries(drug_id: &str, context: &LaneContext) -> Vec<Value> {
+    let Some(member) = context.members.get("medicaid.json").filter(|m| m["schema"] == "mw-g3b-medicaid/1") else {
+        return Vec::new();
+    };
+    let drug = &member["drugs"][drug_id];
+    let (Some(units), Some(all)) = (member["units"].as_object(), member["periods"].as_array()) else {
+        return Vec::new();
+    };
+    let Some(first) = all.iter().position(|period| *period == drug["from"]) else { return Vec::new() };
+    units.iter().flat_map(|(measure, unit)| all[first..].iter().enumerate().map(move |(index, period)| {
+        let value = &drug[measure][index];
+        let period = period.as_str().unwrap_or("");
+        json!({
+            "module": "market", "drugId": drug_id, "availableOn": member["availableOn"], "tasks": [],
+            "row": {
+                "id": format!("medicaid:{measure}:{period}"), "country": member["country"], "measure": measure,
+                "kind": "market-point", "unit": unit, "channel": member["channel"], "period": period,
+                "value": if value.is_number() { value.clone() } else { Value::Null },
+                "coverage": if value.is_number() { "reported" } else { value.as_str().unwrap_or("missing-quarter") },
+                "lastObservation": all.last(), "packages": drug["packages"],
+            },
+            "sources": [member["sources"][period.get(..4).unwrap_or("")], member["sources"]["packages"]],
+        })
+    })).collect()
+}
+
 pub fn read_module(query: &Value, context: &LaneContext) -> Value {
     let mut rows = Vec::new();
     let mut sources = Vec::new();
@@ -52,11 +79,13 @@ pub fn read_module(query: &Value, context: &LaneContext) -> Value {
     let territory = query["territory"].as_str().unwrap_or("").trim().to_ascii_uppercase();
     let cutoff = query["cutoff"].as_str().filter(|value| iso_date(value));
     if let Some(cutoff) = cutoff {
+        let medicaid = medicaid_entries(query["drugId"].as_str().unwrap_or(""), context);
         let entries = ["modules.json", "captured-observations.json", "us-products.json", "thai.json"].into_iter()
             .filter_map(|name| context.members.get(name))
             .filter(|member| member["schema"] == "mw-g3b/1")
             .filter_map(|member| member["entries"].as_array())
-            .flatten();
+            .flatten()
+            .chain(&medicaid);
         for entry in entries {
             let row = &entry["row"];
             let Some(available) = entry["availableOn"].as_str() else { continue };

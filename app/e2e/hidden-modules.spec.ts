@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 const FULL = process.env.MW_E2E_FULL === '1';
-// The first real drug has no prepared evidence. The second has competitor, patent, regulatory and FTO records.
+// The first real drug has a molecule record only. The second has a prepared record on every evidence page.
 const NONE = FULL ? 'U%3A2PU6O23V1G' : 'FICTIONAL%20SAMPLE%202';
 const SOME = FULL ? 'U%3A08W5N2C97Q' : 'FICTIONAL%20SAMPLE%201';
 const ALWAYS = ['overview', 'research', 'locator', 'scout', 'studio'];
-const SHOWN = FULL ? ['competitor', 'patent', 'regulatory', 'fto'] : ['market', 'competitor', 'regulatory'];
+const SHOWN = FULL ? ['market', 'competitor', 'patent', 'regulatory', 'scientific', 'fto'] : ['market', 'competitor', 'regulatory'];
+const FEW = FULL ? ['scientific'] : [];
 const icons = (names: string[]) => names.map((name) => `#i-${name}`).sort();
 
 for (const width of [1440, 390]) {
@@ -18,7 +19,7 @@ for (const width of [1440, 390]) {
       await expect.poll(rail).toEqual(icons([...ALWAYS, ...SHOWN]));
       await page.goto(`/?lang=${lang}#/drug/${NONE}`);
       await expect(page.getByTestId('case-details')).toBeVisible();
-      await expect.poll(rail).toEqual(icons(ALWAYS));
+      await expect.poll(rail).toEqual(icons([...ALWAYS, ...FEW]));
       await expect(page.locator('.ov-evidence-links')).toHaveCount(0);
       await expect(page.getByTestId('ov-link-live')).toHaveCount(FULL ? 1 : 0);
     });

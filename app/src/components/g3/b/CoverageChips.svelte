@@ -57,7 +57,9 @@
     for (const s of sources) {
       const key = coverageKey(s);
       if (!key) continue;
-      map.set(key, [...(map.get(key) ?? []), s.sourceId]);
+      const ids = map.get(key) ?? [];
+      // Several files of one publisher share an id, so the id is named once.
+      map.set(key, ids.includes(s.sourceId) ? ids : [...ids, s.sourceId]);
     }
     return [...map.entries()].sort((a, b) => (ORDER.indexOf(a[0]) + 1 || 99) - (ORDER.indexOf(b[0]) + 1 || 99));
   });

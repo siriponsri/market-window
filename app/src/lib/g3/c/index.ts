@@ -74,6 +74,25 @@ interface Review {
 const REVIEW_ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"];
 const SCIENCE_MEMBERS = ["chembl.json", "trials.json"];
 
+interface PackMember<Drug> {
+  schema: string;
+  availableFrom: string;
+  processed?: string;
+  source: Omit<LaneCSourceRef, "sourceId" | "locator">;
+  drugs: Record<string, Drug>;
+}
+
+interface StudyGroup {
+  total: number;
+  studies: { id: string; results?: boolean }[];
+}
+
+interface Molecule {
+  molecule: string;
+  name: string;
+  mechanisms: { id: number; text: string; action: string | null; target: string | null }[];
+}
+
 function member(context: LaneContext, name: string): Evidence | undefined {
   return context.members[name] as Evidence | undefined;
 }
@@ -89,6 +108,54 @@ function asOf(context: LaneContext, name: string, cutoff: string): Evidence | un
 /** The packs named in `fto.json` hold real drugs, so they never show the fictional rows. */
 function realPack(context: LaneContext): boolean {
   return member(context, "fto.json")?.baseDigests?.includes(context.edition.baseDigest) ?? false;
+}
+
+/** Expand the registered studies of one drug: the latest few of each group beside the full count. */
+function studyEvidence(drugId: string, context: LaneContext): Evidence | undefined {
+  const pack = context.members["trials-pack.json"] as PackMember<Record<string, StudyGroup>> | undefined;
+  if (pack?.schema !== "mw-g3c-trials/1" || !Object.hasOwn(pack.drugs, drugId)) return;
+  const studies = ["be", "phase3"].flatMap((group) => {
+    const listed = pack.drugs[drugId][group];
+    return (listed?.studies ?? []).map((study) => ({ group, total: listed.total, study }));
+  });
+  return {
+    edition: pack.source.edition, availableFrom: pack.availableFrom,
+    rows: studies.map(({ group, total, study }) => ({
+      id: study.id, kind: "trial", drugId, territory: "GLOBAL", availableFrom: pack.availableFrom,
+      trialId: study.id, group, groupTotal: total, processed: pack.processed, registry: study,
+      hasResults: study.results ?? null, synthetic: false, sourceIds: [study.id],
+    })),
+    sources: studies.map(({ study }) => ({
+      ...pack.source, sourceId: study.id, locator: "nctId=" + study.id,
+      url: "https://clinicaltrials.gov/study/" + study.id,
+    })),
+  };
+}
+
+/** Expand the parent molecule of one drug and its mechanisms of action. */
+function moleculeEvidence(drugId: string, context: LaneContext): Evidence | undefined {
+  const pack = context.members["mechanisms.json"] as PackMember<Molecule> | undefined;
+  if (pack?.schema !== "mw-g3c-mechanisms/1" || !Object.hasOwn(pack.drugs, drugId)) return;
+  const { molecule, name, mechanisms } = pack.drugs[drugId];
+  const sourceId = "chembl37/" + molecule;
+  const shared = {
+    drugId, territory: "GLOBAL", availableFrom: pack.availableFrom, moleculeId: molecule,
+    synthetic: false, sourceIds: [sourceId],
+  };
+  return {
+    edition: pack.source.edition, availableFrom: pack.availableFrom,
+    rows: [
+      { ...shared, id: sourceId, kind: "molecule", identity: name, parentMoleculeId: null },
+      ...mechanisms.map((item) => ({
+        ...shared, id: "chembl37/mechanism/" + item.id, kind: "mechanism",
+        mechanism: item.text, actionType: item.action, targetId: item.target,
+      })),
+    ],
+    sources: [{
+      ...pack.source, sourceId, locator: "molecule_chembl_id=" + molecule,
+      url: "https://www.ebi.ac.uk/chembl/explore/compound/" + molecule,
+    }],
+  };
 }
 
 function ftoEvidence(context: LaneContext, cutoff: string): Evidence | undefined {
@@ -203,6 +270,10 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
   if (query.module === "scientific") {
     if (!realPack(context)) include(member(context, "scientific-fixture.json"));
     for (const name of SCIENCE_MEMBERS) include(member(context, name));
+    if (query.drugId != null) {
+      include(moleculeEvidence(query.drugId, context));
+      include(studyEvidence(query.drugId, context));
+    }
     include(member(context, "orange-book.json"), (row) => row.scientificReference === true);
   } else if (query.module === "patent") {
     include(member(context, "patent.json"));

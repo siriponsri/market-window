@@ -57,6 +57,7 @@
       lanes: "Data state by period",
       lastObsLine: "Last observation {p}",
       axisUnit: "Unit: {u}",
+      axisMillions: "Unit: million {u}, labels rounded. Exact values are in the table below the chart.",
       covReported: "Reported",
       covZero: "Reported zero",
       covSuppressed: "Suppressed by the source",
@@ -131,6 +132,8 @@
       pickPack: "Show this pack",
       obsRows: "Observed values, {n} rows",
       packSummaryLine: "{t} ({c}), {m}, {u}, {r}, last observation {l}",
+      nationalNote: "US Medicaid only, added up over {n} package codes that carry this ingredient, including generics. Small counts that CMS withheld are left out, so the true total can be higher. This is not the whole US market, not Thai demand and not a forecast.",
+      nationalMoney: "The amounts include dispensing fees and come before manufacturer rebates.",
     },
     th: {
       title: "ตลาด",
@@ -177,6 +180,7 @@
       lanes: "สถานะข้อมูลตามช่วงเวลา",
       lastObsLine: "สังเกตล่าสุด {p}",
       axisUnit: "หน่วย: {u}",
+      axisMillions: "หน่วย: ล้าน {u} ตัวเลขบนกราฟปัดเศษ ค่าที่แน่นอนอยู่ในตารางใต้กราฟ",
       covReported: "มีรายงาน",
       covZero: "รายงานเป็นศูนย์",
       covSuppressed: "แหล่งข้อมูลปิดบังค่า",
@@ -251,6 +255,8 @@
       pickPack: "แสดงแพ็กนี้",
       obsRows: "ค่าที่สังเกตได้ {n} แถว",
       packSummaryLine: "{t} ({c}), {m}, {u}, {r}, สังเกตล่าสุด {l}",
+      nationalNote: "เฉพาะโครงการ Medicaid ของสหรัฐฯ รวมจากรหัสบรรจุภัณฑ์ {n} รหัสที่มีตัวยานี้ รวมยาชื่อสามัญด้วย จำนวนน้อยที่ CMS ปิดบังไว้ไม่ได้นับรวม ยอดจริงจึงอาจสูงกว่านี้ ตัวเลขนี้ไม่ใช่ตลาดสหรัฐฯ ทั้งหมด ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์",
+      nationalMoney: "จำนวนเงินรวมค่าจ่ายยา และยังไม่หักส่วนลดที่ผู้ผลิตคืนให้รัฐ",
     },
   };
   const t = $derived(S[lang]);
@@ -261,6 +267,8 @@
   const MEASURE: Record<string, { en: string; th: string }> = {
     prescriptions: { en: "Prescriptions", th: "จำนวนใบสั่งยา" },
     reimbursement: { en: "Reimbursement", th: "ยอดเบิกจ่ายคืน" },
+    "national-prescriptions": { en: "Medicaid prescriptions, all states", th: "จำนวนใบสั่งยา Medicaid ทุกรัฐ" },
+    "national-reimbursement": { en: "Medicaid reimbursement, all states", th: "ยอดเบิกจ่าย Medicaid ทุกรัฐ" },
     shortage: { en: "Shortage notices", th: "ประกาศภาวะขาดแคลนยา" },
     awards: { en: "Procurement awards", th: "ผลการจัดซื้อจัดจ้าง" },
     prevalence: { en: "Prevalence", th: "ความชุก" },
@@ -274,6 +282,7 @@
   const CHANNEL: Record<string, { en: string; th: string }> = {
     FFSU: { en: "Medicaid fee-for-service", th: "Medicaid แบบจ่ายตามบริการ" },
     MCOU: { en: "Medicaid managed care", th: "Medicaid แบบบริหารจัดการโดยองค์กร" },
+    "FFSU+MCOU": { en: "Medicaid, both payment types", th: "Medicaid รวมการจ่ายทั้งสองแบบ" },
     FDA: { en: "FDA shortage listing", th: "รายการขาดแคลนของ FDA" },
     "public-procurement": { en: "Public procurement", th: "การจัดซื้อจัดจ้างภาครัฐ" },
     population: { en: "Population estimate", th: "ค่าประมาณประชากร" },
@@ -521,6 +530,8 @@
     const values = p.series.flatMap((s) => s.pts.filter((x) => plotted(stateOf(x)) && x.value !== null).map((x) => x.value as number));
     const top = niceMax(values.length ? Math.max(...values) : 0);
     const ticks = [0, 1, 2, 3, 4].map((i) => (top * i) / 4);
+    // Labels of 10 million or more do not fit one column, so the whole panel is labelled in millions.
+    const millions = values.length > 0 && Math.max(...values) >= 1e7;
     const xOf = (period: string) => LEFT + colW * (p.periods.indexOf(period) + 0.5);
     const yOf = (v: number) => TOP + PLOT_H * (1 - v / top);
     const series = p.series.map((s) => {
@@ -548,10 +559,13 @@
     const afterIdx = lastObs ? p.periods.findIndex((x) => x > lastObs) : -1;
     const height = TOP + PLOT_H + AXIS_H + p.series.length * LANE_H + 8;
     const used = [...new Set(series.flatMap((x) => x.cells.map((c) => c.st).filter((v): v is StateId => v !== null)))];
-    return { colW, width, height, top, ticks, yOf, series, lastObs, afterX: afterIdx >= 0 ? LEFT + colW * afterIdx : null, used };
+    return { colW, width, height, top, ticks, millions, yOf, series, lastObs, afterX: afterIdx >= 0 ? LEFT + colW * afterIdx : null, used };
   }
   const ORDER: StateId[] = ["reported", "zero", "suppressed", "missing", "after", "unavailable", "unknown"];
 
+  /** Significant digits keep a small value in millions from being shown as zero. */
+  const plotLabel = (v: number, millions: boolean) =>
+    millions ? (v / 1e6).toLocaleString("en-US", { maximumSignificantDigits: 4 }) : nf.format(v);
   const valueText = (p: Pt) => {
     const st = stateOf(p);
     return plotted(st) && p.value !== null ? `${nf.format(p.value)} ${unitName(p.unit)}` : t.noValue;
@@ -815,6 +829,9 @@
             <!-- M3: one line summary instead of the metadata list. The full metadata moved into the
                  observed values disclosure below the chart. -->
             <p class="small packline">{fill(t.packSummaryLine, { t: countryName(p.country), c: p.country, m: measureName(p.measure), u: unitName(p.unit), r: periodRange(p), l: g.lastObs || "-" })}</p>
+            {#if p.measure.startsWith("national-")}
+              <p class="small mt" data-testid="market-national-note">{fill(t.nationalNote, { n: nf.format(num(p.series[0]?.pts[0]?.row.packages) ?? 0) })}{#if p.measure === "national-reimbursement"}{" "}{t.nationalMoney}{/if}</p>
+            {/if}
 
             <ul class="keyrow" aria-label={t.keyTitle}>
               {#each ORDER.filter((s) => g.used.includes(s)) as st (st)}
@@ -825,10 +842,10 @@
             <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
             <div class="chartwrap" bind:clientWidth={widths[uidp]} role="region" aria-label={t.scroll} tabindex="0">
               <svg width={g.width} height={g.height} viewBox="0 0 {g.width} {g.height}" role="img" aria-label={chartLabel(p)} class="chart">
-                <text x="0" y="12" class="axt">{fill(t.axisUnit, { u: unitName(p.unit) })}</text>
+                <text x="0" y="12" class="axt">{fill(g.millions ? t.axisMillions : t.axisUnit, { u: unitName(p.unit) })}</text>
                 {#each g.ticks as tv (tv)}
                   <line x1={LEFT} x2={g.width - RIGHT} y1={g.yOf(tv)} y2={g.yOf(tv)} class={tv === 0 ? "base" : "grid"} />
-                  <text x={LEFT - 8} y={g.yOf(tv) + 4} text-anchor="end" class="axt">{nf.format(tv)}</text>
+                  <text x={LEFT - 8} y={g.yOf(tv) + 4} text-anchor="end" class="axt">{plotLabel(tv, g.millions)}</text>
                 {/each}
                 {#if g.afterX !== null}
                   <rect x={g.afterX} y={TOP} width={g.width - RIGHT - g.afterX} height={PLOT_H} fill="url(#{uid}-grey)" opacity=".55" />
@@ -849,7 +866,7 @@
                       {:else}
                         <rect x={c.cx - 5} y={c.cy - 5} width="10" height="10" transform="rotate(45 {c.cx} {c.cy})" class="mk m1" />
                       {/if}
-                      <text x={c.cx} y={c.cy - 11} text-anchor="middle" class="vl">{nf.format(c.pt.value ?? 0)}</text>
+                      <text x={c.cx} y={c.cy - 11} text-anchor="middle" class="vl">{plotLabel(c.pt.value ?? 0, g.millions)}</text>
                     {/if}
                   {/each}
                 {/each}

@@ -184,9 +184,10 @@ def fixture_entries(fixture):
 def build():
     entries = list(fixture_entries(load(HERE / "fixture-input.json")))
     write_json(HERE / "modules.json", {"schema": "mw-g3b/1", "entries": entries})
-    filenames = ["modules.json", "captured-observations.json", "orange-book.json", "us-products.json", "thai.json"]
+    filenames = ["modules.json", "captured-observations.json", "orange-book.json", "us-products.json", "thai.json",
+                 "medicaid.json"]
     packs = load(ROOT / "app/pins.json")["packs"]
-    manifest = {"version": VERSION, "lane": "b", "edition": "mw-g3-b/5", "asOf": AS_OF,
+    manifest = {"version": VERSION, "lane": "b", "edition": "mw-g3-b/6", "asOf": AS_OF,
                 "compatibleBaseDigests": [packs[key] for key in ("track-a-v1", "track-a-v1-names", "replay-v1")],
                 "rights": {"redistribution": True, "commercialUse": True,
                            "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, FDA website policy, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0, Thai government notices (not copyright works, Copyright Act B.E. 2537 section 7)",

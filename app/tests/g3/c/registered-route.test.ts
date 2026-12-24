@@ -33,7 +33,7 @@ describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
     const base = { drugId, release: summary.release_id, cutoff: summary.cutoff, territory: "TH", horizon: 24 } as const;
     const scientific = await client.g3.readModule({ ...base, module: "scientific" });
     expect(scientific.status).toBe("partial");
-    expect(scientific.edition.id).toBe("mw-g3-c/7");
+    expect(scientific.edition.id).toBe("mw-g3-c/8");
     expect(scientific.rows.filter((row) => row.kind === "assay" && row.synthetic === false)).toHaveLength(190);
     expect(scientific.rows.filter((row) => row.scientificReference === true)).toHaveLength(2);
     expect(scientific.rows.filter((row) => row.kind === "trial" && row.synthetic !== true)).toHaveLength(14);
@@ -50,6 +50,22 @@ describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
     expect(earlier.rows.filter((row) => row.synthetic === true)).toEqual([]);
     const historic = await client.g3.readModule({ ...base, module: "patent", evidenceCutoff: "2014-01-01" });
     expect(historic).toMatchObject({ status: "unavailable", rows: [], sources: [], openTasks: [] });
+  });
+
+  it("reads the prepared studies and mechanisms from their capture date", async () => {
+    const client = backend();
+    const summary = await client.summary();
+    const query: ModuleQuery = { drugId: "U:53AXN4NNHX", module: "scientific", release: summary.release_id,
+      cutoff: summary.cutoff, territory: "TH", horizon: 24 };
+    const view = await client.g3.readModule(query);
+    const kind = (name: string) => view.rows.filter((row) => row.kind === name);
+    expect(kind("molecule")).toEqual([expect.objectContaining({ moleculeId: "CHEMBL2108724", synthetic: false })]);
+    expect(kind("mechanism")).toEqual([expect.objectContaining({ mechanism: "Glucagon-like peptide 1 receptor agonist" })]);
+    expect(kind("trial").map((row) => [row.group, row.groupTotal])).toEqual(
+      [...Array(5).fill(["be", 13]), ...Array(3).fill(["phase3", 151])]);
+    expect(kind("trial").every((row) => row.processed === "2026-12-22")).toBe(true);
+    const earlier = await client.g3.readModule({ ...query, evidenceCutoff: "2026-12-23" });
+    expect(earlier.rows).toEqual([]);
   });
 
   it("reviews the real FTO rows and refuses a row without claim text", async () => {

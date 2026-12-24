@@ -18,6 +18,16 @@ For a regulatory export preview call `runLocalAction({module:"regulatory",action
 
 `thai.json` holds two Thai notices, matched to the pack's drugs by name. `reference-price` rows in Market carry the median prices that Thai state agencies use when they buy: `originalName`, `form`, `strength`, `pack`, `value` and `currency` (`THB`, VAT included), with the announcement date as `period`. They are not sales or demand. `essential-medicine` rows in Regulatory carry the hospital list of the National List of Essential Medicines 2569, with `status` `basic`, `supplemental`, `exclusive`, `restricted-1` or `restricted-2`. The list does not prove a Thai registration, so those fields stay null. The list repeats a product for each use, so rows with the same name, form and class become one row with every place as a source. `thai.py` compares names after it removes counter-ion words. It leaves out combinations, esters and names that two drugs share, so a missing row proves nothing. It stops if a price is not on exactly one page of the Gazette PDF. Both notices come from the Royal Gazette. Section 7 of the [Thai Copyright Act B.E. 2537](https://www.wipo.int/wipolex/en/text/129762) says that notifications of government units are not copyright works.
 
+`medicaid.json` (schema `mw-g3b-medicaid/1`) holds national US Medicaid use for 322 drugs by quarter, from the CMS State Drug Utilization Data. Both readers expand it into `market-point` rows with `measure` `national-prescriptions` or `national-reimbursement`, `channel` `FFSU+MCOU` and `packages`. The rules were fixed before the totals were computed:
+
+- `medicaid.py` reads only the CMS national rows (state `XX`) and adds both payment types.
+- A package code counts when every FDA application number that labelers reported for it belongs to one drug of the pack. Applications come from the pack and from Orange Book products with exactly the same ingredient text. Generics therefore count, and combinations do not.
+- CMS withholds some small values. They are never estimated. A quarter with only withheld rows is `suppressed`, and a quarter without rows is `missing-quarter`. A total can therefore be lower than the true use.
+- The series ends at 2026-Q1. Managed-care prescriptions in 2026-Q2 were about 14% below the earlier quarters, which looks like incomplete reporting.
+- Amounts are whole US dollars. CMS says they include dispensing fees and are not reduced by rebates.
+
+These rows describe US Medicaid only. They are not total US sales, Thai demand or a forecast.
+
 The public keyed Orange Book extract is `orange-book.json` with schema `mw-orange-book-slice/1`. Tables `products`, `patents` and `exclusivities` map strings such as `N:206316:001` to arrays of records. Products carry `drugId`, source ingredient, dosage form and route, strength, applicant and approval date. Patent and exclusivity arrays carry FDA columns for listing numbers, codes and dates. Each row has the exact text-file line. A missing key in an ancillary table means no row in this extract. The snapshot cannot establish historic availability, present legal status or a Thai fact.
 
 Run from the repository root.
@@ -27,6 +37,7 @@ py -3.12 -B data-pack/g3/b/orange.py
 py -3.12 -B data-pack/g3/b/admit.py
 py -3.12 -B data-pack/g3/b/us_products.py ORANGE_BOOK_ZIP PACK_DIR --edition 2026-12-11 --captured 2026-12-23
 py -3.12 -B data-pack/g3/b/thai.py 111371.pdf 139596.pdf app/public/thai/median-prices-20261116.json PACK_DIR --captured 2026-12-24
+py -3.12 -B data-pack/g3/b/medicaid.py local-data/medicaid ORANGE_BOOK_ZIP PACK_DIR --last 2026-Q1 --edition 2026-11-24 --products-edition 2026-Q3 --captured 2026-12-24
 py -3.12 -B data-pack/g3/b/build_g3b.py
 py -3.12 -B -m pytest -q -p no:cacheprovider data-pack/g3/b
 ```

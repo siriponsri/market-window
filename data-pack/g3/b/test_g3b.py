@@ -161,6 +161,49 @@ def test_thai_rows_cite_the_gazette_and_leave_registration_unresolved():
     }
 
 
+def test_medicaid_package_needs_one_drug():
+    from medicaid import application, packages
+
+    assert [application(text) for text in ("0020402", "20402", " 020402 ", "BLA1", "", "0")] == [
+        "020402", "020402", "020402", None, None, None]
+    rows = [{"NDC": ndc, "FDA Application Number": number} for ndc, number in (
+        ("1", "0020402"), ("1", "20402"), ("2", "20402"), ("2", "30000"), ("3", "20402"), ("3", ""), ("4", "40000"))]
+    assert packages(rows, {"020402": "A", "030000": "B"}) == {"1": "A"}
+
+
+def test_medicaid_never_estimates_a_withheld_value():
+    from medicaid import series
+
+    def row(ndc, period, count, withheld="false", state="XX"):
+        return {"NDC": ndc, "State": state, "Year": period[:4], "Quarter": period[-1], "Suppression Used": withheld,
+                "Number of Prescriptions": count, "Total Amount Reimbursed": count and f"{count}.50"}
+
+    rows = [row("1", "2025-Q1", "", "true"), row("1", "2025-Q2", "10"), row("2", "2025-Q2", "5"),
+            row("1", "2025-Q2", "", "true"), row("9", "2025-Q3", "7"), row("1", "2025-Q4", "3"), row("1", "2026-Q1", "8"),
+            row("3", "2025-Q1", "", "true")]
+    periods, result = series(rows, {"1": "A", "2": "A", "9": "B", "3": "C"}, "2025-Q4")
+    assert periods == ["2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4"]
+    assert result == {
+        "A": {"packages": 2, "from": "2025-Q1", "national-prescriptions": ["suppressed", 15, None, 3],
+              "national-reimbursement": ["suppressed", 16, None, 4]},
+        "B": {"packages": 1, "from": "2025-Q3", "national-prescriptions": [7, None],
+              "national-reimbursement": [8, None]}}
+    with pytest.raises(ValueError, match="national"):
+        series([row("1", "2025-Q1", "1", state="AK")], {"1": "A"}, "2025-Q4")
+
+
+def test_medicaid_member_is_complete_and_dated():
+    member = json.loads((HERE / "medicaid.json").read_bytes())
+    periods = member["periods"]
+    assert (len(member["drugs"]), periods[0], periods[-1], len(periods)) == (322, "2022-Q1", "2026-Q1", 17)
+    assert set(member["sources"]) == {"packages", *(period[:4] for period in periods)}
+    for item in member["drugs"].values():
+        size = len(periods) - periods.index(item["from"])
+        for measure in member["units"]:
+            assert len(item[measure]) == size and item[measure][0] is not None
+            assert all(value in (None, "suppressed") or value >= 0 for value in item[measure])
+
+
 def test_only_explicit_same_lot_amendment_supersedes():
     row = fixture()["market"]["awards"][0]
     amendment = dict(row, contract="FIC-A1", supersedesContract=row["contract"], date="2025-03-01", amount=1200)

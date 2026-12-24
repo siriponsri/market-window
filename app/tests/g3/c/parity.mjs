@@ -53,6 +53,11 @@ for (const patch of [
   ...["U:C4XNY919FW", "U:1326R5J1IA", "U:7M19191IKG"].flatMap(drugId => ["TH", "US"].map(territory =>
     ({ module: "patent", drugId, territory, evidenceCutoff: "2026-12-23" }))),
   { module: "patent", drugId: "U:C4XNY919FW", territory: "US", evidenceCutoff: "2026-12-22" },
+  // Studies and mechanisms, studies only, a molecule without a mechanism, and the day before the capture.
+  ...["U:53AXN4NNHX", "U:53AH36668S", "LESINURAD", "U:07HQ1TJ4JE", "U:2PU6O23V1G"].map(drugId =>
+    ({ module: "scientific", drugId, evidenceCutoff: "2026-12-24" })),
+  { module: "scientific", evidenceCutoff: "2026-12-24" },
+  { module: "scientific", drugId: "U:53AXN4NNHX", evidenceCutoff: "2026-12-23" },
 ]) {
   const query = { ...base, ...patch };
   const context = await openSidecar(readAt(g3Dir), pins.g3, "c", installed, query.evidenceCutoff);

@@ -22,7 +22,7 @@ class OfflineInputs(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), expected["sha256"])
             member = json.loads(body)
             for evidence in member.get("snapshots", [member]):
-                for ref in evidence["sources"]:
+                for ref in evidence.get("sources") or [evidence["source"]]:
                     self.assertIn("license", ref)
                     self.assertIn("termsUrl", ref)
                     self.assertIn(ref["coverageState"],

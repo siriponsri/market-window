@@ -1,8 +1,8 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "c",
-  "edition": "mw-g3-c/7",
-  "asOf": "2026-12-23",
+  "edition": "mw-g3-c/8",
+  "asOf": "2026-12-24",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
@@ -50,6 +50,14 @@
     "us-listings.json": {
       "sha256": "cdd7f7d95780c024b1020f080474c3d730f87f880eaf707f5eb195cf67db33f0",
       "size_bytes": 3474928
+    },
+    "trials-pack.json": {
+      "sha256": "73bfd2d5ffca09bb1233d1651e7980996795dded76def37cd25c75b9b6ca5f09",
+      "size_bytes": 457030
+    },
+    "mechanisms.json": {
+      "sha256": "b525fe0126769553d235877ce346ba2899db024c0bd5aef9fefaf6a3e2ae4567",
+      "size_bytes": 108799
     }
   }
 }

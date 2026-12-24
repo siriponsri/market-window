@@ -1,7 +1,7 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "b",
-  "edition": "mw-g3-b/5",
+  "edition": "mw-g3-b/6",
   "asOf": "2026-12-24",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
@@ -35,6 +35,10 @@
     "thai.json": {
       "sha256": "ec750a5e3f19387ba23a99a362b700a31081c0832396fca87fb8076a2d1217c7",
       "size_bytes": 101930
+    },
+    "medicaid.json": {
+      "sha256": "52becd64d724f224f577bce3cafb16135b765af3a637f96548cbe8d15cca0f91",
+      "size_bytes": 96474
     }
   }
 }

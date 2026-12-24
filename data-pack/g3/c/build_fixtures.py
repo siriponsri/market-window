@@ -173,7 +173,7 @@ def manifest(revision, as_of):
     # Admit only named members. Tool outputs and raw responses stay outside the sidecar.
     files = ["patent.json", "patent-editions.json", "fto-fixture.json", "scientific-fixture.json"]
     files += [name for name in ["chembl.json", "trials.json", "orange-book.json", "patent-bq.json", "fto.json",
-                              "us-listings.json"]
+                              "us-listings.json", "trials-pack.json", "mechanisms.json"]
               if (HERE / name).is_file()]
     members = {}
     for name in files:

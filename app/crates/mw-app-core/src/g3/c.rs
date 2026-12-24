@@ -138,6 +138,65 @@ fn matches(row: &Value, query: &Value, cutoff: &str) -> bool {
                     "orangeBookExclusivity"].contains(&kind)))
 }
 
+fn pack_drug<'a>(
+    members: &'a BTreeMap<String, Value>,
+    file: &str,
+    schema: &str,
+    drug_id: &str,
+) -> Option<(&'a Value, &'a Value)> {
+    let pack = members.get(file).filter(|pack| pack["schema"] == schema)?;
+    Some((pack, pack["drugs"].get(drug_id)?))
+}
+
+fn pack_source(pack: &Value, source_id: &str, locator: String, url: String) -> Value {
+    let mut source = pack["source"].clone();
+    source["sourceId"] = json!(source_id);
+    source["locator"] = json!(locator);
+    source["url"] = json!(url);
+    source
+}
+
+/// Expand the registered studies of one drug: the latest few of each group beside the full count.
+fn study_evidence(members: &BTreeMap<String, Value>, drug_id: &str) -> Option<Value> {
+    let (pack, drug) = pack_drug(members, "trials-pack.json", "mw-g3c-trials/1", drug_id)?;
+    let mut rows = Vec::new();
+    let mut sources = Vec::new();
+    for group in ["be", "phase3"] {
+        for study in list(&drug[group], "studies") {
+            let id = text(study, "id");
+            rows.push(json!({"id": id, "kind": "trial", "drugId": drug_id, "territory": "GLOBAL",
+                "availableFrom": pack["availableFrom"], "trialId": id, "group": group,
+                "groupTotal": drug[group]["total"], "processed": pack["processed"], "registry": study,
+                "hasResults": study["results"], "synthetic": false, "sourceIds": [id]}));
+            sources.push(pack_source(pack, id, format!("nctId={id}"),
+                format!("https://clinicaltrials.gov/study/{id}")));
+        }
+    }
+    Some(json!({"edition": pack["source"]["edition"], "availableFrom": pack["availableFrom"],
+        "rows": rows, "sources": sources}))
+}
+
+/// Expand the parent molecule of one drug and its mechanisms of action.
+fn molecule_evidence(members: &BTreeMap<String, Value>, drug_id: &str) -> Option<Value> {
+    let (pack, drug) = pack_drug(members, "mechanisms.json", "mw-g3c-mechanisms/1", drug_id)?;
+    let molecule = text(drug, "molecule");
+    let source_id = format!("chembl37/{molecule}");
+    let mut rows = vec![json!({"id": source_id, "kind": "molecule", "drugId": drug_id,
+        "territory": "GLOBAL", "availableFrom": pack["availableFrom"], "moleculeId": molecule,
+        "synthetic": false, "sourceIds": [source_id], "identity": drug["name"],
+        "parentMoleculeId": null})];
+    rows.extend(list(drug, "mechanisms").iter().map(|item| {
+        json!({"id": format!("chembl37/mechanism/{}", item["id"]), "kind": "mechanism",
+            "drugId": drug_id, "territory": "GLOBAL", "availableFrom": pack["availableFrom"],
+            "moleculeId": molecule, "synthetic": false, "sourceIds": [source_id],
+            "mechanism": item["text"], "actionType": item["action"], "targetId": item["target"]})
+    }));
+    let source = pack_source(pack, &source_id, format!("molecule_chembl_id={molecule}"),
+        format!("https://www.ebi.ac.uk/chembl/explore/compound/{molecule}"));
+    Some(json!({"edition": pack["source"]["edition"], "availableFrom": pack["availableFrom"],
+        "rows": rows, "sources": [source]}))
+}
+
 fn read(
     query: &Value,
     edition: &Value,
@@ -173,6 +232,10 @@ fn read(
             }
             for name in ["chembl.json", "trials.json"] {
                 include(members.get(name).unwrap_or(&Value::Null), |_| true);
+            }
+            let drug_id = text(query, "drugId");
+            for evidence in [molecule_evidence(members, drug_id), study_evidence(members, drug_id)] {
+                include(evidence.as_ref().unwrap_or(&Value::Null), |_| true);
             }
             include(members.get("orange-book.json").unwrap_or(&Value::Null), |row| {
                 row["scientificReference"] == true
@@ -497,10 +560,19 @@ mod tests {
         let mut scientific = query("scientific", "2026-11-27", "TH");
         scientific["drugId"] = json!("U:U188XYD42P");
         let view = g3::read_lane(&session, &scientific, pins, stage.as_deref(), &records).unwrap();
-        assert_eq!(view["edition"]["id"], "mw-g3-c/7");
+        assert_eq!(view["edition"]["id"], "mw-g3-c/8");
         assert_eq!(list(&view, "rows").iter().filter(|row| row["kind"] == "assay"
             && row["synthetic"] == false).count(), 190);
         assert_eq!(list(&view, "rows").iter().filter(|row| row["scientificReference"] == true).count(), 2);
+
+        let mut prepared = query("scientific", "2026-11-27", "TH");
+        prepared["drugId"] = json!("U:53AXN4NNHX");
+        let view = g3::read_lane(&session, &prepared, pins, stage.as_deref(), &records).unwrap();
+        let kinds = |kind: &str| list(&view, "rows").iter().filter(|row| row["kind"] == kind).count();
+        assert_eq!((kinds("molecule"), kinds("mechanism"), kinds("trial")), (1, 1, 8));
+        prepared["evidenceCutoff"] = json!("2026-12-23");
+        let view = g3::read_lane(&session, &prepared, pins, stage.as_deref(), &records).unwrap();
+        assert!(list(&view, "rows").is_empty());
     }
 
 }

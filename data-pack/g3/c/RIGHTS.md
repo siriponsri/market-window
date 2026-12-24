@@ -11,6 +11,8 @@ Decision support only. Qualified counsel determines freedom to operate.
 | `us-listings.json` | US Food and Drug Administration, Orange Book. FDA-published structured facts that applicants submit. | Every patent and exclusivity line of the pack drugs' own US applications, including dates that have passed and patents with a delisting request. Products share a row only when FDA gives them the same date, flags and use codes. Each source reference names the exact file lines. |
 | `chembl.json`, when admitted | ChEMBL, European Molecular Biology Laboratory, European Bioinformatics Institute. CC BY-SA 3.0. The official ChEMBL 37 SQLite archive supplies the projection. The extract and adaptations retain the same licence. | Separate extract of molecule hierarchy, activity, assay and target facts. Values, relation operators and units retain their source representation. No source assay narrative or efficacy estimates. |
 | `trials.json`, when admitted | ClinicalTrials.gov, U.S. National Library of Medicine. Registry factual fields with attribution and original record links under its Terms and Conditions. | Bounded field projection. Narrative, attachments, personal fields and results content excluded. Endpoint entries keep kind, ordinal and a locator, plus a time window when it has a simple factual form. |
+| `trials-pack.json` | ClinicalTrials.gov, U.S. National Library of Medicine, under its Terms and Conditions. The page shows the date on which the registry processed the data and links every study to its record. Market Window claims no ownership of the registry data. | Modified: a selection of interventional studies matched by drug name, at most five bioequivalence or bioavailability studies and three Phase 3 studies for each drug, reduced to codes, numbers, dates, ages, condition terms and institutional sponsor names. Titles, narrative, outcomes, contacts and individual sponsor names are left out. The terms ask users to keep the data current, so refresh this member or remove it. |
+| `mechanisms.json` | ChEMBL, European Molecular Biology Laboratory, European Bioinformatics Institute. CC BY-SA 3.0. This extract keeps the same licence. | Modified: ChEMBL 37 records read through its public API, limited to the parent molecule of each matched approved drug and its mechanisms of action. References and comments are left out. |
 | `patent-bq.json`, when admitted | Google and IFI CLAIMS Patent Services, Google Patents Public Datasets, CC BY 4.0. | Exact Q1 grant matches and scoped Q2 bibliographic facts only. Exclude sampled Q0 rows from evidence, text, names of individuals and any unverified Thai national-status claim. |
 
 [ChEMBL data downloads and rights](https://www.ebi.ac.uk/chembl/downloads) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions) · [FDA website policies](https://www.fda.gov/about-fda/about-website/website-policies) · [Google Patents Public Datasets](https://github.com/google/patents-public-data/blob/master/tables/dataset_Google%20Patents%20Public%20Datasets.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
@@ -32,7 +34,7 @@ For FTO actions provide `{ rowId, revision, role }`. Use the returned revision a
 
 | Module | Row kinds and available fields |
 | --- | --- |
-| Scientific | "molecule" and "assay" preserve molecule and parent IDs, assay, target and document IDs, standard type, relation, value and unit. "presentation" carries independent FDA identity, form, route and strength when "scientificReference" is true. "trial" carries design, population, endpoint metadata and "hasResults". The technical feasibility task belongs to R&D. |
+| Scientific | "molecule" and "assay" preserve molecule and parent IDs, assay, target and document IDs, standard type, relation, value and unit. "presentation" carries independent FDA identity, form, route and strength when "scientificReference" is true. "mechanism" carries the mechanism, action type and target ID recorded by ChEMBL. "trial" carries design, population, endpoint metadata and "hasResults". A trial from `trials-pack.json` also carries "group" ("be" or "phase3"), "groupTotal" for all matched studies of that group, "processed" for the registry date and "registry" for the admitted facts. The technical feasibility task belongs to R&D. |
 | Patent | "usGrant" carries US publication, kind, dated listings and "family.thaiLookupId". "thaiLookup" has search scope and separate Thai patent and registration statuses. "listedConstraintRevision" includes "supersedes" only in the revised edition. FDA listing and exclusivity rows are scoped to the associated US presentation, or to one US application and its product numbers in `us-listings.json`. Both kinds also appear in the Thai view with territory "US". |
 | FTO | "claimReview", "scopeCheck" and "thaiReview" carry territory, intended act, route and feature, documented sources, dated status and per-row "reviewAction". "revision" is required for actions on a row. The row statuses distinguish unreviewed, verified, locked, reopened, rejected, parent-missing, claim-missing and unresolved. The real rows in `fto.json` serve the Track A packs. The fictional rows serve only the sample pack. |
 
@@ -62,6 +64,15 @@ The listings come from the same Orange Book archive as the FTO rows. Rebuild bot
 
 ```powershell
 py -3.12 -B data-pack/g3/c/us_listings.py <orange-book.zip> <pack> --edition <date> --captured <date>
+```
+
+## Studies and mechanisms rebuild
+
+The selection rules are in the header of `science_pack.py`. The raw pages stay in ignored `local-data/g3c/science-pack/`. To refresh, capture into an empty folder. The script stops if the registry changes during the capture.
+
+```powershell
+py -3.12 -B data-pack/g3/c/science_pack.py local-data/g3c/science-pack <pack> --capture
+py -3.12 -B data-pack/g3/c/build_fixtures.py --revision <next> --as-of <date>
 ```
 
 ## ChEMBL 37 offline rebuild

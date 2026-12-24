@@ -5,6 +5,7 @@
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
   import ExtLink from "../../ExtLink.svelte";
+  import RegistryTrials, { isRegistered } from "./RegistryTrials.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
   let { model, lang, drugId }: ViewProps = $props();
@@ -13,6 +14,8 @@
     en: {
       title: "Scientific",
       lede: "The molecule identities, the routes of administration, the assay measurements and the registered trials recorded for this drug, each kept under its own identity. Nothing here estimates efficacy or says whether a product can be made.",
+      ledePrepared: "The molecule record, the recorded mechanisms of action and the registered studies of this drug. Nothing here estimates efficacy or says whether a product can be made.",
+      answerPrepared: "The molecule and its mechanisms come from ChEMBL. The studies come from ClinicalTrials.gov. Bioequivalence and bioavailability studies come first because they show how others have tested the same substance.",
       answerTitle: "What is recorded",
       answerMeta: "Records, not conclusions",
       answerSentence: "A salt and its base are separate molecule records linked by a parent reference. Each route has its own strength and its own linked trials. A trial with no posted results shows no efficacy estimate and becomes a task for R&D.",
@@ -47,6 +50,21 @@
       factAssaysSub: "bounded extract, not the full record",
       factTrials: "Registered trials listed",
       factTrialsSub: "trials with no posted results: {n}",
+      factMech: "Mechanisms of action",
+      factMechSub: "as recorded by ChEMBL",
+      factBe: "Bioequivalence and bioavailability studies",
+      factPhase3: "Phase 3 studies",
+      factStudySub: "matched in the registry, listed below: {n}",
+      registryChip: "Studies matched by the exact drug name",
+      mechTitle: "Mechanism of action",
+      mechMeta: "Recorded by ChEMBL",
+      colMech: "Mechanism",
+      colAction: "Action type",
+      colMechTarget: "ChEMBL target ID",
+      noMech: "ChEMBL records no mechanism of action for this molecule.",
+      roleParent: "Parent molecule",
+      parentNote: "ChEMBL groups the salts of this substance under this record.",
+      identMetaPrepared: "One record for the substance",
       identTitle: "Molecule identities",
       identMeta: "Salt and base are kept apart",
       datasetFixture: "Fictional fixture (synthetic)",
@@ -154,6 +172,8 @@
     th: {
       title: "ข้อมูลวิทยาศาสตร์",
       lede: "เอกลักษณ์ของโมเลกุล ทางให้ยา ผลการทดสอบฤทธิ์ และการทดลองที่ขึ้นทะเบียนไว้ของยานี้ โดยแต่ละรายการเก็บแยกตามเอกลักษณ์ของตนเอง หน้านี้ไม่ได้ประมาณประสิทธิผล และไม่ได้บอกว่าผลิตภัณฑ์ใดผลิตได้หรือไม่",
+      ledePrepared: "ระเบียนโมเลกุล กลไกการออกฤทธิ์ที่บันทึกไว้ และการศึกษาที่ขึ้นทะเบียนของยานี้ หน้านี้ไม่ได้ประมาณประสิทธิผล และไม่ได้บอกว่าผลิตภัณฑ์ใดผลิตได้หรือไม่",
+      answerPrepared: "ข้อมูลโมเลกุลและกลไกมาจาก ChEMBL ส่วนการศึกษามาจาก ClinicalTrials.gov หน้านี้แสดงการศึกษาชีวสมมูลและชีวปริมาณออกฤทธิ์ก่อน เพราะบอกได้ว่าผู้อื่นเคยทดสอบสารเดียวกันนี้อย่างไร",
       answerTitle: "สิ่งที่บันทึกไว้",
       answerMeta: "เป็นบันทึก ไม่ใช่ข้อสรุป",
       answerSentence: "เกลือและเบสเป็นระเบียนโมเลกุลแยกกัน เชื่อมกันด้วยการอ้างอิงโมเลกุลแม่ แต่ละทางให้ยามีความแรงและการทดลองที่เชื่อมโยงของตนเอง การทดลองที่ไม่มีผลที่เผยแพร่จะไม่แสดงค่าประมาณประสิทธิผล และกลายเป็นงานของฝ่ายวิจัยและพัฒนา",
@@ -188,6 +208,21 @@
       factAssaysSub: "ชุดที่คัดมาแบบมีขอบเขต ไม่ใช่ระเบียนฉบับเต็ม",
       factTrials: "การทดลองที่ขึ้นทะเบียนและแสดงไว้",
       factTrialsSub: "การทดลองที่ไม่มีผลเผยแพร่: {n}",
+      factMech: "กลไกการออกฤทธิ์",
+      factMechSub: "ตามที่ ChEMBL บันทึกไว้",
+      factBe: "การศึกษาชีวสมมูลและชีวปริมาณออกฤทธิ์",
+      factPhase3: "การศึกษาระยะที่ 3",
+      factStudySub: "จำนวนที่พบในทะเบียน แสดงด้านล่าง {n} รายการ",
+      registryChip: "การศึกษาที่ระบุชื่อยานี้ตรงตัว",
+      mechTitle: "กลไกการออกฤทธิ์",
+      mechMeta: "บันทึกโดย ChEMBL",
+      colMech: "กลไก",
+      colAction: "ลักษณะการออกฤทธิ์",
+      colMechTarget: "รหัสเป้าหมายใน ChEMBL",
+      noMech: "ChEMBL ไม่ได้บันทึกกลไกการออกฤทธิ์ของโมเลกุลนี้",
+      roleParent: "โมเลกุลแม่",
+      parentNote: "ChEMBL รวมรูปเกลือของสารนี้ไว้ภายใต้ระเบียนนี้",
+      identMetaPrepared: "หนึ่งระเบียนต่อหนึ่งสาร",
       identTitle: "เอกลักษณ์ของโมเลกุล",
       identMeta: "เก็บเกลือและเบสแยกกัน",
       datasetFixture: "ชุดตัวอย่างสมมติ",
@@ -307,6 +342,15 @@
     ophthalmic: { en: "Ophthalmic", th: "ทางตา" },
     hydrochloride: { en: "hydrochloride", th: "ไฮโดรคลอไรด์" },
   };
+  // ChEMBL action types. A type that is not listed here is shown as recorded.
+  const ACTIONS: Record<string, string> = {
+    INHIBITOR: "ยับยั้ง", ANTAGONIST: "ต้านตัวรับ", AGONIST: "กระตุ้นตัวรับ", "PARTIAL AGONIST": "กระตุ้นตัวรับบางส่วน",
+    BLOCKER: "ปิดกั้น", OPENER: "เปิดช่องไอออน", ACTIVATOR: "กระตุ้นการทำงาน", MODULATOR: "ปรับการทำงาน",
+    "POSITIVE MODULATOR": "ปรับการทำงานเชิงบวก", "NEGATIVE MODULATOR": "ปรับการทำงานเชิงลบ",
+    "POSITIVE ALLOSTERIC MODULATOR": "ปรับการทำงานเชิงบวกแบบอัลโลสเตอริก", "NEGATIVE ALLOSTERIC MODULATOR": "ปรับการทำงานเชิงลบแบบอัลโลสเตอริก",
+  };
+  const action = (v: unknown) =>
+    !str(v) ? t.notRecorded : (lang === "th" ? ACTIONS[str(v)] : null) ?? str(v).charAt(0) + str(v).slice(1).toLowerCase().replace(/^nai /, "NAi ");
   const word = (v: string) => WORD[v.toLowerCase()]?.[lang] ?? v;
   const TASKS: Record<string, { en: string; th: string }> = {
     "technical-feasibility": { en: "Assess technical feasibility using local plant inputs", th: "ประเมินความเป็นไปได้ทางเทคนิคด้วยข้อมูลของโรงงาน" },
@@ -320,6 +364,16 @@
   const assays = $derived(ofKind("assay"));
   const presentations = $derived(ofKind("presentation"));
   const trials = $derived(ofKind("trial"));
+  const registered = $derived(trials.filter(isRegistered));
+  const otherTrials = $derived(trials.filter((r) => !isRegistered(r)));
+  const mechanisms = $derived(ofKind("mechanism"));
+  /** Drugs read from the prepared members, which hold no route and no assay. */
+  const prepared = $derived(rows.length > 0 && assays.length + presentations.length === 0 && rows.every((r) => r.synthetic !== true));
+  const studyGroup = (group: string) => {
+    const items = registered.filter((r) => r.group === group);
+    return { listed: items.length, total: Number(items[0]?.groupTotal ?? 0) };
+  };
+  const registryDate = $derived(str(registered.find((r) => str(r.processed))?.processed));
   const task = (id: string) => view?.openTasks.find((x) => x.id === id);
 
   interface Ident { key: string; moleculeId: string; name: string; parentId: string | null; form: string; moiety: string; synthetic: boolean; row: ProjectedRow }
@@ -413,6 +467,7 @@
     if (up === "SOURCE-UNAVAILABLE" || up === "UNAVAILABLE") return t.covUnavailable;
     return state;
   };
+  const chemblSeen = $derived(allSources.some((s) => !s.synthetic && /^chembl37\//.test(s.sourceId)));
   const officialSeen = $derived(allSources.some((s) => !s.synthetic && (s.coverageState ?? "").toUpperCase() === "CAPTURED-SCOPED"));
   const sharealike = $derived(allSources.some((s) => /CC BY-SA/i.test(s.license ?? "")));
   const trialMember = $derived((view as unknown as { memberCoverage?: Record<string, { asOf: string; issuer: string; coverageState: string; termsUrl: string }> } | null)?.memberCoverage?.["trials.json"] ?? null);
@@ -447,8 +502,10 @@
     const asOf = day(view.edition.asOf);
     const out: { key: string; source: string; status: string; date: string; testid: string | null }[] = [];
     if (syntheticSeen) out.push({ key: "fixture", source: t.statusSourceFixture, status: t.fixtureChip, date: asOf, testid: null });
-    if (officialSeen) out.push({ key: "official", source: t.statusSourceOfficial, status: t.officialChip, date: asOf, testid: null });
-    if (trialMember) {
+    if (chemblSeen) out.push({ key: "official", source: t.statusSourceOfficial, status: t.officialChip, date: asOf, testid: null });
+    if (registryDate) {
+      out.push({ key: "registry", source: t.statusSourceTrials, status: t.registryChip, date: day(registryDate), testid: "registry-status" });
+    } else if (trialMember) {
       out.push({
         key: "trials", source: t.statusSourceTrials, status: fill(t.trialChip, { state: covText(trialMember.coverageState) }),
         date: day(trialMember.asOf), testid: "trial-coverage",
@@ -533,10 +590,18 @@
             <div><dt>{t.dsCoverage}</dt><dd>{coverageParts.join(" ")}</dd></div>
           </dl>
           <dl class="fb" data-testid="scientific-facts">
+            {#if prepared}
+              <div><dt>{t.factMech}<span class="sub">{t.factMechSub}</span></dt><dd class="fig">{mechanisms.length}</dd></div>
+              {#each [["be", t.factBe], ["phase3", t.factPhase3]] as [group, label] (group)}
+                {@const g = studyGroup(group)}
+                <div><dt>{label}<span class="sub">{fill(t.factStudySub, { n: g.listed })}</span></dt><dd class="fig" data-fact={group}>{g.total.toLocaleString("en-US")}</dd></div>
+              {/each}
+            {:else}
             <div><dt>{t.factIdentities}<span class="sub">{t.factIdentitiesSub}</span></dt><dd class="fig">{idents.length}</dd></div>
             <div><dt>{t.factRoutes}<span class="sub">{t.factRoutesSub}</span></dt><dd class="fig">{routes.length}</dd></div>
             <div><dt>{t.factAssays}<span class="sub">{t.factAssaysSub}</span></dt><dd class="fig">{assays.length}</dd></div>
             <div><dt>{t.factTrials}<span class="sub">{fill(t.factTrialsSub, { n: trials.filter((x) => x.hasResults !== true).length })}</span></dt><dd class="fig">{trials.length}</dd></div>
+            {/if}
           </dl>
           <p class="sep mt"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{t.boundary}</span></p>
         </div>
@@ -570,23 +635,24 @@
       <details class="more howto mt">
         <summary>{t.howToRead}</summary>
         <div class="howto-body">
-          <p>{t.lede}</p>
-          <p>{t.answerSentence}</p>
+          <p>{prepared ? t.ledePrepared : t.lede}</p>
+          <p>{prepared ? t.answerPrepared : t.answerSentence}</p>
         </div>
       </details>
 
+      {#if idents.length > 0 || !prepared}
       <section class="panel mt5" aria-labelledby="sc-id-h">
-        <div class="panel-head"><h2 id="sc-id-h">{t.identTitle}</h2><span class="panel-meta">{t.identMeta}</span></div>
+        <div class="panel-head"><h2 id="sc-id-h">{t.identTitle}</h2><span class="panel-meta">{prepared ? t.identMetaPrepared : t.identMeta}</span></div>
         <div class="panel-body stackb">
           {#each datasets as ds (ds.synthetic)}
             <div class="dataset" data-testid="identity-group">
-              <p class="gh">{ds.synthetic ? t.datasetFixture : isOfficial(ds.items) ? t.datasetOfficial : t.datasetOther}</p>
+              <p class="gh">{ds.synthetic ? t.datasetFixture : isOfficial(ds.items) ? (prepared ? "ChEMBL 37" : t.datasetOfficial) : t.datasetOther}</p>
               <div class="idgrid">
                 {#each ds.items as i (i.key)}
                   {@const parent = parentOf(i)}
                   <article class="idcard" data-molecule={i.moleculeId} data-role={i.parentId ? "salt" : "base"}>
                     <p class="idtop">
-                      <span class="role-label">{i.parentId ? t.roleSalt : t.roleBase}</span>
+                      <span class="role-label">{i.parentId ? t.roleSalt : prepared ? t.roleParent : t.roleBase}</span>
                       {#if i.synthetic}<span class="status">{t.originFixture}</span>{/if}
                     </p>
                     <h3 lang="en">{i.name}</h3>
@@ -599,7 +665,7 @@
                       {#if i.parentId}
                         {parent ? fill(t.saltOf, { name: parent.name, id: i.parentId }) : fill(t.saltOfUnknown, { id: i.parentId })}
                       {:else}
-                        {t.baseNote}
+                        {prepared ? t.parentNote : t.baseNote}
                       {/if}
                     </p>
                     {#if hasSource(i.row)}
@@ -614,6 +680,36 @@
         </div>
       </section>
 
+      {/if}
+
+      {#if prepared && idents.length > 0}
+        <section class="panel mt5" aria-labelledby="sc-me-h" data-testid="mechanisms">
+          <div class="panel-head"><h2 id="sc-me-h">{t.mechTitle}</h2><span class="panel-meta">{t.mechMeta}</span></div>
+          {#if mechanisms.length === 0}
+            <p class="empty">{t.noMech}</p>
+          {:else}
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.mechTitle })}>
+              <table class="rows">
+                <caption class="sr-only">{t.mechTitle}</caption>
+                <thead><tr><th scope="col">{t.colMech}</th><th scope="col">{t.colAction}</th><th scope="col">{t.colMechTarget}</th><th scope="col">{t.colSource}</th></tr></thead>
+                <tbody>
+                  {#each mechanisms as m (m.id)}
+                    <tr data-row={m.id}>
+                      <td data-label={t.colMech}><span lang="en">{str(m.mechanism)}</span></td>
+                      <td data-label={t.colAction}>{action(m.actionType)}</td>
+                      <td data-label={t.colMechTarget}><span class="hash" lang="en">{str(m.targetId) || t.notRecorded}</span></td>
+                      <td data-label={t.colSource}><button type="button" class="cite" aria-label={fill(t.sourceFor, { what: str(m.mechanism) })} onclick={(e) => openSource(e, str(m.mechanism), m)}>{t.colSource}</button></td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          {/if}
+        </section>
+      {/if}
+
+      {#if !prepared}
       <section class="panel mt5" aria-labelledby="sc-rt-h">
         <div class="panel-head"><h2 id="sc-rt-h">{t.routesTitle}</h2><span class="panel-meta">{t.routesMeta}</span></div>
         <div class="panel-body">
@@ -704,9 +800,13 @@
         </div>
       </section>
 
+      {/if}
+
+      {#if registered.length > 0}<RegistryTrials trials={registered} {lang} onsource={openSource} />{/if}
+      {#if otherTrials.length > 0 || registered.length === 0}
       <section class="panel mt5" aria-labelledby="sc-tr-h">
         <div class="panel-head"><h2 id="sc-tr-h">{t.trialsTitle}</h2><span class="panel-meta">{t.trialsMeta}</span></div>
-        {#if trials.length === 0}
+        {#if otherTrials.length === 0}
           <p class="empty" data-testid="trials-empty">{t.noTrials}</p>
         {:else}
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -718,7 +818,7 @@
                 <th scope="col">{t.colEndpoint}</th><th scope="col">{t.colResults}</th><th scope="col">{t.colSource}</th>
               </tr></thead>
               <tbody>
-                {#each trials as x (x.id)}
+                {#each otherTrials as x (x.id)}
                   {@const res = resultsOf(x)}
                   <tr data-row={x.id}>
                     <td data-label={t.colTrial}><span class="hash" lang="en">{str(x.trialId) || x.id}</span><span class="small block" lang="en">{str(x.identity)}</span></td>
@@ -750,6 +850,8 @@
         {/if}
       </section>
 
+      {/if}
+
       <section class="panel mt5" aria-labelledby="sc-ft-h">
         <div class="panel-head"><h2 id="sc-ft-h">{t.feasTitle}</h2><span class="panel-meta">{t.feasMeta}</span></div>
         <div class="panel-body">
@@ -773,7 +875,7 @@
       {:else}
         <ul class="plainlist">{#each view.openTasks as tk (tk.id)}<li>{taskText(tk.id, tk.label)}{#if tk.owner} (<span lang="en">{tk.owner}</span>){/if}</li>{/each}</ul>
       {/if}
-      {#if trialMember}
+      {#if trialMember && !registryDate}
         <h3 class="cov">{t.memberTitle}</h3>
         <p class="small" data-testid="trial-member-line">{fill(t.memberLine, { issuer: trialMember.issuer, state: covText(trialMember.coverageState), d: trialMember.asOf })}
           {#if trialMember.termsUrl}<ExtLink href={trialMember.termsUrl}>{t.memberTerms}</ExtLink>{/if}</p>
@@ -854,6 +956,7 @@
   .gh { font-size: var(--t-md); font-weight: 700; color: var(--muted); margin-bottom: var(--s2); }
   .idgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s3); }
   .idcard, .pres { display: grid; gap: var(--s2); align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); }
+  .idcard .cite { justify-self: start; }
   .idcard h3 { font-size: var(--t-md); color: var(--head); overflow-wrap: anywhere; }
   .idtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); }
   .role-label { font-size: var(--t-md); font-weight: 700; color: var(--head); }

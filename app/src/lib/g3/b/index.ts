@@ -63,6 +63,38 @@ function entries(context: LaneContext): EvidenceEntry[] {
   });
 }
 
+interface MedicaidMember {
+  schema?: string;
+  availableOn: string;
+  country: string;
+  channel: string;
+  units: Record<string, string>;
+  periods: string[];
+  sources: Record<string, LaneBSourceRef>;
+  drugs: Record<string, Record<string, unknown>>;
+}
+
+/** The national Medicaid file keeps one list per measure. Each quarter becomes an ordinary market point here. */
+function medicaidEntries(drugId: string, context: LaneContext): EvidenceEntry[] {
+  const member = context.members["medicaid.json"] as MedicaidMember | undefined;
+  if (member?.schema !== "mw-g3b-medicaid/1" || !Object.hasOwn(member.drugs, drugId)) return [];
+  const drug = member.drugs[drugId];
+  const periods = member.periods.slice(member.periods.indexOf(drug.from as string));
+  return Object.entries(member.units).flatMap(([measure, unit]) => periods.map((period, index) => {
+    const value = (drug[measure] as (number | "suppressed" | null)[])[index];
+    return {
+      module: "market", drugId, availableOn: member.availableOn, tasks: [],
+      row: {
+        id: `medicaid:${measure}:${period}`, country: member.country, measure, kind: "market-point", unit,
+        channel: member.channel, period, value: typeof value === "number" ? value : null,
+        coverage: typeof value === "number" ? "reported" : value ?? "missing-quarter",
+        lastObservation: member.periods[member.periods.length - 1], packages: drug.packages,
+      },
+      sources: [member.sources[period.slice(0, 4)], member.sources.packages],
+    };
+  }));
+}
+
 function competitorCounts(rows: BRow[]): CompetitorCounts {
   const counts: CompetitorCounts = {
     presentations: unique(rows.filter(row => row.kind === "presentation"),
@@ -84,7 +116,7 @@ function competitorCounts(rows: BRow[]): CompetitorCounts {
 function readModule(query: ModuleQuery, context: LaneContext): LaneBView {
   const territory = query.territory.trim().toUpperCase();
   const matched = modules.has(query.module) && query.drugId && /^\d{4}-\d{2}-\d{2}$/.test(query.cutoff)
-    ? entries(context).filter(entry => entry.module === query.module && entry.drugId === query.drugId &&
+    ? [...entries(context), ...medicaidEntries(query.drugId, context)].filter(entry => entry.module === query.module && entry.drugId === query.drugId &&
       entry.availableOn <= query.cutoff && (territory === "ALL" || entry.row.country === territory))
     : [];
   const rows = matched.map(entry => ({ ...entry.row, availableOn: entry.availableOn, sourceRefs: entry.sources }));
