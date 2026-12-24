@@ -172,7 +172,7 @@
   .mon-active { font-weight: 600; color: var(--ink); }
   .mon-error {
     font-size: var(--t-sm);
-    color: var(--danger, #a4262c);
+    color: var(--red);
     overflow-wrap: break-word;
   }
   .mon-ok {

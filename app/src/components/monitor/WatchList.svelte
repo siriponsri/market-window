@@ -130,7 +130,7 @@
   }
   .mon-error {
     font-size: var(--t-sm);
-    color: var(--danger, #a4262c);
+    color: var(--red);
   }
   .mon-mobile-label { display: none; }
   @media (max-width: 640px) {

@@ -150,7 +150,7 @@
     overflow-wrap: break-word;
   }
   .mon-report-date { font-weight: 600; color: var(--ink-2); }
-  .mon-skipped { color: var(--danger, #a4262c); }
+  .mon-skipped { color: var(--red); }
   .mon-section { margin-top: var(--s6); }
   .mon-section h3,
   .mon-history h3 {
@@ -243,7 +243,7 @@
   }
   .mon-error {
     font-size: var(--t-sm);
-    color: var(--danger, #a4262c);
+    color: var(--red);
   }
   @media (max-width: 640px) { .panel-body { padding: var(--s4); } }
 </style>

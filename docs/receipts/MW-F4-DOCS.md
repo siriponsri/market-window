@@ -128,3 +128,45 @@ Codex (GPT-6 Luna, Medium) wrote `tools/doc-audit/check_values.py`, which builds
 The Main corrected those comparisons: whitespace is ignored, only cited or listed sources are expected, a cited number that is missing from the register is an error, and page footers are removed page by page. The result is PASS: 140 tables, 1,360 rows, 6,424 cells, 86 of 86 FTO blocks and 764 source entries, with no mismatch and no skipped table. The five planted errors (changed number, swapped rows, dropped row, changed locator, swapped columns) are still reported.
 
 The checker cannot see a wrong space inside a value. It proves that the PDF repeats the export; it does not prove that a source is right.
+
+## Full public set, 24 and 25 December 2026
+
+This section supersedes "Remaining scope" above for the number of drugs and for the field-by-field check.
+
+**First full render: FAIL, not published.** 2,092 PDFs, 7,662 pages.
+
+| Check | Result |
+|---|---|
+| PDF/A-2u and PDF/UA-1 | 1,558 files pass, 534 fail. Every failure refers to a missing glyph. |
+| Geometry | 27 Thai files have a word past the page edge |
+| Printed values against the exported data | 5,820 mismatches in 246,448 cells |
+
+Causes and changes:
+
+- The two web fonts hold Latin and Thai only. Claims, trial titles and names also use characters such as α, β, θ, ≥, ≤, ≦, Δ and ═. `documents/fonts/` now adds two unmodified open fonts, and each PDF embeds only the ranges it needs. A character that no font covers stops the batch.
+- In 138 Thai FTO packs and 129 Thai dossiers the missing glyph also broke the text map, so copied Thai text was damaged. This caused nearly all of the mismatches.
+- Thai text tags each Latin word as English. A long chemical name was cut into many tagged pieces and could not wrap. It now stays in one piece.
+- Eight-column tables in 17 Thai dossiers ran up to 16 points past the margin. Thai cells have less padding now.
+- The remaining mismatches were errors in the checker, not in the PDFs. It lost a citation that wrapped to the next line, and it treated a value of 0 that CMS reported as missing. Both have a test.
+- `documents/check_batch.py` now also fails when a word is outside the side margins, and it judges dossiers and FTO packs separately, because the two files of one drug share a name.
+
+| Added font | Source | Licence | SHA-256 |
+|---|---|---|---|
+| `SourceSans3VF-Upright.ttf` 3.052 | adobe-fonts/source-sans, release branch | OFL 1.1, `app/src/assets/fonts/OFL-SourceSans3.txt` | `1147db9a3f0edd4956068de77930148acce2742dd76d57f7239b2b1c687ac63f` |
+| `DejaVuSans.ttf` | matplotlib package | `documents/fonts/LICENSE-DejaVu.txt` | `3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22` |
+
+Samples of 68, 72 and 8 PDFs that contain the affected drugs passed all three checks before the second full render.
+
+**Second full render, 25 December 2026.** 2,092 PDFs, 7,644 pages.
+
+| Check | Result |
+|---|---|
+| PDF/A-2u and PDF/UA-1 | All 2,092 files pass both |
+| Printed values against the exported data | 0 mismatches in 246,448 cells, 52,148 rows and 12,292 tables. All 5,454 claim blocks and 40,524 source entries were checked. |
+| Margins | 2 Thai files fail, both for avacincaptad pegol sodium |
+
+In those two files an English word stood before a long nucleotide sequence. The language tag ended inside the sequence, so the line could not wrap. The pattern is corrected and has a test. The page source of all 2,092 files was compared before and after the change: 253 Thai files differ, and only those were rendered again. The published set is these 253 files plus the 1,839 files whose page source did not change.
+
+**Published set: PASS.** All 2,092 files pass both PDF standards and the margin check. The 253 new files have 0 mismatches in 39,042 cells. The release build holds exactly these 2,092 files (compared by SHA-256). It went live on 25 December 2026 as site version `f1dd716b-5c5f-437b-bb26-9ab4ce1c56fe`, and 36 downloads from the live site had the same bytes.
+
+One of the 651 drugs, sutilains, has no FTO pack because it has no FTO or patent row.
