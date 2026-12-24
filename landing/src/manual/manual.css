@@ -93,7 +93,7 @@
   .manual-step { padding: 15px 0 44px; }
   .manual-brief { margin-bottom: 12px; }
   .manual-ready .manual-visual { aspect-ratio: auto; height: min(100vw, 42svh); }
-  .manual-ready #step-6 .manual-visual { height: min(96vw, 40svh); }
+  .manual-ready #step-7 .manual-visual { height: min(96vw, 40svh); }
   .manual-ready .manual-visual:has(.is-current[data-scene="prices"], .is-current[data-scene="awards"]) { height: min(68vw, 42svh); }
   .manual-ready .manual-points { padding-top: 8px; }
   .manual-points li:has([aria-pressed="true"]) { order: -1; }

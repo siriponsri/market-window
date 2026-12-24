@@ -3,9 +3,11 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
-const origin = "http://localhost:4173";
+const origin = process.env.MW_MANUAL_ORIGIN ?? "http://localhost:4173";
 // --search retakes only the search pictures and keeps the rest.
 const searchOnly = process.argv.includes("--search");
+// --prepared retakes only the pictures of a prepared dossier and keeps the rest.
+const preparedOnly = process.argv.includes("--prepared");
 const output = new URL("../public/shots/manual/", import.meta.url);
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.MW_CHROMIUM_EXECUTABLE });
@@ -84,11 +86,23 @@ async function awards(page, suffix) {
   await capture(page, suffix, "awards", ".egp-table", ["tbody td:nth-child(2)", "tbody td:nth-child(6)", "tbody .egp-winner", "tbody td:first-child"]);
 }
 
+async function prepared(page, suffix, app) {
+  const drug = app + "#/drug/U%3A53AXN4NNHX";
+  await page.goto(drug);
+  await capture(page, suffix, "documents", "[data-testid=documents]", ["p a"]);
+  await capture(page, suffix, "prepared", "[data-testid=decision]", ["[data-testid=decision-finding]"]);
+  await page.goto(drug + "/market");
+  await capture(page, suffix, "medicaid", "[data-testid=market-panel]", ["[data-testid=market-national-note]"]);
+  await page.goto(drug + "/scientific");
+  await capture(page, suffix, "studies", "[data-testid=study-table]", ["tbody a"]);
+}
+
 async function session(lang, width) {
   const suffix = lang + (width === 390 ? "-phone" : "");
   const page = await browser.newPage({ viewport: { width, height: width === 390 ? 720 : 800 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
   const app = origin + "/app/?lang=" + lang;
   try {
+    if (preparedOnly) return await prepared(page, suffix, app);
     await page.route("**/api/monitor/**", route => route.request().method() === "GET" ? route.continue() : route.abort());
     await page.goto(app);
     await capture(page, suffix, "search-empty", ".band-inner", ["#home-q"]);
@@ -99,6 +113,7 @@ async function session(lang, width) {
     await page.locator("#home-q").fill("zzznomatchzz");
     await capture(page, suffix, "no-result", ".band-inner", ["#home-results .rg:last-child .rg-empty"], "#home-results .rg:last-child .rg-empty:not([role=status])");
     if (searchOnly) return;
+    await prepared(page, suffix, app);
     await page.goto(app + "#/live/metformin");
     await page.locator(".live-chart .live-bar").first().waitFor({ timeout: 90000 });
     await capture(page, suffix, "facts", ".sum", [".fig-1", ".fig-2", ".fig:nth-child(3)", ".fig:last-child", ".sum-meta"], ".sum-figs");
@@ -142,7 +157,7 @@ try {
   await Promise.all(["th", "en"].flatMap(lang => [1280, 390].map(width => session(lang, width))));
   if (!failures) {
     for (const [file, bytes] of images) await writeFile(new URL(file, output), bytes);
-    const kept = searchOnly ? JSON.parse(await readFile(new URL("shots.json", output), "utf8")) : {};
+    const kept = searchOnly || preparedOnly ? JSON.parse(await readFile(new URL("shots.json", output), "utf8")) : {};
     await writeFile(new URL("shots.json", output), JSON.stringify(Object.fromEntries(Object.entries({ ...kept, ...results }).sort()), null, 2) + "\n");
   }
 } finally {

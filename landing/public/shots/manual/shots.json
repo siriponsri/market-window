@@ -165,6 +165,58 @@
       }
     ]
   },
+  "documents-en": {
+    "file": "documents-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 28.946533203125,
+        "y": 23.28515625,
+        "width": 8.3837890625,
+        "height": 3.099609375
+      }
+    ]
+  },
+  "documents-en-phone": {
+    "file": "documents-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 4.102564102564102,
+        "y": 37.62152777777778,
+        "width": 27.516025641025642,
+        "height": 3.4440104166666665
+      }
+    ]
+  },
+  "documents-th": {
+    "file": "documents-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 32.349853515625,
+        "y": 25.068359375,
+        "width": 9.59716796875,
+        "height": 3.611328125
+      }
+    ]
+  },
+  "documents-th-phone": {
+    "file": "documents-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 4.102564102564102,
+        "y": 35.60112847222222,
+        "width": 31.498397435897434,
+        "height": 4.012586805555555
+      }
+    ]
+  },
   "facts-en": {
     "file": "facts-en.webp",
     "width": 2560,
@@ -486,6 +538,58 @@
         "y": 50.62065972222222,
         "width": 21.834935897435898,
         "height": 4.012586805555555
+      }
+    ]
+  },
+  "medicaid-en": {
+    "file": "medicaid-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 41.123046875,
+        "width": 74.21875,
+        "height": 6.19921875
+      }
+    ]
+  },
+  "medicaid-en-phone": {
+    "file": "medicaid-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 32.096354166666664,
+        "width": 83.07692307692308,
+        "height": 20.6640625
+      }
+    ]
+  },
+  "medicaid-th": {
+    "file": "medicaid-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 40.095703125,
+        "width": 74.21875,
+        "height": 7.22265625
+      }
+    ]
+  },
+  "medicaid-th-phone": {
+    "file": "medicaid-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 25.536024305555557,
+        "width": 83.07692307692308,
+        "height": 24.075520833333332
       }
     ]
   },
@@ -821,6 +925,58 @@
       }
     ]
   },
+  "prepared-en": {
+    "file": "prepared-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 38.68359375,
+        "width": 34.84375,
+        "height": 3.099609375
+      }
+    ]
+  },
+  "prepared-en-phone": {
+    "file": "prepared-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 7.435897435897436,
+        "y": 40.646701388888886,
+        "width": 85.12820512820512,
+        "height": 3.4440104166666665
+      }
+    ]
+  },
+  "prepared-th": {
+    "file": "prepared-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 41.634765625,
+        "width": 34.84375,
+        "height": 3.611328125
+      }
+    ]
+  },
+  "prepared-th-phone": {
+    "file": "prepared-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 7.435897435897436,
+        "y": 35.505642361111114,
+        "width": 85.12820512820512,
+        "height": 4.012586805555555
+      }
+    ]
+  },
   "prices-en": {
     "file": "prices-en.webp",
     "width": 2560,
@@ -1152,6 +1308,58 @@
         "y": 64.15581597222223,
         "width": 74.35897435897436,
         "height": 6.111111111111111
+      }
+    ]
+  },
+  "studies-en": {
+    "file": "studies-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 42.76953125,
+        "width": 7.14111328125,
+        "height": 2.75
+      }
+    ]
+  },
+  "studies-en-phone": {
+    "file": "studies-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 40.96788194444444,
+        "width": 23.4375,
+        "height": 3.0555555555555554
+      }
+    ]
+  },
+  "studies-th": {
+    "file": "studies-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 42.14453125,
+        "width": 7.587890625,
+        "height": 3
+      }
+    ]
+  },
+  "studies-th-phone": {
+    "file": "studies-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 35.96788194444444,
+        "width": 24.903846153846153,
+        "height": 3.3333333333333335
       }
     ]
   },

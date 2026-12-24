@@ -3,6 +3,7 @@ type Point = readonly [image: string, copy: Copy];
 
 export const live = "/app/#/live/metformin";
 const monitor = "/app/#/monitor";
+const prepared = "/app/#/drug/U%3A53AXN4NNHX";
 
 export const ui = {
   title: ["คู่มือ Market Window", "Market Window manual"],
@@ -75,6 +76,17 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
     ],
   },
   {
+    title: ["เปิดแฟ้มข้อมูลยา", "Open a prepared dossier"],
+    brief: ["มีแฟ้มพร้อมใช้ 651 ตัวยา ตัวอย่างนี้ใช้ semaglutide", "There are prepared dossiers for 651 drugs. This example uses semaglutide."],
+    href: prepared,
+    points: [
+      ["prepared", ["ดูค่าพยากรณ์และวันที่ตัดข้อมูลก่อนอ่านหน้าอื่น", "Read the forecast and the data cutoff before the other pages."]],
+      ["medicaid", ["หน้าตลาดแสดงการจ่ายยาในโครงการ Medicaid ของสหรัฐฯ ซึ่งเป็นผู้จ่ายรายเดียว ไม่ใช่ยอดขายทั้งประเทศ", "Market shows US Medicaid use. This is one payer programme and not total national sales."]],
+      ["studies", ["หน้าวิทยาศาสตร์แสดงกลไกการออกฤทธิ์และการศึกษาที่ลงทะเบียนไว้ กดเลข NCT เพื่ออ่านต้นฉบับ", "Scientific lists mechanisms and registered studies. Select an NCT number to read the original record."]],
+      ["documents", ["ดาวน์โหลดเอกสาร PDF ภาษาไทยหรืออังกฤษเพื่อส่งต่อให้ทีม", "Download a PDF in Thai or English to share with your team."]],
+    ],
+  },
+  {
     title: ["ติดตามยาใน Monitor", "Follow a drug in Monitor"],
     brief: ["ตั้งรอบติดตามหรือเลือกยาที่อยู่ในรายการเพื่ออ่านรายงาน", "Set a reporting schedule or choose an existing drug to read its report."],
     href: monitor,
@@ -103,6 +115,7 @@ export const railLabels: Copy[] = [
   ["กราฟตลาด", "Market chart"],
   ["ราคาและจัดซื้อ", "Thai prices"],
   ["คู่แข่งและสิทธิบัตร", "Patents"],
+  ["แฟ้มข้อมูลยา", "Dossiers"],
   ["ติดตามยา", "Monitor"],
   ["ขอบเขตของผล", "Limits"],
 ];
@@ -119,5 +132,5 @@ export const tools: [string, Copy][] = [
 export const openingScenes: Record<string, string[]> = {
   "step-1": ["search-empty", "search-partial"],
   "step-5": ["competitors-closed"],
-  "step-6": ["monitor-empty"],
+  "step-7": ["monitor-empty"],
 };
