@@ -35,5 +35,12 @@ These need the owner, another person or equipment that is not available:
 
 | Card | Status |
 |---|---|
-| F1 to F4 | started 24 December 2026 |
-| F5 to F7 | waiting for F1 to F4 |
+| F1 | done, `bf402b8`: 333 of 651 drugs |
+| F2 | done, `082ac23`: `data-pack/g3/c/refresh_studies.py` |
+| F3 | done, `2daee5e`: [connector guide](../../connect/mcp/README.md) |
+| F4 | done and live: [receipt](../receipts/MW-F4-DOCS.md) |
+| F5 | done on this PC: [receipt](../receipts/MW-F5-WINDOWS.md) |
+| F6 | done: [results](../evidence/BUDGETS-RESULTS.md). All speed budgets pass. Accessibility passes after one fix. |
+| F7 | done and live, `1b3f171`, `3c9621c` |
+
+All cards closed on 25 December 2026. The list above under "Not part of the finish line" is still open.

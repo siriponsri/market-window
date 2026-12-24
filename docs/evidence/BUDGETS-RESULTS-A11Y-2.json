@@ -1,0 +1,1282 @@
+{
+ "site": "https://market-window.srihangpiboon-siri.workers.dev",
+ "measuredAt": "2026-12-24T19:52:57.546Z",
+ "browser": "159.0.8154.6",
+ "speed": [],
+ "a11y": [
+  {
+   "path": "/",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/manual/",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": null,
+    "tables": 9
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 3
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 2
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 7
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 6
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 4
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "th",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "th",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "th",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "th",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "th",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "en",
+   "theme": "light",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "en",
+   "theme": "light",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "light",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "en",
+   "theme": "dark",
+   "width": 390,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "en",
+   "theme": "dark",
+   "width": 1440,
+   "shown": {
+    "lang": "en",
+    "theme": "dark",
+    "tables": 5
+   },
+   "violations": []
+  }
+ ],
+ "reflow": [
+  {
+   "path": "/",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/manual/",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/manual/",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/monitor",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/portfolio",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/scientific",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/competitor",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/market",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/patent",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/regulatory",
+   "lang": "en",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "th",
+   "over": 0
+  },
+  {
+   "path": "/app/#/drug/U%3A53AXN4NNHX/fto",
+   "lang": "en",
+   "over": 0
+  }
+ ]
+}

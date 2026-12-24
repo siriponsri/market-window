@@ -1,5 +1,33 @@
 # Market Window handoff
 
+## 25 December 2026, night: finish line reached, PDFs live, Windows installer built
+
+Live as site version `45d60ab7-08b6-41a7-8676-f1875540aaed`, build `build-7MMvPW`, app code at commit `dded596`. Roll back to `f1dd716b-5c5f-437b-bb26-9ab4ce1c56fe` (same content, before the colour fix) or `2eacf495-4b57-4c12-a0ca-72dd1c0a6b65` (before the PDFs). The API Worker did not change. All seven cards of the [finish plan](docs/plan/FINISH-PLAN.md) are closed.
+
+- **PDFs:** 2,092 prepared files in Thai and English: dossier, FTO evidence pack and portfolio report. Every file passes PDF/A-2u, PDF/UA-1 and the margin check, and an independent checker found no wrong cell. [Receipt](docs/receipts/MW-F4-DOCS.md).
+- **Regulatory** has data for 333 of 651 drugs (was 76). Others: Market 332, Competitor 650, Scientific 583, Patent 391, FTO 373.
+- **Study refresh:** `data-pack/g3/c/refresh_studies.py`. `--check` prints the age of the data and fails after 30 days. A refresh changes nothing until `--apply`.
+- **Connector:** `connect/mcp` serves the prepared evidence of each page. Checked from Claude Code and Codex CLI. [Guide](connect/mcp/README.md).
+- **Windows installer:** `local-data/release/Market Window_0.1.0_x64-setup.exe` (not in Git), SHA-256 `3932038dc44e4dde5b099b5faaee06b6acb9bdaa04bfc647fe8a233a1bfaf044`. Unsigned. Tested on the build PC only. [Receipt](docs/receipts/MW-F5-WINDOWS.md).
+- **Speed and accessibility:** all three speed budgets pass in both languages. Accessibility failed once, was fixed and then passed 96 of 96 runs. [Results](docs/evidence/BUDGETS-RESULTS.md).
+
+Checks: browser suites 343 passed on the real pack and 321 on the sample (before the colour fix; one test race was fixed and run again). After the colour fix: unit tests 592 passed and 8 skipped, Monitor browser tests 5 passed, public-site smoke test passed. Live check of 100 page views in both languages at 1440 and 390 px: no error, no sideways scroll, and 36 PDF downloads equal to the checked files.
+
+Known limits:
+
+- Four of 40 first-dossier trials took 4 to 9 seconds. The cause was not studied.
+- The PDFs hold the data of this release. After a data refresh, render them again before the next release.
+- Open and not product cards: code signing, macOS, a second PC, the demo clip (needs a spend approval), an independent Thai reader, a screen-reader test by a person, a user study, e-GP award data (D53).
+
+Build and release:
+
+```bash
+node tools/public-site/build.mjs --documents local-data/documents/full3
+node tools/public-site/smoke.mjs local-data/public-site/<build>
+# from app/
+node ../worker/node_modules/wrangler/bin/wrangler.js deploy --assets ../local-data/public-site/<build>
+```
+
 ## 24 December 2026, night: US Medicaid use, mechanisms and registered studies live (D134)
 
 Live as site version `2eacf495-4b57-4c12-a0ca-72dd1c0a6b65`, build `build-Rtl2Gv`, app code at commit `0f999cf`. Roll back to `65e90826-2d40-4a7f-8336-7fb1cb3701f0` (the Thai open data release). The API Worker did not change.

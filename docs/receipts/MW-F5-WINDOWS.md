@@ -39,3 +39,4 @@ Intended differences from the web app:
 - Installation on a second, clean PC, code signing and macOS.
 - Windows can show a warning at installation because the file is not signed.
 - The desktop app was checked in English and light mode only. The browser suites cover Thai and dark mode on the same pages.
+- The installer was built at `ce4fe63`, before the dark-mode colour fix `dded596`. The next build will include it. Until then an error message on its Monitor page is hard to read in dark mode.
