@@ -95,7 +95,7 @@ def fetch(folder, key, url):
     return json.loads(path.read_bytes())
 
 
-def capture(folder):
+def capture(folder, chembl=True):
     folder.mkdir(parents=True, exist_ok=True)
     version = fetch(folder, "ctgov-version", NLM + "version")
     for group, advanced in FILTERS.items():
@@ -109,6 +109,9 @@ def capture(folder):
     with urlopen(NLM + "version", timeout=60) as response:
         if json.loads(response.read())["dataTimestamp"] != version["dataTimestamp"]:
             raise ValueError("The registry was updated during the capture. Start again in an empty folder.")
+    if not chembl:
+        (folder / "captured.txt").write_text(datetime.now(UTC).date().isoformat(), encoding="utf-8")
+        return
     status = fetch(folder, "chembl-status", EBI + "/chembl/api/data/status.json")
     if status["chembl_db_version"] != "ChEMBL_37":
         raise ValueError(f"Unexpected ChEMBL edition: {status['chembl_db_version']}")
@@ -227,6 +230,38 @@ def raw_digest(folder, prefix):
     return total.hexdigest()
 
 
+def build_studies(folder, pack, out_path):
+    """Rebuild the studies member from captured registry pages and write it to out_path."""
+    captured = (folder / "captured.txt").read_text(encoding="utf-8")
+    names = long_names(pack)
+    processed = json.loads((folder / "ctgov-version.json").read_bytes())["dataTimestamp"][:10]
+    studies = {study["protocolSection"]["identificationModule"]["nctId"]: study
+               for group in FILTERS for page in pages(folder, f"ctgov-{group}") for study in page["studies"]}
+    found = trials(studies.values(), names)
+    write(out_path, {
+        "schema": "mw-g3c-trials/1", "availableFrom": captured, "processed": processed, "keep": KEEP,
+        "source": {"edition": f"Registry data processed {processed}", "sha256": raw_digest(folder, "ctgov"),
+                   "issuer": "ClinicalTrials.gov, U.S. National Library of Medicine",
+                   "license": "NLM terms, factual registry fields", "digestScope": "captured registry pages",
+                   "termsUrl": "https://clinicaltrials.gov/terms-conditions", "retrievedAt": captured,
+                   "coverageState": "CAPTURED-SCOPED"}}, found)
+    return found, len(studies), processed
+
+
+def build_mechanisms(folder, pack, out_path):
+    captured = (folder / "captured.txt").read_text(encoding="utf-8")
+    names = long_names(pack)
+    acts = mechanisms([row for page in pages(folder, "chembl-molecule") for row in page["molecules"]],
+                      [row for page in pages(folder, "chembl-mechanism") for row in page["mechanisms"]], names)
+    write(out_path, {
+        "schema": "mw-g3c-mechanisms/1", "availableFrom": captured,
+        "source": {"edition": "ChEMBL 37", "sha256": raw_digest(folder, "chembl"), "issuer": "EMBL-EBI",
+                   "license": "CC BY-SA 3.0", "digestScope": "captured API pages",
+                   "termsUrl": "https://www.ebi.ac.uk/chembl/downloads",
+                   "retrievedAt": captured, "coverageState": "CAPTURED-SCOPED"}}, acts)
+    return acts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("folder", type=Path, help="Raw pages, outside Git")
@@ -235,28 +270,9 @@ def main():
     args = parser.parse_args()
     if args.capture:
         capture(args.folder)
-    captured = (args.folder / "captured.txt").read_text(encoding="utf-8")
-    names = long_names(args.pack)
-    processed = json.loads((args.folder / "ctgov-version.json").read_bytes())["dataTimestamp"][:10]
-    studies = {study["protocolSection"]["identificationModule"]["nctId"]: study
-               for group in FILTERS for page in pages(args.folder, f"ctgov-{group}") for study in page["studies"]}
-    found = trials(studies.values(), names)
-    write(HERE / "trials-pack.json", {
-        "schema": "mw-g3c-trials/1", "availableFrom": captured, "processed": processed, "keep": KEEP,
-        "source": {"edition": f"Registry data processed {processed}", "sha256": raw_digest(args.folder, "ctgov"),
-                   "issuer": "ClinicalTrials.gov, U.S. National Library of Medicine",
-                   "license": "NLM terms, factual registry fields", "digestScope": "captured registry pages",
-                   "termsUrl": "https://clinicaltrials.gov/terms-conditions", "retrievedAt": captured,
-                   "coverageState": "CAPTURED-SCOPED"}}, found)
-    acts = mechanisms([row for page in pages(args.folder, "chembl-molecule") for row in page["molecules"]],
-                      [row for page in pages(args.folder, "chembl-mechanism") for row in page["mechanisms"]], names)
-    write(HERE / "mechanisms.json", {
-        "schema": "mw-g3c-mechanisms/1", "availableFrom": captured,
-        "source": {"edition": "ChEMBL 37", "sha256": raw_digest(args.folder, "chembl"), "issuer": "EMBL-EBI",
-                   "license": "CC BY-SA 3.0", "digestScope": "captured API pages",
-                   "termsUrl": "https://www.ebi.ac.uk/chembl/downloads",
-                   "retrievedAt": captured, "coverageState": "CAPTURED-SCOPED"}}, acts)
-    print({"studies": len(studies), "drugs with be": sum("be" in item for item in found.values()),
+    found, count, _ = build_studies(args.folder, args.pack, HERE / "trials-pack.json")
+    acts = build_mechanisms(args.folder, args.pack, HERE / "mechanisms.json")
+    print({"studies": count, "drugs with be": sum("be" in item for item in found.values()),
            "with phase3": sum("phase3" in item for item in found.values()), "with any study": len(found),
            "with molecule": len(acts), "with mechanism": sum(bool(item["mechanisms"]) for item in acts.values())})
 

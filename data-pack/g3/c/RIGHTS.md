@@ -75,6 +75,18 @@ py -3.12 -B data-pack/g3/c/science_pack.py local-data/g3c/science-pack <pack> --
 py -3.12 -B data-pack/g3/c/build_fixtures.py --revision <next> --as-of <date>
 ```
 
+## Refresh the studies
+
+One command refreshes `trials-pack.json`. Capture the registry into a new empty folder outside Git. The command rebuilds the candidate in that folder, compares it with the committed file and prints the report. It does not change the repository. Add `--apply` only after reading the report. It replaces the committed file and updates only the manifest entry of that file. Add `--allow-drop` when the capture really lists fewer studies. `--check` prints the age of the committed data in days and exits 1 when it is older than 30 days, with no network.
+
+```powershell
+py -3.12 -B data-pack/g3/c/refresh_studies.py --check
+py -3.12 -B data-pack/g3/c/refresh_studies.py --work local-data/studies-refresh-YYYYMMDD --pack <pack>
+py -3.12 -B data-pack/g3/c/refresh_studies.py --work local-data/studies-refresh-YYYYMMDD --pack <pack> --apply
+```
+
+After `--apply`, run `local-data/pin.py`, stage the two changed files, run the lane tests and follow the release steps. A failed capture removes its work folder. The candidate keeps only factual registry fields, never contacts or names of private persons.
+
 ## ChEMBL 37 offline rebuild
 
 Run the bounded extractor against an approved local mirror of the official archive. It verifies the published SHA-256, checks destination free space, extracts only the SQLite member and deletes that extracted member after projecting two molecules. The extract records the query and parameter hashes and coverage. The SQL is in the extractor.
