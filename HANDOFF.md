@@ -1,5 +1,23 @@
 # Market Window handoff
 
+## 24 December 2026, evening: Thai median prices and essential medicines live (D135)
+
+Live as site version `65e90826-2d40-4a7f-8336-7fb1cb3701f0`, build `build-92w7kI`, app code at commit `27130ba`. Roll back to `eb3190d4-edcc-4569-87a8-001de09272d8` (the US products release). The API Worker did not change.
+
+- Market shows the Thai median drug prices of 16 November 2026: 90 rows for 43 drugs. A median price is a procurement reference, not sales or demand, and the page says so.
+- Regulatory shows entries of the National List of Essential Medicines 2569: 24 rows for 20 drugs. A listing does not prove a Thai registration, and the page says so.
+- Read through the app for all 651 drugs: Competitor has data for 650, Patent 391, FTO 373, Regulatory 76 (was 59), Market 43 (was 1) and Scientific 0.
+- The NHS England forecast on the Market page is about another product, so it is now folded on real drugs.
+- Data and matching: `thai.py` and `thai.json` in `data-pack/g3/b/`. Licence record: `docs/data-sources/THAI-MEDIAN-DRUG-PRICES-20261116.md` in patent-to-pilot.
+
+Checks: Playwright 334 passed and 41 skipped with the real pack, 321 passed and 48 skipped with the sample. Vitest 586 passed, 8 skipped; Rust G3 12 passed; lane B Python tests 21 passed; parity passed; svelte-check 0 errors; smoke passed. The live site was checked with dolutegravir in both languages at 1440 and 390 px.
+
+Known limits:
+
+- Rows are matched by medicine name. Combination products and names spelled differently are left out, so a missing row does not prove that a drug has no median price or listing.
+- Thai FDA registration data are not used: the licence is not specified. There are no prepared e-GP rows.
+- The Thai rows have no automatic refresh.
+
 ## 24 December 2026, after midnight: US products and Orange Book listings live (D134)
 
 Live as site version `eb3190d4-edcc-4569-87a8-001de09272d8`, build `build-xagPRe`, app code at commit `4296bdb`. Roll back to `4d88802d-ddd8-4705-8e33-de37fcc29069` (the FTO release). The API Worker did not change.
