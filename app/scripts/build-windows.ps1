@@ -33,9 +33,10 @@ try {
     }
 
     # The null values remove the development resource paths from the Tauri merge patch.
-    $resources = @{ 'resources/pack' = $null; 'resources/replay' = $null; 'resources/research' = $null }
+    $resources = @{ 'resources/pack' = $null; 'resources/replay' = $null; 'resources/g3' = $null; 'resources/research' = $null }
     $resources[(Join-Path $env:MW_STAGE_DIR 'desktop/pack')] = 'pack'
     $resources[(Join-Path $env:MW_STAGE_DIR 'desktop/replay')] = 'replay'
+    $resources[(Join-Path $env:MW_STAGE_DIR 'desktop/g3')] = 'g3'
     $researchDir = Join-Path $env:MW_STAGE_DIR 'desktop/research'
     if (Test-Path -LiteralPath $researchDir -PathType Container) { $resources[$researchDir] = 'research' }
     $config = Join-Path $scratchDir 'tauri-build.json'
