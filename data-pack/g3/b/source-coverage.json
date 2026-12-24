@@ -1,13 +1,13 @@
 {
-  "edition": "mw-g3-b-coverage/2",
+  "edition": "mw-g3-b-coverage/3",
   "asOf": "2026-12-20",
   "sources": [
     {
       "sourceId": "hsa-catalogue-coverage",
       "publisher": "Singapore Health Sciences Authority",
-      "scope": "Full registered therapeutic products catalogue, exact single-moiety Track A ingredient matches",
+      "scope": "Full registered therapeutic products catalogue, exact single-moiety Track A ingredient matches and counter-ion or EQV wordings that resolve to one drug",
       "coverageState": "CAPTURED-SCOPED",
-      "reason": "Full datastore catalogue (5,511 records across six bounded pages) captured on 20 December 2026; 123 exact-ingredient registrations mapped to 59 Track A drugs. Coverage is scoped to the captured catalogue edition and exact ingredient matches."
+      "reason": "Full datastore catalogue (5,511 records across six bounded pages) captured on 2026-12-20; 123 exact-ingredient and 62 counter-ion or EQV registrations mapped to 92 Track A drugs. Coverage is scoped to the captured catalogue edition and the fixed matching rules."
     }
   ]
 }

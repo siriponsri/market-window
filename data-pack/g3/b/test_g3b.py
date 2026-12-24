@@ -221,24 +221,31 @@ def test_live_admissions_are_bounded_and_drop_contact_fields():
     observations = json.loads((HERE / "captured-observations.json").read_bytes())["entries"]
     from collections import Counter
     counts = Counter(item["sources"][0]["sourceId"] for item in observations)
-    assert counts == {"cms": 40, "shortage": 4, "wdi": 6, "hsa": 492, "psg": 2}
+    assert counts == {"cms": 40, "shortage": 4, "wdi": 6, "hsa": 740, "psg": 363}
     for source in ("cms", "shortage", "wdi"):
         assert {item["availableOn"] for item in observations
                 if item["sources"][0]["sourceId"] == source} == {"2026-11-30"}
-    for source in ("hsa", "psg"):
+    for source, dates in (("hsa", {"2026-12-20"}), ("psg", {"2026-12-20", "2026-12-24"})):
         assert {item["availableOn"] for item in observations
-                if item["sources"][0]["sourceId"] == source} == {"2026-12-20"}
+                if item["sources"][0]["sourceId"] == source} == dates
     assert all("contact_info" not in item["row"] and "related_info" not in item["row"] for item in observations)
     hsa_entries = [item for item in observations if item["sources"][0]["sourceId"] == "hsa"]
-    assert len({item["drugId"] for item in hsa_entries}) == 59
-    assert all(item["drugId"].startswith("U:") for item in hsa_entries)
+    assert len({item["drugId"] for item in hsa_entries}) == 92
+    # Track A keys are either a UNII key or the roster name itself (MAVACAMTEN).
+    assert all(item["drugId"].startswith("U:") or item["drugId"] == item["drugId"].upper()
+               for item in hsa_entries)
     psg_entries = [item for item in observations if item["sources"][0]["sourceId"] == "psg"]
-    assert {item["row"]["status"] for item in psg_entries} == {"draft"}
-    assert {item["row"]["documentUrl"] for item in psg_entries} == {
-        "https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357.pdf",
-        "https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357-TabC.pdf",
-    }
+    assert {item["row"]["status"] for item in psg_entries} == {"draft", "final"}
+    assert {"https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357.pdf",
+            "https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357-TabC.pdf"} <= {
+        item["row"]["documentUrl"] for item in psg_entries}
+    assert all(item["row"]["documentUrl"].startswith(
+        "https://www.accessdata.fda.gov/drugsatfda_docs/psg/") for item in psg_entries)
+    metformin = [item for item in psg_entries if item["drugId"] == "B:FDA:METFORMIN"]
+    assert len(metformin) == 2
     assert all(item["row"]["country"] == "US" and item["row"]["authority"] == "FDA" for item in psg_entries)
+    tasks = [task for item in psg_entries for task in item["tasks"]]
+    assert len(tasks) == len({task["rowId"] for task in tasks})  # one open task per row
     shortage = [item["row"] for item in observations if item["sources"][0]["sourceId"] == "shortage"]
     assert all(item["status"] == "To Be Discontinued" for item in shortage)
     prevalence = [item for item in observations if item["sources"][0]["sourceId"] == "wdi"]
@@ -258,6 +265,101 @@ def test_psg_keeps_draft_and_caps_distinct_document_links():
                      + row("000003", "Draft") + "</table>")
     assert [link["status"] for link in result["links"]] == ["Draft", "Final"]
     assert result["distinctLinks"] == 3 and result["truncated"] is True
+
+
+def test_hsa_counter_ion_and_eqv_wordings(tmp_path):
+    from admit import hsa_drug
+    from thai import drug_names
+
+    def drug(unii, *names):
+        return {"unii": unii, "preferred_name": names[0], "synonyms": [{"name": name} for name in names[1:]]}
+
+    (tmp_path / "roster.jsonl").write_text(
+        '{"key":"U:1"}\n{"key":"U:2"}\n{"key":"U:3"}\n{"key":"U:4"}\n{"key":"U:5"}\n', encoding="utf-8")
+    (tmp_path / "names.json").write_text(json.dumps({"rows": [
+        drug("1", "AMIKACIN"), drug("2", "BETAMETHASONE"), drug("3", "VORTIOXETINE (D,L)-LACTATE", "VORTIOXETINE"),
+        drug("4", "CLINDAMYCIN"), drug("5", "BETAMETHASONE VALERATE"),
+    ]}), encoding="utf-8")
+    names = drug_names(tmp_path)
+    # A salt counter-ion on both sides of EQV resolves to the same drug.
+    assert hsa_drug({"_id": 1, "Activeingredients": "AMIKACIN SULFATE EQV AMIKACIN"}, {}, names) == (
+        "U:1", "counter-ion-EQV")
+    assert hsa_drug({"_id": 2, "Activeingredients": "CLINDAMYCIN PHOSPHATE EQV TO CLINDAMYCIN"}, {}, names) == (
+        "U:4", "counter-ion-EQV")
+    # The wording itself is a name of the same drug.
+    assert hsa_drug({"_id": 3, "Activeingredients": "VORTIOXETINE (D,L)-LACTATE EQV VORTIOXETINE"}, {}, names) == (
+        "U:3", "counter-ion-EQV")
+    # An ester wording is a different drug, so the record stays out.
+    assert hsa_drug({"_id": 4, "Activeingredients": "BETAMETHASONE VALERATE EQV BETAMETHASONE"}, {}, names) == (
+        None, None)
+    # A fixed combination stays out.
+    assert hsa_drug({"_id": 5, "Activeingredients": "CEFTAZIDIME PENTAHYDRATE EQV CEFTAZIDIME&&SODIUM CARBONATE"},
+                    {}, names) == (None, None)
+    # An abbreviation such as HCl is not a counter-ion word, so it stays out.
+    assert hsa_drug({"_id": 6, "Activeingredients": "LINCOMYCIN HCL EQV LINCOMYCIN"}, {}, names) == (None, None)
+    # The exact-label rule keeps its priority and a disagreement stops the build.
+    assert hsa_drug({"_id": 7, "Activeingredients": "AMIKACIN"}, {"amikacin": "U:1"}, names) == ("U:1", "exact-label")
+    with pytest.raises(ValueError, match="the counter-ion and EQV rule gives"):
+        hsa_drug({"_id": 8, "Activeingredients": "ALPHA EQV ALPHA"}, {"alpha eqv alpha": "U:1"},
+                 {("alpha",): "U:2"})
+
+
+def test_psg_url_encodes_spaces():
+    from admit import psg_url
+
+    spaced = ("https://www.accessdata.fda.gov/drugsatfda_docs/psg/"
+              "Amphetamine sulfate_oral tablet_ANDA 200166_RC11-17.pdf")
+    assert psg_url(spaced) == spaced.replace(" ", "%20")
+    plain = "https://www.accessdata.fda.gov/drugsatfda_docs/psg/PSG_020357.pdf"
+    assert psg_url(plain) == plain
+
+
+def test_psg_index_admits_single_ingredient_rows_with_stable_ids(tmp_path, monkeypatch):
+    import admit
+    import hashlib
+    from thai import drug_names
+
+    def row(ingredient, url, form, application="200001"):
+        return ('<tr class="drugData"><td>' + ingredient + "</td><td>" + url + "</td><td>Draft</td>"
+                "<td>Oral</td><td>" + form + "</td><td>" + application + "</td><td>10/30/2024</td></tr>")
+
+    base = "https://www.accessdata.fda.gov/drugsatfda_docs/psg/"
+    html = ("<table>"
+            + row("AMIKACIN SULFATE", base + "PSG_200001.pdf", "Tablet")
+            + row("AMIKACIN SULFATE", base + "PSG_200001-I.pdf", "Injection")
+            + row("AMIKACIN SULFATE", base + "PSG_200001.pdf", "Tablet")  # exact duplicate row
+            + row("BETAMETHASONE VALERATE", base + "PSG_200002.pdf", "Cream", application="200002")
+            + row("ALPHA; BETA", base + "PSG_200003.pdf", "Tablet", application="200003")
+            + row("AMIKACIN SULFATE", base + "Amikacin sulfate_ANDA 200004.pdf", "Solution",
+                  application="200004")
+            + row("AMIKACIN SULFATE", base + "PSG_200005.pdf", "Tablet", application="200005")
+            + "</table>")
+    (tmp_path / "psg-index.raw").write_text(html, encoding="utf-8")
+    body = html.encode()
+    (tmp_path / "psg-index.json").write_text(json.dumps({
+        "status": "captured", "truncated": False, "bytes": len(body),
+        "sha256": hashlib.sha256(body).hexdigest(), "capturedAt": "2026-12-20T02:02:29+00:00",
+        "url": base + "../scripts/cder/psg/index.cfm"}), encoding="utf-8")
+    (tmp_path / "psg-links.json").write_text(json.dumps({"links": [
+        {"applicationNumber": "200005", "form": "Tablet"}]}), encoding="utf-8")
+    monkeypatch.setattr(admit, "RAW", tmp_path)
+    pack = tmp_path / "pack"
+    pack.mkdir()
+    (pack / "roster.jsonl").write_text('{"key":"U:1"}\n{"key":"U:5"}\n', encoding="utf-8")
+    (pack / "names.json").write_text(json.dumps({"rows": [
+        {"unii": "1", "preferred_name": "AMIKACIN", "synonyms": []},
+        {"unii": "5", "preferred_name": "BETAMETHASONE VALERATE", "synonyms": []}]}), encoding="utf-8")
+    entries = list(admit.psg_index(drug_names(pack)))
+    assert [(item["row"]["id"], item["drugId"]) for item in entries] == [
+        ("psg:200001:tablet", "U:1"), ("psg:200001:injection", "U:1"),
+        ("psg:200002:cream", "U:5"), ("psg:200004:solution", "U:1"),
+    ]
+    # Two guidances for one application keep distinct stable IDs; the reserved row is skipped.
+    assert entries[0]["row"]["applicationNumber"] == entries[1]["row"]["applicationNumber"] == "200001"
+    assert all(item["row"]["id"] != "psg:200005:tablet" for item in entries)
+    assert entries[-1]["row"]["documentUrl"] == base + "Amikacin%20sulfate_ANDA%20200004.pdf"
+    assert [len(item["tasks"]) for item in entries] == [1, 0, 1, 0]  # at most one verification task per drug
+    assert entries[0]["tasks"][0]["id"] == "verify:psg:200001:tablet"
 
 
 def test_capture_stops_at_limit_and_preserves_previous_snapshot(tmp_path, monkeypatch):

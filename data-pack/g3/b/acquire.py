@@ -218,6 +218,11 @@ def psg():
             form={"searchField": "metformin", "submit": "Search"})
 
 
+def psg_index():
+    # Opening the search result page without a search lists every guidance.
+    return capture("psg-index", PSG_INDEX + "?event=Home.Search", 8 * MIB)
+
+
 def egp_recipe():
     source_recipe = ROOT / "data-pack" / "thai" / "recipes" / "sources.json"
     sources = json.loads(source_recipe.read_bytes())
@@ -242,7 +247,7 @@ def asean_link():
 
 def main():
     tasks = {"cms": cms, "shortages": shortages, "wdi": world_bank, "orange": orange,
-             "hsa": hsa, "psg": psg, "egp-recipe": egp_recipe, "asean-link": asean_link}
+             "hsa": hsa, "psg": psg, "psg-index": psg_index, "egp-recipe": egp_recipe, "asean-link": asean_link}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", nargs="+", choices=tasks)
     args = parser.parse_args()
