@@ -1,6 +1,6 @@
 # G3B data and reader contract
 
-`modules.json`, `captured-observations.json` and `us-products.json` use schema `mw-g3b/1`. Each entry carries a module, exact dossier `drugId`, `availableOn` (ISO date), row, source references and open tasks. Readers scope rows, locators and tasks to the requested drug, evidence cutoff and one territory. Use `ALL` for a cross-country comparison. Use a current evidence cutoff for the current dossier. The G2 forecast origin remains independent. The fixture drug is `FICTIONAL SAMPLE 1`. Its evidence becomes available on 2025-12-31. All fixture references carry `synthetic: true`.
+`modules.json`, `captured-observations.json`, `us-products.json` and `thai.json` use schema `mw-g3b/1`. Each entry carries a module, exact dossier `drugId`, `availableOn` (ISO date), row, source references and open tasks. Readers scope rows, locators and tasks to the requested drug, evidence cutoff and one territory. Use `ALL` for a cross-country comparison. Use a current evidence cutoff for the current dossier. The G2 forecast origin remains independent. The fixture drug is `FICTIONAL SAMPLE 1`. Its evidence becomes available on 2025-12-31. All fixture references carry `synthetic: true`.
 
 | Module | Row kinds and fields |
 | --- | --- |
@@ -16,6 +16,8 @@ For a regulatory export preview call `runLocalAction({module:"regulatory",action
 
 `us-products.json` lists the US products of the pack's drugs from the FDA Orange Book. `us_products.py` finds a drug through its own application numbers, then takes every product with exactly the same ingredient text. Combinations, other salts and most biological products are therefore left out, and a missing generic proves nothing. Its `presentation` rows add `originalName` (trade name), `ingredient`, `application`, `marketingStatus` (`prescription`, `over-the-counter` or `discontinued`) and `notWithdrawnForSafety`. `registrationDate` is null for products that FDA dates only as approved before 1982. Its `company-role` rows carry the role `applicant`. Two of the 651 drugs have no US product in the file.
 
+`thai.json` holds two Thai notices, matched to the pack's drugs by name. `reference-price` rows in Market carry the median prices that Thai state agencies use when they buy: `originalName`, `form`, `strength`, `pack`, `value` and `currency` (`THB`, VAT included), with the announcement date as `period`. They are not sales or demand. `essential-medicine` rows in Regulatory carry the hospital list of the National List of Essential Medicines 2569, with `status` `basic`, `supplemental`, `exclusive`, `restricted-1` or `restricted-2`. The list does not prove a Thai registration, so those fields stay null. The list repeats a product for each use, so rows with the same name, form and class become one row with every place as a source. `thai.py` compares names after it removes counter-ion words. It leaves out combinations, esters and names that two drugs share, so a missing row proves nothing. It stops if a price is not on exactly one page of the Gazette PDF. Both notices come from the Royal Gazette. Section 7 of the [Thai Copyright Act B.E. 2537](https://www.wipo.int/wipolex/en/text/129762) says that notifications of government units are not copyright works.
+
 The public keyed Orange Book extract is `orange-book.json` with schema `mw-orange-book-slice/1`. Tables `products`, `patents` and `exclusivities` map strings such as `N:206316:001` to arrays of records. Products carry `drugId`, source ingredient, dosage form and route, strength, applicant and approval date. Patent and exclusivity arrays carry FDA columns for listing numbers, codes and dates. Each row has the exact text-file line. A missing key in an ancillary table means no row in this extract. The snapshot cannot establish historic availability, present legal status or a Thai fact.
 
 Run from the repository root.
@@ -24,6 +26,7 @@ Run from the repository root.
 py -3.12 -B data-pack/g3/b/orange.py
 py -3.12 -B data-pack/g3/b/admit.py
 py -3.12 -B data-pack/g3/b/us_products.py ORANGE_BOOK_ZIP PACK_DIR --edition 2026-12-11 --captured 2026-12-23
+py -3.12 -B data-pack/g3/b/thai.py 111371.pdf 139596.pdf app/public/thai/median-prices-20261116.json PACK_DIR --captured 2026-12-24
 py -3.12 -B data-pack/g3/b/build_g3b.py
 py -3.12 -B -m pytest -q -p no:cacheprovider data-pack/g3/b
 ```

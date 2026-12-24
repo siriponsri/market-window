@@ -57,7 +57,7 @@ function unique<T>(records: T[], key: (record: T) => string): T[] {
 }
 
 function entries(context: LaneContext): EvidenceEntry[] {
-  return ["modules.json", "captured-observations.json", "us-products.json"].flatMap(name => {
+  return ["modules.json", "captured-observations.json", "us-products.json", "thai.json"].flatMap(name => {
     const member = context.members[name] as { schema?: string; entries?: EvidenceEntry[] } | undefined;
     return member?.schema === "mw-g3b/1" && Array.isArray(member.entries) ? member.entries : [];
   });

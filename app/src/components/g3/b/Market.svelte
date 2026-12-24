@@ -6,6 +6,7 @@
   import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
   import ForecastPanel from "../../forecast/ForecastPanel.svelte";
+  import ThaiPrices from "./ThaiPrices.svelte";
   import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId, target = "" }: ViewProps = $props();
@@ -15,6 +16,8 @@
       title: "Market",
       lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. In the observed panels below, nothing is a revenue figure and nothing after the last observation is estimated. The launch forecast panel below them is separate and labels every value as measured, calibrated, scenario or unavailable.",
       forecastTitle: "NHS England forecast",
+      forecastOther: "NHS England forecasts for 12 other medicines, not this drug",
+      forecastNotThai: "NHS England data do not measure demand in Thailand.",
       thaiAbsent: "Thai evidence is unavailable in this view. NHS England data do not measure Thai demand.",
       observedSummary: "Observed source records",
       answerTitle: "What the evidence covers",
@@ -133,6 +136,8 @@
       title: "ตลาด",
       lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตลาดที่อยู่ด้านล่างแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
       forecastTitle: "การพยากรณ์ของ NHS England",
+      forecastOther: "การพยากรณ์ของ NHS England สำหรับยาอื่น 12 รายการ ไม่ใช่ยานี้",
+      forecastNotThai: "ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย",
       thaiAbsent: "ไม่มีหลักฐานของไทยในมุมมองนี้ ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย",
       observedSummary: "ข้อมูลที่แหล่งข้อมูลรายงาน",
       answerTitle: "หลักฐานนี้ครอบคลุมอะไร",
@@ -341,6 +346,9 @@
   const plotted = (s: StateId) => s === "reported" || s === "zero";
 
   const view = $derived(model.status === "ready" ? model.view : null);
+  let forecastOpen = $state(false);
+  // Thai reference prices are single published values, not a series, so they have their own table.
+  const thaiPrices = $derived((view?.rows ?? []).filter((r) => r.kind === "reference-price"));
   const pts = $derived((view?.rows ?? []).filter((r) => r.kind === undefined || r.kind === "market-point").map(toPt));
   const isAward = (p: Pt) => p.measure === "awards";
   // A series needs at least two periods before a trend is drawn. A lone quarter is shown as a single observation.
@@ -688,8 +696,11 @@
       </defs>
     </svg>
 
+    {#if thaiPrices.length}
+      <ThaiPrices rows={thaiPrices} {lang} onsource={(event, label, sources) => openSource(event, label, [{ label, sources }])} />
+    {/if}
     {#if pts.length === 0}
-      <p class="empty panel mt" data-testid="market-empty">{t.empty}</p>
+      {#if thaiPrices.length === 0}<p class="empty panel mt" data-testid="market-empty">{t.empty}</p>{/if}
     {:else}
       <!-- M3: a compact ruled table (measure, jurisdiction, period, unit, source status) stays visible;
            every explanatory paragraph moved into the "How to read this evidence" disclosure. -->
@@ -735,7 +746,7 @@
                 <li>{countryName(group.country)}, {measureName(group.measure)}, {unitName(group.unit)}, {CHANNEL[group.channel]?.[lang] ?? group.channel}, {group.periods.length ? group.periods.join(", ") : t.notStated}</li>
               {/each}</ul>
             {/if}
-            {#if !territories.includes("TH")}<p>{t.thaiAbsent}</p>{/if}
+            {#if !territories.includes("TH") && thaiPrices.length === 0}<p>{t.thaiAbsent}</p>{/if}
             <dl class="facts mt">
               <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
               <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
@@ -1049,7 +1060,14 @@
   {/if}
 {/if}
 
-{#if drugId}<section class="mt5" aria-labelledby="market-forecast-heading"><h2 id="market-forecast-heading">{t.forecastTitle}</h2><p>{lang === "th" ? "ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย" : "NHS England data do not measure demand in Thailand."}</p><ForecastPanel {drugId} /></section>{/if}
+{#if /^FICTIONAL SAMPLE/.test(drugId)}<section class="mt5" aria-labelledby="market-forecast-heading"><h2 id="market-forecast-heading">{t.forecastTitle}</h2><p>{t.forecastNotThai}</p><ForecastPanel {drugId} /></section>
+{:else if drugId}
+  <!-- No drug in the real pack has an NHS forecast of its own, so the panel stays folded under a title that says so. -->
+  <details class="more mt5" data-testid="market-forecast-other" bind:open={forecastOpen}>
+    <summary>{t.forecastOther}</summary>
+    {#if forecastOpen}<p>{t.forecastNotThai}</p><ForecastPanel {drugId} />{/if}
+  </details>
+{/if}
 
 {#snippet swatch(st: StateId)}
   <svg class="sw" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">

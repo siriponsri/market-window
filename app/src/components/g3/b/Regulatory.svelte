@@ -49,6 +49,7 @@
       kindPsg: "Product-specific guidance",
       kindReg: "Registration",
       kindCand: "Candidate record",
+      kindList: "National List of Essential Medicines, hospital list",
       kindRegional: "Regional guidance",
       stDraft: "Draft",
       stDraftNote: "Draft status is shown as published. It is not a final recommendation.",
@@ -56,6 +57,12 @@
       stCandidate: "Candidate, unconfirmed",
       stRegional: "Regional guidance",
       stOther: "Status as recorded",
+      stBasic: "Basic list (b)",
+      stSupplemental: "Supplemental list (s)",
+      stExclusive: "Exclusive list (ex), for specific diseases",
+      stR1: "Restricted list 1 (R1), special government programmes",
+      stR2: "Restricted list 2 (R2), special use rules",
+      listNote: "Being on this list does not prove a Thai registration. Check the product with the Thai FDA.",
       thReg: "Thai registration: unresolved review task",
       thWaiver: "BE waiver: unresolved review task",
       adoption: "National adoption evidence needed",
@@ -143,6 +150,7 @@
       kindPsg: "แนวทางเฉพาะผลิตภัณฑ์",
       kindReg: "การขึ้นทะเบียน",
       kindCand: "รายการผู้สมัคร",
+      kindList: "บัญชียาหลักแห่งชาติ บัญชียาสำหรับโรงพยาบาล",
       kindRegional: "แนวทางระดับภูมิภาค",
       stDraft: "ฉบับร่าง",
       stDraftNote: "แสดงสถานะฉบับร่างตามที่เผยแพร่ ไม่ใช่ข้อเสนอแนะฉบับสุดท้าย",
@@ -150,6 +158,12 @@
       stCandidate: "ผู้สมัคร ยังไม่ยืนยัน",
       stRegional: "แนวทางระดับภูมิภาค",
       stOther: "สถานะตามที่บันทึก",
+      stBasic: "บัญชียาพื้นฐาน (b)",
+      stSupplemental: "บัญชียาทางเลือก (s)",
+      stExclusive: "บัญชียาเฉพาะโรค (ex)",
+      stR1: "บัญชียาสำหรับโครงการพิเศษของหน่วยงานของรัฐ (R1)",
+      stR2: "บัญชียาพิเศษที่กำหนดแนวทางการใช้ยา (R2)",
+      listNote: "การอยู่ในบัญชีนี้ไม่ได้ยืนยันว่ายาขึ้นทะเบียนในไทย ให้ตรวจผลิตภัณฑ์กับ อย. ไทย",
       thReg: "การขึ้นทะเบียนในไทย: งานตรวจสอบที่ยังไม่ได้ข้อสรุป",
       thWaiver: "การยกเว้นการศึกษาชีวสมมูล: งานตรวจสอบที่ยังไม่ได้ข้อสรุป",
       adoption: "ต้องมีหลักฐานการรับไปใช้ในระดับประเทศ",
@@ -230,7 +244,7 @@
     row: r, sources: Array.isArray(r.sourceRefs) ? (r.sourceRefs as RichSource[]) : [],
   })));
 
-  const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, candidate: t.kindCand, "regional-guidance": t.kindRegional } as Record<string, string>)[k] ?? k;
+  const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, candidate: t.kindCand, "regional-guidance": t.kindRegional, "essential-medicine": t.kindList } as Record<string, string>)[k] ?? k;
   type Tone = "draft" | "ok" | "gap" | "neutral";
   function statusOf(r: Reg): { text: string; tone: Tone } {
     switch (r.status) {
@@ -238,6 +252,11 @@
       case "registered": return { text: t.stRegistered, tone: "ok" };
       case "candidate": return { text: t.stCandidate, tone: "gap" };
       case "regional-guidance": return { text: t.stRegional, tone: "neutral" };
+      case "basic": return { text: t.stBasic, tone: "neutral" };
+      case "supplemental": return { text: t.stSupplemental, tone: "neutral" };
+      case "exclusive": return { text: t.stExclusive, tone: "neutral" };
+      case "restricted-1": return { text: t.stR1, tone: "neutral" };
+      case "restricted-2": return { text: t.stR2, tone: "neutral" };
       default: return { text: r.status || t.stOther, tone: "neutral" };
     }
   }
@@ -247,7 +266,9 @@
   // What is still open on a row. Null fields on Thai and regional rows are unresolved, never a "no".
   function reviews(r: Reg): { text: string; sub?: string; unresolved: boolean }[] {
     const out: { text: string; sub?: string; unresolved: boolean }[] = [];
-    if (r.country === "TH") {
+    if (r.kind === "essential-medicine") {
+      out.push({ text: t.listNote, unresolved: false });
+    } else if (r.country === "TH") {
       out.push(r.registration === null ? { text: t.thReg, unresolved: true } : { text: fill(t.regValue, { v: r.registration }), unresolved: false });
       out.push(r.waiver === null ? { text: t.thWaiver, unresolved: true } : { text: fill(t.waiverValue, { v: r.waiver }), unresolved: false });
     } else if (isRegional(r)) {
@@ -454,7 +475,7 @@
                   {@const task = taskFor(r.id)}
                   <tr data-row={r.id} data-country={r.country} class:sel={selected === r.id} aria-current={selected === r.id ? "true" : undefined} bind:this={rowEls[r.id]}>
                     <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span class="ident" lang="en">{r.authority}</span></span></td>
-                    <td data-label={t.colDoc}>{kindName(r.kind)}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
+                    <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
                     <td data-label={t.colStatus}>
                       {#if st.tone === "draft"}
                         <span class="status-text st-gap" data-testid="status-draft"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
@@ -467,7 +488,7 @@
                         <span class="status-text st-neutral">{st.text}</span>
                       {/if}
                     </td>
-                    <td data-label={t.colForm}>{word(r.form)}, {word(r.route)}</td>
+                    <td data-label={t.colForm}>{[r.form, r.route].filter(Boolean).map(word).join(", ")}</td>
                     <td data-label={t.colReview}>
                       {#if rv.length === 0}
                         <span class="small">{t.noneOpen}</span>

@@ -8,7 +8,7 @@ from pathlib import Path
 from acquire import ROOT, write_json
 
 HERE = Path(__file__).resolve().parent
-AS_OF = "2026-12-23"
+AS_OF = "2026-12-24"
 FIXTURE_ID = "FICTIONAL SAMPLE 1"
 FIXTURE_DATE = "2025-12-31"
 VERSION = "mw-g3/1.0.0"
@@ -184,13 +184,13 @@ def fixture_entries(fixture):
 def build():
     entries = list(fixture_entries(load(HERE / "fixture-input.json")))
     write_json(HERE / "modules.json", {"schema": "mw-g3b/1", "entries": entries})
-    filenames = ["modules.json", "captured-observations.json", "orange-book.json", "us-products.json"]
+    filenames = ["modules.json", "captured-observations.json", "orange-book.json", "us-products.json", "thai.json"]
     packs = load(ROOT / "app/pins.json")["packs"]
-    manifest = {"version": VERSION, "lane": "b", "edition": "mw-g3-b/4", "asOf": AS_OF,
+    manifest = {"version": VERSION, "lane": "b", "edition": "mw-g3-b/5", "asOf": AS_OF,
                 "compatibleBaseDigests": [packs[key] for key in ("track-a-v1", "track-a-v1-names", "replay-v1")],
                 "rights": {"redistribution": True, "commercialUse": True,
-                           "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, FDA website policy, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0",
-                           "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority, data.gov.sg",
+                           "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, FDA website policy, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0, Thai government notices (not copyright works, Copyright Act B.E. 2537 section 7)",
+                           "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority, data.gov.sg, National Drug System Development Committee of Thailand",
                            "synthetic": False},
                 "members": {name: {"sha256": digest(HERE / name), "size_bytes": (HERE / name).stat().st_size}
                             for name in filenames}}

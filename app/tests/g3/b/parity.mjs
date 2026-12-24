@@ -70,4 +70,9 @@ if (fullPack) {
     { module: "competitor" }, { module: "competitor", territory: "US" }, { module: "competitor", evidenceCutoff: "2026-12-22" },
   ]);
   await compare(fullPack, "U:08W5N2C97Q", "2026-12-23", [{ module: "competitor" }]);
+  // Thai prices and the Thai medicines list, with the day before their capture.
+  await compare(fullPack, "U:18D0SL7309", "2026-12-24", [
+    { module: "market" }, { module: "market", territory: "US" }, { module: "market", evidenceCutoff: "2026-12-23" },
+    { module: "regulatory" }, { module: "regulatory", evidenceCutoff: "2026-12-23" },
+  ]);
 }

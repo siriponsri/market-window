@@ -98,6 +98,69 @@ def test_us_products_reject_an_ingredient_shared_by_two_drugs():
         list(matched([product("000001"), product("000004")], {"N000001": "U:1", "N000004": "U:2"}))
 
 
+def test_thai_names_drop_counter_ions_but_keep_esters_minerals_and_combinations():
+    from thai import base, thai_name
+
+    assert base("Osimertinib mesilate") == ("osimertinib",)
+    assert base("Triptorelin pamoate [USAN]") == ("triptorelin",)
+    assert base("Fluticasone propionate") == ("fluticasone", "propionate")
+    assert base("Potassium chloride") == ("potassium", "chloride")
+    assert base("Dolutegravir sodium + Lamivudine") == () == base("Alpha and beta")
+    assert thai_name("Thioguanine (6-TG)") == ("thioguanine",)
+    assert base("Calcitonin (human)") == ("calcitonin", "human")
+
+
+def test_thai_names_skip_shared_and_merck_index_names(tmp_path):
+    from thai import drug_names
+
+    def drug(unii, *names):
+        return {"unii": unii, "preferred_name": names[0], "synonyms": [{"name": name} for name in names[1:]]}
+
+    (tmp_path / "roster.jsonl").write_text('{"key":"U:1"}\n{"key":"U:2"}\n{"key":"PLAIN"}\n', encoding="utf-8")
+    (tmp_path / "names.json").write_text(json.dumps({"rows": [
+        drug("1", "TINZAPARIN SODIUM", "HEPARIN [MI]", "SHARED"), drug("2", "BETA", "SHARED"), drug("3", "OTHER"),
+    ]}), encoding="utf-8")
+    assert drug_names(tmp_path) == {("tinzaparin",): "U:1", ("beta",): "U:2", ("plain",): "PLAIN"}
+
+
+def test_thai_medicine_list_reads_wrapped_rows_and_rejects_a_class_without_a_number():
+    from thai import page_items
+
+    def words(*items):
+        return [(x, y, x, y, text) for x, y, text in items]
+
+    first = [(75, 100, "1."), (100, 100, "Alpha"), (360, 100, "tab"), (530, 100, "b"), (100, 115, "sodium"),
+             (75, 130, "2."), (100, 130, "Beta"), (360, 130, "inj"), (530, 130, "ex")]
+    assert list(page_items(words(*first))) == [("Alpha sodium", "tab", "basic"), ("Beta", "inj", "exclusive")]
+    with pytest.raises(ValueError, match="without an item number"):
+        list(page_items(words((530, 100, "b"))))
+
+
+def test_thai_price_must_be_on_one_gazette_page():
+    from thai import price_page
+
+    row = {"nameEn": "Alpha sodium", "priceThb": 1234.5}
+    assert price_page([["Beta 1,234.50"], ["1 Alpha sodium inj 1,234.50"]], row) == 2
+    for pages in ([["Alpha 1,234.51"]], [["Alpha 1,234.50"], ["Alpha 1,234.50"]]):
+        with pytest.raises(ValueError, match="Gazette pages"):
+            price_page(pages, row)
+
+
+def test_thai_rows_cite_the_gazette_and_leave_registration_unresolved():
+    entries = json.loads((HERE / "thai.json").read_bytes())["entries"]
+    prices = [item for item in entries if item["module"] == "market"]
+    listed = [item for item in entries if item["module"] == "regulatory"]
+    assert (len(prices), len({item["drugId"] for item in prices})) == (90, 43)
+    assert (len(listed), len({item["drugId"] for item in listed})) == (24, 20)
+    assert len({item["row"]["id"] for item in entries}) == len(entries)
+    assert all(item["row"]["currency"] == "THB" and item["row"]["value"] > 0 for item in prices)
+    assert all(item["row"]["registrationStatus"] is None for item in listed)
+    assert {(source["url"], source["sha256"][:8]) for item in entries for source in item["sources"]} == {
+        ("https://ratchakitcha.soc.go.th/documents/139596.pdf", "8ec734c1"),
+        ("https://ratchakitcha.soc.go.th/documents/111371.pdf", "bff5f491"),
+    }
+
+
 def test_only_explicit_same_lot_amendment_supersedes():
     row = fixture()["market"]["awards"][0]
     amendment = dict(row, contract="FIC-A1", supersedesContract=row["contract"], date="2025-03-01", amount=1200)
