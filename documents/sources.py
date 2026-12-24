@@ -1,6 +1,7 @@
 """Read release and seed bytes through an explicit, verified inventory."""
 import hashlib
 import json
+import os
 import stat
 from pathlib import Path
 
@@ -11,7 +12,8 @@ PACKS = {
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a": "track_a",
     "78cf25b6bd2f487c0f1b2cdeb8a9c00d481106414f25ced98f7f0b18535b8646": "replay",
 }
-G3_PIN = "5b8b6d324d81c23323f010cb0b0bb64d880d28da0c7929e3f40a7bc0c69eccf4"
+G3_PINS = {"5b8b6d324d81c23323f010cb0b0bb64d880d28da0c7929e3f40a7bc0c69eccf4",
+           "220857d13939fd3baf719ed0d0994dd3d7c14474228d1956caab92afc4e8c26e"}
 THAI_PIN = "dccf4c39ad19e602ecd7232ee41a8d7af0d51c7945979fcd45cfdfe9d59616fa"
 
 
@@ -101,10 +103,11 @@ class Inputs:
         return [(self.source_catalog[ref["source_id"]], ref["locator"])]
 
     def seed(self, lane, name):
+        g3 = Path(os.environ["MW_G6_SEED_G3"]) if "MW_G6_SEED_G3" in os.environ else DATA / "g3"
         if self.seeds is None:
-            self.seeds, digest = manifest(DATA / "g3/manifest.json", {G3_PIN})
+            self.seeds, digest = manifest(g3 / "manifest.json", G3_PINS)
             self.ledger["g3/manifest.json"] = digest
-        directory = DATA / "g3" / lane
+        directory = g3 / lane
         control = self.read(directory / "manifest.json", self.seeds["lanes"][lane], f"g3/{lane}/manifest.json")
         if (self.digest not in control["compatibleBaseDigests"] or not control["rights"]["redistribution"]
                 or not control["rights"]["commercialUse"]):

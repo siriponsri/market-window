@@ -28,9 +28,10 @@ html { font: 11pt / 1.46 "Source Sans 3", "Noto Sans Thai", sans-serif; color: #
 html:lang(th) { font-size: 12pt; line-height: 1.55; }
 body { margin: 0; }
 .masthead { color: #20394f; font-weight: 700; border-bottom: 0.5pt solid #89929a; padding-bottom: 5pt; }
-h1, h2 { color: #20394f; break-after: avoid; }
+h1, h2, h3 { color: #20394f; break-after: avoid; }
 h1 { font-size: 25pt; line-height: 1.28; margin: 0 0 10pt; }
 h2 { font-size: 15pt; margin: 14pt 0 4pt; }
+h3 { font-size: 11pt; margin: 8pt 0 3pt; }
 p { margin: 0 0 7pt; orphans: 2; widows: 2; }
 .control { color: #444c54; font-size: 9.5pt; margin-bottom: 12pt; }
 table { border-collapse: collapse; width: 100%; margin: 5pt 0 9pt; font-size: 10.5pt; }
@@ -45,3 +46,17 @@ figure img { display: block; width: 78mm; height: 6mm; }
 figcaption, .source { font-size: 9.5pt; }
 .source { overflow-wrap: anywhere; break-inside: avoid; }
 a { color: #0b5cad; }
+.live th { text-align: center; }
+.live td { white-space: pre-line; overflow-wrap: anywhere; }
+.live:not(.portfolio) table td:last-child { text-align: center; }
+.live .pagebreak { break-before: page; }
+.live .notes { height: 36mm; border-bottom: 0.5pt solid #89929a; }
+.live .source { margin: 0 0 4pt; break-inside: auto; }
+.live:not(.portfolio) table { font-size: 9pt; }
+.live:not(.portfolio) th, .live:not(.portfolio) td { padding: 3pt 5pt; overflow-wrap: break-word; }
+.live:not(.portfolio) th { text-align: left; }
+.live:not(.portfolio) table td:last-child { text-align: left; }
+.live h3 + p { break-after: avoid; }
+.live .patent { margin: 9pt 0 2pt; padding-top: 5pt; border-top: 0.4pt solid #89929a; break-after: avoid; }
+.live .patent strong { color: #20394f; }
+.live .cite { color: inherit; text-decoration: none; }

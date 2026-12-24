@@ -32,6 +32,7 @@ FONTS = {
 }
 REPLACEMENTS = {"—", "·"}
 FORBIDDEN = re.compile(r"\b(?:chance|probabilit(?:y|ies))\b|ความน่าจะเป็น", re.I)
+CITATION = re.compile(r"\[(\d+)\]")
 LATIN_LABEL = re.compile(r"([A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*)")
 
 
@@ -104,8 +105,12 @@ def stylesheet():
 
 
 def html(doc):
+    live = getattr(doc, "live", False)
+
     def local(parts):
-        return parts_html(parts, doc.lang)
+        body = parts_html(parts, doc.lang)
+        # Citation numbers lead to the source register.
+        return CITATION.sub(lambda m: f'<a class="cite" href="#source-{m[1]}">{m[0]}</a>', body) if live and doc.kind != "portfolio" else body
 
     blocks = []
     for index, (tag, value) in enumerate(doc.blocks, 1):
@@ -118,6 +123,12 @@ def html(doc):
                 "<tr>" + "".join(f'<td headers="{key}">{local([cell])}</td>'
                                  for key, cell in zip(ids, row, strict=True)) + "</tr>" for row in rows)
             blocks.append(f"<table><thead><tr>{headers}</tr></thead><tbody>{data}</tbody></table>")
+        elif tag == "pagebreak":
+            blocks.append('<div class="pagebreak"></div>')
+        elif tag == "patent":
+            blocks.append(f'<p class="patent"><strong>{localized(value[0], doc.lang)}</strong> {local(value[1])}</p>')
+        elif tag == "notes":
+            blocks.append('<div class="notes"></div>')
         elif tag == "figure":
             blocks.append(figure_html(doc, value))
         else:
@@ -126,7 +137,31 @@ def html(doc):
 
     if doc.sources:
         blocks.append(f'<h2>{clean(doc.tr("Source register", "ทะเบียนแหล่งข้อมูล"))}</h2>')
-    for index, (source_id, issuer, version, locator, digest, url) in enumerate(doc.sources, 1):
+    if live and doc.kind != 'portfolio':
+        groups = {}
+        for index, (issuer, version, locator, url, rights, _) in enumerate(doc.sources, 1):
+            groups.setdefault((issuer, version, rights), []).append((index, locator, url if url and url.startswith("https://") else None))
+        for (issuer, version, rights), entries in groups.items():
+            label = clean(f"{issuer} / {version}")
+            urls = {url for _, _, url in entries}
+            if len(urls) == 1 and None not in urls:
+                label = f'<a href="{escape(entries[0][2])}" lang="en">{label}</a>'
+            items = []
+            for index, locator, url in entries:
+                text = localized(f"[{index}] {locator}", doc.lang)
+                if len(urls) > 1 and url:
+                    text = f'<a href="{escape(url)}" lang="en">{clean(f"[{index}] {locator}")}</a>'
+                items.append(f'<span id="source-{index}">{text}</span>')
+            blocks.append(f'<p class="source">{label} / {localized(rights, doc.lang)}<br>{"; ".join(items)}</p>')
+    for index, source in enumerate(doc.sources if not live or doc.kind == 'portfolio' else [], 1):
+        if live:
+            issuer, version, locator, url, rights, digest = source
+            label = clean(f"[{index}] {issuer} / {version}")
+            if url and url.startswith("https://"):
+                label = f'<a href="{escape(url)}" lang="en">{label}</a>'
+            blocks.append(f'<p class="source">{label}<br>{localized(f"{locator} / {rights}", doc.lang)}</p>')
+            continue
+        source_id, issuer, version, locator, digest, url = source
         label = clean(f'[{index}] {source_id} / {issuer} / {version}')
         if url and url.startswith("https://"):
             label = f'<a href="{escape(url)}">{label}</a>'
@@ -137,9 +172,12 @@ def html(doc):
                      doc.tr("Evidence cutoff", "วันตัดข้อมูล"), Span(doc.cutoff, "en"),
                      doc.tr("Release", "รุ่นข้อมูล"), Span(doc.release, "en"),
                      doc.tr("Preparation draft", "ร่างสำหรับเตรียมงาน")])
+    if live:
+        control = local([doc.tr("Evidence cutoff", "วันตัดข้อมูล"), Span(doc.cutoff, "en"),
+                         doc.tr("Release", "รุ่นข้อมูล"), Span(doc.release, "en")])
     template = Template((HERE / "document.html").read_text(encoding="utf-8"))
     return template.substitute(
-        lang=doc.lang, kind=doc.kind, title=clean(doc.title), heading=localized(doc.title, doc.lang),
+        lang=doc.lang, kind=doc.kind + (" live" if live else ""), title=clean(doc.title), heading=localized(doc.title, doc.lang),
         id=doc.document_id, revision=REVISION,
         timestamp=f"{doc.issue}T00:00:00Z", stylesheet=stylesheet(),
         page=clean(doc.tr("Page ", "หน้า ")), of=clean(doc.tr(" of ", " จาก ")),
