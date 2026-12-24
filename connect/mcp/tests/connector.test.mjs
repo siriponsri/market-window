@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { readFile, appendFile, readdir } from "node:fs/promises";
+import { readFile, appendFile, readdir, cp, mkdtemp } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 import { registerHooks } from "node:module";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
@@ -15,11 +18,11 @@ import { repo, sentinels, stagePack } from "./stage.mjs";
 
 // Vite handles this existing app JSON import. The parity test leaves the app files untouched.
 const hooks = registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "../../pins.json" && context.parentURL?.endsWith("/app/src/lib/backend.ts")) {
-      return { ...next(specifier, context), importAttributes: { type: "json" } };
+  load(url, context, next) {
+    if (url.endsWith("/app/pins.json")) {
+      return { format: "json", source: readFileSync(new URL(url)), shortCircuit: true };
     }
-    return next(specifier, context);
+    return next(url, context);
   },
 });
 const { webBackend } = await import("../../../app/src/lib/backend.ts");
@@ -33,7 +36,7 @@ const replayArgs = {
 };
 const drug = "FICTIONAL SAMPLE 1";
 const moxi = "U:U188XYD42P";
-const expectedNames = ["search_drugs", "get_queue", "get_dossier", "get_sources", "get_fto_checklist", "get_method_card"];
+const expectedNames = ["search_drugs", "get_queue", "get_dossier", "get_sources", "get_fto_checklist", "get_method_card", "get_evidence"];
 const init = { protocolVersion: legacy, capabilities: {}, clientInfo: { name: "fixture-wire", version: "0.1.0" } };
 const packet = (id, method, params) => ({ jsonrpc: "2.0", id, method, params });
 
@@ -131,16 +134,16 @@ async function assertAppParity(stage, calls, cases) {
 test("fictional pack parity across five drugs and both app horizons", async () => {
   const stage = await stagedFixture();
   const catalog = await openPublic(stage);
-  const call = (name, args) => decoded(readTool(catalog, name, args));
+  const call = async (name, args) => decoded(await readTool(catalog, name, args));
   await assertAppParity(stage, call, [1, 2, 3, 4, 5].map((n) => {
     const term = "FICTIONAL SAMPLE " + n;
     return [term, term];
   }));
-  assert.deepEqual(call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 }).data.rows,
-    call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 }).data.rows);
-  const full = call("search_drugs", { ...baseArgs, query: "fictional" }).data;
-  const first = call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 }).data;
-  const second = call("search_drugs", { ...baseArgs, query: "fictional", offset: first.next_offset }).data;
+  assert.deepEqual((await call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 })).data.rows,
+    (await call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 })).data.rows);
+  const full = (await call("search_drugs", { ...baseArgs, query: "fictional" })).data;
+  const first = (await call("search_drugs", { ...baseArgs, query: "fictional", limit: 2 })).data;
+  const second = (await call("search_drugs", { ...baseArgs, query: "fictional", offset: first.next_offset })).data;
   assert.deepEqual([...first.rows, ...second.rows], full.rows);
 });
 
@@ -148,17 +151,116 @@ test("named Track A pack parity with fixed ingredients", { skip: !process.env.MW
   const stage = await stagePack("track-a");
   const catalog = await openPublic(stage);
   assert.equal(catalog.base.release.manifest_sha256, pins.packs["track-a-v1-names"]);
-  const call = (name, args) => decoded(readTool(catalog, name, args));
+  const call = async (name, args) => decoded(await readTool(catalog, name, args));
   await assertAppParity(stage, call, [
     ["Ozempic", "U:53AXN4NNHX"], ["Xalkori", "U:53AH36668S"], ["RUXOLITINIB", "U:82S8X8XX8H"],
   ]);
+});
+
+const realScratch = fileURLToPath(new URL("../../../../_scratch/g5/", import.meta.url));
+const realStage = () => {
+  assert.ok(process.env.MW_G5_REAL_STAGE, "Set MW_G5_REAL_STAGE to the staged real web root");
+  return process.env.MW_G5_REAL_STAGE;
+};
+
+test("real pack prepared evidence matches the app readers", { skip: !process.env.MW_G5_REAL_STAGE }, async () => {
+  const stage = realStage();
+  const catalog = await openPublic(stage);
+  assert.equal(catalog.base.release.manifest_sha256, pins.packs["track-a-v1-names"]);
+  const selected = { release_id: "track-a-20261127", manifest_sha256: pins.packs["track-a-v1-names"], horizon_months: 24 };
+  const semaglutide = "U:53AXN4NNHX";
+  const appRead = reader(stage, "pack");
+  const web = webBackend(appRead, reader(stage, "replay", "default"));
+  const pack = await openPack(appRead, Object.values(pins.packs));
+  const edition = { id: pack.metadata.release_id, baseDigest: pack.manifestSha256, asOf: pack.metadata.cutoff };
+  const readG3 = (member) => readFile(join(stage, "g3", pins.g3, member));
+  const query = (module) => ({
+    module, drugId: semaglutide, territory: module === "market" ? "ALL" : "TH",
+    release: edition.id, cutoff: edition.asOf, horizon: 24,
+  });
+  for (const module of ["market", "competitor", "scientific", "regulatory", "patent", "fto"]) {
+    const read = decoded(await readTool(catalog, "get_evidence", { ...selected, drug_id: semaglutide, module }));
+    const view = read;
+    assert.ok(!read.error, module);
+    assert.equal(Boolean(read.isError), false);
+    const data = view.data;
+    // The connector never serves a synthetic sample row from a real release.
+    assert.ok(data.page.rows.every((row) => row.synthetic === false), module);
+    assert.ok(data.page.rows.every((row) => row.sources.every((source) => !source.synthetic)), module);
+    if (module === "market" || module === "scientific") {
+      const adapter = module === "market"
+        ? (await import("../../../app/src/lib/g3/b/index.ts")).adapter
+        : (await import("../../../app/src/lib/g3/c/index.ts")).adapter;
+      const { openSidecar } = await import("../../../app/src/lib/g3/a/registry.ts");
+      const laneContext = await openSidecar(readG3, pins.g3, module === "market" ? "b" : "c", edition);
+      assert.ok(laneContext, "sidecar must open for " + module);
+      const expected = adapter.readModule({ ...query(module), cutoff: laneContext.edition.asOf }, laneContext);
+      if (expected.status !== "unavailable") assert.equal(data.status, expected.status, module);
+      assert.equal(data.page.total, expected.rows.length, module);
+      const collected = [];
+      let offset = 0;
+      do {
+        const page = decoded(await readTool(catalog, "get_evidence", { ...selected, drug_id: semaglutide, module, limit: 5, offset }));
+        const rows = page.data.page.rows;
+        assert.ok(rows.length <= 5, module);
+        collected.push(...rows);
+        offset = rows.length ? page.data.page.next_offset : null;
+      } while (offset !== null);
+      assert.equal(collected.length, data.page.total, module);
+      assert.deepEqual(collected.map((row) => row.id), expected.rows.map((row) => String(row.id)), module);
+      for (const row of collected) {
+        assert.ok(row.id.length > 0 && row.kind.length > 0, module);
+        for (const source of row.sources) {
+          assert.match(source.source_id, /./);
+          assert.match(source.edition, /./);
+          assert.match(source.sha256, /^[a-f0-9]{64}$/);
+          assert.match(source.locator, /./);
+        }
+      }
+      if (expected.rows.length) {
+        const sample = collected.find((row) => row.id === String(expected.rows[0].id));
+        assert.ok(sample, "first app row appears on a page: " + module);
+        const expectedFields = Object.fromEntries(Object.entries(expected.rows[0])
+          .filter(([key]) => !["id", "kind", "drugId", "sourceIds", "sourceRefs", "synthetic"].includes(key)));
+        assert.deepEqual(sample.fields, expectedFields, module);
+      }
+      assert.deepEqual(data.edition, { id: expected.edition.id, as_of: expected.edition.asOf,
+        base_digest: expected.edition.baseDigest, sidecar_digest: expected.edition.sidecarDigest }, module);
+      assert.ok(data.open_tasks.every((task) =>
+        expected.openTasks.some((open) => open.id === task.id && open.label === task.label)), module);
+      assert.equal(view.disclaimer, undefined, module);
+    }
+  }
+  const fto = decoded(await readTool(catalog, "get_evidence", { ...selected, drug_id: semaglutide, module: "fto" }));
+  assert.equal(fto.disclaimer, FTO_NOTICE);
+  const patent = decoded(await readTool(catalog, "get_evidence", { ...selected, drug_id: semaglutide, module: "patent" }));
+  assert.equal(patent.disclaimer, FTO_NOTICE);
+  assert.ok(fto.data.page.total > 0, "semaglutide has FTO rows");
+  const unknown = decoded(await readTool(catalog, "get_evidence", { ...selected, drug_id: "U:NOFAKEID000", module: "scientific" }));
+  assert.equal(unknown.data.state, "not_available");
+  assert.equal(unknown.data.reason, "no_rows");
+  assert.match(unknown.data.message, /proves nothing/);
+});
+
+test("tampered g3 bytes fail before opening the connector", { skip: !process.env.MW_G5_REAL_STAGE }, async () => {
+  const stage = realStage();
+  const fs = await import("node:fs/promises");
+  const root = await fs.mkdtemp(join(realScratch, "tampered-"));
+  const tampered = join(root, "web");
+  await fs.cp(stage, tampered, { recursive: true });
+  for (const member of ["manifest.json", join("b", "medicaid.json")]) {
+    const tree = join(root, "web-" + member.replaceAll("\\", "-").replaceAll("/", "-").replace(".json", ""));
+    await fs.cp(stage, tree, { recursive: true });
+    await appendFile(join(tree, "g3", pins.g3, member), "x");
+    await assert.rejects(openPublic(tree));
+  }
 });
 
 test("all historical defaults and negative requests preserve the blind view", async () => {
   const stage = await stagedFixture();
   const catalog = await openPublic(stage);
   const web = webBackend(reader(stage, "pack"), reader(stage, "replay", "default"));
-  const call = (name, args) => decoded(readTool(catalog, name, args));
+  const call = async (name, args) => decoded(await readTool(catalog, name, args));
   const results = [];
   const fixture = await web.replayCases();
   const secretValues = new Set(Object.values(pins.reveals));
@@ -177,12 +279,12 @@ test("all historical defaults and negative requests preserve the blind view", as
   for (const entry of fixture.cases) {
     const args = { ...replayArgs, drug_id: entry.drug_id };
     const expected = await web.replayCase(entry.drug_id);
-    const dossier = call("get_dossier", args);
-    const search = call("search_drugs", { ...replayArgs, query: entry.display_name });
-    const sources = call("get_sources", args);
-    const fto = call("get_fto_checklist", args);
-    const queue = call("get_queue", replayArgs);
-    const method = call("get_method_card", replayArgs);
+    const dossier = await call("get_dossier", args);
+    const search = await call("search_drugs", { ...replayArgs, query: entry.display_name });
+    const sources = await call("get_sources", args);
+    const fto = await call("get_fto_checklist", args);
+    const queue = await call("get_queue", replayArgs);
+    const method = await call("get_method_card", replayArgs);
     assert.deepEqual(dossier.data, { kind: "replay", ...expected });
     assert.deepEqual(search.data.rows, [entry]);
     assert.deepEqual(sources.data.rows, expected.citations);
@@ -192,13 +294,13 @@ test("all historical defaults and negative requests preserve the blind view", as
     for (const absent of [queue, method]) assert.deepEqual(absent.data, { state: "not_available", reason: "replay_default" });
     results.push(dossier, search, sources, fto, queue, method);
   }
-  const hidden = call("get_sources", { ...replayArgs, drug_id: moxi, citation_number: 3 });
+  const hidden = await call("get_sources", { ...replayArgs, drug_id: moxi, citation_number: 3 });
   assert.equal(hidden.error, "UNKNOWN_CITATION");
   results.push(hidden);
-  const forged = call("get_dossier", { ...replayArgs, drug_id: moxi, reveal: true });
+  const forged = await call("get_dossier", { ...replayArgs, drug_id: moxi, reveal: true });
   assert.equal(forged.error, "INVALID_ARGUMENTS");
   results.push(forged);
-  const laterSearch = call("search_drugs", { ...replayArgs, query: "fda-approval-letter" });
+  const laterSearch = await call("search_drugs", { ...replayArgs, query: "fda-approval-letter" });
   assert.deepEqual(laterSearch.data.rows, []);
   results.push(laterSearch);
   const bytes = JSON.stringify(results);
@@ -209,19 +311,34 @@ test("all historical defaults and negative requests preserve the blind view", as
 
 test("closed arguments, exact release pins and supported horizons", async () => {
   const catalog = await openPublic(await stagedFixture());
-  const read = (name, args) => decoded(readTool(catalog, name, args));
+  const read = async (name, args) => decoded(await readTool(catalog, name, args));
   for (const args of [{ ...baseArgs, release_id: "unknown" }, { ...baseArgs, manifest_sha256: "0".repeat(64) }]) {
-    assert.equal(read("get_queue", args).error, "RELEASE_MISMATCH");
+    assert.equal((await read("get_queue", args)).error, "RELEASE_MISMATCH");
   }
-  assert.equal(read("get_queue", { ...baseArgs, horizon_months: 36 }).error, "UNSUPPORTED_HORIZON");
-  assert.equal(read("get_method_card", { ...replayArgs, horizon_months: 12 }).error, "UNSUPPORTED_HORIZON");
-  assert.equal(read("get_queue", { ...baseArgs, limit: 26 }).error, "INVALID_ARGUMENTS");
-  assert.equal(read("get_queue", { ...baseArgs, offset: -1 }).error, "INVALID_ARGUMENTS");
-  assert.equal(read("get_dossier", { ...baseArgs, drug_id: "../../local-data/private.json" }).error, "UNKNOWN_DRUG");
-  assert.equal(read("get_sources", { ...baseArgs, horizon_months: 12, drug_id: drug, citation_number: 4 }).error, "UNKNOWN_CITATION");
-  const fto = read("get_fto_checklist", { ...baseArgs, drug_id: "unknown" });
+  // A model that knows no release id reads the current release, and the reply names it.
+  assert.deepEqual(await read("get_queue", { horizon_months: 24 }), await read("get_queue", baseArgs));
+  assert.equal((await read("get_method_card", { release_id: replayArgs.release_id, horizon_months: 24 })).release.release_id,
+    replayArgs.release_id);
+  assert.equal((await read("get_queue", { manifest_sha256: replayArgs.manifest_sha256, horizon_months: 24 })).error,
+    "RELEASE_MISMATCH");
+  assert.equal((await read("get_queue", { ...baseArgs, horizon_months: 36 })).error, "UNSUPPORTED_HORIZON");
+  assert.equal((await read("get_method_card", { ...replayArgs, horizon_months: 12 })).error, "UNSUPPORTED_HORIZON");
+  assert.equal((await read("get_queue", { ...baseArgs, limit: 26 })).error, "INVALID_ARGUMENTS");
+  assert.equal((await read("get_queue", { ...baseArgs, offset: -1 })).error, "INVALID_ARGUMENTS");
+  assert.equal((await read("get_dossier", { ...baseArgs, drug_id: "../../local-data/private.json" })).error, "UNKNOWN_DRUG");
+  assert.equal((await read("get_sources", { ...baseArgs, horizon_months: 12, drug_id: drug, citation_number: 4 })).error, "UNKNOWN_CITATION");
+  const fto = await read("get_fto_checklist", { ...baseArgs, drug_id: "unknown" });
   assert.equal(fto.error, "UNKNOWN_DRUG");
   assert.equal(fto.disclaimer, FTO_NOTICE);
+  assert.equal((await read("get_evidence", { ...baseArgs, drug_id: drug, module: "stocks" })).error, "INVALID_ARGUMENTS");
+  const absent = await read("get_evidence", { ...baseArgs, drug_id: drug, module: "scientific" });
+  assert.deepEqual(absent.data, { module: "scientific", drug_id: drug, state: "not_available",
+    reason: "sidecar_missing", message: absent.data.message });
+  assert.match(absent.data.message, /proves nothing/);
+  assert.equal(absent.disclaimer, undefined);
+  const ftoEvidence = await read("get_evidence", { ...baseArgs, drug_id: drug, module: "fto" });
+  assert.equal(ftoEvidence.data.state, "not_available");
+  assert.equal(ftoEvidence.disclaimer, FTO_NOTICE);
 });
 
 test("bad pack bytes and unexpected members fail before opening the connector", async () => {
@@ -321,6 +438,8 @@ test("stdio and loopback Streamable HTTP have identical tools, results and safe 
   }
   assert.equal((await both("get_dossier", { ...baseArgs, drug_id: drug, ...sentinels })).error, "INVALID_ARGUMENTS");
   assert.equal((await both("get_sources", { ...replayArgs, drug_id: moxi, citation_number: 3 })).error, "UNKNOWN_CITATION");
+  const wireEvidence = await both("get_evidence", { ...baseArgs, drug_id: drug, module: "scientific" });
+  assert.equal(wireEvidence.data.state, "not_available");
 
   const modern = "2026-07-28";
   const modernMeta = {
