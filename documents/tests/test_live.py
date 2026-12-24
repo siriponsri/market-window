@@ -76,6 +76,8 @@ def test_symbols_have_a_glyph_and_an_unknown_one_stops_the_batch():
 def test_a_long_chemical_name_stays_in_one_piece_in_thai():
     name = "5-(2-fluoro-3-methoxy-phenyl)-1-[2-(2-fluoro-6-methyl-benzyl)]"
     assert localized(f"สาร {name}", "th") == f'สาร <span lang="en">{name}</span>'
+    name = "Aptamer=fCmGfCfCGfCmGmGfUfCfU"
+    assert localized(f"a linker {name}", "th").endswith(f'<span lang="en">{name}</span>')
 
 
 def test_public_acceptance_projection():

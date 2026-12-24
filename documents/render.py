@@ -44,7 +44,7 @@ REPLACEMENTS = {"—", "·"}
 FORBIDDEN = re.compile(r"\b(?:chance|probabilit(?:y|ies))\b|ความน่าจะเป็น", re.I)
 CITATION = re.compile(r"\[(\d+)\]")
 # A long chemical name or sequence stays in one piece: cut at each letter group it could not wrap.
-LATIN_LABEL = re.compile(r"([!-~\u0370-\u03ff]{25,}|[A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*)")
+LATIN_LABEL = re.compile(r"([!-~\u0370-\u03ff]{25,}|[A-Za-z][A-Za-z0-9]*(?: (?![!-~\u0370-\u03ff]{25,})[A-Za-z0-9]+)*)")
 
 
 def text_value(value):
