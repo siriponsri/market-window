@@ -14,6 +14,8 @@ export type DossierModule = typeof DOSSIER_MODULES[number];
 export const EVIDENCE_MODULES = ["market", "competitor", "scientific", "regulatory", "patent", "fto"] as const;
 export type EvidenceModule = typeof EVIDENCE_MODULES[number];
 export type ModuleId = DossierModule | "portfolio";
+/** Prepared list of pages with data for each drug, next to the app. Written by scripts/index-pages.mjs. */
+export const PAGE_INDEX = "g3-pages.json";
 
 export interface ModuleQuery {
   drugId?: string;

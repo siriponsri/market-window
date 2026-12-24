@@ -1,6 +1,7 @@
 // Stage a verified pack for the web build (public/pack) and the desktop bundle (src-tauri/resources/pack).
 // Usage: node scripts/stage-pack.mjs <pack-dir | fixture> [web|desktop|both]
 // The manifest must hash to a value in pins.json. Nothing is staged otherwise.
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -122,6 +123,9 @@ for (const target of targets) {
   const packSize = stage(join(target, "pack"), dir, ["manifest.json", ...names]);
   const replaySize = stage(join(target, "replay/default"), replayDir, ["manifest.json", ...defaultFiles.map(([name]) => name)]);
   const revealSize = stage(join(target, "replay/reveals"), join(replay, "reveals"), revealFiles);
+  if (target !== join(staged || root, staged ? "desktop" : "src-tauri/resources")) {
+    execFileSync(process.execPath, [join(root, "scripts/index-pages.mjs"), target], { stdio: "inherit" });
+  }
   if (staged && target === join(staged, "web")) cpSync(join(root, "public/_headers"), join(target, "_headers"));
   console.log(`Staged ${packSize} pack bytes, ${replaySize} replay default bytes and ${revealSize} explicit reveal bytes`);
 }

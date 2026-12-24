@@ -163,6 +163,17 @@ describe("shared G3 registration", () => {
     }
     expect(found).not.toContain("market");
     expect(await backend.g3.emptyModules("U:NO-SUCH-DRUG")).toEqual([...EVIDENCE_MODULES]);
+    // The published page index answers without opening evidence, and only for the data it was made from.
+    const opened: string[] = [];
+    const indexed = (index: object) => webBackend(reader(packDir), reader(resolve("../data-pack/fixtures/historical-replay-v1/default")), undefined,
+      async (name) => { opened.push(name); return reader(sidecarDir)(name); }, storage, undefined,
+      async () => new TextEncoder().encode(JSON.stringify(index)));
+    const index = { pack: summary.manifest_sha256, g3: pins.g3, modules: EVIDENCE_MODULES,
+      shown: { "FICTIONAL SAMPLE 1": EVIDENCE_MODULES.map((module) => (module === "fto" ? "1" : "0")).join("") } };
+    expect(await indexed(index).g3.emptyModules("FICTIONAL SAMPLE 1")).toEqual(EVIDENCE_MODULES.filter((module) => module !== "fto"));
+    expect(opened).toEqual([]);
+    for (const other of [{ ...index, pack: "0".repeat(64) }, { ...index, g3: "0".repeat(64) }, { ...index, modules: ["fto"] }, { ...index, shown: {} }])
+      expect(await indexed(other).g3.emptyModules("FICTIONAL SAMPLE 1")).toEqual(found);
     const scope = moduleViewScope("historical_fixture", fixtureModule, view);
     expect(await backend.g3.runLocalAction({ module: "regulatory", action: "exportReferral", payload: {
       drugId: fixtureModule.drugId, territory: scope.territory, cutoff: scope.evidenceCutoff, release: scope.release, note: "",

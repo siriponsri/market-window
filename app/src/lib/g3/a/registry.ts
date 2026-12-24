@@ -137,7 +137,7 @@ export async function openSidecar(
   let total = 0;
   const members: Record<string, unknown> = {};
   const memberDigests: Record<string, string> = {};
-  for (const [file, raw] of entries) {
+  await Promise.all(entries.map(([file, raw]) => {
     const member = object(raw);
     const size = member.size_bytes;
     if (!/^[a-z0-9][a-z0-9-]*\.json$/.test(file) || file === "manifest.json" ||
@@ -145,8 +145,9 @@ export async function openSidecar(
       throw new PackError("Invalid G3 member entry");
     }
     memberDigests[file] = member.sha256 as string;
-    members[file] = await readJson(lane + "/" + file, size, member.sha256, size);
-  }
+    members[file] = null;
+    return async () => (members[file] = await readJson(lane + "/" + file, size, member.sha256, size));
+  }).map((load) => load()));
   return { edition: { id: descriptor.edition, asOf: descriptor.asOf, baseDigest: edition.baseDigest,
     sidecarDigest: entry.sha256 as string }, members, memberDigests };
 }

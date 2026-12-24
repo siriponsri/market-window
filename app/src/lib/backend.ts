@@ -6,7 +6,7 @@ import { RESEARCH_EDITION_AS_OF, type Pane, type ResearchApi } from "./research/
 import { emptyResearchPane, MissingResearchPack, readResearch } from "./research/reader.ts";
 import { emptyWorkflowRecords, projectWorkflow, runWorkflow, type WorkflowAction, type WorkflowQuery,
   type WorkflowRecords, type WorkflowView } from "./workflow/integration.ts";
-import { EVIDENCE_MODULES, G3_VERSION, FTO_DISCLAIMER, type ActionResult, type Edition, type G3Api,
+import { EVIDENCE_MODULES, G3_VERSION, PAGE_INDEX, FTO_DISCLAIMER, type ActionResult, type Edition, type G3Api,
   type LaneAdapter, type LaneContext, type LocalRecords, type ModuleQuery, type ModuleView } from "./g3/index.ts";
 import { makeLaneA, storageRecords, type LaneABase } from "./g3/a/index.ts";
 import { checkScope, currentEvidence, defaultModuleTerritory, effectiveCutoff, laneOf, MissingSidecar, openSidecar } from "./g3/a/registry.ts";
@@ -328,6 +328,7 @@ function webBackend(
       throw error;
     }
   },
+  readPages: ReadFile = fetchReader("."),
 ): Backend {
   const open = retryable<Pack>(() => openPack(read, Object.values(pins.packs)));
   const replay = retryable<ReplayPack>(() => openReplayPack(readReplay, [pins.packs["historical-replay-v1"]]));
@@ -358,6 +359,15 @@ function webBackend(
     if (!lanes.has(key)) lanes.set(key, retryable(() => openSidecar(readG3, pins.g3, lane, edition, cutoff)));
     return lanes.get(key)!();
   };
+  const g3 = g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage, workflow });
+  // The index saves reading every evidence file for the page links. Without a match, the files decide.
+  const pages = retryable(async () => {
+    const index = JSON.parse(new TextDecoder().decode(await readPages(PAGE_INDEX, 262144))) as
+      { pack: string; g3: string; modules: string[]; shown: Record<string, string> };
+    if (index.pack !== (await summary()).manifest_sha256 || index.g3 !== pins.g3 ||
+        index.modules.join() !== EVIDENCE_MODULES.join()) throw new PackError("Page index belongs to other data");
+    return index.shown;
+  });
   return {
     kind: "web",
     summary,
@@ -371,7 +381,11 @@ function webBackend(
         }
       },
     },
-    g3: g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage, workflow }),
+    g3: { ...g3, async emptyModules(drugId) {
+      const shown = await pages().catch(() => null);
+      if (!shown || !Object.hasOwn(shown, drugId)) return g3.emptyModules(drugId);
+      return EVIDENCE_MODULES.filter((_, i) => shown[drugId][i] !== "1");
+    } },
     search: async (query) => searchNamedDrugs(await open(), query),
     dossier: dossierBackend(workflow, async (drugId) => buildNamedDossier(await open(), drugId)),
     replayCases: async () => listReplayCases(await replay()),
