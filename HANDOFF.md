@@ -1,5 +1,22 @@
 # Market Window handoff
 
+## 24 December 2026, night: US Medicaid use, mechanisms and registered studies live (D134)
+
+Live as site version `2eacf495-4b57-4c12-a0ca-72dd1c0a6b65`, build `build-Rtl2Gv`, app code at commit `0f999cf`. Roll back to `65e90826-2d40-4a7f-8336-7fb1cb3701f0` (the Thai open data release). The API Worker did not change.
+
+- Market shows national US Medicaid prescriptions and reimbursement by quarter, 2022-Q1 to 2026-Q1, for 322 drugs. Source: CMS State Drug Utilization Data. With the Thai rows, Market has data for 332 of 651 drugs (was 43). The message of commit `0f999cf` says "298 more drugs"; the correct number is 289.
+- Scientific shows mechanisms of action from ChEMBL 37 and registered studies from ClinicalTrials.gov. It has data for 583 drugs (was 0).
+- The other pages did not change: Competitor 650, Patent 391, FTO 373, Regulatory 76. Every one of the 651 drugs now has at least one prepared page.
+- Rights: [lane C rights](data-pack/g3/c/RIGHTS.md) and the [lane B README](data-pack/g3/b/README.md).
+
+Checks: the full browser suite on the real pack ended with 336 passed, 41 skipped and 8 failed. All 8 were test errors: outdated page lists in `hidden-modules.spec.ts` and a wrong table selector in `studies.spec.ts`. After the test fix, both files passed on the real pack (14 passed) and on the sample (8 passed, 6 skipped). The full suite was not repeated because no app code changed. Sample suite 321 passed, 58 skipped. Vitest 587 passed, 8 skipped; Rust G3 12 passed; data-pack Python 44 passed, 3 skipped; parity passed; svelte-check 0 errors; smoke passed. The live site was checked with semaglutide in both languages at 1440 and 390 px.
+
+Known limits:
+
+- Medicaid is one US payer programme. The rows are not total US sales, Thai demand or a forecast. Amounts include dispensing fees and are not reduced by rebates. CMS withholds some small values, and these are not estimated. 2026-Q2 is left out because it looks incompletely reported.
+- Studies are matched by exact drug name. At most five bioequivalence or bioavailability studies and three phase 3 studies are listed per drug, with the total found.
+- **Refresh duty:** the ClinicalTrials.gov terms ask users to keep the data current. The registry processed this extract on 22 December 2026. There is no automatic refresh, so rebuild `trials-pack.json` before a demo and regularly while the site is public.
+
 ## 24 December 2026, evening: Thai median prices and essential medicines live (D135)
 
 Live as site version `65e90826-2d40-4a7f-8336-7fb1cb3701f0`, build `build-92w7kI`, app code at commit `27130ba`. Roll back to `eb3190d4-edcc-4569-87a8-001de09272d8` (the US products release). The API Worker did not change.
