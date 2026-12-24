@@ -39,14 +39,21 @@ try {
     $resources[(Join-Path $env:MW_STAGE_DIR 'desktop/g3')] = 'g3'
     $researchDir = Join-Path $env:MW_STAGE_DIR 'desktop/research'
     if (Test-Path -LiteralPath $researchDir -PathType Container) { $resources[$researchDir] = 'research' }
+    # Tauri reads "C:/..." as a URL and then packs no page, so the path must be relative to src-tauri.
+    $webDir = [IO.Path]::GetRelativePath((Resolve-Path 'src-tauri').Path, $env:MW_WEB_OUT_DIR).Replace([char]92, [char]47)
+    if ([IO.Path]::IsPathRooted($webDir)) { throw 'Scratch must be on the same drive as the repository' }
     $config = Join-Path $scratchDir 'tauri-build.json'
     @{
-        build = @{ frontendDist = $env:MW_WEB_OUT_DIR }
+        build = @{ frontendDist = $webDir }
         bundle = @{ resources = $resources }
     } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $config
 
     npm.cmd run tauri -- build --ci --config $config
     if ($LASTEXITCODE -ne 0) { throw 'Tauri NSIS build failed' }
+    $exe = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Join-Path $env:CARGO_TARGET_DIR 'release/market-window.exe')))
+    foreach ($asset in Get-ChildItem (Join-Path $env:MW_WEB_OUT_DIR 'assets') -Filter *.js) {
+        if (-not $exe.Contains("/assets/$($asset.Name)")) { throw "The app does not contain $($asset.Name)" }
+    }
 } finally {
     Pop-Location
 }
