@@ -6,7 +6,7 @@ import { card, languages, openPane, redLines, sizes, themes, url, value, withhel
 
 const counsel = {
   en: "Decision support only. Qualified counsel determines freedom to operate.",
-  th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
+  th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
 };
 
 for (const lang of languages) {

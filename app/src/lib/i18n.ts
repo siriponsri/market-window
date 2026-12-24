@@ -115,11 +115,11 @@ export const STRINGS = {
   skip: { en: "Skip to content", th: "ข้ามไปยังเนื้อหา" },
   legal: {
     en: "Decision support only. Qualified counsel determines freedom to operate.",
-    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
   },
   legalShort: {
     en: "Decision support only. Qualified counsel decides freedom to operate (FTO).",
-    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษา\u2060กฎหมายเป็นผู้ตัดสินเรื่อง FTO",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่\u2060ปรึกษา\u2060กฎหมายเป็นผู้ตัดสินเรื่อง FTO",
   },
   legalData: {
     en: "{n} drugs, frozen {date}. Open data, no key.",
@@ -645,10 +645,10 @@ export const STRINGS = {
     en: "Each claim is split into limitations. For each one, the top candidate passages from cited prior art are listed with their locators, so a reviewer can open the source and read it in context.",
     th: "ข้อถือสิทธิถูกแบ่งเป็นองค์ประกอบย่อย แต่ละองค์ประกอบแสดงข้อความที่เป็นตัวเลือกอันดับต้นจากเอกสารที่อ้างถึง พร้อมตำแหน่งในเอกสาร เพื่อให้ผู้ตรวจเปิดต้นฉบับและอ่านในบริบทได้",
   },
-  locNoticeTitle: { en: "Decision support for qualified counsel", th: "ข้อมูลสนับสนุนการตัดสินใจสำหรับที่ปรึกษากฎหมายที่มีคุณสมบัติ" },
+  locNoticeTitle: { en: "Decision support for qualified counsel", th: "ข้อมูลสนับสนุนการตัดสินใจสำหรับที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติ" },
   locNoticeBody: {
     en: "This page is not a legal opinion and not a freedom-to-operate clearance. Qualified counsel determines freedom to operate. A listed passage is a candidate to read, not a finding that the claim is anticipated or avoided.",
-    th: "หน้านี้ไม่ใช่ความเห็นทางกฎหมายและไม่ใช่หนังสือรับรองเสรีภาพในการดำเนินการ (FTO) ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องนี้ ข้อความที่แสดงเป็นเพียงตัวเลือกให้อ่าน ไม่ได้สรุปว่าข้อถือสิทธิถูกเปิดเผยแล้วหรือเลี่ยงได้",
+    th: "หน้านี้ไม่ใช่ความเห็นทางกฎหมายและไม่ใช่หนังสือรับรองเสรีภาพในการดำเนินการ (FTO) ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องนี้ ข้อความที่แสดงเป็นเพียงตัวเลือกให้อ่าน ไม่ได้สรุปว่าข้อถือสิทธิถูกเปิดเผยแล้วหรือเลี่ยงได้",
   },
   locSyntheticNotice: {
     en: "Synthetic example. Every claim, document and quotation on this page is invented placeholder text and is not a research result.",
@@ -691,7 +691,7 @@ export const STRINGS = {
   locCheck2: { en: "Open every cited document and read each candidate passage in its full context.", th: "เปิดเอกสารที่อ้างถึงทุกฉบับ และอ่านข้อความตัวเลือกแต่ละรายการในบริบทเต็ม" },
   locCheck3: { en: "Check that each document is dated before the relevant priority date.", th: "ตรวจว่าเอกสารแต่ละฉบับมีวันที่ก่อนวันยื่นขอรับสิทธิตามลำดับที่เกี่ยวข้อง" },
   locCheck4: { en: "Search by hand for every unresolved limitation.", th: "ค้นหาด้วยตนเองสำหรับทุกองค์ประกอบที่ยังไม่พบข้อความรองรับ" },
-  locCheck5: { en: "Pass the pack and your notes to qualified counsel for the decision.", th: "ส่งชุดหลักฐานและบันทึกของคุณให้ที่ปรึกษากฎหมายที่มีคุณสมบัติเพื่อตัดสิน" },
+  locCheck5: { en: "Pass the pack and your notes to qualified counsel for the decision.", th: "ส่งชุดหลักฐานและบันทึกของคุณให้ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเพื่อตัดสิน" },
   locErrorTitle: { en: "This evidence pack could not be read", th: "อ่านชุดหลักฐานนี้ไม่ได้" },
   locSourceLabel: { en: "Pack shown", th: "ชุดหลักฐานที่แสดง" },
   locSourceReal: { en: "Real sample (FiNE-Patents)", th: "ตัวอย่างจริง (FiNE-Patents)" },
@@ -747,7 +747,7 @@ export const STRINGS = {
   },
   fcNotice: {
     en: "Decision support only. Qualified counsel determines freedom to operate. A scenario is an assumption, not a prediction.",
-    th: "เป็นข้อมูลสนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ ค่าสถานการณ์สมมติเป็นข้อสมมติ ไม่ใช่การพยากรณ์",
+    th: "เป็นข้อมูลสนับสนุนการตัดสินใจเท่านั้น ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ ค่าสถานการณ์สมมติเป็นข้อสมมติ ไม่ใช่การพยากรณ์",
   },
   fcSyntheticNotice: {
     en: "Synthetic example. Every number, name and source on this panel is invented placeholder data and is not a research result. The currency code XTS is the ISO code reserved for testing.",
@@ -1080,7 +1080,7 @@ export const STRINGS = {
   livePatentGoogle: { en: "Open {n} in Google Patents (new tab)", th: "เปิด {n} ใน Google Patents (แท็บใหม่)" },
   livePatentNote: {
     en: "A patent list is not a freedom-to-operate opinion. Check patent family status and claim scope with qualified counsel.",
-    th: "รายการสิทธิบัตรไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ (FTO) โปรดตรวจสอบสถานะครอบครัวสิทธิบัตรและขอบเขตข้อถือสิทธิกับที่ปรึกษากฎหมาย",
+    th: "รายการสิทธิบัตรไม่ใช่ความเห็นเรื่องเสรีภาพในการดำเนินการ (FTO) โปรดตรวจสอบสถานะครอบครัวสิทธิบัตรและขอบเขตข้อถือสิทธิกับที่\u2060ปรึกษา\u2060กฎหมาย",
   },
   liveColTrial: { en: "Trial", th: "การทดลอง" },
   liveColPhase: { en: "Phase", th: "ระยะ" },
@@ -1107,10 +1107,10 @@ export const STRINGS = {
   liveStatusUnknown: { en: "Unknown status", th: "ไม่ทราบสถานะ" },
   liveNextVerifyPatents: { en: "Verify patent family status", th: "ตรวจสอบสถานะครอบครัวสิทธิบัตร" },
   liveNextThaiRegistration: { en: "Check Thai registration", th: "ตรวจสอบการขึ้นทะเบียนในไทย" },
-  liveNextAskCounsel: { en: "Ask counsel", th: "ปรึกษาที่ปรึกษากฎหมาย" },
+  liveNextAskCounsel: { en: "Ask counsel", th: "ปรึกษาที่\u2060ปรึกษา\u2060กฎหมาย" },
   liveDecisionNotice: {
     en: "Decision support only. Public data fetched at query time; qualified counsel determines freedom to operate.",
-    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ข้อมูลสาธารณะที่ดึง ณ เวลาที่ค้นหา ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ข้อมูลสาธารณะที่ดึง ณ เวลาที่ค้นหา ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
   },
   liveShowTable: { en: "Show table ({n} rows)", th: "แสดงตาราง ({n} แถว)" },
 
@@ -1124,7 +1124,7 @@ export const STRINGS = {
   },
   cmpIntroNotice: {
     en: "Decision support only. Qualified counsel decides freedom to operate.",
-    th: "ใช้เพื่อสนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
+    th: "ใช้เพื่อสนับสนุนการตัดสินใจเท่านั้น ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
   },
   cmpCompareHeading: { en: "Comparison with a general chatbot", th: "เปรียบเทียบกับแชตบอททั่วไป" },
   cmpCompareCaption: {

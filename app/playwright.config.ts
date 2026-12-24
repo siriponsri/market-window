@@ -22,7 +22,7 @@ export default defineConfig({
     },
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: 300_000,
   },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
 });

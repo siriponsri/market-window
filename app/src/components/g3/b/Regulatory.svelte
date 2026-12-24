@@ -33,7 +33,7 @@
       back: "Back to the dossier",
       mapTitle: "Map by authority",
       mapMeta: "Schematic, not geographic",
-      mapNote: "Tiles group rows by authority. Choose a tile to highlight its row in the table below, which is the full record.",
+      mapNote: "Rows with the same authority, document and status share one tile. Choose a tile to highlight its rows in the table below, which is the full record.",
       mapRegional: "Regional guidance",
       mapNational: "National authorities in the region",
       mapOther: "Other jurisdictions",
@@ -136,7 +136,7 @@
       back: "กลับไปแฟ้มข้อมูลยา",
       mapTitle: "แผนที่ตามหน่วยงาน",
       mapMeta: "แผนผังย่อ ไม่ใช่แผนที่ภูมิศาสตร์",
-      mapNote: "ช่องต่าง ๆ จัดกลุ่มแถวตามหน่วยงาน เลือกช่องเพื่อไฮไลต์แถวในตารางด้านล่าง ซึ่งเป็นบันทึกฉบับเต็ม",
+      mapNote: "แถวที่มีหน่วยงาน เอกสาร และสถานะเดียวกันจะรวมอยู่ในช่องเดียว เลือกช่องเพื่อไฮไลต์แถวเหล่านั้นในตารางด้านล่าง ซึ่งเป็นบันทึกฉบับเต็ม",
       mapRegional: "แนวทางระดับภูมิภาค",
       mapNational: "หน่วยงานระดับประเทศในภูมิภาค",
       mapOther: "เขตอำนาจอื่น",
@@ -306,11 +306,18 @@
     return [...jurisdictionOrder, ...extra].map((key) => ({ key, name: countryName(key), count: counts.get(key) ?? 0 }));
   });
 
+  const tileKey = (r: Reg) => JSON.stringify([r.country, r.authority, r.kind, statusOf(r).text, reviews(r).filter((x) => x.unresolved).map((x) => x.text)]);
+  function tilesOf(rows: Reg[]) {
+    const groups = new Map<string, Reg[]>();
+    for (const r of rows) groups.set(tileKey(r), [...(groups.get(tileKey(r)) ?? []), r]);
+    return [...groups].map(([key, members]) => ({ key, rows: members }));
+  }
+
   let selected = $state<string | null>(null);
   const rowEls = $state<Record<string, HTMLElement | undefined>>({});
-  function pick(id: string) {
-    selected = selected === id ? null : id;
-    if (selected) rowEls[id]?.scrollIntoView({ block: "nearest" });
+  function pick(key: string, first: string) {
+    selected = selected === key ? null : key;
+    if (selected) rowEls[first]?.scrollIntoView({ block: "nearest" });
   }
 
   let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
@@ -451,23 +458,23 @@
             <div class="map" data-testid="regulatory-map">
               {#if usRows.length}
                 <div class="grp us">
-                  {#each usRows as r (r.id)}{@render tile(r)}{/each}
+                  {#each tilesOf(usRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}
                 </div>
               {/if}
               {#if regionalRows.length || nationalRows.length}
                 <div class="grp region">
                   {#if regionalRows.length}
                     <p class="gh">{t.mapRegional}</p>
-                    <div class="tiles">{#each regionalRows as r (r.id)}{@render tile(r)}{/each}</div>
+                    <div class="tiles">{#each tilesOf(regionalRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}</div>
                   {/if}
                   {#if nationalRows.length}
                     <p class="gh">{t.mapNational}</p>
-                    <div class="tiles">{#each nationalRows as r (r.id)}{@render tile(r)}{/each}</div>
+                    <div class="tiles">{#each tilesOf(nationalRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}</div>
                   {/if}
                 </div>
               {/if}
               {#if otherRows.length}
-                <div class="grp other"><p class="gh">{t.mapOther}</p><div class="tiles">{#each otherRows as r (r.id)}{@render tile(r)}{/each}</div></div>
+                <div class="grp other"><p class="gh">{t.mapOther}</p><div class="tiles">{#each tilesOf(otherRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}</div></div>
               {/if}
             </div>
           </div>
@@ -485,7 +492,7 @@
                   {@const st = statusOf(r)}
                   {@const rv = reviews(r)}
                   {@const task = taskFor(r.id)}
-                  <tr data-row={r.id} data-country={r.country} class:sel={selected === r.id} aria-current={selected === r.id ? "true" : undefined} bind:this={rowEls[r.id]}>
+                  <tr data-row={r.id} data-country={r.country} class:sel={selected === tileKey(r)} aria-current={selected === tileKey(r) ? "true" : undefined} bind:this={rowEls[r.id]}>
                     <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span class="ident" lang="en">{r.authority}</span></span></td>
                     <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}{#if recordOf(r)}<span class="small block">{recordOf(r)}</span>{/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
                     <td data-label={t.colStatus}>
@@ -589,15 +596,17 @@
   {/if}
 {/if}
 
-{#snippet tile(r: Reg)}
+{#snippet tile(key: string, rows: Reg[])}
+  {@const r = rows[0]}
   {@const st = statusOf(r)}
   {@const rv = reviews(r).filter((x) => x.unresolved)}
-  <button type="button" class="tile" class:on={selected === r.id} aria-pressed={selected === r.id} aria-label={fill(t.select, { what: `${countryName(r.country)}, ${r.authority}, ${kindName(r.kind)}` })} onclick={() => pick(r.id)} data-testid="map-tile" data-country={r.country}>
+  <button type="button" class="tile" class:on={selected === key} aria-pressed={selected === key} aria-label={fill(t.select, { what: `${countryName(r.country)}, ${r.authority}, ${kindName(r.kind)}, ${st.text}, ${fill(t.recordCount, { n: rows.length })}` })} onclick={() => pick(key, r.id)} data-testid="map-tile" data-country={r.country}>
     <span class="tc">{countryName(r.country)}</span>
     <span class="ta" lang="en">{r.authority}</span>
     <span class="tk">{kindName(r.kind)}</span>
     <span class="status-text {st.tone === 'ok' ? 'st-ok' : st.tone === 'neutral' ? 'st-neutral' : 'st-gap'}">{st.text}</span>
-    {#if selected === r.id}<span class="selected-note">{t.selected}</span>{/if}
+    {#if rows.length > 1}<span class="small">{fill(t.recordCount, { n: rows.length })}</span>{/if}
+    {#if selected === key}<span class="selected-note">{t.selected}</span>{/if}
     {#each rv as x, i (i)}<span class="tu"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{x.text}</span>{/each}
   </button>
 {/snippet}

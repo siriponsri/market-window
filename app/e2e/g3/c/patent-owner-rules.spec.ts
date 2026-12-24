@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// Files load in parallel, so some may still be on their way when a test ends.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+
 test.describe('Patent owner rules', () => {
   test.skip(process.env.MW_E2E_G3C !== '1', 'Requires the admitted lane C pack');
   for (const lang of ['en', 'th'] as const) {

@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
+// Files load in parallel, so some may still be on their way when a test ends.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+
 test.describe('FTO owner rules', () => {
   test.skip(process.env.MW_E2E_G3C !== '1', 'Requires the admitted lane C pack');
   for (const width of [390, 1366, 1920]) {

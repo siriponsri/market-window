@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 
 // Synthetic route interception: only the source coverage is changed and the
 // member, lane and root pins are recomputed so the production verifier runs.
+// Evidence files load in parallel, so some may still be on their way when a test ends.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+
 for (const lang of ['en', 'th'] as const) {
   test(`Scientific synthetic partial source is explicit (${lang})`, async ({ page, request }) => {
     test.skip(process.env.MW_E2E_G3C !== '1', 'Requires the staged lane C pack');

@@ -150,7 +150,7 @@ h2 { font-size: var(--t-lg); font-weight: 700; color: var(--head); line-height: 
 .date .v { font-size: var(--t-xl); font-weight: 700; color: var(--head); line-height: 1.25; margin-top: 2px; overflow-wrap: anywhere; }
 .date .v.unset { color: var(--muted); font-weight: 600; }
 .date.r { text-align: right; }
-.gapnote { align-self: center; border: 1px dashed var(--amber-line); background: var(--amber-bg); color: var(--amber); font-weight: 700; font-size: var(--t-sm); padding: 4px 12px; border-radius: 12px; text-align: center; max-width: 220px; }
+.gapnote { display: inline-block; border: 1px dashed var(--amber-line); background: var(--amber-bg); color: var(--amber); font-weight: 700; font-size: var(--t-sm); padding: 4px 12px; border-radius: 12px; text-align: center; max-width: 220px; }
 .gapnote.inside { border-style: solid; background: var(--green-bg); color: var(--green); border-color: var(--green); }
 .gapslot { min-width: 0; }
 .target-form { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
@@ -282,7 +282,7 @@ td a.drug { font-weight: 700; }
   .seg button { padding: 5px 8px; }
   .dates { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .date.r { text-align: left; }
-  .gapnote { max-width: none; justify-self: start; }
+  .gapnote { max-width: none; }
   .facts .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .facts .who { justify-content: flex-start; }
   .date .v { font-size: 1.5rem; }

@@ -53,7 +53,7 @@ export const LIVE5_STRINGS = {
   },
   astDisclaimer: {
     en: "Decision support only. Not legal advice. Qualified counsel determines freedom to operate.",
-    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ไม่ใช่คำแนะนำทางกฎหมาย ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
+    th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ไม่ใช่คำแนะนำทางกฎหมาย ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)",
   },
   astFactsSummary: { en: "Facts sent ({n})", th: "ข้อเท็จจริงที่ส่ง ({n})" },
   astFactsEmpty: {

@@ -81,7 +81,7 @@ export const LIVE3C_STRINGS = {
   psgTopCount: { en: "Showing the top {n} passages.", th: "แสดง {n} ย่อหน้าอันดับแรก" },
   psgNotice: {
     en: "Lexical ranking only (BM25), a reduced form of the published selector; it does not assess novelty, infringement or freedom to operate. Qualified counsel decides.",
-    th: "จัดอันดับเชิงคำศัพท์เท่านั้น (BM25) เป็นรูปแบบย่อของตัวคัดเลือกที่เผยแพร่ไว้ ไม่ได้ประเมินความใหม่ การละเมิดสิทธิบัตร หรือเสรีภาพในการดำเนินการ ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสิน",
+    th: "จัดอันดับเชิงคำศัพท์เท่านั้น (BM25) เป็นรูปแบบย่อของตัวคัดเลือกที่เผยแพร่ไว้ ไม่ได้ประเมินความใหม่ การละเมิดสิทธิบัตร หรือเสรีภาพในการดำเนินการ ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสิน",
   },
 } satisfies Record<string, Entry>;
 
