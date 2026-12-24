@@ -70,4 +70,20 @@ class MutationTests(unittest.TestCase):
         found=self.mismatches_for(data,'Reference prices')
         self.assertTrue({1,2}.issubset({m['column'] for m in found if m['row']==2}),found)
 
+class PrintedBlockTests(unittest.TestCase):
+    expected=['US 1234567 Listed date 2030-01-01, oral / tablet / US [1] [2]']
+
+    def test_wrapped_citation_belongs_to_its_block(self):
+        text='US 1234567 Listed date 2030-01-01, oral /\ntablet / US [1]\n[2]\nClaim 1 A compound'
+        self.assertEqual(check_values.fto_printed(text,self.expected),self.expected)
+
+    def test_missing_or_extra_citation_is_kept_as_printed(self):
+        for tail in ('[1]','[1] [2]\n[3]'):
+            text='US 1234567 Listed date 2030-01-01, oral / tablet / US '+tail+'\nClaim 1 A compound'
+            self.assertNotEqual(check_values.fto_printed(text,self.expected),self.expected)
+
+    def test_reported_zero_is_not_missing(self):
+        self.assertEqual(check_values.cell({'value':0},'value'),'0')
+        self.assertEqual(check_values.cell({'value':None},'value'),'')
+
 if __name__=='__main__':unittest.main(verbosity=2)

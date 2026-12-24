@@ -47,7 +47,9 @@ def run(output, review, verapdf, pictures=True):
                     name = folder / f"{path.stem}-{page.number + 1:02d}.png"
                     page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5)).save(name)
                     sets[group].append(name)
-                if any(not page.rect.contains(fitz.Rect(word[:4])) for word in page.get_text("words")):
+                # Body text belongs between the 24 mm and 21 mm side margins.
+                if any(word[0] < 67 or word[2] > 537 or word[1] < 0 or word[3] > page.rect.height
+                       for word in page.get_text("words")):
                     entry["geometry_flags"].append(page.number + 1)
     for group, names in sets.items():
         for at in range(0, len(names), 16):
@@ -62,7 +64,8 @@ def run(output, review, verapdf, pictures=True):
     report = {"validator_exits": exits, "files": [
         entry | verdict[path.parent.name, path.name] for entry, path in zip(entries, paths, strict=True)]}
     (review / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    return 0 if all(all(item.get(mode) for mode in ("2u", "ua1")) for item in report["files"]) else 1
+    return 0 if all(all(item.get(mode) for mode in ("2u", "ua1")) and not item["geometry_flags"]
+                    for item in report["files"]) else 1
 
 
 if __name__ == "__main__":

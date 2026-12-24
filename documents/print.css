@@ -18,13 +18,33 @@
   src: url("$thai_bold");
   font-weight: 700;
 }
+@font-face {
+  font-family: "MW Symbols";
+  src: url("$symbols_regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "MW Symbols";
+  src: url("$symbols_bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "MW Drawing";
+  src: url("$drawing_regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "MW Drawing";
+  src: url("$drawing_bold");
+  font-weight: 700;
+}
 @page {
   size: A4;
   margin: 21mm 21mm 20mm 24mm;
-  @bottom-left { font: 9pt "Source Sans 3", "Noto Sans Thai"; color: #444c54; }
-  @bottom-right { font: 9pt "Source Sans 3", "Noto Sans Thai"; color: #444c54; }
+  @bottom-left { font: 9pt "Source Sans 3", "MW Symbols", "Noto Sans Thai", "MW Drawing"; color: #444c54; }
+  @bottom-right { font: 9pt "Source Sans 3", "MW Symbols", "Noto Sans Thai", "MW Drawing"; color: #444c54; }
 }
-html { font: 11pt / 1.46 "Source Sans 3", "Noto Sans Thai", sans-serif; color: #191c20; }
+html { font: 11pt / 1.46 "Source Sans 3", "MW Symbols", "Noto Sans Thai", "MW Drawing", sans-serif; color: #191c20; }
 html:lang(th) { font-size: 12pt; line-height: 1.55; }
 body { margin: 0; }
 .masthead { color: #20394f; font-weight: 700; border-bottom: 0.5pt solid #89929a; padding-bottom: 5pt; }
@@ -54,8 +74,11 @@ a { color: #0b5cad; }
 .live .source { margin: 0 0 4pt; break-inside: auto; }
 .live:not(.portfolio) table { font-size: 9pt; }
 .live:not(.portfolio) th, .live:not(.portfolio) td { padding: 3pt 5pt; overflow-wrap: break-word; }
+/* Thai headings are wider: eight columns need the room to stay inside the margin. */
+html:lang(th) .live:not(.portfolio) th, html:lang(th) .live:not(.portfolio) td { padding: 3pt 3.5pt; }
 .live:not(.portfolio) th { text-align: left; }
 .live:not(.portfolio) table td:last-child { text-align: left; }
+.live p, .live h1, .live h2, .live h3 { overflow-wrap: break-word; }
 .live h3 + p { break-after: avoid; }
 .live .patent { margin: 9pt 0 2pt; padding-top: 5pt; border-top: 0.4pt solid #89929a; break-after: avoid; }
 .live .patent strong { color: #20394f; }

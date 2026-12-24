@@ -61,8 +61,21 @@ def cell(row,*keys):
   if key in ('value','assayValue') and len(vals)==1:
    # The renderer returns empty rather than a unit when the value is missing.
    pass
- if any(k in ('value','assayValue') for k in keys) and not pathval(row,next(k for k in keys if k in ('value','assayValue'))):return ''
+ if any(k in ('value','assayValue') for k in keys) and pathval(row,next(k for k in keys if k in ('value','assayValue'))) in (None,'',[]):return ''
  return (' ' if any(k in ('value','assayValue') for k in keys) else ' / ').join(dict.fromkeys(vals))
+def fto_printed(alltext,expected):
+ # A long block wraps. Lines are joined only while the text so far is an exact start of the expected block, and a
+ # citation left over on the next line is kept, so a missing or an extra citation still fails.
+ lines=[line.strip() for line in alltext.splitlines() if line.strip()]; blocks=[]
+ for at,line in enumerate(lines):
+  if not (re.match(r'^US\s+(?:\d{5,}|RE\d+)',line) or line.startswith(('Thai patent status:','สถานะสิทธิบัตรไทย:'))): continue
+  want=squeeze(expected[len(blocks)]) if len(blocks)<len(expected) else ''; text=line
+  for more in lines[at+1:]:
+   joined=text+' '+more
+   if re.match(r'^\[\d+\]',more) or (squeeze(text)!=want and want.startswith(squeeze(joined))): text=joined
+   else: break
+  blocks.append(text)
+ return blocks
 def getref(row,view): return row.get('sourceRefs') or [s for s in view.get('sources',[]) if s.get('sourceId') in row.get('sourceIds',[])]
 def source_text(row,view,source_map):
  out=[]
@@ -294,7 +307,7 @@ def audit_entry(entry,pdf_dir,json_dir,override=None):
    if not group_ok or not locator_ok:result['mismatches'].append({'pdf':entry['file_name'],'page':None,'table':'source register','row':n,'column':'publisher/edition/locator','printed':segment,'expected':f'{publisher} / {edition} / {locator} / {license_}'})
   result['source_register']={'sources_checked':len(source_checks),'checks':source_checks}
   if entry['kind']=='fto':
-   printed_blocks=[line.strip() for line in alltext.splitlines() if re.match(r'^US\s+(?:\d{5,}|RE\d+)',line.strip()) or line.strip().startswith('Thai patent status:') or line.strip().startswith('สถานะสิทธิบัตรไทย:')]
+   printed_blocks=fto_printed(alltext,[norm(b) for b in fto_blocks])
    result['fto_blocks']={'expected':len(fto_blocks),'printed':len(printed_blocks)}
    for i in range(max(len(fto_blocks),len(printed_blocks))):
     ev=norm(fto_blocks[i]) if i<len(fto_blocks) else '<no expected block>'; av=norm(printed_blocks[i]) if i<len(printed_blocks) else '<no printed block>'

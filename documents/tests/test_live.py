@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from batch import ACCEPTANCE, digest, load, outputs, slug
 from live import GAP, LiveEdition, build, display_rows, module_section, reject_synthetic
-from render import html, localized
+from render import clean, html, localized
 
 
 def test_synthetic_row_and_source_are_rejected():
@@ -65,6 +65,17 @@ def test_register_groups_consecutive_sources_and_retains_locators():
     page = html(doc)
     assert '<span id="source-1">[1] line 1</span>; <span id="source-2">[2] line 2</span>' in page
     assert page.count('issuer / edition') == 1
+
+
+def test_symbols_have_a_glyph_and_an_unknown_one_stops_the_batch():
+    assert clean("α β θ ≥ ≤ ≦ Δ → ═ Å") == "α β θ ≥ ≤ ≦ Δ → ═ Å"
+    with pytest.raises(ValueError, match="No font can print: 漢"):
+        clean("漢")
+
+
+def test_a_long_chemical_name_stays_in_one_piece_in_thai():
+    name = "5-(2-fluoro-3-methoxy-phenyl)-1-[2-(2-fluoro-6-methyl-benzyl)]"
+    assert localized(f"สาร {name}", "th") == f'สาร <span lang="en">{name}</span>'
 
 
 def test_public_acceptance_projection():
