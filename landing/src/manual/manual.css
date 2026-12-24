@@ -15,7 +15,7 @@
 .manual-hero-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 8px; transform: rotateY(-9deg) rotateX(4deg); box-shadow: 0 24px 44px -24px #030719; }
 .manual-body, .manual-rail ol, .manual-mobile-status { max-width: 1320px; margin-inline: auto; }
 .manual-rail { position: sticky; top: var(--manual-header); z-index: 10; background: var(--ink-0); padding-block: 5px; border-bottom: 1px solid var(--line); }
-.manual-rail ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; list-style: none; padding: 0; margin-block: 0; }
+.manual-rail ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; padding: 0; margin-block: 0; }
 .manual-rail a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 4px; color: var(--soft); text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
 .manual-rail a span:first-child { font-variant-numeric: tabular-nums; }
 .manual-rail a[aria-current] { background: var(--coral); color: var(--coral-ink); font-weight: 700; }

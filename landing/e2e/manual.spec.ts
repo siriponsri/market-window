@@ -91,6 +91,8 @@ for (const lang of ["th", "en"]) {
         return images.length;
       });
       expect(loaded).toBe(8);
+      const tops = await page.locator(".manual-rail li").evaluateAll(items => new Set(items.map(item => Math.round(item.getBoundingClientRect().top))).size);
+      expect(tops, "the step rail stays on one row").toBe(1);
       await page.screenshot({ path: info.outputPath(`manual-${lang}-${width}.png`), fullPage: true });
     });
   }
