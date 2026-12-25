@@ -1,6 +1,7 @@
 <script lang="ts">
   import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
+  import PaperLinks from "../../papers/PaperLinks.svelte";
   import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "./ModuleHost.svelte";
@@ -314,7 +315,7 @@
   {#if view?.rows.some((r) => r.synthetic)}<span class="chip">{t.synthetic}</span>{/if}
 </p>
 <p class="small mt">{t.privateNote}</p>
-{#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
+{#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p><PaperLinks kinds={["proposal"]} id={drugId} />{/if}
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>

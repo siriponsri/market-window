@@ -3,6 +3,7 @@
   import SourceCell from "../SourceCell.svelte";
   import { sourceName } from "../../../lib/sourceNames.ts";
   import PageHeader from "../../PageHeader.svelte";
+  import PaperLinks from "../../papers/PaperLinks.svelte";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
@@ -859,7 +860,7 @@
     {#if view && syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
   </p>
 {/if}
-{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p><Documents items={[{ kind: "fto", subject: drugId }]} />{/if}
+{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p><Documents items={[{ kind: "fto", subject: drugId }]} /><PaperLinks kinds={["fto", "letter"]} id={drugId} />{/if}
 
 {#if view && view.status !== "available"}
   <div class="notice" role="status" data-testid="fto-evidence-status">

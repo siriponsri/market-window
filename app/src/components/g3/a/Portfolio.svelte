@@ -1,6 +1,7 @@
 <script lang="ts">
   import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
+  import PaperLinks from "../../papers/PaperLinks.svelte";
   import Documents from "../../Documents.svelte";
   import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
@@ -305,6 +306,7 @@
 </p>
 <p class="local-note mt">{t.localNote}</p>
 <Documents items={[{ kind: "portfolio", subject: "12" }, { kind: "portfolio", subject: "24" }]} />
+<PaperLinks kinds={["portfolio"]} />
 
 {#if model.status === "loading"}
   <div class="state" role="status"><h2>{t.loading}</h2></div>
