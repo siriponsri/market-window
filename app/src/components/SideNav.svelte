@@ -1,6 +1,6 @@
 <script lang="ts">
   import { nav, setDrawer, toggleCollapsed } from "../lib/nav.svelte.ts";
-  import { portfolioHash, replayHash, route, tr, ui } from "../lib/state.svelte.ts";
+  import { papersHash, portfolioHash, replayHash, route, tr, ui } from "../lib/state.svelte.ts";
   import { t as monitorText } from "../lib/strings/monitor.ts";
   import { t3c } from "../lib/strings/live3c.ts";
   import Rail from "./Rail.svelte";
@@ -32,6 +32,8 @@
         { href: "#/compare", icon: "competitor", label: tr("cmpNav"), current: name === "compare" },
         { href: "#/fto", icon: "fto", label: tr("navFto"), current: place === "fto" },
         { href: portfolioHash(), icon: "portfolio", label: tr("navPortfolio"), current: name === "portfolio" },
+        { href: papersHash(), icon: "document", label: ui.lang === "th" ? "เอกสารงาน" : "Working documents", current: name === "papers" },
+        { href: "#/workspace", icon: "transfer", label: ui.lang === "th" ? "สำรองและย้ายงาน" : "Back up and move", current: name === "workspace" },
         { href: "/manual/", icon: "research", label: ui.lang === "th" ? "คู่มือ" : "Manual", current: false },
       ],
     },

@@ -64,7 +64,7 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
   return translate(ui.lang, key, vars);
 }
 
-// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/live/<ingredient>?typed=<name>  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio ----
+// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/live/<ingredient>?typed=<name>  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio  #/papers[/<kind>[/<drug id>]]  #/workspace ----
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
@@ -74,8 +74,14 @@ export type Route =
   | { name: "passages" }
   | { name: "place"; place: "scout" | "fto" | "patent" }
   | { name: "portfolio" }
+  | { name: "papers"; kind: PaperKind | ""; id: string }
+  | { name: "workspace" }
   | { name: "replay" }
   | { name: "replayCase"; id: string };
+
+/** Working documents built on this device from the reader's own saved work. Portfolio has no drug id. */
+export const PAPER_KINDS = ["fto", "letter", "proposal", "portfolio"] as const;
+export type PaperKind = (typeof PAPER_KINDS)[number];
 
 export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "research", "locator"] as const;
 
@@ -119,6 +125,17 @@ export function parseHash(hash: string): Route {
     return { name: "replayCase", id };
   }
   if (parts[0] === "portfolio") return { name: "portfolio" };
+  if (parts[0] === "papers") {
+    const kind = PAPER_KINDS.find((item) => item === parts[1]) ?? "";
+    let id = kind ? parts[2] ?? "" : "";
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      /* keep the raw segment */
+    }
+    return { name: "papers", kind, id };
+  }
+  if (parts[0] === "workspace") return { name: "workspace" };
   if (parts[0] === "scout" || parts[0] === "fto" || parts[0] === "patent") return { name: "place", place: parts[0] };
   return { name: "start" };
 }
@@ -134,6 +151,10 @@ export function liveHash(ingredient: string, typed = ""): string {
 }
 export function portfolioHash(): string {
   return "#/portfolio";
+}
+
+export function papersHash(kind: PaperKind | "" = "", id = ""): string {
+  return "#/papers" + (kind ? `/${kind}` : "") + (kind && id ? `/${encodeURIComponent(id)}` : "");
 }
 
 export function replayHash(id = ""): string {

@@ -21,6 +21,8 @@
   import LiveDossier from "./components/live/LiveDossier.svelte";
   import Monitor from "./components/monitor/Monitor.svelte";
   import Compare from "./components/compare/Compare.svelte";
+  import Papers from "./components/papers/Papers.svelte";
+  import Workspace from "./components/workspace/Workspace.svelte";
   import PassageLocator from "./components/passages/PassageLocator.svelte";
 
   const backend: Backend = createBackend();
@@ -182,6 +184,8 @@
   <symbol id="i-fto" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z"/></symbol>
   <symbol id="i-studio" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 224zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384z"/></symbol>
   <symbol id="i-portfolio" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M200 48l112 0c4.4 0 8 3.6 8 8l0 40-128 0 0-40c0-4.4 3.6-8 8-8zm-56 8l0 40-80 0C28.7 96 0 124.7 0 160l0 96 512 0 0-96c0-35.3-28.7-64-64-64l-80 0 0-40c0-30.9-25.1-56-56-56L200 0c-30.9 0-56 25.1-56 56zM512 304l-192 0 0 16c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-16-192 0 0 112c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-112z"/></symbol>
+<symbol id="i-document" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" stroke-linecap="round" d="M120 40h180l112 112v320H120zM296 44v112h112M184 264h144M184 352h144"/></symbol>
+<symbol id="i-transfer" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" stroke-linecap="round" d="M56 320v136h400V320M256 336V56M152 160 256 56l104 104"/></symbol>
 </defs></svg>
 
 <a class="skip" href="#main">{tr("skip")}</a>
@@ -219,6 +223,10 @@
       <ReplayCase {backend} id={route.current.id} />
     {:else if route.current.name === "portfolio"}
       <ModuleHost slug="portfolio" {backend} summary={pack.summary} />
+    {:else if route.current.name === "papers"}
+      <Papers {backend} summary={pack.summary} kind={route.current.kind} id={route.current.id} />
+    {:else if route.current.name === "workspace"}
+      <Workspace {backend} summary={pack.summary} />
     {:else if route.current.name === "place"}
       <ModuleHost slug={route.current.place} {backend} summary={pack.summary} />
     {:else if route.current.module === "research"}
