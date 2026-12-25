@@ -1,19 +1,34 @@
 # Market Window handoff
 
-## 25 December 2026, morning: completion plan paused, owner shuts down the PC
+## 26 December 2026: completion plan closed and live
 
-Work on the [completion plan](docs/plan/COMPLETE-PLAN.md) stopped halfway. The live site is unchanged (section below). Nothing in this section is deployed.
+Live as site version `9763027c-5e13-4f66-9255-683a6d5b9f16`, build `build-BaKjyp`, app code at commit `2697029`, PDF set `full4`. Roll back to `45d60ab7-08b6-41a7-8676-f1875540aaed` (build `build-7MMvPW`, before the completion plan). Do not roll back to `93c7ea3d`: it prints a wrong edition name on two documents. The API Worker did not change.
 
-| Card | State | Next step |
-|---|---|---|
-| C1 FTO review record | Started by Sol Low, interrupted. Both engines (`lib/g3/c/index.ts`, `g3/c.rs`) have the new actions. The page `Fto.svelte` is untouched, parity and browser tests are not written, and nothing was reviewed. | New task from the saved files: page, parity, `e2e/g3/fto-review.spec.ts`. Then a check by someone other than the author. |
-| C2 Working documents | Started by Terra, interrupted. Model, strings, page and four paper components exist. Not reviewed. PDFs and Thai layout not checked. | Finish and review; screenshots and PDFs go to `local-data/papers-check/`. |
-| C3 Back up and move work | Built by Terra, then the Main rewrote the page, made undo keep work done after the import, and made the file work between web and desktop. Unit tests 5 passed, svelte-check 0 errors. | The browser test has not run since the rewrite: run it, look at the page in both themes, test on the desktop app. |
-| C4 Assistant key in memory only | Done (`f7e05e6`). | None. |
-| C5 First load | Not started. | See the plan. |
-| C6 More data | Sources chosen, no code. Drugs@FDA file is in `local-data/c6/dl/` (649 of 651 drugs match by application number). England prescription data comes from the NHSBSA query API. CMS Part B and Part D refused access and are dropped. | Write the matching rules before computing totals, then the builders. |
+All six cards of the [completion plan](docs/plan/COMPLETE-PLAN.md) are closed. What was built, every check and the known limits are in the [completion receipt](docs/receipts/MW-COMPLETE.md).
 
-Tool hints for workers: cargo is in `/c/Users/User/.cargo/bin`; parity needs `node tests/g3/c/parity.mjs target/debug/mw-app-json.exe <scratch> <pack>`; give each Playwright run its own `MW_E2E_PORT`, `MW_WEB_OUT_DIR` and `MW_E2E_OUTPUT_DIR`.
+- **New for readers:** a review record with names and times on the FTO page, four working documents to print, one file to back up and move work, first FDA approvals and England dispensing. The manual has step 7 for the work file.
+- **Coverage of 651 drugs:** Competitor 650, Regulatory 650, Scientific 583, Patent 391, FTO 373, Market 347.
+- **PDFs:** 2,092 files rendered again for the new data, all checks passed.
+- **Windows installer:** `local-data/release/Market Window_0.1.0_x64-setup.exe` (not in Git), SHA-256 `0807ad1e3b76e6d6219aa6e4a2682e24b80e21dd55d4966ec75c97735a8bfc6a`. Unsigned, tested on the build PC only.
+- **C5:** loading files earlier gave no gain and was taken out. The speed budgets pass without it.
+
+No software card is open. What remains needs the owner or other people: code signing and store accounts, macOS, a clean second PC, the demo clip, an independent Thai reader, a screen-reader test by a person, a user study, counsel and Thai officials, and e-GP award data (D53).
+
+Regular duties:
+
+- Check the age of the study data: `py -3.12 data-pack/g3/c/refresh_studies.py --check` fails after 30 days (extract of 22 December 2026). After a refresh, export and render the PDFs again.
+- The Monitor's OpenRouter key expires on 21 January 2027. The live AI cap is USD 3 for its lifetime. To stop the spending, remove `MONITOR_PAID_RUNS_ENABLED` from `worker/wrangler.toml` and deploy the Worker.
+
+Build and release (`MW_FULL_PACK_DIR` names the Track A pack):
+
+```bash
+node tools/public-site/build.mjs --documents local-data/documents/full4
+node tools/public-site/smoke.mjs local-data/public-site/<build>
+# from app/
+node ../worker/node_modules/wrangler/bin/wrangler.js deploy --assets ../local-data/public-site/<build>
+```
+
+Real-pack browser suite: set `MW_E2E_FULL=1 MW_E2E_G3C=1 MW_E2E_PDF_TEXT=1`, and give each run its own `MW_E2E_PORT`, `MW_WEB_OUT_DIR` and `MW_E2E_OUTPUT_DIR`. Cargo is in `/c/Users/User/.cargo/bin`.
 
 ## 25 December 2026, night: finish line reached, PDFs live, Windows installer built
 

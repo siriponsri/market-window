@@ -2,6 +2,19 @@
 
 Owner request: complete the product. This plan follows a gap audit of [PRD v2](../prd/PRD-v2.md) against the code at `582f213`. It lists what software can close now. Items that need the owner or other people are at the end.
 
+## Result, 26 December 2026
+
+All six cards are closed. Evidence: [completion receipt](../receipts/MW-COMPLETE.md).
+
+| Card | Result |
+|---|---|
+| C1 FTO review record | Done (`4fff189`) |
+| C2 Working documents | Done (`7060944`, `2697029`) |
+| C3 Back up and move my work | Done (`7bc1d3e`), tested between the web and the Windows app |
+| C4 Assistant key in memory | Done (`f7e05e6`) |
+| C5 First page speed | Closed without a gain. Loading the pack files earlier did not help and was taken out. |
+| C6 Thin pages | Done (`e8676c8`). Regulatory has 650 of 651 drugs, Market 347. |
+
 Shared rules for every card:
 
 - Private work stays on the device. Nothing in these cards sends a request to any server.

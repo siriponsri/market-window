@@ -170,3 +170,15 @@ In those two files an English word stood before a long nucleotide sequence. The 
 **Published set: PASS.** All 2,092 files pass both PDF standards and the margin check. The 253 new files have 0 mismatches in 39,042 cells. The release build holds exactly these 2,092 files (compared by SHA-256). It went live on 25 December 2026 as site version `f1dd716b-5c5f-437b-bb26-9ab4ce1c56fe`, and 36 downloads from the live site had the same bytes.
 
 One of the 651 drugs, sutilains, has no FTO pack because it has no FTO or patent row.
+
+## Third full set, 26 December 2026
+
+The data grew (first approvals and England dispensing), so the whole set was exported and rendered again: `local-data/documents/full4`, 2,092 PDFs, 8,012 pages.
+
+| Check | Result |
+|---|---|
+| PDF/A-2u and PDF/UA-1 | All 2,092 files pass both |
+| Margins | No file fails |
+| Printed values against the exported data | 0 mismatches in 276,576 cells, 56,744 rows and 13,784 tables. All 5,454 claim blocks and 42,714 source entries were checked. |
+
+The release build holds exactly these files (compared by SHA-256), and 36 downloads from the live site had the same bytes.
