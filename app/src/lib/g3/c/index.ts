@@ -471,6 +471,10 @@ function act(action: LocalAction, context: LaneContext, storage: LocalRecords): 
     if (row.reviewStatus !== "locked") {
       return failure("lock_required", "rowId", rowId, "Lock this revision before signing off.");
     }
+    // Another window may have signed off since this one read the row. The caller names the record it saw.
+    if ((change.signoff?.on ?? null) !== (payload?.replaces ?? null)) {
+      return failure("signoff_changed", "revision", rowId, "Refresh the row before replacing this sign-off.");
+    }
     const signoff = { ...actor, question: "", recipient: "", gaps: "" };
     for (const field of ["question", "recipient", "gaps"] as const) {
       const value = trimmed(payload?.[field], 1, 500);

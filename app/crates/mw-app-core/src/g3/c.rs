@@ -160,7 +160,8 @@ fn review_row(row: &Value, evidence: &Value, history: &[Value]) -> Value {
         ("unreviewed", "verify")
     };
     let mut projected = row.clone();
-    projected["owner"] = current.map_or_else(|| row["owner"].clone(), |entry| entry["owner"].clone());
+    projected["owner"] = current.and_then(|entry| entry.get("owner")).filter(|owner| !owner.is_null())
+        .unwrap_or(&row["owner"]).clone();
     projected["revision"] = json!(token);
     projected["reviewStatus"] = json!(status);
     projected["reviewAction"] = json!(action);
@@ -183,6 +184,7 @@ fn review_row(row: &Value, evidence: &Value, history: &[Value]) -> Value {
 fn task(row: &Value) -> Option<Value> {
     let row_id = text(row, "id");
     let status = text(row, "reviewStatus");
+    let owner = row["owner"].as_str().unwrap_or("Patent analyst");
     let label = match status {
         "parent-missing" => "Locate the original parent claim",
         "claim-missing" => "Locate the original claim text",
@@ -194,12 +196,12 @@ fn task(row: &Value) -> Option<Value> {
         "flagged" => "Resolve the flagged issue",
         _ if row["kind"] == "thaiLookup" => {
             return Some(json!({"id": format!("lookup/{row_id}"), "rowId": row_id,
-                "owner": "Patent analyst", "label": "Verify the Thai patent record"}));
+                "owner": owner, "label": "Verify the Thai patent record"}));
         }
         _ => return None,
     };
     Some(json!({"id": format!("review/{row_id}"), "rowId": row_id,
-        "owner": row["owner"], "label": label, "labelKey": format!("fto.{status}")}))
+        "owner": owner, "label": label, "labelKey": format!("fto.{status}")}))
 }
 
 fn matches(row: &Value, query: &Value, cutoff: &str) -> bool {
@@ -507,6 +509,10 @@ fn act(
             if status != "locked" {
                 return error("lock_required", "rowId", "Lock this revision before signing off.");
             }
+            // Another window may have signed off since this one read the row. The caller names the record it saw.
+            if change.pointer("/signoff/on").unwrap_or(&Value::Null) != &payload["replaces"] {
+                return error("signoff_changed", "revision", "Refresh the row before replacing this sign-off.");
+            }
             let mut signoff = actor;
             for field in ["question", "recipient", "gaps"] {
                 let Some(value) = trimmed(text(payload, field), 1, 500) else {
@@ -652,6 +658,28 @@ mod tests {
         assert_eq!(find(&historic, "fictional-feature-a")["reviewStatus"], "locked");
         let old = action("verify", find(&original_view, "fictional-feature-a"), "Counsel");
         assert_eq!(run_local_action(&old, &latest, &mut records)["errors"][0]["code"], "stale_revision");
+    }
+
+    #[test]
+    fn review_action_parity() {
+        // parity.mjs supplies the same pinned context and checks every action and projected view.
+        let Some(path) = std::env::var_os("MW_G3C_PARITY_CASES") else { return; };
+        let input: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        let context = LaneContext {
+            edition: input["edition"].clone(),
+            members: serde_json::from_value(input["members"].clone()).unwrap(),
+        };
+        let mut records = LocalRecords::new();
+        for step in list(&input, "steps") {
+            if !step["seed"].is_null() {
+                records = serde_json::from_value(step["seed"].clone()).unwrap();
+            }
+            let result = run_local_action(&step["action"], &context, &mut records);
+            assert_eq!(result, step["result"], "action {}", step["action"]["action"]);
+            let view = read_module_with_records(&input["query"], &context, &records);
+            assert_eq!(view, step["view"], "view after {}", step["action"]["action"]);
+            assert_eq!(json!(records), step["records"], "history after {}", step["action"]["action"]);
+        }
     }
 
     #[test]

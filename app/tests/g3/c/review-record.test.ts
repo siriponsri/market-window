@@ -49,6 +49,20 @@ describe("C1 review record", () => {
     } });
   });
 
+  it("keeps a sign-off that another window saved until the caller has seen it", async () => {
+    await run("verify");
+    await run("lock");
+    const fields = { question: "First", recipient: "Counsel", gaps: "None" };
+    await run("signoff", fields);
+    expect(await run("signoff", { ...fields, question: "Second" })).toMatchObject({
+      ok: false, errors: [{ code: "signoff_changed", field: "revision" }],
+    });
+    expect(row()).toMatchObject({ signoff: { question: "First" } });
+    expect(await run("signoff", { ...fields, question: "Second", replaces: at })).toMatchObject({
+      ok: true, data: { signoff: { question: "Second" } },
+    });
+  });
+
   it("withdraws a sign-off when flagged and reopens the review after resolving it", async () => {
     await run("verify");
     await run("lock");
@@ -64,6 +78,21 @@ describe("C1 review record", () => {
     expect(await run("unflag")).toMatchObject({ ok: true, data: { reviewStatus: "reopened" } });
     expect(JSON.stringify([...values.values()])).toContain("Source dispute");
     expect(JSON.stringify([...values.values()])).toContain("Scope");
+  });
+
+  it("loads an older locked review with evidence dates and no actor details", async () => {
+    await run("verify");
+    await run("lock");
+    const [key] = values.keys();
+    values.set(key, [{
+      revision: row().revision, owner: "Counsel",
+      verifiedBy: "Counsel", verifiedAt: "2026-12-20",
+      lockedBy: "Counsel", lockedAt: "2026-12-20",
+    }]);
+    expect(row()).toMatchObject({
+      reviewStatus: "locked", verifiedAt: "2026-12-20", lockedAt: "2026-12-20",
+      verifiedByName: null, verifiedOn: null, lockedByName: null, lockedOn: null,
+    });
   });
 
   it("rejects invalid reasons and sign-off fields", async () => {

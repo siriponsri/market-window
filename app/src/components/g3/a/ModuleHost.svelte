@@ -121,7 +121,8 @@
   const onaction: ActionCallback = async (action) => {
     if (!api) return { ok: false, errors: [{ code: "no-reader", field: "", rowId: "", message: "No G3 reader is installed." }] };
     const result = await api.runLocalAction(action);
-    if (result.ok) await read();
+    // An FTO row that changed in another window is read again, so the next try works on the latest record.
+    if (result.ok || (slug === "fto" && result.errors.some((error) => ["revision", "rowId"].includes(error.field)))) await read();
     return result;
   };
 

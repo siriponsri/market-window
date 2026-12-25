@@ -10,7 +10,7 @@
   let { summary }: { backend: Backend; summary: PackSummary } = $props();
   const t = $derived(workspaceStrings[ui.lang]);
   const privateGroups: Group[] = ["fto", "portfolio", "scenarios", "documents", "other"];
-  const leftOut: Group[] = ["portfolio", "scenarios", "documents"];
+  const leftOut: Group[] = ["fto", "portfolio", "scenarios", "documents"];
   const none = (): Record<Group, number> => ({ fto: 0, portfolio: 0, scenarios: 0, preferences: 0, documents: 0, other: 0 });
   // Reading localStorage can itself fail, so the store is opened inside each guarded step.
   const store = (): Store => deviceStore(localStorage, isDesktop());

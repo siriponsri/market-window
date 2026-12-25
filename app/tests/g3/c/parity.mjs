@@ -69,3 +69,52 @@ for (const patch of [
   deepStrictEqual(web, native);
   console.log(`PASS ${query.module} ${query.territory} ${query.evidenceCutoff} ${web.rows?.length ?? 0} rows`);
 }
+
+const actionQuery = { ...base, module: "fto", drugId: "U:53AXN4NNHX", cutoff: "2026-12-24", evidenceCutoff: "2026-12-24" };
+const context = await openSidecar(readAt(g3Dir), pins.g3, "c", installed, actionQuery.cutoff);
+if (!context) throw new Error("Expected the pinned lane C action context");
+const records = Object.assign(new Map(), { remove: key => records.delete(key) });
+const initial = await adapter.readModule(actionQuery, context, records);
+const row = initial.rows.find(item => item.reviewStatus === "unreviewed");
+if (!row) throw new Error("Expected a reviewable row");
+const actor = { at: "2026-12-25T08:12:30.123Z", reviewer: " Private reviewer ", role: "Counsel" };
+const steps = [];
+let reviewKey;
+for (const [name, fields, rejected, older] of [
+  ["assign", { at: undefined, reviewer: undefined }],
+  ["verify", { at: "2026-02-30T08:12:30Z" }, "invalid_time"],
+  ["verify", { reviewer: " " }, "invalid_reviewer"],
+  ["verify"],
+  ["lock"],
+  ["signoff", { question: "" }, "invalid_signoff"],
+  ["signoff", { question: "Private question", recipient: "Private recipient", gaps: "Private gaps" }],
+  ["signoff", { question: "Second window", recipient: "Private recipient", gaps: "Private gaps" }, "signoff_changed"],
+  ["signoff", { question: "Private question 😀", recipient: "ก".repeat(500), gaps: "Private gaps", replaces: actor.at }],
+  ["flag", { reason: "Private reason" }],
+  ["exportReferral"],
+  ["unflag"],
+  ["remove"],
+  ["signoff", { question: "Private question", recipient: "Private recipient", gaps: "Private gaps" }, undefined, true],
+]) {
+  let seed;
+  if (older) {
+    // A record from a release that kept no names and no clock times.
+    const done = { by: "Counsel", at: "2026-12-20" };
+    seed = { [reviewKey]: [{ revision: row.revision, owner: done.by, verifiedBy: done.by, verifiedAt: done.at, lockedBy: done.by, lockedAt: done.at }] };
+    for (const [key, value] of Object.entries(seed)) records.set(key, structuredClone(value));
+  }
+  const action = { module: "fto", action: name, payload: { ...actor, rowId: row.id, revision: row.revision, ...fields } };
+  const result = await adapter.runLocalAction(action, context, records);
+  deepStrictEqual(result.ok ? undefined : result.errors[0].code, rejected);
+  if (name === "exportReferral") deepStrictEqual(/Private (reviewer|reason|question|recipient|gaps)/.test(JSON.stringify(result)), false);
+  reviewKey ??= [...records.keys()][0];
+  steps.push({ seed, action, result, view: await adapter.readModule(actionQuery, context, records),
+    records: structuredClone(Object.fromEntries(records)) });
+}
+const transcript = join(scratch, "review-actions.json");
+writeFileSync(transcript, JSON.stringify({ ...context, query: actionQuery, steps }));
+execFileSync("cargo", ["test", "--offline", "--release", "g3::c::tests::review_action_parity", "--", "--exact"], {
+  cwd: join(root, "app/crates/mw-app-core"),
+  env: { ...process.env, MW_G3C_PARITY_CASES: transcript }, stdio: "inherit",
+});
+for (const step of steps) console.log(`PASS review ${step.action.action} ${step.result.errors?.[0]?.code ?? "accepted"}`);
