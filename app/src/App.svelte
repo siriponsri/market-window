@@ -149,9 +149,8 @@
 
   function observeFooterHeight(node: HTMLElement) {
     const root = document.documentElement;
-    const update = () => root.style.setProperty("--footer-h", node.offsetHeight + "px");
-    update();
-    const observer = new ResizeObserver(update);
+    // The observer reports the first size as well, so mounting never forces a layout.
+    const observer = new ResizeObserver(([entry]) => root.style.setProperty("--footer-h", entry.borderBoxSize[0].blockSize + "px"));
     observer.observe(node, { box: "border-box" });
     return {
       destroy() {
