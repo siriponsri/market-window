@@ -103,6 +103,7 @@ for (const lang of ["en", "th"] as const) for (const theme of ["light", "dark"])
       const drug = kind === "proposal" ? studioDrug : full ? reviewDrug : patentDrug;
       await navigate(page, "#/papers/" + kind + (kind === "portfolio" ? "" : "/" + drug));
       await expect(preview.getByRole("heading", { name: t[kind], exact: true })).toBeVisible();
+      await expect(preview.locator("header")).toContainText(kind === "proposal" || kind === "portfolio" ? "track-a-20261127" : "mw-g3-c/");
       if (kind === "fto" && full) {
         await expect(preview.getByRole("heading", { name: t.unusable }).locator("..")).toContainText("Confirm the original evidence date.");
         await expect(preview.getByRole("heading", { name: t.reviewed, exact: true }).locator("..")).toContainText("Which claim text was reviewed?");

@@ -40,8 +40,11 @@
   const longFields = new Set(["request", "assumptions", "milestones", "stop", "approval"]);
   const items = $derived(current && form && kind === "letter"
     ? letterItems(current.view, current.extra, form.route, ui.lang, t.missing) : []);
-  /** A letter to the FDA carries regulatory records, so it states the edition of that module. */
-  const edition = $derived((kind === "letter" && form?.route === "fda" && current?.extra || current?.view)?.edition);
+  /** A letter to the FDA carries regulatory records, so it states the edition of that module.
+   * A proposal and a portfolio report rest on the drug release. Their module edition only names the fictional examples. */
+  const edition = $derived(kind === "proposal" || kind === "portfolio"
+    ? { id: summary.release_id, asOf: summary.cutoff }
+    : (kind === "letter" && form?.route === "fda" && current?.extra || current?.view)?.edition);
   const scenarios = $derived(kind === "proposal" ? current?.view.rows.filter(row => row.draft !== true) ?? [] : []);
   const batches = $derived(kind === "portfolio" && current
     ? [...new Set(current.view.rows.map(row => String(row.importId)))] : []);
