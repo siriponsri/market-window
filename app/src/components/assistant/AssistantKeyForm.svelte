@@ -3,15 +3,11 @@
 
   let {
     keyValue,
-    remember,
     onKeyInput,
-    onRememberChange,
     onForget,
   }: {
     keyValue: string;
-    remember: boolean;
     onKeyInput: (value: string) => void;
-    onRememberChange: (checked: boolean) => void;
     onForget: () => void;
   } = $props();
 </script>
@@ -34,29 +30,12 @@
     <p class="ast-help">{t5("astKeyHelp")}</p>
   </div>
 
-  <div class="ast-remember">
-    <label for="ast-remember-input">
-      <input
-        id="ast-remember-input"
-        type="checkbox"
-        checked={remember}
-        onchange={(event) => onRememberChange(event.currentTarget.checked)}
-        aria-describedby="ast-remember-note"
-        data-testid="assistant-remember"
-      />
-      <span>{t5("astRemember")}</span>
-    </label>
-    <p id="ast-remember-note" class="ast-help">{t5("astRememberNote")}</p>
-  </div>
-
   <div class="ast-key-actions">
-    <button type="button" class="btn btn-2" onclick={onForget} disabled={!keyValue && !remember} data-testid="assistant-forget">
+    <button type="button" class="btn btn-2" onclick={onForget} disabled={!keyValue} data-testid="assistant-forget">
       {t5("astForget")}
     </button>
     {#if keyValue.trim()}
-      <span class="ast-key-status" role="status">
-        {remember ? t5("astKeyRemembered") : t5("astKeyHeld")}
-      </span>
+      <span class="ast-key-status" role="status">{t5("astKeyHeld")}</span>
     {/if}
   </div>
 </div>
@@ -90,25 +69,6 @@
     font-size: var(--t-sm);
     color: var(--muted);
     max-width: 72ch;
-  }
-  .ast-remember {
-    display: grid;
-    gap: 2px;
-  }
-  .ast-remember label {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s2);
-    min-height: 32px;
-    font-size: var(--t-sm);
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .ast-remember input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--accent-fill);
   }
   .ast-key-actions {
     display: flex;

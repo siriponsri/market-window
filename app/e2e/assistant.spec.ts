@@ -20,7 +20,7 @@ const fieldsFinal = fixture("nhs-fields-final.json");
 const fieldsUnitDose = fixture("nhs-fields-unitdose.json");
 
 const TEST_KEY = "sk-or-e2e-test-key";
-const REMEMBER_STORAGE_KEY = "mw-openrouter-key";
+const OLD_STORAGE_KEY = "mw-openrouter-key";
 const MODELS_BODY = {
   data: [
     { id: "zeta/unrelated-model", name: "Zeta Unrelated", context_length: 8192 },
@@ -231,8 +231,7 @@ test("assistant panel shows notice, asks with the user key and renders citations
   const keyInput = panel.getByTestId("assistant-key");
   await expect(keyInput).toHaveAttribute("type", "password");
   await expect(keyInput).toHaveAttribute("autocomplete", "off");
-  await expect(panel.getByTestId("assistant-remember")).not.toBeChecked();
-  expect(await page.evaluate((name) => localStorage.getItem(name), REMEMBER_STORAGE_KEY)).toBeNull();
+  expect(await page.evaluate((name) => localStorage.getItem(name), OLD_STORAGE_KEY)).toBeNull();
 
   // Default model is the first available id from the preferred list, not the first listed model.
   const modelSelect = panel.getByTestId("assistant-model");
@@ -278,8 +277,8 @@ test("assistant panel shows notice, asks with the user key and renders citations
   await expect(answer.locator("img")).toHaveCount(0);
   await expect(answer).toContainText("<img src=x onerror=alert(1)>");
 
-  // Key was not persisted because Remember on this device stayed unticked.
-  expect(await page.evaluate((name) => localStorage.getItem(name), REMEMBER_STORAGE_KEY)).toBeNull();
+  // The key was never saved.
+  expect(await page.evaluate((name) => localStorage.getItem(name), OLD_STORAGE_KEY)).toBeNull();
 
   // Choosing another model changes the model sent.
   await modelSelect.selectOption("z-ai/glm-5.3-flash");
@@ -293,27 +292,24 @@ test("assistant panel shows notice, asks with the user key and renders citations
   await expect(keyInput).toHaveValue("");
 });
 
-test("remember on this device survives reload and forget clears storage", async ({ page }) => {
+test("a key saved by an earlier version is deleted and a new key does not survive a reload", async ({ page }) => {
   await installLiveMocks(page);
   await installOpenRouterMocks(page);
+  await page.addInitScript(([name, value]) => {
+    if (!sessionStorage.getItem("seeded")) localStorage.setItem(name, value);
+    sessionStorage.setItem("seeded", "1");
+  }, [OLD_STORAGE_KEY, TEST_KEY]);
   const panel = await openPanel(page);
-
   const keyInput = panel.getByTestId("assistant-key");
+  await expect(keyInput).toHaveValue("");
+  expect(await page.evaluate((name) => localStorage.getItem(name), OLD_STORAGE_KEY)).toBeNull();
+
   await keyInput.fill(TEST_KEY);
-  await panel.getByTestId("assistant-remember").check();
-  expect(await page.evaluate((name) => localStorage.getItem(name), REMEMBER_STORAGE_KEY)).toBe(TEST_KEY);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(TEST_KEY);
 
   await page.reload();
   await page.locator("details.live-ask > summary").click();
-  await expect(page.getByTestId("live-assistant")).toBeVisible();
-  const reloaded = page.getByTestId("live-assistant");
-  await expect(reloaded.getByTestId("assistant-key")).toHaveValue(TEST_KEY);
-  await expect(reloaded.getByTestId("assistant-remember")).toBeChecked();
-
-  await reloaded.getByTestId("assistant-forget").click();
-  await expect(reloaded.getByTestId("assistant-key")).toHaveValue("");
-  await expect(reloaded.getByTestId("assistant-remember")).not.toBeChecked();
-  expect(await page.evaluate((name) => localStorage.getItem(name), REMEMBER_STORAGE_KEY)).toBeNull();
+  await expect(page.getByTestId("live-assistant").getByTestId("assistant-key")).toHaveValue("");
 });
 
 test("bad key shows a plain-language error and the rest of the page still works", async ({ page }) => {

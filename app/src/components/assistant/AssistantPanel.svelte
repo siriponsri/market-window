@@ -9,7 +9,7 @@
     type AssistantError,
     type ModelInfo,
   } from "../../lib/assistant/openrouter.ts";
-  import { forgetKey, loadStoredKey, setKey } from "../../lib/assistant/keyStore.ts";
+  import { forgetKey, getKey, setKey } from "../../lib/assistant/keyStore.ts";
   import { t5 } from "../../lib/strings/live5.ts";
   import AssistantKeyForm from "./AssistantKeyForm.svelte";
   import AssistantAnswer from "./AssistantAnswer.svelte";
@@ -17,8 +17,7 @@
 
   let { dossier }: { dossier: AssistantDossier } = $props();
 
-  let keyValue = $state("");
-  let remember = $state(false);
+  let keyValue = $state(getKey() ?? "");
   let models = $state<ModelInfo[]>([]);
   let modelsLoading = $state(true);
   let modelsError = $state<AssistantError | null>(null);
@@ -49,11 +48,6 @@
   });
 
   onMount(() => {
-    const stored = loadStoredKey();
-    if (stored) {
-      keyValue = stored;
-      remember = true;
-    }
     const modelsAbort = new AbortController();
     let disposed = false;
     void (async () => {
@@ -79,13 +73,8 @@
 
   function onKeyInput(value: string) {
     keyValue = value;
-    setKey(value, remember);
+    setKey(value);
     if (error && (error.kind === "missing-key" || error.kind === "bad-key")) error = null;
-  }
-
-  function onRememberChange(checked: boolean) {
-    remember = checked;
-    setKey(keyValue, checked);
   }
 
   function onForget() {
@@ -94,7 +83,6 @@
     controller = null;
     asking = false;
     keyValue = "";
-    remember = false;
     answer = null;
     answerModel = "";
     error = null;
@@ -153,7 +141,7 @@
       error = { kind: "missing-question" };
       return;
     }
-    setKey(key, remember);
+    setKey(key);
     const mine = ++askSeq;
     const requestController = new AbortController();
     controller = requestController;
@@ -196,9 +184,7 @@
     >
       <AssistantKeyForm
         keyValue={keyValue}
-        {remember}
         onKeyInput={onKeyInput}
-        onRememberChange={onRememberChange}
         onForget={onForget}
       />
 

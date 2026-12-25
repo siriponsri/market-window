@@ -85,7 +85,7 @@ export interface FieldError {
 }
 
 export type LocalActionName = "import" | "confirm" | "calculate" | "copy" | "assign" | "verify" |
-  "lock" | "exportReferral" | "remove" | WorkflowAction["action"];
+  "lock" | "flag" | "unflag" | "signoff" | "exportReferral" | "remove" | WorkflowAction["action"];
 export interface LocalAction<Payload = unknown> {
   action: LocalActionName;
   module: ModuleId;
