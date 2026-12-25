@@ -1,5 +1,20 @@
 # Market Window handoff
 
+## 25 December 2026, morning: completion plan paused, owner shuts down the PC
+
+Work on the [completion plan](docs/plan/COMPLETE-PLAN.md) stopped halfway. The live site is unchanged (section below). Nothing in this section is deployed.
+
+| Card | State | Next step |
+|---|---|---|
+| C1 FTO review record | Started by Sol Low, interrupted. Both engines (`lib/g3/c/index.ts`, `g3/c.rs`) have the new actions. The page `Fto.svelte` is untouched, parity and browser tests are not written, and nothing was reviewed. | New task from the saved files: page, parity, `e2e/g3/fto-review.spec.ts`. Then a check by someone other than the author. |
+| C2 Working documents | Started by Terra, interrupted. Model, strings, page and four paper components exist. Not reviewed. PDFs and Thai layout not checked. | Finish and review; screenshots and PDFs go to `local-data/papers-check/`. |
+| C3 Back up and move work | Built by Terra, then the Main rewrote the page, made undo keep work done after the import, and made the file work between web and desktop. Unit tests 5 passed, svelte-check 0 errors. | The browser test has not run since the rewrite: run it, look at the page in both themes, test on the desktop app. |
+| C4 Assistant key in memory only | Done (`f7e05e6`). | None. |
+| C5 First load | Not started. | See the plan. |
+| C6 More data | Sources chosen, no code. Drugs@FDA file is in `local-data/c6/dl/` (649 of 651 drugs match by application number). England prescription data comes from the NHSBSA query API. CMS Part B and Part D refused access and are dropped. | Write the matching rules before computing totals, then the builders. |
+
+Tool hints for workers: cargo is in `/c/Users/User/.cargo/bin`; parity needs `node tests/g3/c/parity.mjs target/debug/mw-app-json.exe <scratch> <pack>`; give each Playwright run its own `MW_E2E_PORT`, `MW_WEB_OUT_DIR` and `MW_E2E_OUTPUT_DIR`.
+
 ## 25 December 2026, night: finish line reached, PDFs live, Windows installer built
 
 Live as site version `45d60ab7-08b6-41a7-8676-f1875540aaed`, build `build-7MMvPW`, app code at commit `dded596`. Roll back to `f1dd716b-5c5f-437b-bb26-9ab4ce1c56fe` (same content, before the colour fix) or `2eacf495-4b57-4c12-a0ca-72dd1c0a6b65` (before the PDFs). The API Worker did not change. All seven cards of the [finish plan](docs/plan/FINISH-PLAN.md) are closed.
