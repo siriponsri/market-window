@@ -2,7 +2,7 @@
   import { isDesktop, type Backend } from "../../lib/backend.ts";
   import type { PackSummary } from "../../lib/view.ts";
   import { ui } from "../../lib/state.svelte.ts";
-  import { formatDay } from "../../lib/dates.ts";
+  import { formatDay, localDay } from "../../lib/dates.ts";
   import { workspaceStrings } from "../../lib/strings/workspace.ts";
   import { groups, groupOf, entries, createPack, readPack, preview, apply, undo, deviceStore, previousKey, type Group, type Pack, type Store } from "../../lib/workspace/index.ts";
   import PageHeader from "../PageHeader.svelte";
@@ -63,7 +63,7 @@
     const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `market-window-work-${file.createdAt.slice(0, 10).replaceAll("-", "")}.mwpack`;
+    link.download = `market-window-work-${localDay().replaceAll("-", "")}.mwpack`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     say(t.saved);
@@ -133,7 +133,7 @@
     <h2 id="open-heading">{t.open}</h2>
     <label class="field"><span>{t.choose}</span><input type="file" accept=".mwpack,application/json" disabled={busy} onchange={open} /></label>
     {#if pack}
-      <p>{t.fromFile} {formatDay(pack.createdAt.slice(0, 10), ui.lang)}</p>
+      <p>{t.fromFile} {formatDay(localDay(new Date(pack.createdAt)), ui.lang)}</p>
       {#if pack.note}<p class="note"><b>{t.noteLabel}:</b> {pack.note}</p>{/if}
       {#if pack.app.packDigest !== summary.manifest_sha256}<p class="warn">{t.edition}</p>{/if}
       <ul class="groups">

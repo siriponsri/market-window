@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import PageHeader from "../PageHeader.svelte";
-  import { formatDay } from "../../lib/dates.ts";
+  import { formatDay, localDay } from "../../lib/dates.ts";
   import type { Backend, SearchHit } from "../../lib/backend.ts";
   import { papersHash, ui, type PaperKind } from "../../lib/state.svelte.ts";
   import type { PackSummary } from "../../lib/view.ts";
@@ -49,7 +49,7 @@
   function initial(): PaperForm {
     return {
       route: "dip", enclosures: [], alternatives: [],
-      date: new Date().toISOString().slice(0, 10), request: t.requests.dip,
+      date: localDay(), request: t.requests.dip,
       decision: "", role: "", company: "", sender: "", position: "", addressee: "", subject: "",
       main: "", funding: "", owner: "", assumptions: "", milestones: "", stop: "", approval: "", batch: "",
     };

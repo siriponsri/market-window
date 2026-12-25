@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Envelope, OrangeBookData, TrialsData } from "../../lib/live/index.ts";
-  import { formatDay } from "../../lib/dates.ts";
+  import { formatDay, localDay } from "../../lib/dates.ts";
   import { formatFetchTime, nextPatentExpiry, summariseOrangeBook, summariseTrials } from "../../lib/liveDossier.ts";
   import { tr, ui } from "../../lib/state.svelte.ts";
   import SourceLine from "./SourceLine.svelte";
@@ -32,7 +32,7 @@
 
   const loading = $derived(orangeLoading || trialsLoading);
   const ob = $derived(summariseOrangeBook(orange?.data ?? null));
-  const nextExpiry = $derived(nextPatentExpiry(ob.patents, new Date().toISOString().slice(0, 10)));
+  const nextExpiry = $derived(nextPatentExpiry(ob.patents, localDay()));
   const ts = $derived(summariseTrials(trials?.data ?? null));
   const empty = $derived(
     !orangeLoading &&

@@ -80,7 +80,7 @@ export async function readPack(text: string): Promise<Pack> {
   if (!p || p.format !== "market-window-workspace") throw Error("format");
   if (p.version !== 1) throw Error("version");
   if (!Array.isArray(p.records) || p.records.length > 5000) throw Error("records");
-  if (!p.app || typeof p.app.packDigest !== "string" || typeof p.app.releaseId !== "string" || typeof p.createdAt !== "string" || typeof p.audience !== "string" || typeof p.note !== "string" || p.note.length > 2000 || typeof p.digest !== "string") throw Error("format");
+  if (!p.app || typeof p.app.packDigest !== "string" || typeof p.app.releaseId !== "string" || typeof p.createdAt !== "string" || !Number.isFinite(Date.parse(p.createdAt)) || typeof p.audience !== "string" || typeof p.note !== "string" || p.note.length > 2000 || typeof p.digest !== "string") throw Error("format");
   const seen = new Set<string>();
   for (const r of p.records) {
     if (!r || typeof r.name !== "string" || !allowed(r.name)) throw Error("name");
