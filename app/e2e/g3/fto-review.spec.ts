@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { resolve } from "node:path";
 
+test.skip(process.env.MW_E2E_FULL !== "1", "Needs the real pack.");
+
 const executablePath = process.env.MW_CHROMIUM_EXECUTABLE;
 test.use(executablePath ? { launchOptions: { executablePath } } : {});
 
