@@ -135,6 +135,8 @@
       packSummaryLine: "{t} ({c}), {m}, {u}, {r}, last observation {l}",
       nationalNote: "US Medicaid only, added up over {n} package codes that carry this ingredient, including generics. Small counts that CMS withheld are left out, so the true total can be higher. This is not the whole US market, not Thai demand and not a forecast.",
       nationalMoney: "The amounts include dispensing fees and come before manufacturer rebates.",
+      englandNote: "Items dispensed in the community in England. Substance codes added up for this drug: {n}. Medicines given in hospitals are left out. NHSBSA publishes these tables as management information, not as an official statistic. This is not Thai demand and not a forecast.",
+      englandMoney: "Net ingredient cost is the list price before discounts, without dispensing fees.",
     },
     th: {
       title: "ตลาด",
@@ -258,6 +260,8 @@
       packSummaryLine: "{t} ({c}), {m}, {u}, {r}, สังเกตล่าสุด {l}",
       nationalNote: "เฉพาะโครงการ Medicaid ของสหรัฐฯ รวมจากรหัสบรรจุภัณฑ์ {n} รหัสที่มีตัวยานี้ รวมยาชื่อสามัญด้วย จำนวนน้อยที่ CMS ปิดบังไว้ไม่ได้นับรวม ยอดจริงจึงอาจสูงกว่านี้ ตัวเลขนี้ไม่ใช่ตลาดสหรัฐฯ ทั้งหมด ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์",
       nationalMoney: "จำนวนเงินรวมค่าจ่ายยา และยังไม่หักส่วนลดที่ผู้ผลิตคืนให้รัฐ",
+      englandNote: "รายการยาที่จ่ายนอกโรงพยาบาลในอังกฤษ รวมจากรหัสตัวยา {n} รหัสของยานี้ ไม่รวมยาที่ให้ในโรงพยาบาล NHSBSA เผยแพร่ตารางนี้เป็นข้อมูลเพื่อการบริหาร ไม่ใช่สถิติทางการ ตัวเลขนี้ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์",
+      englandMoney: "ต้นทุนตัวยาสุทธิคือราคาตามบัญชีก่อนหักส่วนลด และไม่รวมค่าบริการจ่ายยา",
     },
   };
   const t = $derived(S[lang]);
@@ -270,6 +274,8 @@
     reimbursement: { en: "Reimbursement", th: "ยอดเบิกจ่ายคืน" },
     "national-prescriptions": { en: "Medicaid prescriptions, all states", th: "จำนวนใบสั่งยา Medicaid ทุกรัฐ" },
     "national-reimbursement": { en: "Medicaid reimbursement, all states", th: "ยอดเบิกจ่าย Medicaid ทุกรัฐ" },
+    "england-items": { en: "Community prescription items", th: "จำนวนรายการยาที่จ่ายนอกโรงพยาบาล" },
+    "england-cost": { en: "Community net ingredient cost", th: "ต้นทุนตัวยาสุทธินอกโรงพยาบาล" },
     shortage: { en: "Shortage notices", th: "ประกาศภาวะขาดแคลนยา" },
     awards: { en: "Procurement awards", th: "ผลการจัดซื้อจัดจ้าง" },
     prevalence: { en: "Prevalence", th: "ความชุก" },
@@ -278,18 +284,21 @@
     US: { en: "United States", th: "สหรัฐอเมริกา" },
     TH: { en: "Thailand", th: "ไทย" },
     SG: { en: "Singapore", th: "สิงคโปร์" },
+    GB: { en: "England", th: "อังกฤษ" },
     ALL: { en: "All territories", th: "ทุกพื้นที่" },
   };
   const CHANNEL: Record<string, { en: string; th: string }> = {
     FFSU: { en: "Medicaid fee-for-service", th: "Medicaid แบบจ่ายตามบริการ" },
     MCOU: { en: "Medicaid managed care", th: "Medicaid แบบบริหารจัดการโดยองค์กร" },
     "FFSU+MCOU": { en: "Medicaid, both payment types", th: "Medicaid รวมการจ่ายทั้งสองแบบ" },
+    NHS: { en: "NHS community dispensing", th: "การจ่ายยานอกโรงพยาบาลของ NHS" },
     FDA: { en: "FDA shortage listing", th: "รายการขาดแคลนของ FDA" },
     "public-procurement": { en: "Public procurement", th: "การจัดซื้อจัดจ้างภาครัฐ" },
     population: { en: "Population estimate", th: "ค่าประมาณประชากร" },
   };
   const UNIT: Record<string, { en: string; th: string }> = {
     prescriptions: { en: "prescriptions", th: "ใบสั่งยา" },
+    items: { en: "items", th: "รายการ" },
     "package notices": { en: "package notices", th: "ประกาศระดับบรรจุภัณฑ์" },
     "% of ages 20 to 79": { en: "% of ages 20 to 79", th: "% ของประชากรอายุ 20 ถึง 79 ปี" },
   };
@@ -832,6 +841,8 @@
             <p class="small packline">{fill(t.packSummaryLine, { t: countryName(p.country), c: p.country, m: measureName(p.measure), u: unitName(p.unit), r: periodRange(p), l: g.lastObs || "-" })}</p>
             {#if p.measure.startsWith("national-")}
               <p class="small mt" data-testid="market-national-note">{fill(t.nationalNote, { n: nf.format(num(p.series[0]?.pts[0]?.row.packages) ?? 0) })}{#if p.measure === "national-reimbursement"}{" "}{t.nationalMoney}{/if}</p>
+            {:else if p.measure.startsWith("england-")}
+              <p class="small mt" data-testid="market-england-note">{fill(t.englandNote, { n: nf.format(num(p.series[0]?.pts[0]?.row.substances) ?? 0) })}{#if p.measure === "england-cost"}{" "}{t.englandMoney}{/if}</p>
             {/if}
 
             <ul class="keyrow" aria-label={t.keyTitle}>

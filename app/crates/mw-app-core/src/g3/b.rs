@@ -5,7 +5,8 @@ use std::collections::HashSet;
 
 const EXPORT_FIELDS: &[&str] = &[
     "id", "country", "authority", "edition", "status", "kind", "form", "route", "strength",
-    "registrationStatus", "beWaiverStatus", "nationalAdoptionStatus", "registrationDate", "availableOn",
+    "registrationStatus", "beWaiverStatus", "nationalAdoptionStatus", "registrationDate", "applicationNumber",
+    "approvalDate", "availableOn",
 ];
 const SOURCE_FIELDS: &[&str] = &["sourceId", "edition", "sha256", "locator", "url", "synthetic", "issuer", "license", "termsUrl", "capturedAt", "coverageState"];
 const TASK_FIELDS: &[&str] = &["id", "label", "rowId", "owner"];
@@ -42,11 +43,13 @@ fn competitor_counts(rows: &[Value]) -> Value {
     counts
 }
 
-/// The national Medicaid file keeps one list per measure. Each quarter becomes an ordinary market point here.
-fn medicaid_entries(drug_id: &str, context: &LaneContext) -> Vec<Value> {
-    let Some(member) = context.members.get("medicaid.json").filter(|m| m["schema"] == "mw-g3b-medicaid/1") else {
+/// The national files keep one list per measure. Each quarter becomes an ordinary market point here.
+fn series_entries(name: &str, drug_id: &str, context: &LaneContext) -> Vec<Value> {
+    let Some(member) = context.members.get(&format!("{name}.json"))
+        .filter(|member| member["schema"] == format!("mw-g3b-{name}/1")) else {
         return Vec::new();
     };
+    let count = if name == "medicaid" { "packages" } else { "substances" };
     let drug = &member["drugs"][drug_id];
     let (Some(units), Some(all)) = (member["units"].as_object(), member["periods"].as_array()) else {
         return Vec::new();
@@ -55,18 +58,44 @@ fn medicaid_entries(drug_id: &str, context: &LaneContext) -> Vec<Value> {
     units.iter().flat_map(|(measure, unit)| all[first..].iter().enumerate().map(move |(index, period)| {
         let value = &drug[measure][index];
         let period = period.as_str().unwrap_or("");
+        let mut sources = vec![member["sources"][period.get(..4).unwrap_or("")].clone()];
+        if name == "medicaid" {
+            sources.push(member["sources"]["packages"].clone());
+        }
         json!({
             "module": "market", "drugId": drug_id, "availableOn": member["availableOn"], "tasks": [],
             "row": {
-                "id": format!("medicaid:{measure}:{period}"), "country": member["country"], "measure": measure,
+                "id": format!("{name}:{measure}:{period}"), "country": member["country"], "measure": measure,
                 "kind": "market-point", "unit": unit, "channel": member["channel"], "period": period,
                 "value": if value.is_number() { value.clone() } else { Value::Null },
                 "coverage": if value.is_number() { "reported" } else { value.as_str().unwrap_or("missing-quarter") },
-                "lastObservation": all.last(), "packages": drug["packages"],
+                "lastObservation": all.last(), count: drug[count],
             },
-            "sources": [member["sources"][period.get(..4).unwrap_or("")], member["sources"]["packages"]],
+            "sources": sources,
         })
     })).collect()
+}
+
+/// First FDA approvals. The source of each row points at FDA's own page of that application.
+fn approval_entries(drug_id: &str, context: &LaneContext) -> Vec<Value> {
+    let Some(member) = context.members.get("approvals.json").filter(|m| m["schema"] == "mw-g3b-approvals/1") else {
+        return Vec::new();
+    };
+    member["drugs"][drug_id].as_array().into_iter().flatten().map(|approval| {
+        let application = approval["applicationNumber"].as_str().unwrap_or("");
+        let mut row = approval.clone();
+        row["id"] = json!(format!("drugs-at-fda:{application}"));
+        row["country"] = json!("US");
+        row["authority"] = json!("FDA");
+        row["kind"] = json!("approval");
+        row["edition"] = member["source"]["edition"].clone();
+        let mut source = member["source"].clone();
+        for field in ["url", "locator"] {
+            source[field] = json!(format!("{}{}", source[field].as_str().unwrap_or(""), application.get(3..).unwrap_or("")));
+        }
+        json!({"module": "regulatory", "drugId": drug_id, "availableOn": member["availableOn"], "tasks": [],
+            "row": row, "sources": [source]})
+    }).collect()
 }
 
 pub fn read_module(query: &Value, context: &LaneContext) -> Value {
@@ -79,13 +108,16 @@ pub fn read_module(query: &Value, context: &LaneContext) -> Value {
     let territory = query["territory"].as_str().unwrap_or("").trim().to_ascii_uppercase();
     let cutoff = query["cutoff"].as_str().filter(|value| iso_date(value));
     if let Some(cutoff) = cutoff {
-        let medicaid = medicaid_entries(query["drugId"].as_str().unwrap_or(""), context);
+        let drug_id = query["drugId"].as_str().unwrap_or("");
+        let mut compact = approval_entries(drug_id, context);
+        compact.extend(series_entries("medicaid", drug_id, context));
+        compact.extend(series_entries("england", drug_id, context));
         let entries = ["modules.json", "captured-observations.json", "us-products.json", "thai.json"].into_iter()
             .filter_map(|name| context.members.get(name))
             .filter(|member| member["schema"] == "mw-g3b/1")
             .filter_map(|member| member["entries"].as_array())
             .flatten()
-            .chain(&medicaid);
+            .chain(&compact);
         for entry in entries {
             let row = &entry["row"];
             let Some(available) = entry["availableOn"].as_str() else { continue };

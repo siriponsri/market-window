@@ -14,7 +14,7 @@
   const S = {
     en: {
       title: "Regulatory",
-      lede: "What each authority has published for this drug, kept under that authority. A US draft, a Singapore registration, a Thai candidate and regional guidance are separate rows and never stand in for one another.",
+      lede: "What each authority has published for this drug, kept under that authority. A US approval, a US draft, a Singapore registration, a Thai candidate and regional guidance are separate rows and never stand in for one another.",
       howToRead: "How to read this view",
       summaryTitle: "Coverage and active source",
       dataStatus: "Data status",
@@ -50,6 +50,22 @@
       edition: "Edition",
       licence: "Registration number",
       application: "Reference application",
+      kindApproval: "New drug application",
+      approvalNumber: "Application number",
+      approvedOn: "First approved {d}",
+      applicant: "Applicant in FDA's file",
+      approvalClass: "FDA class",
+      classes: { "TYPE 1": "new molecular entity", "TYPE 2": "new active ingredient", "TYPE 3": "new dosage form", "TYPE 4": "new combination", "TYPE 4/5": "new combination, new formulation or manufacturer", "TYPE 5": "new formulation or manufacturer", "TYPE 10": "new indication filed as its own application" },
+      priority: { priority: "priority review", standard: "standard review" },
+      supplementOne: "1 approved supplement",
+      supplements: "{n} approved supplements",
+      supplementLast: "latest {d}",
+      letter: "Approval letter (PDF, FDA)",
+      stPrescription: "On prescription",
+      stOtc: "Over the counter",
+      stDiscontinued: "Discontinued in the US",
+      stDiscontinuedNote: "FDA's file gives no reason. It says nothing about supply in Thailand.",
+      stNotStated: "Marketing status not stated",
       kindPsg: "Product-specific guidance",
       kindReg: "Registration",
       kindCand: "Candidate record",
@@ -117,7 +133,7 @@
     },
     th: {
       title: "กฎระเบียบ",
-      lede: "สิ่งที่แต่ละหน่วยงานเผยแพร่เกี่ยวกับยานี้ จัดเก็บภายใต้หน่วยงานนั้น ร่างของสหรัฐฯ การขึ้นทะเบียนของสิงคโปร์ รายการผู้สมัครของไทย และแนวทางระดับภูมิภาค เป็นแถวแยกกัน และไม่ใช้แทนกันได้",
+      lede: "สิ่งที่แต่ละหน่วยงานเผยแพร่เกี่ยวกับยานี้ จัดเก็บภายใต้หน่วยงานนั้น การอนุมัติของสหรัฐฯ ร่างของสหรัฐฯ การขึ้นทะเบียนของสิงคโปร์ รายการผู้สมัครของไทย และแนวทางระดับภูมิภาค เป็นแถวแยกกัน และไม่ใช้แทนกันได้",
       howToRead: "วิธีอ่านหน้านี้",
       summaryTitle: "ความครอบคลุมและแหล่งข้อมูลที่ใช้",
       dataStatus: "สถานะข้อมูล",
@@ -153,6 +169,22 @@
       edition: "รุ่น",
       licence: "เลขทะเบียน",
       application: "คำขอยาอ้างอิง",
+      kindApproval: "คำขอขึ้นทะเบียนยาใหม่ (NDA)",
+      approvalNumber: "เลขที่คำขอ",
+      approvedOn: "อนุมัติครั้งแรก {d}",
+      applicant: "ผู้ยื่นคำขอตามไฟล์ของ FDA",
+      approvalClass: "ประเภทตาม FDA",
+      classes: { "TYPE 1": "ตัวยาสำคัญใหม่", "TYPE 2": "รูปเกลือหรือรูปทางเคมีใหม่ของตัวยา", "TYPE 3": "รูปแบบยาใหม่", "TYPE 4": "สูตรผสมใหม่", "TYPE 4/5": "สูตรผสมใหม่ สูตรตำรับหรือผู้ผลิตใหม่", "TYPE 5": "สูตรตำรับหรือผู้ผลิตใหม่", "TYPE 10": "ข้อบ่งใช้ใหม่ที่ยื่นเป็นคำขอแยก" },
+      priority: { priority: "พิจารณาแบบเร่งด่วน", standard: "พิจารณาแบบปกติ" },
+      supplementOne: "คำขอเพิ่มเติมที่อนุมัติแล้ว 1 ฉบับ",
+      supplements: "คำขอเพิ่มเติมที่อนุมัติแล้ว {n} ฉบับ",
+      supplementLast: "ล่าสุด {d}",
+      letter: "หนังสืออนุมัติ (PDF จาก FDA)",
+      stPrescription: "จำหน่ายตามใบสั่งแพทย์",
+      stOtc: "ซื้อได้โดยไม่ต้องมีใบสั่งแพทย์",
+      stDiscontinued: "เลิกจำหน่ายในสหรัฐฯ",
+      stDiscontinuedNote: "ไฟล์ของ FDA ไม่ได้ระบุเหตุผล และไม่ได้บอกเรื่องการมียาในไทย",
+      stNotStated: "ไม่ได้ระบุสถานะการจำหน่าย",
       kindPsg: "แนวทางเฉพาะผลิตภัณฑ์",
       kindReg: "การขึ้นทะเบียน",
       kindCand: "รายการผู้สมัคร",
@@ -223,6 +255,8 @@
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
   const region = (what: string) => (lang === "th" ? `ตาราง: ${what} เลื่อนไปด้านข้างได้` : `Table: ${what}. Scrolls sideways.`);
   const day = (v: string) => formatDay(v, lang);
+  /** A date inside a sentence never breaks across two lines. */
+  const oneLine = (v: string) => day(v).replaceAll(" ", "\u00a0");
   const str = (v: unknown) => (typeof v === "string" ? v : "");
 
   const COUNTRY: Record<string, { en: string; th: string }> = {
@@ -254,9 +288,23 @@
   function recordOf(r: Reg): string {
     const licence = /^hsa:(SIN[0-9A-Z]+)$/.exec(r.id)?.[1];
     if (licence) return `${t.licence}: ${licence}`;
-    return str(r.row.applicationNumber) ? `${t.application}: ${str(r.row.applicationNumber)}` : "";
+    return str(r.row.applicationNumber) ? `${r.kind === "approval" ? t.approvalNumber : t.application}: ${str(r.row.applicationNumber)}` : "";
   }
-  const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, candidate: t.kindCand, "regional-guidance": t.kindRegional, "essential-medicine": t.kindList } as Record<string, string>)[k] ?? k;
+  /** FDA's class and review of the first approval, and the supplements approved since. */
+  function approvalFacts(row: ProjectedRow): string[] {
+    const count = Number(row.supplements);
+    const review = (t.priority as Record<string, string>)[str(row.reviewPriority)];
+    const code = str(row.submissionClass);
+    const word = (t.classes as Record<string, string>)[code];
+    const kind = code.replace("TYPE", "Type") + (word ? ` (${word})` : "");
+    return [
+      kind || review ? `${t.approvalClass}: ${[kind, review].filter(Boolean).join(", ")}` : "",
+      count ? [count === 1 ? t.supplementOne : fill(t.supplements, { n: count }),
+        str(row.lastSupplement) && fill(t.supplementLast, { d: oneLine(str(row.lastSupplement)) })].filter(Boolean).join(", ") : "",
+    ].filter(Boolean);
+  }
+  const letterOf = (row: ProjectedRow) => (str(row.letter).startsWith("https://www.accessdata.fda.gov/") ? str(row.letter) : "");
+  const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, approval: t.kindApproval, candidate: t.kindCand, "regional-guidance": t.kindRegional, "essential-medicine": t.kindList } as Record<string, string>)[k] ?? k;
   type Tone = "draft" | "ok" | "gap" | "neutral";
   function statusOf(r: Reg): { text: string; tone: Tone } {
     switch (r.status) {
@@ -269,6 +317,10 @@
       case "exclusive": return { text: t.stExclusive, tone: "neutral" };
       case "restricted-1": return { text: t.stR1, tone: "neutral" };
       case "restricted-2": return { text: t.stR2, tone: "neutral" };
+      case "prescription": return { text: t.stPrescription, tone: "ok" };
+      case "over-the-counter": return { text: t.stOtc, tone: "ok" };
+      case "discontinued": return { text: t.stDiscontinued, tone: "neutral" };
+      case "not-stated": return { text: t.stNotStated, tone: "gap" };
       default: return { text: r.status || t.stOther, tone: "neutral" };
     }
   }
@@ -494,7 +546,12 @@
                   {@const task = taskFor(r.id)}
                   <tr data-row={r.id} data-country={r.country} class:sel={selected === tileKey(r)} aria-current={selected === tileKey(r) ? "true" : undefined} bind:this={rowEls[r.id]}>
                     <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span class="ident" lang="en">{r.authority}</span></span></td>
-                    <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}{#if recordOf(r)}<span class="small block">{recordOf(r)}</span>{/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
+                    <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}{#if recordOf(r)}<span class="small block">{recordOf(r)}</span>{/if}{#if r.kind === "approval"}
+                      <span class="small block"><b>{fill(t.approvedOn, { d: oneLine(str(r.row.approvalDate)) })}</b></span>
+                      {#if str(r.row.applicant)}<span class="small block">{t.applicant}: <span lang="en">{str(r.row.applicant)}</span></span>{/if}
+                      {#each approvalFacts(r.row) as fact (fact)}<span class="small block">{fact}</span>{/each}
+                      {#if letterOf(r.row)}<span class="small block"><a href={letterOf(r.row)} target="_blank" rel="noopener noreferrer">{t.letter}</a></span>{/if}
+                    {/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
                     <td data-label={t.colStatus}>
                       {#if st.tone === "draft"}
                         <span class="status-text st-gap" data-testid="status-draft"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
@@ -505,6 +562,7 @@
                         <span class="status-text st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
                       {:else}
                         <span class="status-text st-neutral">{st.text}</span>
+                        {#if r.status === "discontinued"}<span class="small block">{t.stDiscontinuedNote}</span>{/if}
                       {/if}
                     </td>
                     <td data-label={t.colForm}>{[r.form, r.route].filter(Boolean).map(word).join(", ")}{#if str(r.row.strength)}<span class="small block" lang="en">{str(r.row.strength)}</span>{/if}</td>

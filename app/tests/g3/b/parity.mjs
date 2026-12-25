@@ -79,4 +79,9 @@ if (fullPack) {
   await compare(fullPack, "U:53AXN4NNHX", "2026-12-24", [
     { module: "market" }, { module: "market", territory: "US" }, { module: "market", evidenceCutoff: "2026-12-23" },
   ]);
+  // Community dispensing in England and first FDA approvals, with the day before their capture.
+  await compare(fullPack, "U:53AXN4NNHX", "2026-12-25", [
+    { module: "market" }, { module: "market", territory: "GB" }, { module: "market", territory: "GB", evidenceCutoff: "2026-12-24" },
+    { module: "regulatory" }, { module: "regulatory", territory: "US" }, { module: "regulatory", evidenceCutoff: "2026-12-24" },
+  ]);
 }

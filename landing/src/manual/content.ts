@@ -82,6 +82,8 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
     points: [
       ["prepared", ["ดูค่าพยากรณ์และวันที่ตัดข้อมูลก่อนอ่านหน้าอื่น", "Read the forecast and the data cutoff before the other pages."]],
       ["medicaid", ["หน้าตลาดแสดงการจ่ายยาในโครงการ Medicaid ของสหรัฐฯ ซึ่งเป็นผู้จ่ายรายเดียว ไม่ใช่ยอดขายทั้งประเทศ", "Market shows US Medicaid use. This is one payer programme and not total national sales."]],
+      ["england", ["บางตัวยามีข้อมูลการจ่ายยานอกโรงพยาบาลในอังกฤษด้วย เป็นราคายาตามบัญชีก่อนหักส่วนลด", "Some drugs also show community dispensing in England, at the listed price before discounts."]],
+      ["approvals", ["หน้าขึ้นทะเบียนแสดงวันที่ FDA อนุมัติครั้งแรก พร้อมลิงก์ไปหน้าของ FDA", "Regulatory shows the first FDA approval date of each application, with a link to the FDA page."]],
       ["studies", ["หน้าวิทยาศาสตร์แสดงกลไกการออกฤทธิ์และการศึกษาที่ลงทะเบียนไว้ กดเลข NCT เพื่ออ่านต้นฉบับ", "Scientific lists mechanisms and registered studies. Select an NCT number to read the original record."]],
       ["documents", ["ดาวน์โหลดเอกสาร PDF ภาษาไทยหรืออังกฤษเพื่อส่งต่อให้ทีม", "Download a PDF in Thai or English to share with your team."]],
     ],

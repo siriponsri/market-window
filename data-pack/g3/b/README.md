@@ -28,6 +28,10 @@ For a regulatory export preview call `runLocalAction({module:"regulatory",action
 
 These rows describe US Medicaid only. They are not total US sales, Thai demand or a forecast.
 
+`england.json` (schema `mw-g3b-england/1`) holds community dispensing in England for 97 drugs by quarter, 2021-Q1 to 2026-Q3, from the monthly [Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data) of the NHSBSA. Both readers expand it into `market-point` rows with `measure` `england-items` or `england-cost`, `channel` `NHS` and `substances`, the number of BNF substance codes added up. `england.py` checks every month against the total of its own table. A substance counts by name only, with the rule of `thai.py`, so combinations stay out and a missing drug proves nothing. Cost is the net ingredient cost in pounds, at the listed price before discounts. Hospital use and private prescriptions are not included. The data is under the [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+`approvals.json` (schema `mw-g3b-approvals/1`) holds the first FDA approval of 819 new drug applications for 649 drugs, from the [Drugs@FDA data files](https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files). Both readers expand it into regulatory rows of kind `approval`. `approvals.py` takes the application numbers from `us-products.json`. An approval is an original submission with status `AP`, and a tentative approval does not count. Six applications have no approved original in the files and are left out. A letter link appears only when FDA's file holds one clean address, so 298 rows have none. The rules for both files were fixed first in [C6-RULES](../../../docs/plan/C6-RULES.md).
+
 The public keyed Orange Book extract is `orange-book.json` with schema `mw-orange-book-slice/1`. Tables `products`, `patents` and `exclusivities` map strings such as `N:206316:001` to arrays of records. Products carry `drugId`, source ingredient, dosage form and route, strength, applicant and approval date. Patent and exclusivity arrays carry FDA columns for listing numbers, codes and dates. Each row has the exact text-file line. A missing key in an ancillary table means no row in this extract. The snapshot cannot establish historic availability, present legal status or a Thai fact.
 
 Run from the repository root.
@@ -38,6 +42,9 @@ py -3.12 -B data-pack/g3/b/admit.py PACK_DIR
 py -3.12 -B data-pack/g3/b/us_products.py ORANGE_BOOK_ZIP PACK_DIR --edition 2026-12-11 --captured 2026-12-23
 py -3.12 -B data-pack/g3/b/thai.py 111371.pdf 139596.pdf app/public/thai/median-prices-20261116.json PACK_DIR --captured 2026-12-24
 py -3.12 -B data-pack/g3/b/medicaid.py local-data/medicaid ORANGE_BOOK_ZIP PACK_DIR --last 2026-Q1 --edition 2026-11-24 --products-edition 2026-Q3 --captured 2026-12-24
+py -3.12 -B data-pack/g3/b/england.py fetch PCA_FOLDER --last 202609
+py -3.12 -B data-pack/g3/b/england.py build PCA_FOLDER --pack PACK_DIR --last 202609 --captured 2026-12-25
+py -3.12 -B data-pack/g3/b/approvals.py drugsatfda.zip --edition 2026-12-22 --captured 2026-12-25
 py -3.12 -B data-pack/g3/b/build_g3b.py
 py -3.12 -B -m pytest -q -p no:cacheprovider data-pack/g3/b
 ```

@@ -1,8 +1,8 @@
 {
   "version": "mw-g3/1.0.0",
   "lane": "b",
-  "edition": "mw-g3-b/6",
-  "asOf": "2026-12-24",
+  "edition": "mw-g3-b/7",
+  "asOf": "2026-12-25",
   "compatibleBaseDigests": [
     "001ad54e1b2395cf86223723e28cd5fb57a12d2539935e1ccf94b907de5064ec",
     "1d805449d78fb10eef478d269bd50ec0b5f73ef38f02df88fc769b11fc1f688a",
@@ -11,8 +11,8 @@
   "rights": {
     "redistribution": true,
     "commercialUse": true,
-    "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, FDA website policy, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0, Thai government notices (not copyright works, Copyright Act B.E. 2537 section 7)",
-    "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority, data.gov.sg, National Drug System Development Committee of Thailand",
+    "license": "Apache-2.0, US Government Public Domain 1.0, FDA structured facts, FDA website policy, CC0 1.0, CC BY 4.0, Singapore Open Data Licence 1.0, Open Government Licence 3.0, Thai government notices (not copyright works, Copyright Act B.E. 2537 section 7)",
+    "attribution": "Market Window, FDA, CMS, International Diabetes Federation / World Bank, Singapore Health Sciences Authority, data.gov.sg, National Drug System Development Committee of Thailand, NHS Business Services Authority",
     "synthetic": false
   },
   "members": {
@@ -39,6 +39,14 @@
     "medicaid.json": {
       "sha256": "52becd64d724f224f577bce3cafb16135b765af3a637f96548cbe8d15cca0f91",
       "size_bytes": 96474
+    },
+    "approvals.json": {
+      "sha256": "efcc631be3de154925fad79e0504f0a98b941be935c7ab3bc59b50ddad8931df",
+      "size_bytes": 270661
+    },
+    "england.json": {
+      "sha256": "d97ed93f520949aab743c0d258b1ee0bcee949436f5421c5a4dde2976b819379",
+      "size_bytes": 30418
     }
   }
 }

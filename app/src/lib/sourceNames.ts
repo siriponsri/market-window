@@ -13,6 +13,8 @@ const NAMES: [RegExp, string][] = [
   [/^psg$/, "FDA product-specific guidances"],
   [/^shortage$/, "FDA drug shortages"],
   [/^cms$/, "CMS State Drug Utilization Data"],
+  [/^drugs-at-fda$/, "Drugs@FDA"],
+  [/^nhsbsa-pca$/, "NHSBSA Prescription Cost Analysis"],
   [/^wdi$/, "World Bank indicators"],
   [/^th-median-price$/, "Thai median price notice"],
   [/^th-essential-medicines$/, "Thai National List of Essential Medicines"],

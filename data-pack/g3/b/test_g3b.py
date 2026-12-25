@@ -192,6 +192,95 @@ def test_medicaid_never_estimates_a_withheld_value():
         series([row("1", "2025-Q1", "1", state="AK")], {"1": "A"}, "2025-Q4")
 
 
+def test_first_approval_is_the_earliest_approved_original():
+    from approvals import approvals, drug_applications
+
+    def submission(number, kind, sequence, status, day, code="7", priority=""):
+        return {"ApplNo": number, "SubmissionType": kind, "SubmissionNo": sequence, "SubmissionStatus": status,
+                "SubmissionStatusDate": day and f"{day} 00:00:00", "SubmissionClassCodeID": code, "ReviewPriority": priority}
+
+    def letter(number, sequence, url, kind="ORIG"):
+        return {"ApplNo": number, "SubmissionType": kind, "SubmissionNo": sequence, "ApplicationDocsTypeID": "1",
+                "ApplicationDocsURL": url}
+
+    page = "http://www.accessdata.fda.gov/drugsatfda_docs/"
+    tables = {
+        "Applications.txt": [{"ApplNo": "000001", "SponsorName": "ALPHA CO"}, {"ApplNo": "000002", "SponsorName": ""}],
+        "SubmissionClass_Lookup.txt": [{"SubmissionClassCodeID": "7", "SubmissionClassCode": "TYPE 1"},
+                                       {"SubmissionClassCodeID": "8", "SubmissionClassCode": "UNKNOWN"}],
+        "Submissions.txt": [
+            submission("000001", "ORIG", "2", "AP", "2011-05-06"), submission("000001", "ORIG", "1", "AP", "2010-02-03", "7", "PRIORITY"),
+            submission("000001", "SUPPL", "3", "AP", "2012-01-01"), submission("000001", "SUPPL", "4", "AP", ""),
+            submission("000002", "ORIG", "1", "AP", "2009-01-01", "8"), submission("000003", "ORIG", "1", "TA", "2008-01-01")],
+        "Products.txt": [{"ApplNo": "000001", "Form": "TABLET;ORAL"}, {"ApplNo": "000001", "Form": "CAPSULE;ORAL"},
+                         {"ApplNo": "000002", "Form": "CREAM;TOPICAL"}],
+        "MarketingStatus.txt": [{"ApplNo": "000001", "MarketingStatusID": code} for code in ("3", "2", "1")],
+        "ApplicationDocs.txt": [letter("000001", "1", page + "one.pdf"), letter("000001", "3", page + "no.pdf", "SUPPL"),
+                                letter("000002", "1", page + page + "two.pdf")]}
+    result, missing = approvals({"000001": "A", "000002": "A", "000003": "B"}, tables)
+    assert missing == ["000003"]  # A tentative approval is not an approval.
+    assert list(result) == ["A"]
+    second, first = result["A"]  # Oldest approval first.
+    assert first == {
+        "applicationNumber": "NDA000001", "applicant": "ALPHA CO", "approvalDate": "2010-02-03", "submissionClass": "TYPE 1",
+        "reviewPriority": "priority", "supplements": 2, "lastSupplement": "2012-01-01", "status": "prescription",
+        "form": "CAPSULE, TABLET", "route": "ORAL", "letter": "https://www.accessdata.fda.gov/drugsatfda_docs/one.pdf"}
+    assert [second[key] for key in ("applicationNumber", "applicant", "submissionClass", "status", "letter")] == [
+        "NDA000002", None, None, "not-stated", None]
+    tables["Submissions.txt"] = [submission("000001", "ORIG", "1", "AP", "")]
+    with pytest.raises(ValueError, match="without a date"):
+        approvals({"000001": "A"}, tables)
+
+    def entry(drug, application):
+        return {"drugId": drug, "row": {"application": application}}
+
+    assert drug_applications([entry("A", "NDA000001"), entry("A", "NDA000001"), entry("B", "ANDA000002")]) == {"000001": "A"}
+    with pytest.raises(ValueError, match="share"):
+        drug_applications([entry("A", "NDA000001"), entry("B", "NDA000001")])
+
+
+def test_approvals_member_is_complete_and_dated():
+    member = json.loads((HERE / "approvals.json").read_bytes())
+    rows = [row for items in member["drugs"].values() for row in items]
+    assert (len(member["drugs"]), len(rows), len({row["applicationNumber"] for row in rows})) == (649, 819, 819)
+    assert member["availableOn"] == member["source"]["capturedAt"]
+    for items in member["drugs"].values():
+        assert [row["approvalDate"] for row in items] == sorted(row["approvalDate"] for row in items)
+    for row in rows:
+        assert "1938-01-01" < row["approvalDate"] <= member["source"]["edition"]
+        assert row["lastSupplement"] is None or row["approvalDate"] <= row["lastSupplement"] <= member["source"]["edition"]
+        assert row["letter"] is None or row["letter"].count("https://www.accessdata.fda.gov/") == 1
+
+
+def test_england_counts_one_ingredient_by_name_and_keeps_gaps():
+    from england import series
+
+    owners = {("alpha",): "A", ("beta",): "B"}
+    tables = {f"2025{month:02}": [] for month in range(1, 10)}
+    tables["202502"] = [["01", "Alpha", "10", "1.25"], ["02", "Alpha hydrochloride", "5", "1.25"],
+                        ["03", "Alpha/beta", "900", "900"], ["04", "Gamma", "7", "7"]]
+    tables["202503"] = [["01", "Alpha (Eye)", "1", "0"]]
+    tables["202506"] = [["05", "Beta", "3", "0.49"]]
+    tables["202507"] = [["01", "Alpha", "2", "4"]]
+    quarters, result = series(tables, owners)
+    assert quarters == ["2025-Q1", "2025-Q2", "2025-Q3"]
+    assert result == {
+        "A": {"substances": 2, "from": "2025-Q1", "england-items": [16, None, 2], "england-cost": [3, None, 4]},
+        "B": {"substances": 1, "from": "2025-Q2", "england-items": [3, None], "england-cost": [0, None]}}
+
+
+def test_england_member_is_complete_and_dated():
+    member = json.loads((HERE / "england.json").read_bytes())
+    periods = member["periods"]
+    assert (len(member["drugs"]), periods[0], periods[-1], len(periods)) == (97, "2021-Q1", "2026-Q3", 23)
+    assert set(member["sources"]) == {period[:4] for period in periods}
+    for item in member["drugs"].values():
+        size = len(periods) - periods.index(item["from"])
+        for measure in member["units"]:
+            assert len(item[measure]) == size and item[measure][0] is not None
+            assert all(value is None or value >= 0 for value in item[measure])
+
+
 def test_medicaid_member_is_complete_and_dated():
     member = json.loads((HERE / "medicaid.json").read_bytes())
     periods = member["periods"]

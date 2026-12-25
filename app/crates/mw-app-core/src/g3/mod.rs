@@ -83,6 +83,8 @@ fn read(dir: Option<&Path>, name: &str, cap: usize) -> Result<Option<Vec<u8>>> {
         "b/us-products.json" => include_bytes!("../../../../../data-pack/g3/b/us-products.json"),
         "b/thai.json" => include_bytes!("../../../../../data-pack/g3/b/thai.json"),
         "b/medicaid.json" => include_bytes!("../../../../../data-pack/g3/b/medicaid.json"),
+        "b/approvals.json" => include_bytes!("../../../../../data-pack/g3/b/approvals.json"),
+        "b/england.json" => include_bytes!("../../../../../data-pack/g3/b/england.json"),
         "c/manifest.json" => include_bytes!("../../../../../data-pack/g3/c/manifest.json"),
         "c/patent.json" => include_bytes!("../../../../../data-pack/g3/c/patent.json"),
         "c/patent-editions.json" => include_bytes!("../../../../../data-pack/g3/c/patent-editions.json"),

@@ -45,6 +45,17 @@ FIELDS = {
 MEASURES = {
     "national-prescriptions": ("Medicaid prescriptions, all states", "จำนวนใบสั่งยา Medicaid ทุกรัฐ"),
     "national-reimbursement": ("Medicaid reimbursement, all states", "ยอดเบิกจ่าย Medicaid ทุกรัฐ"),
+    "england-items": ("Prescription items, England", "จำนวนรายการยาตามใบสั่ง อังกฤษ"),
+    "england-cost": ("Net ingredient cost, England", "ต้นทุนตัวยาสุทธิ อังกฤษ"),
+}
+# Quarterly series print as one table each: heading, short name, then a column per measure.
+SERIES = {
+    "national": (("Medicaid by quarter", "ข้อมูล Medicaid รายไตรมาส"), [
+        ("national-prescriptions", ("Prescriptions", "ใบสั่งยา")),
+        ("national-reimbursement", ("Reimbursement (USD)", "ยอดเบิก (USD)"))]),
+    "england": (("England by quarter", "ข้อมูลอังกฤษรายไตรมาส"), [
+        ("england-items", ("Prescription items", "รายการยาตามใบสั่ง")),
+        ("england-cost", ("Net ingredient cost (GBP)", "ต้นทุนตัวยาสุทธิ (GBP)"))]),
 }
 
 
@@ -162,6 +173,7 @@ COLUMNS = {
  ('scientific', 'presentation'): [(('Product','ผลิตภัณฑ์'),('tradeName','identity')), (('Form and route','รูปแบบและวิธีใช้'),('form','route')), (('Strength','ความแรง'),('strength',)), (('Approval date','วันที่อนุมัติ'),('approvalDate',))],
  ('scientific', 'trial'): [(('Trial ID','รหัสการศึกษา'),('trialId',)), (('Phase','ระยะ'),('registry.phase',)), (('Status','สถานะ'),('registry.status',)), (('Conditions','โรคที่ศึกษา'),('registry.conditions',)), (('Start','วันเริ่ม'),('registry.start',)), (('Last update','วันที่ปรับปรุง'),('registry.updated','lastUpdate'))],
  ('regulatory', 'registration'): [(('Authority','หน่วยงาน'),('authority',)), (('Registration number','เลขทะเบียน'),('_licence',)), (('Form and route','รูปแบบและวิธีใช้'),('form','route')), (('Strength','ความแรง'),('strength',)), (('Status','สถานะ'),('registrationStatus','status')), (('Date','วันที่'),('registrationDate',))],
+ ('regulatory', 'approval'): [(('Application','เลขคำขอ'),('applicationNumber',)), (('Applicant','ผู้ยื่นคำขอ'),('applicant',)), (('First approved','อนุมัติครั้งแรก'),('approvalDate',)), (('FDA class','ประเภทตาม FDA'),('submissionClass','reviewPriority')), (('Form and route','รูปแบบและวิธีใช้'),('form','route')), (('Status','สถานะ'),('status',)), (('Supplements, latest','คำขอเพิ่มเติม, ล่าสุด'),('supplements','lastSupplement'))],
  ('regulatory', 'product-specific-guidance'): [(('Ingredient','ตัวยา'),('ingredient',)), (('Form and route','รูปแบบและวิธีใช้'),('form','route')), (('Status','สถานะ'),('status',)), (('Recommended','วันที่แนะนำ'),('recommendationDate',)), (('Application','เลขคำขอ'),('applicationNumber',))],
  ('regulatory', 'essential-medicine'): [(('Medicine','ยา'),('originalName',)), (('Form','รูปแบบยา'),('form',)), (('Status','สถานะ'),('status',)), (('Edition','ฉบับ'),('edition',))],
  ('patent', 'orangeBookPatentListing'): [(('Patent','สิทธิบัตร'),('listedPatentNumber',)), (('Product','ผลิตภัณฑ์'),('tradeName',)), (('Application / product numbers','เลขคำขอ / ผลิตภัณฑ์'),('application','productNumbers')), (('Listed date','วันที่ในรายการ'),('listedDate',)), (('Notes','หมายเหตุ'),('_notes',))],
@@ -183,25 +195,32 @@ def module_section(doc, module, view, publishers, limit=8):
                 doc.paragraph(doc.tr(
                     "Each price is the reference price that Thai state agencies use when they buy the medicine, in baht including VAT. It does not show sales, demand or the price actually paid.",
                     "ราคาแต่ละรายการคือราคากลางที่หน่วยงานของรัฐใช้ในการจัดซื้อยา หน่วยเป็นบาทและรวมภาษีมูลค่าเพิ่มแล้ว ตัวเลขนี้ไม่ได้บอกยอดขาย ความต้องการ หรือราคาที่ซื้อจริง"))
-            national = [row for row in shown if row.get("measure") in MEASURES]
+            national = [row for row in shown if str(row.get("measure")).startswith("national-")]
             if national:
                 n = national[0].get("packages", 0)
                 doc.paragraph(doc.tr(
                     f"US Medicaid only, added up over {n} package codes that carry this ingredient, including generics. Small counts that CMS withheld are left out, so the true total can be higher. This is not the whole US market, not Thai demand and not a forecast.",
                     f"เฉพาะโครงการ Medicaid ของสหรัฐฯ รวมจากรหัสบรรจุภัณฑ์ {n} รหัสที่มีตัวยานี้ รวมยาชื่อสามัญด้วย จำนวนน้อยที่ CMS ปิดบังไว้ไม่ได้นับรวม ยอดจริงจึงอาจสูงกว่านี้ ตัวเลขนี้ไม่ใช่ตลาดสหรัฐฯ ทั้งหมด ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์"))
+            england = [row for row in shown if str(row.get("measure")).startswith("england-")]
+            if england:
+                n = england[0].get("substances", 0)
+                doc.paragraph(doc.tr(
+                    f"Items dispensed in the community in England. Substance codes added up for this drug: {n}. Medicines given in hospitals are left out. Net ingredient cost is the list price before discounts. NHSBSA publishes these tables as management information, not as an official statistic. This is not Thai demand and not a forecast.",
+                    f"รายการยาที่จ่ายนอกโรงพยาบาลในอังกฤษ รวมจากรหัสตัวยา {n} รหัสของยานี้ ไม่รวมยาที่ให้ในโรงพยาบาล ต้นทุนตัวยาสุทธิคือราคาตามบัญชีก่อนหักส่วนลด NHSBSA เผยแพร่ตารางนี้เป็นข้อมูลเพื่อการบริหาร ไม่ใช่สถิติทางการ ตัวเลขนี้ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์"))
         tasks = {task.get("rowId"): task for task in view["openTasks"] if task.get("rowId")}
         groups = OrderedDict()
         for row in rows:
-            key = 'national' if module == 'market' and row.get('measure') in MEASURES else row.get('kind', 'other')
+            key = str(row.get('measure')).split('-')[0] if module == 'market' and row.get('measure') in MEASURES else row.get('kind', 'other')
             groups.setdefault(key, []).append(row)
         for kind, group in groups.items():
-            if kind == 'national':
+            if kind in SERIES:
+                heading, columns = SERIES[kind]
                 quarters = {}
                 for row in group:
                     quarters.setdefault(row.get('period', ''), []).append(row)
                 periods = sorted(quarters, reverse=True)
                 selected = periods if limit is None else periods[:8]
-                doc.blocks.append(('h3', doc.tr('Medicaid by quarter', 'ข้อมูล Medicaid รายไตรมาส')))
+                doc.blocks.append(('h3', doc.tr(*heading)))
                 if len(selected) < len(periods):
                     doc.paragraph(doc.tr(f'{len(selected)} of {len(periods)} quarters. The remaining rows are in the app.', f'แสดง {len(selected)} จาก {len(periods)} ไตรมาส ดูรายการที่เหลือได้ในแอป'))
                 table = []
@@ -211,11 +230,11 @@ def module_section(doc, module, view, publishers, limit=8):
                     def amount(key):
                         r = measures.get(key)
                         return (cell(r, 'value') or doc.tr('not reported','ไม่มีรายงาน')) if r else doc.tr('not reported','ไม่มีรายงาน')
-                    table.append([period, amount('national-prescriptions'), amount('national-reimbursement'), ' '.join(dict.fromkeys(refs_for(doc, r, view, publishers) for r in entries))])
-                doc.table([('Quarter','ไตรมาส'), ('Prescriptions','ใบสั่งยา'), ('Reimbursement (USD)','ยอดเบิก (USD)'), SOURCE], table)
+                    table.append([period, *(amount(measure) for measure, _ in columns), ' '.join(dict.fromkeys(refs_for(doc, r, view, publishers) for r in entries))])
+                doc.table([('Quarter','ไตรมาส'), *(label for _, label in columns), SOURCE], table)
                 continue
             selected = group if limit is None else group[:12 if kind == 'reference-price' else limit]
-            labels = {'reference-price': ('Reference prices','ราคากลาง'), 'market-point': ('Market measures','ข้อมูลตลาด'), 'presentation': ('Presentations','รายการผลิตภัณฑ์'), 'company-role': ('Company roles','บทบาทบริษัท'), 'molecule': ('Molecules','ข้อมูลตัวยา'), 'mechanism': ('Mechanisms','กลไกการออกฤทธิ์'), 'assay': ('Assays','ผลการทดสอบ'), 'trial': ('Trials','การศึกษาทางคลินิก'), 'registration': ('Registrations','ทะเบียนยา'), 'product-specific-guidance': ('Product guidance','แนวทางสำหรับผลิตภัณฑ์'), 'essential-medicine': ('Essential medicines','บัญชียาหลัก'), 'orangeBookPatentListing': ('Orange Book patent listings','สิทธิบัตรใน Orange Book'), 'orangeBookExclusivity': ('Orange Book exclusivity','สิทธิผูกขาดใน Orange Book'), 'usGrant': ('US grants','สิทธิบัตรสหรัฐฯ'), 'thaiLookup': ('Thai patent lookup','การค้นสิทธิบัตรไทย'), 'claimReview': ('Claims to review','ข้อถือสิทธิที่ต้องตรวจ'), 'thaiReview': ('Thai patent review','การตรวจสิทธิบัตรไทย')}
+            labels = {'reference-price': ('Reference prices','ราคากลาง'), 'market-point': ('Market measures','ข้อมูลตลาด'), 'presentation': ('Presentations','รายการผลิตภัณฑ์'), 'company-role': ('Company roles','บทบาทบริษัท'), 'molecule': ('Molecules','ข้อมูลตัวยา'), 'mechanism': ('Mechanisms','กลไกการออกฤทธิ์'), 'assay': ('Assays','ผลการทดสอบ'), 'trial': ('Trials','การศึกษาทางคลินิก'), 'registration': ('Registrations','ทะเบียนยา'), 'approval': ('FDA approvals','การอนุมัติของ FDA'), 'product-specific-guidance': ('Product guidance','แนวทางสำหรับผลิตภัณฑ์'), 'essential-medicine': ('Essential medicines','บัญชียาหลัก'), 'orangeBookPatentListing': ('Orange Book patent listings','สิทธิบัตรใน Orange Book'), 'orangeBookExclusivity': ('Orange Book exclusivity','สิทธิผูกขาดใน Orange Book'), 'usGrant': ('US grants','สิทธิบัตรสหรัฐฯ'), 'thaiLookup': ('Thai patent lookup','การค้นสิทธิบัตรไทย'), 'claimReview': ('Claims to review','ข้อถือสิทธิที่ต้องตรวจ'), 'thaiReview': ('Thai patent review','การตรวจสิทธิบัตรไทย')}
             caption = doc.tr(*labels.get(kind, (kind, kind)))
             if kind == 'reference-price' and any(r.get('includesVat') is True for r in selected):
                 caption += doc.tr(' (incl. VAT)', ' (รวม VAT)')

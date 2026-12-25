@@ -11,7 +11,9 @@ from pathlib import Path
 from pypdf import PdfReader
 
 MODULES={"market":("Market","ตลาด"),"competitor":("Competitor","คู่แข่ง"),"scientific":("Scientific","วิทยาศาสตร์"),"regulatory":("Regulatory","ทะเบียนยา"),"patent":("Patent","สิทธิบัตร"),"fto":("FTO","เสรีภาพในการดำเนินการ (FTO)")}
-MEASURES={"national-prescriptions":("Medicaid prescriptions, all states","จำนวนใบสั่งยา Medicaid ทุกรัฐ"),"national-reimbursement":("Medicaid reimbursement, all states","ยอดเบิกจ่าย Medicaid ทุกรัฐ")}
+MEASURES={"national-prescriptions":("Medicaid prescriptions, all states","จำนวนใบสั่งยา Medicaid ทุกรัฐ"),"national-reimbursement":("Medicaid reimbursement, all states","ยอดเบิกจ่าย Medicaid ทุกรัฐ"),"england-items":("Prescription items, England","จำนวนรายการยาตามใบสั่ง อังกฤษ"),"england-cost":("Net ingredient cost, England","ต้นทุนตัวยาสุทธิ อังกฤษ")}
+SERIES={"national":("medicaid-quarter",(("national-prescriptions",("Prescriptions","ใบสั่งยา")),("national-reimbursement",("Reimbursement (USD)","ยอดเบิก (USD)")))),
+ "england":("england-quarter",(("england-items",("Prescription items","รายการยาตามใบสั่ง")),("england-cost",("Net ingredient cost (GBP)","ต้นทุนตัวยาสุทธิ (GBP)"))))}
 STATUS={"listed expiry":("Expiry listed by the US FDA","วันหมดอายุตามรายการของ FDA สหรัฐฯ"),"unresolved":("unresolved","ยังไม่ได้ข้อสรุป"),"not searched":("not searched","ยังไม่ได้ค้น")}
 GAP=("No prepared record. This does not show that no record exists.","ยังไม่มีข้อมูลที่จัดเตรียมไว้ การไม่มีข้อมูลในรายงานนี้ไม่ได้ยืนยันว่าไม่มีข้อมูลดังกล่าว")
 NOTICE=("Decision support only. Qualified counsel determines freedom to operate.","ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)")
@@ -26,13 +28,14 @@ LABELS={
 ('scientific','presentation'):[(('Product','ผลิตภัณฑ์'),('tradeName','identity')),(('Form and route','รูปแบบและวิธีใช้'),('form','route')),(('Strength','ความแรง'),('strength',)),(('Approval date','วันที่อนุมัติ'),('approvalDate',))],
 ('scientific','trial'):[(('Trial ID','รหัสการศึกษา'),('trialId',)),(('Phase','ระยะ'),('registry.phase',)),(('Status','สถานะ'),('registry.status',)),(('Conditions','โรคที่ศึกษา'),('registry.conditions',)),(('Start','วันเริ่ม'),('registry.start',)),(('Last update','วันที่ปรับปรุง'),('registry.updated','lastUpdate'))],
 ('regulatory','registration'):[(('Authority','หน่วยงาน'),('authority',)),(('Registration number','เลขทะเบียน'),('_licence',)),(('Form and route','รูปแบบและวิธีใช้'),('form','route')),(('Strength','ความแรง'),('strength',)),(('Status','สถานะ'),('registrationStatus','status')), (('Date','วันที่'),('registrationDate',))],
+('regulatory', 'approval'): [(('Application','เลขคำขอ'),('applicationNumber',)), (('Applicant','ผู้ยื่นคำขอ'),('applicant',)), (('First approved','อนุมัติครั้งแรก'),('approvalDate',)), (('FDA class','ประเภทตาม FDA'),('submissionClass','reviewPriority')), (('Form and route','รูปแบบและวิธีใช้'),('form','route')), (('Status','สถานะ'),('status',)), (('Supplements, latest','คำขอเพิ่มเติม, ล่าสุด'),('supplements','lastSupplement'))],
 ('regulatory','product-specific-guidance'):[(('Ingredient','ตัวยา'),('ingredient',)),(('Form and route','รูปแบบและวิธีใช้'),('form','route')), (('Status','สถานะ'),('status',)),(('Recommended','วันที่แนะนำ'),('recommendationDate',)),(('Application','เลขคำขอ'),('applicationNumber',))],
 ('regulatory','essential-medicine'):[(('Medicine','ยา'),('originalName',)),(('Form','รูปแบบยา'),('form',)),(('Status','สถานะ'),('status',)),(('Edition','ฉบับ'),('edition',))],
 ('patent','orangeBookPatentListing'):[(('Patent','สิทธิบัตร'),('listedPatentNumber',)),(('Product','ผลิตภัณฑ์'),('tradeName',)),(('Application / product numbers','เลขคำขอ / ผลิตภัณฑ์'),('application','productNumbers')), (('Listed date','วันที่ในรายการ'),('listedDate',)),(('Notes','หมายเหตุ'),('_notes',))],
 ('patent','orangeBookExclusivity'):[(('Code','รหัส'),('exclusivityCode',)),(('Product','ผลิตภัณฑ์'),('tradeName',)),(('Application / product numbers','เลขคำขอ / ผลิตภัณฑ์'),('application','productNumbers')), (('Listed date','วันที่ในรายการ'),('listedDate',))],
 ('patent','usGrant'):[(('Patent','สิทธิบัตร'),('publicationNumber','patentNumber')),(('Kind','ชนิด'),('kindCode',)),(('Grant date','วันที่อนุมัติ'),('grantDate',)),(('Territory','ประเทศ'),('territory',))],
 ('patent','thaiLookup'):[(('Territory','ประเทศ'),('territory',)),(('Patent status','สถานะสิทธิบัตร'),('_status',))]}
-HEADS={'reference-price':('Reference prices','ราคากลาง'),'market-point':('Market measures','ข้อมูลตลาด'),'presentation':('Presentations','รายการผลิตภัณฑ์'),'company-role':('Company roles','บทบาทบริษัท'),'molecule':('Molecules','ข้อมูลตัวยา'),'mechanism':('Mechanisms','กลไกการออกฤทธิ์'),'assay':('Assays','ผลการทดสอบ'),'trial':('Trials','การศึกษาทางคลินิก'),'registration':('Registrations','ทะเบียนยา'),'product-specific-guidance':('Product guidance','แนวทางสำหรับผลิตภัณฑ์'),'essential-medicine':('Essential medicines','บัญชียาหลัก'),'orangeBookPatentListing':('Orange Book patent listings','สิทธิบัตรใน Orange Book'),'orangeBookExclusivity':('Orange Book exclusivity','สิทธิผูกขาดใน Orange Book'),'usGrant':('US grants','สิทธิบัตรสหรัฐฯ'),'thaiLookup':('Thai patent lookup','การค้นสิทธิบัตรไทย'),'claimReview':('Claims to review','ข้อถือสิทธิที่ต้องตรวจ'),'thaiReview':('Thai patent review','การตรวจสิทธิบัตรไทย'),'national':('Medicaid by quarter','ข้อมูล Medicaid รายไตรมาส')}
+HEADS={'reference-price':('Reference prices','ราคากลาง'),'market-point':('Market measures','ข้อมูลตลาด'),'presentation':('Presentations','รายการผลิตภัณฑ์'),'company-role':('Company roles','บทบาทบริษัท'),'molecule':('Molecules','ข้อมูลตัวยา'),'mechanism':('Mechanisms','กลไกการออกฤทธิ์'),'assay':('Assays','ผลการทดสอบ'),'trial':('Trials','การศึกษาทางคลินิก'),'registration':('Registrations','ทะเบียนยา'),'product-specific-guidance':('Product guidance','แนวทางสำหรับผลิตภัณฑ์'),'essential-medicine':('Essential medicines','บัญชียาหลัก'),'orangeBookPatentListing':('Orange Book patent listings','สิทธิบัตรใน Orange Book'),'orangeBookExclusivity':('Orange Book exclusivity','สิทธิผูกขาดใน Orange Book'),'usGrant':('US grants','สิทธิบัตรสหรัฐฯ'),'thaiLookup':('Thai patent lookup','การค้นสิทธิบัตรไทย'),'claimReview':('Claims to review','ข้อถือสิทธิที่ต้องตรวจ'),'thaiReview':('Thai patent review','การตรวจสิทธิบัตรไทย'),'approval':('FDA approvals','การอนุมัติของ FDA'),'national':('Medicaid by quarter','ข้อมูล Medicaid รายไตรมาส'),'england':('England by quarter','ข้อมูลอังกฤษรายไตรมาส')}
 SOURCE=('Source','แหล่งที่มา')
 
 def typ(v): return str(v).replace('μ','µ').replace('—',', ').replace('•',', ').replace('·',', ').replace('–','-').replace('&&','; ')
@@ -109,21 +112,22 @@ def expected_tables(data,kind,lang):
   view=modules.get(module,{})
   groups={}
   for row in view.get('rows',[]):
-   k='national' if module=='market' and row.get('measure') in MEASURES else row.get('kind','other')
+   k=str(row.get('measure')).split('-')[0] if module=='market' and row.get('measure') in MEASURES else row.get('kind','other')
    groups.setdefault(k,[]).append(row)
   if not view.get('rows'): continue
   for k,rows in groups.items():
-   if k=='national':
+   if k in SERIES:
+    label,measures=SERIES[k]
     periods=sorted({r.get('period','') for r in rows},reverse=True); table=[]
     if kind!='fto':periods=periods[:8]
     for period in periods:
      subset=[r for r in rows if r.get('period','')==period]; by={r.get('measure'):r for r in subset}
      amounts=[]
-     for m in ('national-prescriptions','national-reimbursement'):
+     for m,_ in measures:
       amounts.append(cell(by[m],'value') if m in by and cell(by[m],'value') else tr(('not reported','ไม่มีรายงาน'),lang))
      refs=' '.join(dict.fromkeys(source_text(r,dict(view,_publishers=publishers),source_map) for r in subset))
      table.append([period,*amounts,refs])
-    out.append((tr(HEADS[k],lang),[tr(('Quarter','ไตรมาส'),lang),tr(('Prescriptions','ใบสั่งยา'),lang),tr(('Reimbursement (USD)','ยอดเบิก (USD)'),lang),tr(SOURCE,lang)],table,'medicaid-quarter'));continue
+    out.append((tr(HEADS[k],lang),[tr(('Quarter','ไตรมาส'),lang),*(tr(head,lang) for _,head in measures),tr(SOURCE,lang)],table,label));continue
    if module=='fto':
     for row in rows:
      ref=source_text(row,dict(view,_publishers=publishers),source_map)
@@ -325,14 +329,14 @@ def audit_entry(entry,pdf_dir,json_dir,override=None):
      view=data.get('modules',{}).get(module,{})
      groups={}
      for row in view.get('rows',[]):
-      k='national' if module=='market' and row.get('measure') in MEASURES else row.get('kind','other')
+      k=str(row.get('measure')).split('-')[0] if module=='market' and row.get('measure') in MEASURES else row.get('kind','other')
       groups.setdefault(k,[]).append(row)
      for k,group in groups.items():
-      limit=8 if k=='national' else (12 if k=='reference-price' else 8)
-      total=len({r.get('period','') for r in group}) if k=='national' else len(group)
+      limit=8 if k in SERIES else (12 if k=='reference-price' else 8)
+      total=len({r.get('period','') for r in group}) if k in SERIES else len(group)
       shown=min(limit,total)
       if shown>=total:continue
-      if k=='national':
+      if k in SERIES:
        count_sentences.append(f"{shown} of {total} quarters. The remaining rows are in the app." if entry['language']=='en' else f"แสดง {shown} จาก {total} ไตรมาส ดูรายการที่เหลือได้ในแอป")
       else:
        count_sentences.append(f"{shown} of {total} rows. The remaining rows are in the app." if entry['language']=='en' else f"แสดง {shown} จาก {total} รายการ ดูรายการที่เหลือได้ในแอป")

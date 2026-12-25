@@ -248,7 +248,7 @@ test("tampered g3 bytes fail before opening the connector", { skip: !process.env
   const root = await fs.mkdtemp(join(realScratch, "tampered-"));
   const tampered = join(root, "web");
   await fs.cp(stage, tampered, { recursive: true });
-  for (const member of ["manifest.json", join("b", "medicaid.json")]) {
+  for (const member of ["manifest.json", ...["medicaid", "england", "approvals"].map(name => join("b", `${name}.json`))]) {
     const tree = join(root, "web-" + member.replaceAll("\\", "-").replaceAll("/", "-").replace(".json", ""));
     await fs.cp(stage, tree, { recursive: true });
     await appendFile(join(tree, "g3", pins.g3, member), "x");
