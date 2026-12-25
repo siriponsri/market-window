@@ -80,7 +80,7 @@ describe.skipIf(!FULL_PACK_DIR)("registered G3C web commands", () => {
     expect(row("TH")).toMatchObject({ reviewStatus: "unresolved", datedStatus: "not searched" });
 
     const act = (id: string, action: "verify" | "lock") => client.g3.runLocalAction({ module: "fto", action,
-      payload: { rowId: row(id).id, revision: row(id).revision, role: "Counsel" } });
+      payload: { at: "2026-12-25T08:12:30Z", reviewer: "Reviewer", rowId: row(id).id, revision: row(id).revision, role: "Counsel" } });
     const missing = row("US12778894");
     expect(missing).toMatchObject({ originalClaimSpan: null, sourceIds: ["fda-orange-book"],
       reviewStatus: "claim-missing", reviewAction: "lookup-claim" });

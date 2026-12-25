@@ -35,7 +35,7 @@ function read(module: ModuleQuery["module"], cutoff = revised, territory = "TH",
 function act(action: LocalActionName, rowId: string, revision: unknown, edition = context,
              role = "Patent analyst") {
   return adapter.runLocalAction!({ module: "fto", action,
-    payload: { rowId, revision, role, privateNote: "PRIVATE_TEST_SENTINEL" } }, edition, records);
+    payload: { at: "2026-12-25T08:12:30Z", reviewer: "Reviewer", rowId, revision, role, privateNote: "PRIVATE_TEST_SENTINEL" } }, edition, records);
 }
 
 function find(id: string, cutoff = revised) {

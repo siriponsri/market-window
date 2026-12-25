@@ -62,6 +62,25 @@ interface ReviewRow extends EvidenceRow {
   synthetic: boolean;
 }
 
+interface ReviewActor {
+  by: string;
+  byName: string;
+  on: string;
+}
+
+interface Flag extends ReviewActor {
+  reason: string;
+  resolved?: ReviewActor;
+  withdrawnReview: Partial<Review>;
+  withdrawnOnResolution?: Partial<Review>;
+}
+
+interface Signoff extends ReviewActor {
+  question: string;
+  recipient: string;
+  gaps: string;
+}
+
 interface Review {
   revision: string;
   owner: string;
@@ -69,6 +88,42 @@ interface Review {
   verifiedAt?: string;
   lockedBy?: string;
   lockedAt?: string;
+  verifiedByName?: string;
+  verifiedOn?: string;
+  lockedByName?: string;
+  lockedOn?: string;
+  signoff?: Signoff;
+  flags?: Flag[];
+  withdrawn?: boolean;
+}
+
+const REVIEW_FIELDS = ["verifiedBy", "verifiedAt", "verifiedByName", "verifiedOn",
+  "lockedBy", "lockedAt", "lockedByName", "lockedOn", "signoff"] as const;
+
+function openFlag(entry: Review) {
+  return entry.flags?.find((flag) => !flag.resolved);
+}
+
+function withdraw(review: Review) {
+  const withdrawn = Object.fromEntries(REVIEW_FIELDS
+    .filter((field) => review[field] !== undefined)
+    .map((field) => [field, review[field]]));
+  if (review.verifiedAt) review.withdrawn = true;
+  for (const field of REVIEW_FIELDS) delete review[field];
+  return withdrawn;
+}
+
+function validTime(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime())
+    && date.toISOString() === (value.length === 20 ? value.replace("Z", ".000Z") : value);
+}
+
+function trimmed(value: unknown, min: number, max: number): string | undefined {
+  const clean = typeof value === "string" ? value.trim() : "";
+  const length = [...clean].length;
+  return length >= min && length <= max ? clean : undefined;
 }
 
 const REVIEW_ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"];
@@ -195,10 +250,15 @@ function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, sto
   const token = revision(row, evidence.sources);
   const history = reviews(row, context, storage);
   const current = history.find((entry) => entry.revision === token);
-  const hasPriorReview = history.some((entry) => entry.verifiedAt != null);
+  const flag = history.find(openFlag);
+  const activeFlag = flag && openFlag(flag);
+  const hasPriorReview = history.some((entry) => entry.verifiedAt != null || entry.withdrawn);
   let reviewStatus = "unreviewed";
   let reviewAction = "verify";
-  if (row.kind === "thaiReview") {
+  if (activeFlag) {
+    reviewStatus = "flagged";
+    reviewAction = "resolve-flag";
+  } else if (row.kind === "thaiReview") {
     reviewStatus = "unresolved";
     reviewAction = "lookup";
   } else if (row.route !== row.evidenceRoute) {
@@ -222,8 +282,12 @@ function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, sto
   return {
     ...row, owner: current?.owner ?? row.owner, revision: token, evidenceEdition: evidence.edition,
     reviewStatus, reviewAction, disclaimer: FTO_DISCLAIMER,
-    verifiedBy: current?.verifiedBy ?? null, verifiedAt: current?.verifiedAt ?? null,
-    lockedBy: current?.lockedBy ?? null, lockedAt: current?.lockedAt ?? null,
+    ...Object.fromEntries(REVIEW_FIELDS.map((field) => [
+      field, reviewStatus === "locked" || (field !== "signoff" && reviewStatus === "verified")
+        ? current?.[field] ?? null : null,
+    ])),
+    flagReason: activeFlag?.reason ?? null, flaggedBy: activeFlag?.by ?? null,
+    flaggedByName: activeFlag?.byName ?? null, flaggedOn: activeFlag?.on ?? null,
   };
 }
 
@@ -237,6 +301,7 @@ function task(row: EvidenceRow): LaneCTask | undefined {
     reopened: "Reverify the revised evidence",
     unreviewed: "Review the claim evidence for this scope",
     verified: "Lock the verified row for this scope",
+    flagged: "Resolve the flagged issue",
   };
   const status = String(row.reviewStatus);
   if (Object.hasOwn(labels, status)) {
@@ -351,30 +416,71 @@ function act(action: LocalAction, context: LaneContext, storage: LocalRecords): 
   if (!REVIEW_ROLES.includes(role)) {
     return failure("invalid_role", "role", rowId, "Choose Patent analyst, Regulatory affairs or Counsel.");
   }
-  const history = reviews(seed, context, storage);
+  const name = action.action;
+  if (!["assign", "verify", "lock", "flag", "unflag", "signoff"].includes(name)) {
+    return failure("unsupported_action", "action", rowId, "Choose an FTO review action.");
+  }
+  const at = payload?.at;
+  const reviewer = trimmed(payload?.reviewer, 1, 80);
+  if (name !== "assign" && !validTime(at)) {
+    return failure("invalid_time", "at", rowId, "Enter a valid UTC timestamp.");
+  }
+  if (name !== "assign" && !reviewer) {
+    return failure("invalid_reviewer", "reviewer", rowId, "Enter a name of 1 to 80 characters.");
+  }
+  const actor = { by: role, byName: reviewer!, on: at as string };
+  const history = structuredClone(reviews(seed, context, storage));
   const previous = history.find((entry) => entry.revision === row.revision);
-  const change: Review = previous ? { ...previous } : { revision: row.revision, owner: seed.owner };
-  if (row.reviewStatus === "locked") {
+  const change: Review = previous ?? { revision: row.revision, owner: seed.owner };
+  if (row.reviewStatus === "locked" && name !== "flag" && name !== "signoff") {
     return failure("row_locked", "rowId", rowId, "The scoped revision is locked.");
   }
-  if (action.action === "assign") {
+  if (name === "assign") {
     change.owner = role;
-  } else if (action.action === "verify") {
+  } else if (name === "verify") {
     if (!["unreviewed", "reopened"].includes(row.reviewStatus)) {
       return failure("verification_blocked", "rowId", rowId, "Resolve the scope or dependency before verification.");
     }
     change.verifiedBy = role;
     change.verifiedAt = context.edition.asOf;
-  } else if (action.action === "lock") {
+    change.verifiedByName = actor.byName;
+    change.verifiedOn = actor.on;
+  } else if (name === "lock") {
     if (row.reviewStatus !== "verified") {
       return failure("verification_required", "rowId", rowId, "Verify this revision before locking it.");
     }
     change.lockedBy = role;
     change.lockedAt = context.edition.asOf;
-  } else {
-    return failure("unsupported_action", "action", rowId, "Choose an FTO review action.");
+    change.lockedByName = actor.byName;
+    change.lockedOn = actor.on;
+  } else if (name === "flag") {
+    if (row.reviewStatus === "flagged") {
+      return failure("already_flagged", "rowId", rowId, "Resolve the existing flag first.");
+    }
+    const reason = trimmed(payload?.reason, 3, 500);
+    if (!reason) return failure("invalid_reason", "reason", rowId, "Enter a reason of 3 to 500 characters.");
+    const withdrawnReview = withdraw(change);
+    (change.flags ??= []).push({ ...actor, reason, withdrawnReview });
+  } else if (name === "unflag") {
+    const entry = history.find(openFlag);
+    const flag = entry && openFlag(entry);
+    if (!flag) return failure("flag_required", "rowId", rowId, "This row has no open flag.");
+    flag.resolved = actor;
+    flag.withdrawnOnResolution = withdraw(change);
+  } else if (name === "signoff") {
+    if (row.reviewStatus !== "locked") {
+      return failure("lock_required", "rowId", rowId, "Lock this revision before signing off.");
+    }
+    const signoff = { ...actor, question: "", recipient: "", gaps: "" };
+    for (const field of ["question", "recipient", "gaps"] as const) {
+      const value = trimmed(payload?.[field], 1, 500);
+      if (!value) return failure("invalid_signoff", field, rowId, "Enter 1 to 500 characters.");
+      signoff[field] = value;
+    }
+    change.signoff = signoff;
   }
-  storage.set(recordKey(seed, context), [...history.filter((entry) => entry !== previous), change]);
+  if (!previous) history.push(change);
+  storage.set(recordKey(seed, context), history);
   return { ok: true, data: reviewRow(seed, evidence, context, storage) };
 }
 

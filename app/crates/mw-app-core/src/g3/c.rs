@@ -70,11 +70,79 @@ fn revision(row: &Value, evidence: &Value) -> String {
     json!(key).to_string()
 }
 
+const REVIEW_FIELDS: [&str; 9] = [
+    "verifiedBy", "verifiedAt", "verifiedByName", "verifiedOn",
+    "lockedBy", "lockedAt", "lockedByName", "lockedOn", "signoff",
+];
+
+fn open_flag(entry: &Value) -> Option<usize> {
+    list(entry, "flags").iter().position(|flag| flag["resolved"].is_null())
+}
+
+fn withdraw(review: &mut Value) -> Value {
+    if review["verifiedAt"].is_string() {
+        review["withdrawn"] = json!(true);
+    }
+    let mut fields = serde_json::Map::new();
+    if let Some(record) = review.as_object_mut() {
+        for field in REVIEW_FIELDS {
+            if let Some(value) = record.remove(field) {
+                fields.insert(field.to_owned(), value);
+            }
+        }
+    }
+    Value::Object(fields)
+}
+
+fn valid_time(at: &str) -> bool {
+    let parts = at.as_bytes();
+    if !matches!(parts.len(), 20 | 24) {
+        return false;
+    }
+    for (index, byte) in parts.iter().copied().enumerate() {
+        let expected = match index {
+            4 | 7 => b'-',
+            10 => b'T',
+            13 | 16 => b':',
+            19 if parts.len() == 24 => b'.',
+            x if x == parts.len() - 1 => b'Z',
+            _ if byte.is_ascii_digit() => continue,
+            _ => return false,
+        };
+        if byte != expected {
+            return false;
+        }
+    }
+    let number = |start, end| at.get(start..end).and_then(|s| s.parse::<u32>().ok()).unwrap_or(0);
+    let (year, month, day) = (number(0, 4), number(5, 7), number(8, 10));
+    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let days = match month {
+        2 if leap => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        _ => 0,
+    };
+    (1..=days).contains(&day) && number(11, 13) < 24
+        && number(14, 16) < 60 && number(17, 19) < 60
+}
+
+fn trimmed(value: &str, min: usize, max: usize) -> Option<&str> {
+    // Use the same whitespace set as ECMAScript String.trim().
+    let clean = value.trim_matches(|c| matches!(c,
+        '\u{0009}'..='\u{000d}' | ' ' | '\u{00a0}' | '\u{1680}' | '\u{2000}'..='\u{200a}'
+        | '\u{2028}' | '\u{2029}' | '\u{202f}' | '\u{205f}' | '\u{3000}' | '\u{feff}'));
+    (min..=max).contains(&clean.chars().count()).then_some(clean)
+}
+
 fn review_row(row: &Value, evidence: &Value, history: &[Value]) -> Value {
     let token = revision(row, evidence);
     let current = history.iter().find(|entry| entry["revision"] == token);
-    let prior_review = history.iter().any(|entry| entry["verifiedAt"].is_string());
-    let (status, action) = if row["kind"] == "thaiReview" {
+    let active_flag = history.iter().find_map(|entry| open_flag(entry).map(|index| &entry["flags"][index]));
+    let prior_review = history.iter().any(|entry| entry["verifiedAt"].is_string() || entry["withdrawn"] == true);
+    let (status, action) = if active_flag.is_some() {
+        ("flagged", "resolve-flag")
+    } else if row["kind"] == "thaiReview" {
         ("unresolved", "lookup")
     } else if row["route"] != row["evidenceRoute"] {
         ("rejected", "seek-matching-evidence")
@@ -98,8 +166,16 @@ fn review_row(row: &Value, evidence: &Value, history: &[Value]) -> Value {
     projected["reviewAction"] = json!(action);
     projected["evidenceEdition"] = evidence["edition"].clone();
     projected["disclaimer"] = json!(DISCLAIMER);
-    for field in ["verifiedBy", "verifiedAt", "lockedBy", "lockedAt"] {
-        projected[field] = current.map_or(Value::Null, |entry| entry[field].clone());
+    for field in REVIEW_FIELDS {
+        projected[field] = if status == "locked" || (status == "verified" && field != "signoff") {
+            current.map_or(Value::Null, |entry| entry[field].clone())
+        } else {
+            Value::Null
+        };
+    }
+    for (field, source) in [("flagReason", "reason"), ("flaggedBy", "by"),
+        ("flaggedByName", "byName"), ("flaggedOn", "on")] {
+        projected[field] = active_flag.map_or(Value::Null, |flag| flag[source].clone());
     }
     projected
 }
@@ -115,6 +191,7 @@ fn task(row: &Value) -> Option<Value> {
         "reopened" => "Reverify the revised evidence",
         "unreviewed" => "Review the claim evidence for this scope",
         "verified" => "Lock the verified row for this scope",
+        "flagged" => "Resolve the flagged issue",
         _ if row["kind"] == "thaiLookup" => {
             return Some(json!({"id": format!("lookup/{row_id}"), "rowId": row_id,
                 "owner": "Patent analyst", "label": "Verify the Thai patent record"}));
@@ -365,30 +442,82 @@ fn act(
     if !ROLES.contains(&role) {
         return error("invalid_role", "role", "Choose Patent analyst, Regulatory affairs or Counsel.");
     }
+    if !["assign", "verify", "lock", "flag", "unflag", "signoff"].contains(&name) {
+        return error("unsupported_action", "action", "Choose an FTO review action.");
+    }
+    let at = text(payload, "at");
+    let reviewer = trimmed(text(payload, "reviewer"), 1, 80);
+    if name != "assign" && !valid_time(at) {
+        return error("invalid_time", "at", "Enter a valid UTC timestamp.");
+    }
+    if name != "assign" && reviewer.is_none() {
+        return error("invalid_reviewer", "reviewer", "Enter a name of 1 to 80 characters.");
+    }
+    let actor = json!({"by": role, "byName": reviewer, "on": at});
     let status = text(&row, "reviewStatus");
-    if status == "locked" {
+    if status == "locked" && !["flag", "signoff"].contains(&name) {
         return error("row_locked", "rowId", "The scoped revision is locked.");
     }
     let previous = log.iter().position(|entry| entry["revision"] == row["revision"]);
-    let mut change = previous.map_or_else(
-        || json!({"revision": row["revision"], "owner": seed["owner"]}),
-        |index| log.remove(index),
-    );
+    let index = previous.unwrap_or(log.len());
+    if previous.is_none() {
+        log.push(json!({"revision": row["revision"], "owner": seed["owner"]}));
+    }
+    let change = &mut log[index];
     match name {
         "assign" => change["owner"] = json!(role),
         "verify" if ["unreviewed", "reopened"].contains(&status) => {
             change["verifiedBy"] = json!(role);
             change["verifiedAt"] = edition["asOf"].clone();
+            change["verifiedByName"] = actor["byName"].clone();
+            change["verifiedOn"] = actor["on"].clone();
         }
         "verify" => return error("verification_blocked", "rowId", "Resolve the scope or dependency before verification."),
         "lock" if status == "verified" => {
             change["lockedBy"] = json!(role);
             change["lockedAt"] = edition["asOf"].clone();
+            change["lockedByName"] = actor["byName"].clone();
+            change["lockedOn"] = actor["on"].clone();
         }
         "lock" => return error("verification_required", "rowId", "Verify this revision before locking it."),
-        _ => return error("unsupported_action", "action", "Choose an FTO review action."),
+        "flag" => {
+            if status == "flagged" {
+                return error("already_flagged", "rowId", "Resolve the existing flag first.");
+            }
+            let Some(reason) = trimmed(text(payload, "reason"), 3, 500) else {
+                return error("invalid_reason", "reason", "Enter a reason of 3 to 500 characters.");
+            };
+            let mut flag = actor;
+            flag["reason"] = json!(reason);
+            flag["withdrawnReview"] = withdraw(change);
+            let mut flags = list(change, "flags").to_vec();
+            flags.push(flag);
+            change["flags"] = json!(flags);
+        }
+        "unflag" => {
+            let Some((record, flag)) = log.iter().enumerate()
+                .find_map(|(record, entry)| open_flag(entry).map(|flag| (record, flag))) else {
+                return error("flag_required", "rowId", "This row has no open flag.");
+            };
+            let withdrawn = withdraw(&mut log[index]);
+            log[record]["flags"][flag]["resolved"] = actor;
+            log[record]["flags"][flag]["withdrawnOnResolution"] = withdrawn;
+        }
+        "signoff" => {
+            if status != "locked" {
+                return error("lock_required", "rowId", "Lock this revision before signing off.");
+            }
+            let mut signoff = actor;
+            for field in ["question", "recipient", "gaps"] {
+                let Some(value) = trimmed(text(payload, field), 1, 500) else {
+                    return error("invalid_signoff", field, "Enter 1 to 500 characters.");
+                };
+                signoff[field] = json!(value);
+            }
+            change["signoff"] = signoff;
+        }
+        _ => unreachable!("review action validated above"),
     }
-    log.push(change);
     (success(review_row(seed, evidence, &log)), Some(ReviewWrite::Set(key, json!(log))))
 }
 
@@ -437,7 +566,7 @@ mod tests {
 
     fn action(name: &str, row: &Value, role: &str) -> Value {
         json!({"module":"fto","action":name,"payload":{"rowId":row["id"],"revision":row["revision"],
-            "role":role,"privateNote":"PRIVATE_TEST_SENTINEL"}})
+            "role":role,"reviewer":"Reviewer","at":"2026-12-25T08:12:30Z","privateNote":"PRIVATE_TEST_SENTINEL"}})
     }
 
     #[test]
