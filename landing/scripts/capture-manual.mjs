@@ -93,8 +93,24 @@ async function prepared(page, suffix, app) {
   await capture(page, suffix, "prepared", "[data-testid=decision]", ["[data-testid=decision-finding]"]);
   await page.goto(drug + "/market");
   await capture(page, suffix, "medicaid", "[data-testid=market-panel]", ["[data-testid=market-national-note]"]);
+  await page.locator('[data-testid=market-pack-jump][data-measure="england-items"]').click();
+  await capture(page, suffix, "england", '[data-testid=market-panel][data-measure="england-items"]', ["[data-testid=market-england-note]"]);
+  await page.goto(drug + "/regulatory");
+  await capture(page, suffix, "approvals", "main", ['a[href*="accessdata.fda.gov"]']);
   await page.goto(drug + "/scientific");
   await capture(page, suffix, "studies", "[data-testid=study-table]", ["tbody a"]);
+  await page.goto(drug + "/fto");
+  await page.locator("#fto-reviewer").fill(suffix.startsWith("th") ? "ผู้ทบทวนตัวอย่าง" : "Example Reviewer");
+  await capture(page, suffix, "review-name", "main", ["#fto-reviewer"], '[data-act="verify"]');
+  await capture(page, suffix, "review", "tr[data-status=unreviewed]", ['[data-act="verify"]']);
+  await page.locator('tr[data-status=unreviewed] [data-act="verify"]').first().click();
+  await page.locator("tr[data-status=verified]").first().waitFor();
+  await page.goto(app + "#/papers/letter/U%3A53AXN4NNHX");
+  await page.getByTestId("paper-form").getByRole("checkbox").first().check();
+  await capture(page, suffix, "papers", "main", ["nav.kinds"], "[data-testid=paper-preview] ol li");
+  await capture(page, suffix, "letter", "main", ["#route"], "[data-testid=paper-preview] ol li");
+  await page.goto(app + "#/workspace");
+  await capture(page, suffix, "workspace", "[data-testid=workspace]", [".groups"]);
 }
 
 async function session(lang, width) {

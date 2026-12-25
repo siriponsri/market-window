@@ -1,4 +1,56 @@
 {
+  "approvals-en": {
+    "file": "approvals-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 32.2265625,
+        "y": 42.88671875,
+        "width": 13.326416015625,
+        "height": 2.75
+      }
+    ]
+  },
+  "approvals-en-phone": {
+    "file": "approvals-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 6.923076923076923,
+        "y": 40.92664930555556,
+        "width": 43.73798076923077,
+        "height": 3.0555555555555554
+      }
+    ]
+  },
+  "approvals-th": {
+    "file": "approvals-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 32.1533203125,
+        "y": 42.203125,
+        "width": 15.115966796875,
+        "height": 3
+      }
+    ]
+  },
+  "approvals-th-phone": {
+    "file": "approvals-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 6.923076923076923,
+        "y": 35.846354166666664,
+        "width": 49.611378205128204,
+        "height": 3.3333333333333335
+      }
+    ]
+  },
   "awards-en": {
     "file": "awards-en.webp",
     "width": 2560,
@@ -211,9 +263,61 @@
     "marks": [
       {
         "x": 4.102564102564102,
-        "y": 35.60112847222222,
+        "y": 35.462239583333336,
         "width": 31.498397435897434,
         "height": 4.012586805555555
+      }
+    ]
+  },
+  "england-en": {
+    "file": "england-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 41.12109375,
+        "width": 74.21875,
+        "height": 6.19921875
+      }
+    ]
+  },
+  "england-en-phone": {
+    "file": "england-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 32.12022569444444,
+        "width": 83.07692307692308,
+        "height": 20.6640625
+      }
+    ]
+  },
+  "england-th": {
+    "file": "england-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 40.125,
+        "width": 74.21875,
+        "height": 7.22265625
+      }
+    ]
+  },
+  "england-th-phone": {
+    "file": "england-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 27.447916666666668,
+        "width": 83.07692307692308,
+        "height": 20.06293402777778
       }
     ]
   },
@@ -362,6 +466,58 @@
         "y": 16.74262152777778,
         "width": 83.07692307692308,
         "height": 8.30295138888889
+      }
+    ]
+  },
+  "letter-en": {
+    "file": "letter-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 22.5,
+        "y": 40.2109375,
+        "width": 28.125,
+        "height": 5.25
+      }
+    ]
+  },
+  "letter-en-phone": {
+    "file": "letter-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 7.17948717948718,
+        "y": 39.46831597222222,
+        "width": 85.64102564102564,
+        "height": 5.833333333333333
+      }
+    ]
+  },
+  "letter-th": {
+    "file": "letter-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 22.5,
+        "y": 40.91796875,
+        "width": 28.125,
+        "height": 5.5
+      }
+    ]
+  },
+  "letter-th-phone": {
+    "file": "letter-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 7.17948717948718,
+        "y": 34.47265625,
+        "width": 85.64102564102564,
+        "height": 6.111111111111111
       }
     ]
   },
@@ -548,7 +704,7 @@
     "marks": [
       {
         "x": 21.953125,
-        "y": 41.123046875,
+        "y": 41.12109375,
         "width": 74.21875,
         "height": 6.19921875
       }
@@ -561,7 +717,7 @@
     "marks": [
       {
         "x": 8.461538461538462,
-        "y": 32.096354166666664,
+        "y": 32.03559027777778,
         "width": 83.07692307692308,
         "height": 20.6640625
       }
@@ -574,7 +730,7 @@
     "marks": [
       {
         "x": 21.953125,
-        "y": 40.095703125,
+        "y": 40.125,
         "width": 74.21875,
         "height": 7.22265625
       }
@@ -587,7 +743,7 @@
     "marks": [
       {
         "x": 8.461538461538462,
-        "y": 25.536024305555557,
+        "y": 25.50347222222222,
         "width": 83.07692307692308,
         "height": 24.075520833333332
       }
@@ -846,6 +1002,58 @@
         "y": 35.544704861111114,
         "width": 74.35897435897436,
         "height": 4.012586805555555
+      }
+    ]
+  },
+  "papers-en": {
+    "file": "papers-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 22.5,
+        "y": 21.38671875,
+        "width": 73.125,
+        "height": 5.224609375
+      }
+    ]
+  },
+  "papers-en-phone": {
+    "file": "papers-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 7.17948717948718,
+        "y": 25.72048611111111,
+        "width": 85.64102564102564,
+        "height": 18.248697916666668
+      }
+    ]
+  },
+  "papers-th": {
+    "file": "papers-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 22.5,
+        "y": 22.8203125,
+        "width": 73.125,
+        "height": 5.736328125
+      }
+    ]
+  },
+  "papers-th-phone": {
+    "file": "papers-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 7.17948717948718,
+        "y": 27.03342013888889,
+        "width": 85.64102564102564,
+        "height": 19.954427083333332
       }
     ]
   },
@@ -1131,6 +1339,110 @@
       }
     ]
   },
+  "review-en": {
+    "file": "review-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 89.197998046875,
+        "y": 41.767578125,
+        "width": 5.115966796875,
+        "height": 5
+      }
+    ]
+  },
+  "review-en-phone": {
+    "file": "review-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 27.872596153846153,
+        "y": 39.674479166666664,
+        "width": 16.790865384615383,
+        "height": 5.555555555555555
+      }
+    ]
+  },
+  "review-name-en": {
+    "file": "review-name-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 41.669921875,
+        "width": 19.879150390625,
+        "height": 5
+      }
+    ]
+  },
+  "review-name-en-phone": {
+    "file": "review-name-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 39.661458333333336,
+        "width": 65.24439102564102,
+        "height": 5.555555555555555
+      }
+    ]
+  },
+  "review-name-th": {
+    "file": "review-name-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 21.953125,
+        "y": 41.15234375,
+        "width": 21.121826171875,
+        "height": 5
+      }
+    ]
+  },
+  "review-name-th-phone": {
+    "file": "review-name-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 8.461538461538462,
+        "y": 34.77430555555556,
+        "width": 69.32291666666667,
+        "height": 5.555555555555555
+      }
+    ]
+  },
+  "review-th": {
+    "file": "review-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 83.179931640625,
+        "y": 41.1953125,
+        "width": 5.244140625,
+        "height": 5
+      }
+    ]
+  },
+  "review-th-phone": {
+    "file": "review-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 34.455128205128204,
+        "y": 34.81553819444444,
+        "width": 17.21153846153846,
+        "height": 5.555555555555555
+      }
+    ]
+  },
   "search-empty-en": {
     "file": "search-empty-en.webp",
     "width": 2560,
@@ -1318,7 +1630,7 @@
     "marks": [
       {
         "x": 21.953125,
-        "y": 42.76953125,
+        "y": 42.89453125,
         "width": 7.14111328125,
         "height": 2.75
       }
@@ -1331,7 +1643,7 @@
     "marks": [
       {
         "x": 8.461538461538462,
-        "y": 40.96788194444444,
+        "y": 40.82899305555556,
         "width": 23.4375,
         "height": 3.0555555555555554
       }
@@ -1357,7 +1669,7 @@
     "marks": [
       {
         "x": 8.461538461538462,
-        "y": 35.96788194444444,
+        "y": 35.82899305555556,
         "width": 24.903846153846153,
         "height": 3.3333333333333335
       }
@@ -1412,6 +1724,58 @@
         "y": 38.869357638888886,
         "width": 21.959134615384617,
         "height": 5.555555555555555
+      }
+    ]
+  },
+  "workspace-en": {
+    "file": "workspace-en.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 20.625,
+        "y": 34.859375,
+        "width": 65,
+        "height": 18.6484375
+      }
+    ]
+  },
+  "workspace-en-phone": {
+    "file": "workspace-en-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 4.102564102564102,
+        "y": 32.07899305555556,
+        "width": 91.7948717948718,
+        "height": 20.72048611111111
+      }
+    ]
+  },
+  "workspace-th": {
+    "file": "workspace-th.webp",
+    "width": 2560,
+    "height": 1600,
+    "marks": [
+      {
+        "x": 20.625,
+        "y": 33.375,
+        "width": 69.0625,
+        "height": 20.6953125
+      }
+    ]
+  },
+  "workspace-th-phone": {
+    "file": "workspace-th-phone.webp",
+    "width": 780,
+    "height": 1440,
+    "marks": [
+      {
+        "x": 4.102564102564102,
+        "y": 26.106770833333332,
+        "width": 91.7948717948718,
+        "height": 22.994791666666668
       }
     ]
   }

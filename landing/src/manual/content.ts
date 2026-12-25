@@ -89,6 +89,18 @@ export const steps: { title: Copy; brief: Copy; href: string; points: Point[] }[
     ],
   },
   {
+    title: ["ทบทวนและส่งต่องาน", "Review and hand over your work"],
+    brief: ["งานทบทวนและเอกสารฉบับร่างเก็บไว้ในอุปกรณ์ของคุณ ไม่ส่งขึ้นเซิร์ฟเวอร์", "Your reviews and drafts stay on your device and are not sent to a server."],
+    href: "/app/#/papers",
+    points: [
+      ["review-name", ["ในหน้า FTO ให้ใส่ชื่อผู้ทบทวนก่อนเริ่มบันทึกผล", "On the FTO page, enter the reviewer's name before you record a result."]],
+      ["review", ["อ่านข้อความข้อถือสิทธิ แล้วกดยืนยัน หรือแจ้งประเด็นพร้อมเหตุผล", "Read the claim text, then verify the row or flag an issue with a reason."]],
+      ["papers", ["เปิดเอกสารงานของยา แล้วเลือกประเภทเอกสาร", "Open the working documents of the drug and choose a type."]],
+      ["letter", ["เลือกผู้รับและรายการที่จะแนบ แล้วพิมพ์หรือบันทึกเป็น PDF", "Choose the recipient and the records to enclose, then print or save a PDF."]],
+      ["workspace", ["สำรองงานเป็นไฟล์เดียว แล้วเปิดต่อในอุปกรณ์เครื่องอื่น", "Back up your work to one file and open it again on another device."]],
+    ],
+  },
+  {
     title: ["ติดตามยาใน Monitor", "Follow a drug in Monitor"],
     brief: ["ตั้งรอบติดตามหรือเลือกยาที่อยู่ในรายการเพื่ออ่านรายงาน", "Set a reporting schedule or choose an existing drug to read its report."],
     href: monitor,
@@ -118,6 +130,7 @@ export const railLabels: Copy[] = [
   ["ราคาและจัดซื้อ", "Thai prices"],
   ["คู่แข่งและสิทธิบัตร", "Patents"],
   ["แฟ้มข้อมูลยา", "Dossiers"],
+  ["ส่งต่องาน", "Hand-over"],
   ["ติดตามยา", "Monitor"],
   ["ขอบเขตของผล", "Limits"],
 ];
@@ -134,5 +147,5 @@ export const tools: [string, Copy][] = [
 export const openingScenes: Record<string, string[]> = {
   "step-1": ["search-empty", "search-partial"],
   "step-5": ["competitors-closed"],
-  "step-7": ["monitor-empty"],
+  "step-8": ["monitor-empty"],
 };

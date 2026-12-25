@@ -19,7 +19,7 @@ test("starts in Thai, remembers English, and reaches the real app", async ({ pag
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Market Window manual");
   await page.goto("/manual/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator(".manual-try")).toHaveCount(8);
+  await expect(page.locator(".manual-try")).toHaveCount(9);
   await expect(page.locator(".manual-try").first()).toHaveAttribute("href", "/app/");
 });
 
@@ -63,7 +63,7 @@ test("static Thai guide works with JavaScript disabled", async ({ browser }) => 
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/manual/");
   await expect(page.locator("html")).toHaveAttribute("lang", "th");
-  await expect(page.locator(".manual-step")).toHaveCount(8);
+  await expect(page.locator(".manual-step")).toHaveCount(9);
   await expect(page.locator("#step-1 img").first()).toBeVisible();
   await expect(page.locator(".manual-scene figcaption").first()).toBeVisible();
   await expect(page.locator(".manual-controls").first()).toBeHidden();
@@ -90,7 +90,7 @@ for (const lang of ["th", "en"]) {
         }));
         return images.length;
       });
-      expect(loaded).toBe(8);
+      expect(loaded).toBe(9);
       const tops = await page.locator(".manual-rail li").evaluateAll(items => new Set(items.map(item => Math.round(item.getBoundingClientRect().top))).size);
       expect(tops, "the step rail stays on one row").toBe(1);
       await page.screenshot({ path: info.outputPath(`manual-${lang}-${width}.png`), fullPage: true });
