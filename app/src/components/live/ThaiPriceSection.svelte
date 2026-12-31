@@ -115,7 +115,8 @@
         {t3b("thpSourceLine", { date: t3b("thpAnnouncementDate"), hash })}
       </p>
     {:else}
-      <div class="thp-tablewrap">
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex: keyboard access to the horizontally scrolling table -->
+      <div class="thp-tablewrap twrap" role="region" aria-label={t3b("thpCaption", { ingredient })} tabindex="0">
         <table class="thp-table" data-testid="thp-table">
           <caption class="thp-caption">{t3b("thpCaption", { ingredient })}</caption>
           <thead>

@@ -65,18 +65,18 @@ describe("proof figures come from the app summary, not from hand-typed HTML", ()
 });
 
 describe("public app entry", () => {
-  it("sends every entry link straight to the app route, apart from the manual", () => {
+  it("sends every entry link straight to the app route, excluding the manual and sample drugs", () => {
     expect(APP_ROUTE).toBe("/app/");
     const entryHrefs = [...landingHtml.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)]
       .map((m) => m[1])
-      .filter((href) => !href.startsWith("#") && !href.startsWith("https://") && href !== "/manual/");
+      .filter((href) => !href.startsWith("#") && !href.startsWith("https://") && href !== "/manual/" && href !== "/app/#/drug/U%3A53AXN4NNHX/" && !href.startsWith(APP_ROUTE + "#/live/"));
     expect(entryHrefs.length).toBeGreaterThan(0);
     expect(entryHrefs).toEqual(entryHrefs.map(() => APP_ROUTE));
   });
 
-  it("labels the entry in Thai and English", () => {
+  it("labels the static entry in English", () => {
     expect(landingHtml).toContain(`href="${APP_ROUTE}"`);
-    expect(landingHtml).toContain('data-i18n="cta.app">เข้าใช้งานโปรแกรม');
-    expect(landingHtml).toContain('data-i18n="footer.app">เข้าใช้งานโปรแกรม');
+    expect(landingHtml).toContain('data-i18n="cta.app">Open app');
+    expect(landingHtml).toContain('data-i18n="footer.app">Open app');
   });
 });

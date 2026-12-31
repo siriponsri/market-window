@@ -1,3 +1,5 @@
 # Pinned pack bytes are hashed; keep them byte-exact on every checkout.
 data-pack/** -text
 app/pins.json -text
+# Keep the published captions identical across platforms.
+tools/public-site/tour/*.vtt -text

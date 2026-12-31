@@ -1,83 +1,90 @@
 ---
 name: Market Window
-description: Pharmaceutical Opportunity Intelligence. A formal, dated, source-traced dossier reader in navy and off-white, refined from the incumbent look.
+description: Medical evidence reader with hand-drawn illustration, editorial headings and dated source records.
 colors:
-  navy: "#0b2545"
-  navy-hover: "#13315c"
-  heading: "#0b2545"
-  ink: "#1d2433"
-  ink-soft: "#2c3445"
-  muted: "#5b6474"
-  hairline: "#d5dae1"
-  control-border: "#7a8596"
-  page: "#f3f5f8"
+  turquoise: "#1cd7c7"
+  rose: "#cf9994"
+  ochre: "#b35817"
+  pink: "#e749a6"
+  red: "#d71c2c"
+  action: "#08776f"
+  emphasis: "#b92176"
+  navy: "#17212f"
+  navy-hover: "#214d52"
+  heading: "#17212f"
+  ink: "#17212f"
+  ink-soft: "#394c58"
+  muted: "#536373"
+  hairline: "#d6e1e2"
+  control-border: "#72848d"
+  page: "#f6f9f8"
   surface: "#ffffff"
-  surface-raised: "#f8f9fb"
-  link: "#0b5cad"
-  selected: "#e8f0fb"
+  surface-raised: "#f0f5f5"
+  link: "#076e67"
+  selected: "#def6f1"
   observed: "#1d6b3a"
   observed-bg: "#e6f3ea"
   gap: "#8a5a00"
   gap-bg: "#fff3d6"
   gap-line: "#d9a93f"
-  alert: "#b42318"
-  alert-bg: "#fdecea"
+  alert: "#bb1527"
+  alert-bg: "#ffedf0"
   neutral-bg: "#eceff3"
-  bar-strong: "#0b2545"
-  bar-soft: "#8fa3bf"
-  topbar: "#0b2545"
-  on-topbar: "#c9d6ea"
-  dark-heading: "#dbe6f7"
-  dark-ink: "#e6ecf6"
-  dark-ink-soft: "#c9d3e3"
-  dark-muted: "#a3afc2"
-  dark-hairline: "#26364f"
-  dark-control-border: "#6f819b"
-  dark-page: "#0c1626"
-  dark-surface: "#121f35"
-  dark-surface-raised: "#17263f"
-  dark-link: "#82b6f2"
-  dark-selected: "#1b3358"
+  bar-strong: "#08776f"
+  bar-soft: "#b35817"
+  topbar: "#ffffff"
+  on-topbar: "#17212f"
+  dark-heading: "#ffffff"
+  dark-ink: "#f1f5fa"
+  dark-ink-soft: "#d1dfeb"
+  dark-muted: "#b1c1cc"
+  dark-hairline: "#384959"
+  dark-control-border: "#8195a3"
+  dark-page: "#10161e"
+  dark-surface: "#1b2531"
+  dark-surface-raised: "#222f3b"
+  dark-link: "#1cd7c7"
+  dark-selected: "#153d40"
   dark-observed: "#7dd6a0"
   dark-observed-bg: "#12301f"
   dark-gap: "#f2bc5e"
   dark-gap-bg: "#2f2410"
   dark-gap-line: "#8a6a22"
-  dark-alert: "#ff9f93"
-  dark-alert-bg: "#3a1714"
+  dark-alert: "#ff8993"
+  dark-alert-bg: "#421e26"
   dark-neutral-bg: "#223250"
-  dark-bar-strong: "#82b6f2"
-  dark-bar-soft: "#4a6283"
-  dark-topbar: "#08111f"
+  dark-bar-strong: "#1cd7c7"
+  dark-bar-soft: "#cf9994"
+  dark-topbar: "#1b2531"
 typography:
   display:
-    fontFamily: "Source Sans 3, Noto Sans Thai, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Anuphan, Segoe UI, system-ui, sans-serif"
     fontSize: "2.125rem"
     fontWeight: 700
     lineHeight: 1.15
-    letterSpacing: "-0.005em"
+    letterSpacing: "normal"
   figure:
-    fontFamily: "Source Sans 3, Noto Sans Thai, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Anuphan, Segoe UI, system-ui, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 700
     lineHeight: 1.25
   title:
-    fontFamily: "Source Sans 3, Noto Sans Thai, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Anuphan, Segoe UI, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1.3
   body:
-    fontFamily: "Source Sans 3, Noto Sans Thai, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Anuphan, Segoe UI, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
   secondary:
-    fontFamily: "Source Sans 3, Noto Sans Thai, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Anuphan, Segoe UI, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Source Sans 3, Noto Sans Thai, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Anuphan, Segoe UI, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.4
@@ -140,9 +147,19 @@ components:
 
 # Design System: Market Window
 
-Source of truth for tokens: the frontmatter above. Runtime copy: `docs/design/prototypes/mw.css`. Prototypes: `docs/design/prototypes/`. Study: `docs/design/VISUAL-STUDY-2.md`. Product context: `PRODUCT.md`.
+## Medical edition, 31 December 2026
 
-## Overview
+Use the screen palette above with [application styles](app/src/shell.css), [landing and manual styles](landing/src/styles/medical.css) and the [tour](tools/public-site/tour/tour.css). The earlier prototype notes below preserve the reasoning for evidence states and print. The medical edition supersedes earlier screen colors, typography, navigation and motion.
+
+* Lead with the medicine and the question. Keep the date, geography and sources beside the answer. Allow a reader to open the worked example without creating an account.
+* Use Anuphan for reading and controls. Use Newsreader italic for a short English emphasis. Keep Thai phrases together and use natural spacing.
+* Give turquoise a darker counterpart for small text or actions against white. Use rose and ochre sparingly in the illustration. Pink draws attention to a question. Reserve a labeled red state for an actual warning.
+* The flower and cross belong to the brand. The illustrated reviewer and magnifier are decorative. Keep quantitative plots separate.
+* The tour has no decorative enclosure. The film fills the dialog. Soften the page behind it and let playback controls disappear during viewing. Keep the close action accessible. Provide captions, direct app access and an explicit play gesture when motion or data saving is requested.
+
+See [review and implementation](docs/receipts/MW-SHOWCASE.md).
+
+## Earlier prototype reference
 
 **Creative North Star: "The Dated Ledger"**
 
@@ -183,9 +200,9 @@ A restrained palette of tinted neutrals, one navy, one blue for interaction, and
 
 ## Typography
 
-**Display and Body Font:** Source Sans 3 (SIL OFL 1.1, variable, Latin and Latin Extended), with Noto Sans Thai (SIL OFL 1.1, variable, Thai) taking over by `unicode-range`. Fallback: Segoe UI, system-ui, sans-serif. Fonts are bundled as woff2 beside the prototypes with their OFL texts.
+The English display face is Newsreader. Use its italic cut for a whole phrase in the introductory headline. Keep numbers, forms, navigation, long copy and Thai in Anuphan. The variable WOFF2 files ship locally with SIL OFL 1.1 notices. See the [asset inventory](docs/receipts/MW-SHOWCASE.md).
 
-**Character:** a humanist sans with a calm, document-like voice. Source Sans 3 and Noto Sans Thai share open apertures and a similar stroke contrast, so mixed Thai and Latin lines sit on one rhythm.
+A first visit opens in English regardless of browser locale. An explicit supported language in the URL takes priority over the saved choice. Both public entries, the manual and the player should honor that choice. The recorded walkthrough demonstrates Thai mode, with a separate English caption track.
 
 ### Hierarchy
 - **Display** (700, 2.125rem, 1.15): the page title, one per page.
@@ -223,7 +240,7 @@ Spacing scale: 4, 8, 12, 16, 24, 32, 48 px. Tight inside groups (8 to 12), gener
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal: Page, Paper and Raised Paper, separated by 1px hairlines. Only the evidence drawer lifts, with `box-shadow: 0 10px 28px rgba(11, 37, 69, .18)` (dark theme `rgba(0, 0, 0, .5)`), a real offset and blur. No glow, no blur-as-decoration, no gradient fills.
+Flat by default. Depth is tonal: Page, Paper and Raised Paper, separated by 1px hairlines. Only the evidence drawer lifts, with `box-shadow: 0 10px 28px rgba(11, 37, 69, .18)` (dark theme `rgba(0, 0, 0, .5)`), a real offset and blur. Keep reading surfaces quiet. The owner approved gradients, particles, luminous motion and a glass video player on 31 December 2026. These effects belong at entry points and transitions. They must preserve legible content, focus and reduced motion.
 
 ### Named Rules
 **The Flat Until Summoned Rule.** A surface is flat at rest. Only a drawer or popover that interrupts the page may cast a shadow.
@@ -293,7 +310,7 @@ Selection tint uses Selected; scrollbars use Control Border on transparent; unde
 
 ### Don't:
 - **Don't** stack banners above content. One top bar; the legal sentence lives in the bottom bar.
-- **Don't** use one-sided accent borders on panels or rows, gradients, glow, glass, or decorative illustration.
+- **Don't** use one-sided accent borders on panels or rows. Keep animated decoration clear of evidence and working tables.
 - **Don't** use "clear", "safe", "infringes", "valid", a traffic light, or a generic "verified" badge.
 - **Don't** use em dashes or middle dots as separators in UI text, and no uppercase or letter-spacing on Thai.
 - **Don't** introduce a third data colour, a seventh type size or a fourth top-level navigation level.

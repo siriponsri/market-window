@@ -20,6 +20,7 @@ function picture(desktop: Shot, phone: Shot | undefined, alt: string, eager = fa
 function guide(lang: Lang, shots: Record<string, Shot>) {
   const copy = (text: Copy) => escape(lang === "th" ? protectThai(text[0]) : text[1]);
   const title = copy(ui.title);
+  const heading = lang === "en" ? title.replace("Market Window ", "Market&nbsp;Window<br> ") : title;
   const ids = steps.map((_, i) => `step-${i + 1}`);
   const rail = railLabels.map((label, i) => `<li><a href="#${ids[i]}"${i === 0 ? ' aria-current="step"' : ""}><span>${i + 1}</span> <span class="rail-name">${copy(label)}</span></a></li>`).join("");
 
@@ -82,7 +83,7 @@ function guide(lang: Lang, shots: Record<string, Shot>) {
       </div>
     </div></header>
     <main class="container manual-main" id="manual-main">
-      <div class="manual-intro"><div><h1>${title}</h1><p>${copy(ui.intro)}</p><a class="btn btn-coral" href="#step-1">${lang === "th" ? "เริ่มอ่านคู่มือ" : "Start the guide"}</a></div>
+      <div class="manual-intro"><div><h1>${heading}</h1><p>${copy(ui.intro)}</p><a class="btn btn-coral" href="#step-1">${lang === "th" ? "เริ่มอ่านคู่มือ" : "Start the guide"}</a></div>
         ${hero ? `<div class="manual-hero-shot">${picture(hero, undefined, copy(steps[1].title), true)}</div>` : ""}
       </div>
       <div class="manual-layout">
@@ -104,5 +105,5 @@ function guide(lang: Lang, shots: Record<string, Shot>) {
 
 export function manualHtml() {
   const shots: Record<string, Shot> = JSON.parse(readFileSync(new URL("../../public/shots/manual/shots.json", import.meta.url), "utf8"));
-  return `<div id="manual-root">${guide("th", shots)}</div><template id="manual-th">${guide("th", shots)}</template><template id="manual-en">${guide("en", shots)}</template>`;
+  return `<div id="manual-root">${guide("en", shots)}</div><template id="manual-th">${guide("th", shots)}</template><template id="manual-en">${guide("en", shots)}</template>`;
 }

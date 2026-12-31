@@ -7,8 +7,8 @@ import type { Lang } from "./dates.ts";
 type Entry = { en: string; th: string };
 
 export const STRINGS = {
-  homeBandLedeA: { en: "Pick a prepared case or pull live public data for any drug.", th: "เลือกแฟ้มที่เตรียมไว้ หรือดึงข้อมูลสาธารณะสดของยาตัวใดก็ได้" },
-  homeBandLedeB: { en: "No key needed.", th: "ไม่ต้องใช้คีย์" },
+  homeBandLedeA: { en: "Search by name or open an existing report to check usage, product listings and patents.", th: "ค้นชื่อยาหรือเปิดแฟ้มเพื่อดูการใช้ยา รายการผลิตภัณฑ์ และสิทธิบัตร" },
+  homeBandLedeB: { en: "Check the source dates before deciding.", th: "ตรวจวันของข้อมูลก่อนตัดสินใจ" },
   homeSearchPh: { en: "e.g. metformin", th: "เช่น metformin" },
   homeSearchGo: { en: "Search", th: "ค้นหา" },
   homeLiveTitle: { en: "Start with a real drug", th: "เริ่มจากยาจริง" },
@@ -19,16 +19,17 @@ export const STRINGS = {
   homeMonitorNoReport: { en: "No report yet", th: "ยังไม่มีรายงาน" },
   homeMonitorNone2: { en: "Nothing is being watched. Add a drug in Monitor.", th: "ยังไม่มียาที่ติดตาม เพิ่มยาได้ในหน้าติดตาม" },
   navGroupResearch: { en: "Research a drug", th: "ค้นคว้าข้อมูลยา" },
-  navGroupFollow: { en: "Follow", th: "ติดตาม" },
+  navGroupFollow: { en: "Monitoring and replay", th: "การติดตามและทบทวน" },
   navGroupTools: { en: "Evidence and tools", th: "หลักฐานและเครื่องมือ" },
   navCollapse: { en: "Collapse menu", th: "ย่อเมนู" },
   navExpand: { en: "Expand menu", th: "ขยายเมนู" },
   navMenuOpen: { en: "Open menu", th: "เปิดเมนู" },
   navMenuClose: { en: "Close menu", th: "ปิดเมนู" },
   navCase: { en: "This case", th: "แฟ้มนี้" },
-  homeBandTitle: { en: "Find the drug to study", th: "ค้นหายาที่จะศึกษา" },
-  homeBandLede: { en: "Pick a prepared case or pull live public data for any drug. No key needed.", th: "เลือกแฟ้มที่เตรียมไว้ หรือดึงข้อมูลสาธารณะสดของยาตัวใดก็ได้ ไม่ต้องใช้คีย์" },
-  homeSearchLabel: { en: "Drug name, synonym or UNII", th: "ชื่อยา ชื่อพ้อง หรือรหัส UNII" },
+  homeBandTitle: { en: "Find the drug", th: "ค้นหายาที่จะศึกษา" },
+  homeBandEmphasis: { en: "to study", th: "ที่จะศึกษา" },
+  homeBandLede: { en: "Search by name or open an existing report to check usage, product listings and patents. Check the source dates before deciding.", th: "ค้นชื่อยาหรือเปิดแฟ้มเพื่อดูการใช้ยา รายการผลิตภัณฑ์ และสิทธิบัตร ตรวจวันของข้อมูลก่อนตัดสินใจ" },
+  homeSearchLabel: { en: "Drug name or ingredient ID", th: "ชื่อยาหรือรหัสสารสำคัญ" },
   homeGroupPrepared: { en: "Prepared cases", th: "แฟ้มที่เตรียมไว้" },
   homeGroupLive: { en: "Live lookup", th: "ดึงข้อมูลสด" },
   homeNoPrepared: { en: "No prepared case matches.", th: "ไม่พบแฟ้มที่ตรงกัน" },
@@ -123,7 +124,7 @@ export const STRINGS = {
   },
   legalData: {
     en: "{n} drugs, frozen {date}. Open data, no key.",
-    th: "ยา {n} รายการ ล็อกข้อมูลเมื่อ {date} ข้อมูลเปิด ไม่ต้องใช้คีย์",
+    th: "ยา {n} รายการ ล็อกข้อมูลเมื่อ {date} ข้อมูลเปิด ตรวจวันของข้อมูลก่อนตัดสินใจ",
   },
   navMain: { en: "Main", th: "เมนูหลัก" },
   navDossiers: { en: "Dossiers", th: "แฟ้มข้อมูลยา" },
@@ -174,9 +175,9 @@ export const STRINGS = {
   startTitle: { en: "Open one drug", th: "เปิดแฟ้มข้อมูลยา" },
   startLede: {
     en: "Search the {n} drugs in the frozen US forecast by name, synonym or UNII. No key and no account are needed.",
-    th: "ค้นหายา {n} รายการในการพยากรณ์สหรัฐฯ ที่ล็อกไว้ ด้วยชื่อ ชื่อพ้อง หรือรหัส UNII ไม่ต้องใช้คีย์หรือบัญชี",
+    th: "ค้นหายา {n} รายการในการพยากรณ์สหรัฐฯ ที่ล็อกไว้ ด้วยชื่อ ชื่อพ้อง หรือรหัส UNII ตรวจวันของข้อมูลก่อนตัดสินใจหรือบัญชี",
   },
-  searchLabel: { en: "Drug name, synonym or UNII", th: "ชื่อยา ชื่อพ้อง หรือรหัส UNII" },
+  searchLabel: { en: "Drug name or ingredient ID", th: "ชื่อยาหรือรหัสสารสำคัญ" },
   searchHint: {
     en: "Names come from the FDA substance registry (GSRS) and the released roster. Brand names and synonyms match too. The UNII stays visible as the identifier.",
     th: "ชื่อมาจากทะเบียนสารของ FDA (GSRS) และรายชื่อที่เผย⁠แพร่ ค้นด้วยชื่อการค้าและชื่อพ้องได้ รหัส UNII ยังแสดงไว้เป็นตัวระบุ",
@@ -357,7 +358,7 @@ export const STRINGS = {
   noLink: { en: "No public link for this fixture", th: "ไม่มีลิงก์สาธารณะสำหรับข้อมูลทดสอบนี้" },
   legalReplay: {
     en: "Historical replay of real public data. Open data, no key.",
-    th: "เล่นซ้ำข้อมูลสาธารณะจริงย้อนหลัง ข้อมูลเปิด ไม่ต้องใช้คีย์",
+    th: "เล่นซ้ำข้อมูลสาธารณะจริงย้อนหลัง ข้อมูลเปิด ตรวจวันของข้อมูลก่อนตัดสินใจ",
   },
   srcOrangeBook: { en: "US FDA Orange Book, archived edition", th: "Orange Book ของ FDA สหรัฐฯ รุ่นที่เก็บถาวร" },
   srcEvp: { en: "Development case table (LOE-Bench)", th: "ตารางกรณีชุดพัฒนา (LOE-Bench)" },
@@ -961,8 +962,8 @@ export const STRINGS = {
   liveSearchGo: { en: "Search", th: "ค้นหา" },
   liveLoading: { en: "Loading live data", th: "กำลังโหลดข้อมูลสด" },
   liveSearchHint: {
-    en: "Fetches current public data for any drug name. No key needed.",
-    th: "ดึงข้อมูลสาธารณะล่าสุดตามชื่อยาใดก็ได้ ไม่ต้องใช้คีย์",
+    en: "Fetches current public data for any drug name. Check the source dates before deciding.",
+    th: "ดึงข้อมูลสาธารณะล่าสุดตามชื่อยาใดก็ได้ ตรวจวันของข้อมูลก่อนตัดสินใจ",
   },
   liveSearching: { en: "Resolving the drug name", th: "กำลังค้นหาชื่อยา" },
   liveSearchPickTitle: { en: "Choose the ingredient", th: "เลือกตัวยา" },
@@ -978,7 +979,7 @@ export const STRINGS = {
   liveBackToPacks: { en: "Prepared packs", th: "ชุดข้อมูลเตรียมไว้" },
   liveFooter: {
     en: "Live data fetched when you opened this page. Open data, no key.",
-    th: "ข้อมูลสดที่ดึงเมื่อคุณเปิดหน้านี้ ข้อมูลเปิด ไม่ต้องใช้คีย์",
+    th: "ข้อมูลสดที่ดึงเมื่อคุณเปิดหน้านี้ ข้อมูลเปิด ตรวจวันของข้อมูลก่อนตัดสินใจ",
   },
   liveQueryLink: { en: "Query URL", th: "URL คำค้น" },
   liveFetchedAt: { en: "Fetched {time}", th: "ดึงเมื่อ {time}" },

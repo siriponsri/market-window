@@ -4,14 +4,14 @@ This Node 24+ connector reads a verified G1/G2/G3 staging tree. Install the pinn
 
 ## Run
 
-Pass a staging root with `pack/`, `replay/default/` and `g3/<pin>/` verified by the app release pins. The test suite copies the checked-in fixtures to the sibling `_scratch/g5/` directory. A named Track A 1.1.0 pack may be supplied for the optional parity case through `MW_G5_NAMED_PACK`. A real release tree is staged with the app's own script, which honours `MW_STAGE_DIR`, so `app/public` is never touched:
+Pass a staging root with `pack/`, `replay/default/` and `g3/<pin>/` verified by the app release pins. The test suite copies the checked-in fixtures to the sibling `_scratch/g5/` directory. A named Track A 1.1.0 pack may be supplied for the optional parity case through `MW_G5_NAMED_PACK`. The example below stages the fictional pack from the repository root in a POSIX shell. Replace `fixture` with the path to a pinned release pack when needed. The tree is staged with the app's own script, which honours `MW_STAGE_DIR`, so `app/public` is never touched:
 
 ```text
 cd app
-MW_STAGE_DIR=C:/Users/User/Desktop/myProject/_scratch/g5/real-stage node scripts/stage-pack.mjs <pack-dir> web
+MW_STAGE_DIR=../local-data/mcp node scripts/stage-pack.mjs fixture web
 ```
 
-The staged web root is then `C:/Users/User/Desktop/myProject/market-window-live/app/public`. Verify its manifest against `app/pins.json`. [Pack contract](../../data-pack/SPEC.md).
+The staged web root is then `local-data/mcp/web` under the repository root. Run the connector commands below from `connect/mcp` and substitute your absolute paths. Verify its manifest against `app/pins.json`. [Pack contract](../../data-pack/SPEC.md).
 
 ```text
 node src/cli.ts stdio <staged-web-root>
@@ -30,7 +30,7 @@ A caller may leave out `release_id` and `manifest_sha256`. The server then reads
 Claude Code. A Haiku session read real rows through this server on 24 December 2026:
 
 ```text
-claude mcp add market-window -- node C:/Users/User/Desktop/myProject/market-window-live/connect/mcp/src/cli.ts stdio C:/Users/User/Desktop/myProject/market-window-live/app/public
+claude mcp add market-window -- node /absolute/path/to/market-window/connect/mcp/src/cli.ts stdio /absolute/path/to/market-window/local-data/mcp/web
 ```
 
 Codex CLI. A GPT-6 Luna session read the same rows on 24 December 2026. Add to `~/.codex/config.toml`:
@@ -39,9 +39,9 @@ Codex CLI. A GPT-6 Luna session read the same rows on 24 December 2026. Add to `
 [mcp_servers.market-window]
 command = "node"
 args = [
-  "C:/Users/User/Desktop/myProject/market-window-live/connect/mcp/src/cli.ts",
+  "/absolute/path/to/market-window/connect/mcp/src/cli.ts",
   "stdio",
-  "C:/Users/User/Desktop/myProject/market-window-live/app/public",
+  "/absolute/path/to/market-window/local-data/mcp/web",
 ]
 ```
 

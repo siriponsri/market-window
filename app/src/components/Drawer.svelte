@@ -33,7 +33,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<aside class="drawer" class:open aria-hidden={!open} aria-labelledby="drawer-h">
+<aside class="drawer" class:open inert={!open} aria-hidden={!open} aria-labelledby="drawer-h">
   <header>
     <h2 id="drawer-h">{tr("drawerTitle")} [{ui.drawer?.n ?? ""}]</h2>
     <button type="button" class="btn btn-2 btn-sm" bind:this={closeButton} onclick={closeCite} tabindex={open ? 0 : -1}>

@@ -27,11 +27,11 @@ function fakeStorage(initial: Record<string, string> = {}) {
 }
 
 describe("language selection", () => {
-  it("defaults to Thai", () => {
-    expect(DEFAULT_LANG).toBe("th");
-    expect(pickLang(null, null)).toBe("th");
-    expect(pickLang(undefined, undefined)).toBe("th");
-    expect(pickLang("", "")).toBe("th");
+  it("defaults to English", () => {
+    expect(DEFAULT_LANG).toBe("en");
+    expect(pickLang(null, null)).toBe("en");
+    expect(pickLang(undefined, undefined)).toBe("en");
+    expect(pickLang("", "")).toBe("en");
   });
 
   it("accepts only th and en", () => {
@@ -47,7 +47,7 @@ describe("language selection", () => {
     expect(pickLang("th", "en")).toBe("th");
     expect(pickLang("de", "en")).toBe("en");
     expect(pickLang(null, "en")).toBe("en");
-    expect(pickLang("de", "fr")).toBe("th");
+    expect(pickLang("de", "fr")).toBe("en");
   });
 
   it("toggles between the two languages", () => {

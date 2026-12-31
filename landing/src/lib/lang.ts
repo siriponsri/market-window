@@ -2,13 +2,13 @@ import { strings, type Lang, type StringKey } from "../strings.ts";
 
 // The landing and /app/ share one origin and one language preference.
 export const LANG_STORAGE_KEY = "mw-lang";
-export const DEFAULT_LANG: Lang = "th";
+export const DEFAULT_LANG: Lang = "en";
 
 export function isLang(value: unknown): value is Lang {
   return value === "th" || value === "en";
 }
 
-/** Query parameter wins over the stored choice; Thai is the default. */
+/** Query parameter wins over the stored choice; English is the default. */
 export function pickLang(query: string | null | undefined, stored: string | null | undefined): Lang {
   if (isLang(query)) return query;
   if (isLang(stored)) return stored;

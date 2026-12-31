@@ -31,6 +31,24 @@ for (const project of ["landing", "app"]) {
   const run = spawnSync(process.execPath, ["--input-type=module", "-e", script], { cwd, env, stdio:"inherit" });
   if (run.status !== 0) throw run.error ?? new Error(project + " build failed");
 }
+// Both entries use one same-origin film. Standalone component previews keep
+// their replay controls hidden until the shared script announces readiness.
+const tour = join(root, "tools/public-site/tour");
+await mkdir(join(output, "tour"));
+for (const file of ["tour.js", "tour.css", "film.mp4", "poster.jpg", "chapters.jpg", "th.vtt", "en.vtt"]) {
+  const bytes = await readFile(join(tour, file));
+  assert(bytes.length > 0 && bytes.length < 25 * 1024 ** 2, "Invalid release asset " + file);
+  if (file === "film.mp4") assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
+  if (file.endsWith(".vtt")) assert.equal(bytes.toString("ascii", 0, 6), "WEBVTT");
+  await writeFile(join(output, "tour", file), bytes);
+}
+const tourHead = '<link rel="stylesheet" href="/tour/tour.css">\n<script defer src="/tour/tour.js"></script>';
+for (const page of ["index.html", "app/index.html"]) {
+  const path = join(output, page);
+  const original = await readFile(path, "utf8");
+  assert.equal(original.split("</head>").length, 2);
+  await writeFile(path, original.replace("</head>", tourHead + "\n</head>"));
+}
 // Older editions stay in the staging folder. Only the pinned one is released.
 for (const name of await readdir(join(output, "app/g3")))
   if (name !== pins.g3) await rm(join(output, "app/g3", name), { recursive: true });
@@ -62,7 +80,7 @@ assert(landing.startsWith("/*\n") && app.startsWith("/*\n") && app.includes(api)
 const rules = landing.replace(/^\/\*$/m, "/") + "\n" + landing.replace(/^\/\*$/m, "/manual/*") + "\n" +
   app.replace(/^\/\*$/m, "/app/*").replace(/^\/pack\/\*$/m, "/app/pack/*") +
   (documents ? "\n/documents/*\n  Content-Security-Policy: frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Cache-Control: no-cache\n" : "");
-await writeFile(join(output, "_headers"), rules);
+await writeFile(join(output, "_headers"), rules + "\n/tour/*\n  Cache-Control: public, max-age=0, must-revalidate\n  X-Content-Type-Options: nosniff\n");
 await rm(join(output, "app", "_headers"));
 // Monitor reports cite the Thai price file at its address from when the app was at the site root.
 await writeFile(join(output, "_redirects"), "/thai/* /app/thai/:splat 301\n");

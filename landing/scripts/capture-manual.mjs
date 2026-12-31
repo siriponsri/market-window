@@ -22,7 +22,7 @@ async function capture(page, suffix, name, frameSelector, targets, ready, startA
     const elements = await Promise.all(targets.map(selector => frame.locator(selector).first().elementHandle()));
     await page.evaluate(() => document.fonts.ready);
     const marks = await page.evaluate(async elements => {
-      const first = elements[0];
+      const first = elements[0].closest(".live-chart") || elements[0];
       first.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
       const scrollers = [document.scrollingElement];
       for (let node = first.parentElement; node; node = node.parentElement) {
@@ -118,6 +118,7 @@ async function session(lang, width) {
   const page = await browser.newPage({ viewport: { width, height: width === 390 ? 720 : 800 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
   const app = origin + "/app/?lang=" + lang;
   try {
+    await page.addInitScript(() => sessionStorage.setItem("mw-tour-seen-v1", "1"));
     if (preparedOnly) return await prepared(page, suffix, app);
     await page.route("**/api/monitor/**", route => route.request().method() === "GET" ? route.continue() : route.abort());
     await page.goto(app);

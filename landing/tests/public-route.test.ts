@@ -18,15 +18,15 @@ function visibleText(html: string): string {
 }
 
 describe("public route at /", () => {
-  it("ships readable Thai content in the static HTML, before JavaScript runs", () => {
+  it("ships readable English content in the static HTML, before JavaScript runs", () => {
     const text = visibleText(landingHtml);
-    expect(landingHtml).toMatch(/<html lang="th">/);
+    expect(landingHtml).toMatch(/<html lang="en">/);
     for (const key of ["hero.title.l1", "hero.title.l2", "close.legal", "proof.title"] as const) {
-      expect(text, `${key} present without JS`).toContain(strings[key].th);
+      expect(text, `${key} present without JS`).toContain(strings[key].en);
     }
     expect(text).toContain("132");
-    expect(text).toContain(strings["cta.app"].th);
-    expect(text).not.toContain(strings["cta.app"].en);
+    expect(text).toContain(strings["cta.app"].en);
+    expect(text).not.toContain(strings["cta.app"].th);
   });
 
   it("links only to the app and the manual in static and built HTML", () => {
@@ -35,8 +35,8 @@ describe("public route at /", () => {
         .map((m) => m[1])
         .filter((href) => !href.startsWith("#") && !href.startsWith("https://"));
       expect(hrefs.length, `${name} entry links`).toBeGreaterThan(0);
-      expect(new Set(hrefs), `${name} entry destinations`).toEqual(new Set([APP_ROUTE, "/manual/"]));
-      expect(html, `${name} Thai entry label`).toContain("เข้าใช้งานโปรแกรม");
+      expect(new Set(hrefs), `${name} entry destinations`).toEqual(new Set([APP_ROUTE, "/manual/", "/app/#/drug/U%3A53AXN4NNHX/", ...["metformin", "sitagliptin", "atorvastatin"].map(drug => APP_ROUTE + "#/live/" + drug)]));
+      expect(html, `${name} English entry label`).toContain(strings["cta.app"].en);
     }
   });
 
@@ -55,7 +55,7 @@ describe("public route at /", () => {
   it("keeps the strict CSP and progressive-enhancement hooks on the static page", () => {
     expect(landingHtml).toContain('<script type="module" src="/src/landing/main.ts">');
     expect(landingHtml).toContain('data-island="lang-toggle"');
-    expect(landingHtml).toContain('data-island="hero-field"');
+    expect(landingHtml).toContain('class="scene-svg"');
     const headers = readFileSync(`${root}public/_headers`, "utf8");
     expect(headers).toContain("script-src 'self'");
     expect(headers).toContain("form-action 'none'");

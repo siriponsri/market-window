@@ -1,5 +1,9 @@
 # Market Window handoff
 
+## 31 December 2026, public product source
+
+Start with the [README](README.md) and the [release checks](docs/receipts/MW-PRODUCT-RELEASE.md). The public app, guide and tour use the existing workers.dev site. Local development starts with the five-medicine fictional pack. Review [source and asset terms](THIRD_PARTY_NOTICES.md) before redistributing data.
+
 ## 26 December 2026: completion plan closed and live
 
 Live as site version `9763027c-5e13-4f66-9255-683a6d5b9f16`, build `build-BaKjyp`, app code at commit `2697029`, PDF set `full4`. Roll back to `45d60ab7-08b6-41a7-8676-f1875540aaed` (build `build-7MMvPW`, before the completion plan). Do not roll back to `93c7ea3d`: it prints a wrong edition name on two documents. The API Worker did not change.

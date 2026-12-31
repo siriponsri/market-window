@@ -56,6 +56,18 @@
     };
   });
 
+  const motionPage = $derived.by(() => {
+    const current = route.current;
+    switch (current.name) {
+      case "drug": return JSON.stringify([current.name, current.id, current.module]);
+      case "live": return JSON.stringify([current.name, current.ingredient]);
+      case "papers": return JSON.stringify([current.name, current.kind, current.id]);
+      case "replayCase": return JSON.stringify([current.name, current.id]);
+      case "place": return JSON.stringify([current.name, current.place]);
+      default: return current.name;
+    }
+  });
+
   const inDossier = $derived(route.current.name === "drug");
 
   $effect(() => {
@@ -162,7 +174,10 @@
 </script>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<symbol id="i-logo" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="#101a3a"/><rect x="1.75" y="1.75" width="36.5" height="36.5" rx="9.25" fill="none" stroke="#b9c4f2" stroke-opacity=".45" stroke-width="1.5"/><path d="M9 28.5 16 21l5.5 2.8L31 12" fill="none" stroke="#9fe6d6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="12" r="3" fill="#ff7a59"/></symbol>
+<symbol id="i-logo" viewBox="0 0 40 40"><g stroke="#173137" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#1cd7c7" d="M18 34C9 37 2 33 4 25Q-1 14 9 13C6 3 18 1 21 8C29 0 37 8 33 15C42 20 37 29 31 28C31 37 23 40 18 34Z"/>
+<path fill="#fff" d="M16 15Q19 13 23 15L23 18L28 18L28 23L23 23L23 28L17 28L17 23L12 23L12 18L16 18Z"/>
+</g></symbol>
   <symbol id="i-sun" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></symbol>
   <symbol id="i-close" viewBox="0 0 384 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></symbol>
@@ -194,8 +209,11 @@
 <Topbar />
 <div class="shell solo">
   <main class="main" id="main" tabindex="-1">
+    {#key motionPage}
+      <span class="route-trace" aria-hidden="true"></span>
+    {/key}
     {#if route.current.name === "live"}
-      <LiveDossier ingredient={route.current.ingredient} typed={route.current.typed} />
+      <LiveDossier preparedBackend={pack.status === "ready" ? backend : undefined} ingredient={route.current.ingredient} typed={route.current.typed} />
     {:else if route.current.name === "monitor"}
       <Monitor />
     {:else if route.current.name === "compare"}

@@ -3,7 +3,7 @@
   import type { Backend, DossierView } from "../lib/backend.ts";
   import { nameOf } from "../lib/label.ts";
   import { formatDay } from "../lib/dates.ts";
-  import { armOverviewFocus, drugHash, liveHash, moduleShown, openCite, setTarget, tr, ui } from "../lib/state.svelte.ts";
+  import { armOverviewFocus, drugHash, liveHash, moduleShown, openCite, papersHash, setTarget, tr, ui } from "../lib/state.svelte.ts";
   import LaunchWindow from "./LaunchWindow.svelte";
   import Facts from "./Facts.svelte";
   import PageHeader from "./PageHeader.svelte";
@@ -128,9 +128,9 @@
   });
 
   const EVIDENCE_LINKS = [
-    { module: "market", label: "forecastInMarket" },
-    { module: "patent", label: "modPatent" },
-    { module: "fto", label: "ftoEvidence" },
+    { module: "market", en: "Market evidence", th: "หลักฐานตลาด" },
+    { module: "patent", en: "Patent records", th: "ข้อมูลสิทธิบัตร" },
+    { module: "fto", en: "Launch rights checklist", th: "รายการตรวจสอบสิทธิ์ก่อนวางตลาด" },
   ] as const;
   const evidenceLinks = $derived(EVIDENCE_LINKS.filter(({ module }) => moduleShown(id, module)));
 
@@ -197,10 +197,33 @@
         <p class="meta" data-testid="data-status">
           <span>{view.release.kind === "track_a" ? tr("chipTrackA") : tr("chipFixture")}</span>
           <span>{tr("metaMarketValue")}</span>
+          <span>{ui.lang === "th" ? "วันตัดข้อมูลพยากรณ์" : "Forecast cutoff"} <time datetime={view.window.cutoff}>{formatDay(view.window.cutoff, ui.lang)}</time></span>
         </p>
       {/snippet}
     </PageHeader>
     {#if view.release.kind === "track_a"}<Documents items={[{ kind: "dossier", subject: view.drug.drug_id }, { kind: "fto", subject: view.drug.drug_id }]} />{/if}
+    {#if evidenceLinks.length || hasLive || view.release.kind === "track_a"}
+      <details class="overview-guide" data-testid="overview-guide" open>
+        <summary>{ui.lang === "th" ? "ควรเริ่มดูตรงไหน?" : "Where should I start?"}</summary>
+        <ul>
+          {#each evidenceLinks as { module, en, th } (module)}
+            <li><a
+              href={drugHash(id, module, target)}
+              data-testid={`ov-link-${module}`}
+              onclick={(event) => rememberReturn(event, `ov-link-${module}`, module)}>{ui.lang === "th" ? th : en}</a></li>
+          {/each}
+          {#if hasLive}
+            <li><a href={liveHash(view.drug.display_name)} data-testid="ov-link-live">{ui.lang === "th" ? "รายการผลิตภัณฑ์" : "Product listings"}</a></li>
+          {/if}
+          {#if view.release.kind === "track_a"}
+            <li><a href={papersHash()}>{ui.lang === "th" ? "เอกสารงาน" : "Working documents"}</a></li>
+          {/if}
+        </ul>
+        <p>{ui.lang === "th"
+          ? "รายการผลิตภัณฑ์ช่วยค้นหลักฐานเพิ่มเติม ส่วนการยืนยันสิทธิ์วางตลาดต้องตรวจสอบแยกต่างหาก"
+          : "Use product listings to find further evidence. Confirming launch rights requires a separate review."}</p>
+      </details>
+    {/if}
     <div class="printonly print-record-head">
       <b>{tr("printRecordTitle")}</b>
       <span>{tr("printRecordDate", { date: formatDay(view.window.cutoff, ui.lang) })}</span>
@@ -250,28 +273,6 @@
       <LaunchWindow {view} {target} onTarget={setTarget} />
     </div>
     <Facts {view} />
-
-    {#if evidenceLinks.length || hasLive}
-    <section class="ov-evidence" aria-labelledby="ov-evidence-h">
-      <h2 id="ov-evidence-h">{tr("evidenceAssumptions")}</h2>
-      {#if evidenceLinks.length}
-        <p class="ov-evidence-links">
-          {#each evidenceLinks as { module, label } (module)}
-            <a
-              href={drugHash(id, module, target)}
-              data-testid={`ov-link-${module}`}
-              onclick={(event) => rememberReturn(event, `ov-link-${module}`, module)}>{tr(label)}</a>
-          {/each}
-        </p>
-      {/if}
-      {#if hasLive}
-        <div class="ov-live">
-          <a class="btn btn-2" href={liveHash(view.drug.display_name)} data-testid="ov-link-live">{tr("dossierLive")}</a>
-          <p class="small">{tr("dossierLiveLine")}</p>
-        </div>
-      {/if}
-    </section>
-    {/if}
 
     <details class="more" data-testid="case-details">
       <summary>{tr("caseDetailsTitle")}</summary>
@@ -327,27 +328,44 @@
 
 <style>
   .rank-budget { text-wrap: balance; }
-  .ov-evidence {
-    margin-top: var(--s5);
+  @media screen {
+    [data-testid="aliases"] dd { min-width: 0; overflow-wrap: anywhere; }
   }
-  .ov-evidence-links {
+  .overview-guide {
+    margin-block: var(--s4);
+    border-block: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .overview-guide summary {
+    padding-block: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .overview-guide ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s2) var(--s5);
-    margin: var(--s2) 0 0;
-  }
-  .ov-live {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s2) var(--s4);
-    margin-top: var(--s4);
-  }
-  .ov-live p {
+    gap: 0.25rem 1.5rem;
+    padding: 0;
     margin: 0;
+    list-style: none;
   }
-  .ov-evidence-links a {
-    font-size: max(1rem, 16px);
-    line-height: 1.5;
+  .overview-guide a {
+    display: inline-block;
+    padding-block: 0.625rem;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .overview-guide p {
+    margin-block: 0.5rem 0.875rem;
+    max-inline-size: 65ch;
+    text-wrap: pretty;
+  }
+  .overview-guide :is(summary, a):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+  @media print {
+    .overview-guide { display: none; }
   }
 </style>

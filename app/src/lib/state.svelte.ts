@@ -40,7 +40,8 @@ export const ui = $state<{
 
 export function initUi(): void {
   const params = new URLSearchParams(location.search);
-  const lang = params.get("lang") ?? load("mw-lang") ?? (navigator.language?.startsWith("th") ? "th" : "en");
+  const requested = params.get("lang");
+  const lang = requested === "th" || requested === "en" ? requested : load("mw-lang");
   const preferDark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
   const theme = params.get("theme") ?? load("mw-theme") ?? (preferDark ? "dark" : "light");
   setLang(lang === "th" ? "th" : "en");

@@ -175,5 +175,14 @@
   .note { white-space: pre-wrap; overflow-wrap: anywhere; }
   .warn { font-weight: 600; }
   .status { min-height: 1.6em; margin-top: var(--s4); }
+  @media screen {
+    .workspace section {
+      padding: var(--s5) clamp(14px, 2.4vw, 28px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+    }
+    .workspace :is(select, input[type="file"], .btn) { min-height: 44px; }
+  }
   .status.failed { color: var(--red); font-weight: 600; }
 </style>

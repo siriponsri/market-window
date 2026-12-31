@@ -1,7 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const normalize = (text: string) => text.replace(/[\u200b\u2060]/g, "").replaceAll("\u00a0", " ");
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 type AxePage = ConstructorParameters<typeof AxeBuilder>[0]["page"];
 
@@ -11,11 +10,13 @@ async function open(page: Page, lang = "th") {
   await page.evaluate(() => document.fonts.ready);
 }
 
-test("starts in Thai, remembers English, and reaches the real app", async ({ page }) => {
+test("starts in English, remembers Thai, and honors the English query", async ({ page }) => {
+  await page.goto("/manual/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("button", { name: "ไทย", exact: true }).click();
   await page.goto("/manual/");
   await expect(page.locator("html")).toHaveAttribute("lang", "th");
-  expect(normalize(await page.locator("h1").innerText())).toBe("คู่มือ Market Window");
-  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await page.goto("/manual/?lang=en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Market Window manual");
   await page.goto("/manual/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -59,10 +60,10 @@ test("reduced motion keeps the selected explanation available", async ({ page })
   await expect(step.locator(".manual-points button").nth(1)).toHaveAttribute("aria-pressed", "true");
 });
 
-test("static Thai guide works with JavaScript disabled", async ({ browser }) => {
+test("static English guide works with JavaScript disabled", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/manual/");
-  await expect(page.locator("html")).toHaveAttribute("lang", "th");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator(".manual-step")).toHaveCount(9);
   await expect(page.locator("#step-1 img").first()).toBeVisible();
   await expect(page.locator(".manual-scene figcaption").first()).toBeVisible();

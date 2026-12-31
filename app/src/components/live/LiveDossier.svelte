@@ -21,7 +21,9 @@
   import NextStepsSection from "./NextStepsSection.svelte";
   import AssistantPanel from "../assistant/AssistantPanel.svelte";
 
-  let { ingredient, typed }: { ingredient: string; typed: string } = $props();
+  import PreparedAlternatives from "./PreparedAlternatives.svelte";
+  import type { Backend } from "../../lib/backend.ts";
+  let { ingredient, typed, preparedBackend }: { ingredient: string; typed: string; preparedBackend?: Backend } = $props();
 
   let orange = $state<Envelope<OrangeBookData> | null>(null);
   let trials = $state<Envelope<TrialsData> | null>(null);
@@ -143,6 +145,9 @@
 </script>
 
 <div class="live-page" data-testid="live-dossier">
+  {#if preparedBackend && !orangeLoading && !trialsLoading && !scmdLoading && orange?.error && trials?.error && scmd?.error}
+    <PreparedAlternatives backend={preparedBackend} query={typedName} />
+  {/if}
   <FactsSection
     {ingredient}
     {typedName}

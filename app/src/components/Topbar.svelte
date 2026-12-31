@@ -30,6 +30,14 @@
     <span class="appbar-gap"></span>
   {/if}
   <div class="tools">
+    <button type="button" class="tour-trigger" data-mw-tour-open
+      aria-label={ui.lang === "th" ? "เล่นวิดีโอแนะนำอีกครั้ง" : "Replay introduction video"}
+      title={ui.lang === "th" ? "เล่นวิดีโอแนะนำอีกครั้ง" : "Replay introduction video"}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M10 9v6l5-3z" fill="currentColor"/>
+      </svg>
+    </button>
     <div class="seg" role="group" aria-label={tr("theme")}>
       <button type="button" aria-pressed={ui.theme === "light"} aria-label={tr("themeLight")} onclick={() => setTheme("light")}><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <button type="button" aria-pressed={ui.theme === "dark"} aria-label={tr("themeDark")} onclick={() => setTheme("dark")}><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>

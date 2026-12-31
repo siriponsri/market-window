@@ -63,7 +63,7 @@ describe("strings", () => {
 });
 
 describe("static HTML and string catalogue stay in sync", () => {
-  it("references only keys that exist and uses the Thai value as the no-JS text", () => {
+  it("references only keys that exist and uses the English value as the no-JS text", () => {
     for (const [name, html] of pages) {
       let textRefs = 0;
       let ariaRefs = 0;
@@ -75,12 +75,12 @@ describe("static HTML and string catalogue stay in sync", () => {
           expect(textKey in strings, `${name}: unknown data-i18n key ${textKey}`).toBe(true);
           const m = new RegExp(`<[a-z0-9]+[^>]*\\bdata-i18n="${textKey}"[^>]*>([^<]*)</`, "i").exec(stripComments(html));
           expect(m, `${name}: ${textKey} must wrap plain text`).not.toBeNull();
-          expect((m?.[1] ?? "").trim(), `${name}: static Thai text for ${textKey}`).toBe(strings[textKey as StringKey].th);
+          expect((m?.[1] ?? "").trim(), `${name}: static English text for ${textKey}`).toBe(strings[textKey as StringKey].en);
         }
         if (ariaKey) {
           ariaRefs++;
           expect(ariaKey in strings, `${name}: unknown data-i18n-aria key ${ariaKey}`).toBe(true);
-          expect(attr(tag, "aria-label"), `${name}: static aria-label for ${ariaKey}`).toBe(strings[ariaKey as StringKey].th);
+          expect(attr(tag, "aria-label"), `${name}: static aria-label for ${ariaKey}`).toBe(strings[ariaKey as StringKey].en);
         }
       }
       expect(textRefs, `${name}: text bindings`).toBeGreaterThan(50);

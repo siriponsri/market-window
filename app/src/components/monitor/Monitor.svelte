@@ -227,7 +227,7 @@
   .monitor-header h1 {
     margin: 0;
     font-size: clamp(1.4rem, 2.4vw, 2rem);
-    line-height: 1.25;
+    line-height: 1.45;
     color: var(--head);
   }
   .monitor-subtitle {

@@ -37,9 +37,11 @@ for (const width of [390, 1366, 1920]) for (const lang of ["th","en"]) {
     try {await route.fulfill({path,headers:{"Content-Security-Policy":csp}});}
     catch {errors.push(u.pathname);await route.abort();}
   });
+  await page.addInitScript(() => sessionStorage.setItem("mw-tour-seen-v1", "1"));
   await page.goto(site+"/");
   await page.locator(".lang-toggle button").first().waitFor();
-  if(lang==="en") await page.getByRole("button",{name:"EN",exact:true}).click();
+  assert.equal(await page.locator("html").getAttribute("lang"),"en");
+  if(lang==="th") await page.locator(".lang-toggle button").filter({hasText:/ไทย/}).first().click();
   const capture=async name=>{
     await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator("html").getAttribute("lang"),lang);

@@ -17,12 +17,6 @@ export function initFinder(): void {
     }
     window.location.assign(liveUrl(name));
   });
-
-  form.querySelectorAll<HTMLButtonElement>("button[data-drug]").forEach((button) => {
-    button.addEventListener("click", () => {
-      window.location.assign(liveUrl(button.dataset.drug ?? ""));
-    });
-  });
 }
 
 /** Product tour: maps scroll progress through the pinned section onto step 1, 2 or 3. */
@@ -30,7 +24,7 @@ export function initTour(): void {
   const tour = document.getElementById("product");
   if (!tour) return;
   const pinned = () =>
-    window.matchMedia("(min-width: 981px) and (min-height: 620px)").matches &&
+    window.matchMedia("(min-width: 981px) and (min-height: 720px)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let raf = 0;
@@ -51,55 +45,33 @@ export function initTour(): void {
   update();
 }
 
-const REVEAL = [
-  ".section-head > *", ".tour-head > *", ".question", ".ledger-row", ".proof-findings > *", ".proof-caveat",
-  ".follow-copy > *", ".flow-steps li", ".flow figcaption", ".close .container > *", ".site-footer .container",
-];
-
-/** Scroll reveal: groups fade and rise in turn as they enter the viewport. Skipped for reduced motion. */
-export function initReveal(): void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const seen = new Set<Element>();
-  const targets: HTMLElement[] = [];
-  for (const selector of REVEAL) {
-    const group = Array.from(document.querySelectorAll<HTMLElement>(selector));
-    group.forEach((el, index) => {
-      if (seen.has(el)) return;
-      seen.add(el);
-      el.classList.add("reveal");
-      el.style.setProperty("--d", `${Math.min(index, 6) * 90}ms`);
-      targets.push(el);
-    });
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-  );
-  targets.forEach((el) => io.observe(el));
+/** Start after the deferred tour script has had a chance to open its dialog. */
+export function initHeroIntro(): void {
+  const root = document.documentElement;
+  const start = () => {
+    if (root.hasAttribute("data-mw-tour-active")) return;
+    root.classList.add("hero-intro");
+    observer.disconnect();
+  };
+  const observer = new MutationObserver(start);
+  const ready = () => {
+    observer.observe(root, { attributes: true, attributeFilter: ["data-mw-tour-active"] });
+    start();
+  };
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready, { once: true });
 }
 
-/** Slow parallax on the hero scene while the hero is on screen. */
-export function initParallax(): void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const hero = document.getElementById("hero");
-  if (!hero) return;
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    const y = Math.min(window.scrollY, 900);
-    hero.style.setProperty("--sy", String(y));
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
+/** Editorial content enters once, while native scrolling keeps full control. */
+export function initReveal(): void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("section-entered");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".tour-head, .tour-stage, .sources .section-head, .question, .proof .section-head, .ledger-row, .proof-notes, .follow-copy, .close .container")
+    .forEach((section) => observer.observe(section));
 }

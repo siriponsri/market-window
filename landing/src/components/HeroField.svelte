@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
-  // Particles that converge into the forecast curve of the hero scene, then drift slowly.
+  // Particles that converge into the forecast curve of the hero scene, then settle.
   // They belong to the scene: their targets are sampled from the scene's own SVG paths.
   let canvas: HTMLCanvasElement | undefined = $state();
 
@@ -25,6 +25,13 @@
     let raf = 0;
     let start = 0;
     let inView = true;
+    let settled = false;
+    const duration = 1.3;
+    const root = document.documentElement;
+    const trace = svg.querySelector<SVGPathElement>(".scene-trace");
+    const traceLength = trace?.getTotalLength() ?? 0;
+    const tracePoints = Array.from({ length: 97 }, (_, i) =>
+      trace?.getPointAtLength(i / 96 * traceLength));
 
     const rand = (() => {
       let s = 20261222;
@@ -55,7 +62,7 @@
           sy: rand() * VB_H,
           tx,
           ty,
-          r: 1.1 + rand() * 1.9,
+          r: 1.15 + rand() * 1.45,
           a: 0.35 + rand() * 0.55,
           ph: rand() * Math.PI * 2,
           hue: rand() < 0.18 ? 1 : 0,
@@ -77,20 +84,38 @@
     const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 
     function paint(t: number): void {
-      const k = W / VB_W;
+      const k = Math.min(W / VB_W, H / VB_H);
       ctx!.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx!.clearRect(0, 0, W, H);
+      ctx!.translate((W - VB_W * k) / 2, (H - VB_H * k) / 2);
+      ctx!.scale(k, k);
       const reduced = reduceMq.matches;
-      const done = reduced ? 1 : ease((t - 0.3) / 2.4);
-      const drift = reduced ? 0 : 1;
+      const done = reduced ? 1 : ease(t / 1.05);
       for (const p of particles) {
-        const x = p.sx + (p.tx - p.sx) * done + Math.sin(t * 0.5 + p.ph) * 2.2 * drift * done;
-        const y = p.sy + (p.ty - p.sy) * done + Math.cos(t * 0.45 + p.ph) * 2.2 * drift * done;
-        ctx!.globalAlpha = p.a * (0.55 + 0.45 * done);
-        ctx!.fillStyle = p.hue ? "#ffb59f" : "#d9e0ff";
+        const arc = Math.sin(Math.PI * done);
+        const x = p.sx + (p.tx - p.sx) * done + Math.cos(p.ph) * 56 * arc;
+        const y = p.sy + (p.ty - p.sy) * done + Math.sin(p.ph) * 94 * arc;
+        ctx!.globalAlpha = p.a * (0.22 + 0.78 * done);
+        ctx!.fillStyle = p.hue ? "#c9b8ff" : "#a7e9dc";
         ctx!.beginPath();
-        ctx!.arc(x * k, y * k, p.r * Math.max(0.7, k), 0, Math.PI * 2);
+        ctx!.arc(x, y, p.r * (1 + 0.25 * arc), 0, Math.PI * 2);
         ctx!.fill();
+      }
+      if (!reduced) {
+        for (const [delay, tint, radius] of [[.23, "#8cf3de", 38], [.37, "#bba8ff", 25]] as const) {
+          const progress = (t - delay) / .88;
+          if (progress <= 0 || progress >= 1) continue;
+          const point = tracePoints[Math.round(ease(progress) * 96)];
+          if (!point) continue;
+          const { x, y } = point;
+          const light = ctx!.createRadialGradient(x, y, 0, x, y, radius);
+          light.addColorStop(0, "#f1fff9");
+          light.addColorStop(.16, tint);
+          light.addColorStop(1, "transparent");
+          ctx!.globalAlpha = .78 * Math.sin(Math.PI * progress);
+          ctx!.fillStyle = light;
+          ctx!.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
       }
       ctx!.globalAlpha = 1;
     }
@@ -98,21 +123,25 @@
     function frame(now: number): void {
       raf = 0;
       if (!start) start = now;
-      paint((now - start) / 1000);
+      const elapsed = (now - start) / 1000;
+      settled = elapsed >= duration;
+      paint(Math.min(elapsed, duration));
       schedule();
     }
 
     function schedule(): void {
-      if (raf || reduceMq.matches || !inView || document.hidden) return;
+      if (raf || settled || reduceMq.matches || !inView || document.hidden ||
+          !root.classList.contains("hero-intro")) return;
       raf = requestAnimationFrame(frame);
     }
 
     function refresh(): void {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
       if (!measure()) return;
       build();
-      start = 0;
-      if (reduceMq.matches) paint(10);
-      else schedule();
+      if (reduceMq.matches || settled) paint(duration);
+      schedule();
     }
 
     refresh();
@@ -127,11 +156,20 @@
     document.addEventListener("visibilitychange", onVis);
     const onMq = () => refresh();
     reduceMq.addEventListener("change", onMq);
+    const intro = new MutationObserver(() => {
+      if (!root.classList.contains("hero-intro")) return;
+      intro.disconnect();
+      schedule();
+    });
+    if (!root.classList.contains("hero-intro")) {
+      intro.observe(root, { attributes: true, attributeFilter: ["class"] });
+    }
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      intro.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       reduceMq.removeEventListener("change", onMq);
     };

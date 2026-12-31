@@ -275,4 +275,4 @@ function show(lang: Lang, replace: boolean) {
 }
 
 const lang = pickLang(new URLSearchParams(location.search).get("lang"), readStoredLang(window.localStorage));
-show(lang, lang === "en");
+show(lang, lang === "th");

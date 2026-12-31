@@ -23,18 +23,43 @@ async function axeViolations(page: Page): Promise<string[]> {
 
 /** Links that leave the landing page, in DOM order. In-page anchors, the evidence document and the manual are excluded. */
 async function entryHrefs(page: Page): Promise<string[]> {
-  return page.locator("a[href]").evaluateAll((els) =>
+  return page.locator("a[href]").evaluateAll((els, appRoute) =>
     els
       .map((el) => el.getAttribute("href") ?? "")
-      .filter((href) => !href.startsWith("#") && !href.startsWith("https://") && href !== "/manual/"),
+      .filter((href) => !href.startsWith("#") && !href.startsWith("https://") && href !== "/manual/" && href !== "/app/#/drug/U%3A53AXN4NNHX/" && !href.startsWith(appRoute + "#/live/")), APP_ROUTE,
   );
 }
 
 test.describe("landing page", () => {
-  test("renders in Thai, toggles to English, persists and toggles back", async ({ page }) => {
+  test("starts the hero reveal when the first-entry tour closes", async ({ page }) => {
+    await page.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        document.documentElement.setAttribute("data-mw-tour-active", "");
+      }, { once: true });
+    });
+    await page.goto("/");
+    const root = page.locator("html");
+    const ribbon = page.locator(".scene-svg .ink-chart").first();
+    await expect(root).toHaveAttribute("data-mw-tour-active", "");
+    await expect(root).not.toHaveClass(/hero-intro/);
+    await expect(ribbon).toHaveCSS("animation-name", "none");
+    await root.evaluate((el) => el.removeAttribute("data-mw-tour-active"));
+    await expect(root).toHaveClass(/hero-intro/);
+    await expect(ribbon).toHaveCSS("animation-name", "annotate");
+    const lines = page.locator(".hero-title .line");
+    await expect(lines.first()).toHaveCSS("animation-name", "headline-in");
+    await expect(lines.last()).toHaveCSS("animation-delay", "0.19s");
+  });
+
+  test("starts in English, persists Thai, and honors an explicit language", async ({ page }) => {
     await page.goto("/");
     await settle(page);
 
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Will demand hold");
+    await page.getByRole("button", { name: "ไทย", exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "th");
+    await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang", "th");
     expect(await page.evaluate(() => localStorage.getItem("mw-lang"))).toBe("th");
     // Hidden joiners and zero-width spaces only steer line breaks; compare the words.
@@ -53,10 +78,10 @@ test.describe("landing page", () => {
     const toggle = page.locator(".lang-toggle");
     await expect(toggle.getByRole("button", { name: "ไทย", exact: true })).toHaveAttribute("aria-pressed", "true");
 
-    await toggle.getByRole("button", { name: "EN", exact: true }).click();
+    await page.goto("/?lang=en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("h1")).toContainText("Will the market still be there");
-    await expect(page.locator("h1")).toContainText("when your generic is ready?");
+    await expect(page.locator("h1")).toContainText("Will demand hold");
+    await expect(page.locator("h1")).toContainText("until launch?");
     await expect(page.locator("#tour-title")).toHaveText("One drug, three questions to answer before you invest");
     await expect(page.locator("#close-title")).toContainText("see the market first");
     await expect(toggle.getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -71,7 +96,7 @@ test.describe("landing page", () => {
     await page.reload();
     await settle(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("h1")).toContainText("when your generic is ready?");
+    await expect(page.locator("h1")).toContainText("until launch?");
 
     await toggle.getByRole("button", { name: "ไทย", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "th");
@@ -90,6 +115,19 @@ test.describe("landing page", () => {
     }
   });
 
+  test("exposes the bilingual replay control when the shared tour is ready", async ({ page }) => {
+    await page.goto("/");
+    const replay = page.locator("[data-mw-tour-open]");
+    await expect(replay).toBeHidden();
+    await page.evaluate(() => document.documentElement.setAttribute("data-mw-tour-ready", ""));
+    await expect(page.getByRole("button", { name: "Replay tour" })).toBeVisible();
+    await page.getByRole("button", { name: "ไทย", exact: true }).click();
+    await expect(page.getByRole("button", { name: "ดูทัวร์อีกครั้ง" })).toBeVisible();
+    await page.locator(".hero .text-link").focus();
+    await page.keyboard.press("Tab");
+    await expect(replay).toBeFocused();
+  });
+
   test("offers one direct app entry in both languages, with no intermediate page", async ({ page }) => {
     for (const lang of ["th", "en"] as const) {
       await page.goto(`/?lang=${lang}`);
@@ -106,10 +144,11 @@ test.describe("landing page", () => {
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844 },
   { name: "desktop", width: 1366, height: 900 },
+  { name: "wide desktop", width: 1920, height: 1080 },
 ] as const;
 
 for (const vp of VIEWPORTS) {
-  test(`no horizontal scroll at ${vp.width}px: /`, async ({ page }) => {
+  test(`no horizontal scroll at ${vp.width}px: /`, async ({ page }, info) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
     for (const lang of ["th", "en"] as const) {
       await page.goto(`/?lang=${lang}`);
@@ -138,7 +177,15 @@ for (const vp of VIEWPORTS) {
         });
         return out;
       });
+      const lines = await page.locator(".hero-title .line").evaluateAll(elements =>
+        elements.map(element => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return range.getClientRects().length;
+        }));
+      expect(lines, "both headline phrases fit on their own lines").toEqual([1, 1]);
       expect(clipped, `/ ${lang} ${vp.name} elements outside the viewport`).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`landing-${lang}-${vp.width}.png`), animations: "disabled", fullPage: true });
     }
   });
 }
@@ -150,21 +197,10 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await settle(page);
 
-    await expect(page.locator(".scene-svg .median")).toHaveCSS("stroke-dashoffset", "0px");
-    await expect(page.locator(".scene-svg .band")).toHaveCSS("opacity", "1");
-    const canvasInk = await page.evaluate(() => {
-      const canvas = document.querySelector<HTMLCanvasElement>(".scene-particles canvas");
-      if (!canvas) return -1;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return -2;
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let lit = 0;
-      for (let i = 3; i < data.length; i += 4 * 53) {
-        if (data[i] > 24) lit++;
-      }
-      return lit;
-    });
-    expect(canvasInk).toBeGreaterThan(20);
+    await expect(page.locator(".scene-svg .focus")).toBeVisible();
+    await expect(page.locator(".scene-svg .ink-chart")).toHaveCSS("animation-name","none");
+    await expect(page.locator(".walkthrough")).toHaveAttribute("href", "/app/#/drug/U%3A53AXN4NNHX/");
+    await expect(page.locator(".scene-particles canvas")).toHaveCount(0);
 
     // Without motion the tour is an ordinary stack: no pinning, every step visible.
     const tour = page.locator("#product");
@@ -184,19 +220,26 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await settle(page);
     await page.locator("#drug-q").fill("sitagliptin");
-    await Promise.all([page.waitForURL("**/app/#/live/sitagliptin", { waitUntil: "commit" }).catch(() => undefined), page.locator("#finder button[type=submit]").click()]);
+    await page.route("**/app/", route => route.fulfill({ body: "App route" }));
+    await page.locator("#finder button[type=submit]").click();
+    await expect(page).toHaveURL(/\/app\/#\/live\/sitagliptin$/);
+    await page.goBack();
+    await page.getByRole("link", { name: "metformin", exact: true }).click();
+    await expect(page).toHaveURL(/\/app\/#\/live\/metformin$/);
   });
 
-  test("with JavaScript disabled the public page still carries its Thai content and app entry", async ({ browser }) => {
+  test("with JavaScript disabled the public page still carries its English content, quick links and app entry", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1366, height: 900 } });
     const page = await context.newPage();
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("ตลาดยังรออยู่ไหม");
-    await expect(page.locator("h1")).toContainText("เมื่อยาของคุณพร้อมขาย");
+    await expect(page.locator("h1")).toContainText("Will demand hold");
+    await expect(page.locator("h1")).toContainText("until launch?");
+    await expect(page.getByRole("link", { name: "metformin", exact: true })).toHaveAttribute("href", "/app/#/live/metformin");
+    await expect(page.locator(".finder-row")).toBeHidden();
     await expect(page.locator("#proof .ledger")).toContainText("132");
-    await expect(page.locator(".footer-legal")).toContainText("ใช้สนับสนุนการตัดสินใจเท่านั้น");
-    await expect(page.locator("html")).toHaveAttribute("lang", "th");
-    await expect(page.locator(".hero .text-link")).toContainText(ENTRY_LABEL.th);
+    await expect(page.locator(".footer-legal")).toContainText("Decision support only");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator(".hero .text-link")).toContainText(ENTRY_LABEL.en);
     await expect(await entryHrefs(page)).toEqual([APP_ROUTE, APP_ROUTE, APP_ROUTE]);
     await context.close();
   });

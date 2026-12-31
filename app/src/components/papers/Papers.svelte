@@ -354,6 +354,18 @@
     .layout { grid-template-columns: minmax(0, 1fr); }
     .paper-page { padding: var(--s3); }
   }
+  @media screen {
+    .choices a { display: inline-flex; align-items: center; min-height: 44px; }
+    .kinds a { display: inline-flex; align-items: center; min-height: 44px; }
+    .kinds a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--link); }
+    .form:has(> *) {
+      padding: var(--s4);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      align-self: start;
+    }
+  }
   @media print {
     :global(html.papers-open) { font-size: 14px; }
     :global(html.papers-open body *:not(:has(.paper)):not(.paper):not(.paper *)) { display: none !important; }

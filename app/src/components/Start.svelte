@@ -1,4 +1,5 @@
 <script lang="ts">
+  import reader from "../assets/reader.svg";
   import { onMount } from "svelte";
   import type { Backend, SearchHit, SearchResult } from "../lib/backend.ts";
   import type { PackSummary } from "../lib/view.ts";
@@ -70,6 +71,7 @@
 
   const preparedHits = $derived((query.trim() ? prepared?.hits : []) ?? []);
   const rankHits = $derived(queue?.hits ?? []);
+  const example = $derived(rankHits.find(hit => hit.drug_id === "U:53AXN4NNHX") ?? rankHits[0]);
   const isSample = $derived(rankHits.some((hit) => /fictional|sample/i.test(nameOf(hit))));
   const LIVE_DRUGS = ["metformin", "sitagliptin", "atorvastatin", "apixaban"];
   const budgetText = (hit: SearchHit) =>
@@ -104,21 +106,10 @@
 </script>
 
 <section class="band home-band" aria-labelledby="home-h">
-  <svg class="band-motif" viewBox="0 0 520 260" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="hb-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a68" stop-opacity="0"/><stop offset="1" stop-color="#ff7a59" stop-opacity=".55"/></linearGradient>
-      <linearGradient id="hb-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fe6d6" stop-opacity=".14"/><stop offset="1" stop-color="#c9b8ff" stop-opacity=".34"/></linearGradient>
-    </defs>
-    <rect x="330" y="20" width="110" height="210" fill="url(#hb-beam)"/>
-    <path d="M150 140 C230 128 300 96 380 84 S490 70 540 66 L540 170 C490 160 430 148 380 142 S230 146 150 140 Z" fill="url(#hb-band)"/>
-    <path d="M0 176 C30 160 52 190 84 164 S130 130 150 140" fill="none" stroke="#9fe6d6" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M150 140 C230 128 300 100 380 92 S490 80 540 76" fill="none" stroke="#f6f3fb" stroke-width="2.6" stroke-linecap="round"/>
-    <line x1="0" y1="230" x2="520" y2="230" stroke="rgba(210,218,255,.4)" stroke-width="1.5"/>
-    <circle cx="150" cy="140" r="4.5" fill="#ff7a59"/>
-  </svg>
+  <img class="band-motif" src={reader} alt="" />
   <div class="band-inner">
-    <h1 id="home-h">{tr("homeBandTitle")}</h1>
-    <p class="band-lede"><span>{tr("homeBandLedeA")}</span> <span class="nb">{tr("homeBandLedeB")}</span></p>
+    <h1 id="home-h">{#if ui.lang === "en"}{tr("homeBandTitle")} <em>{tr("homeBandEmphasis")}</em>{:else}{tr("homeBandTitle")}{/if}</h1>
+    <p class="band-lede"><span>{tr("homeBandLedeA")}</span> <span class="lede-note">{tr("homeBandLedeB")}</span></p>
     {#if summary}
       <form class="home-search" role="search" onsubmit={onSubmit}>
         <label for="home-q">{tr("homeSearchLabel")}</label>
@@ -129,6 +120,9 @@
         </div>
         <p class="band-hint" id="home-q-hint">{tr("homeLiveHint")}</p>
       </form>
+      {#if !query.trim() && example}
+        <a class="sample-link" href={drugHash(example.drug_id)}>{ui.lang === "th" ? "ลองเปิดแฟ้ม" : "Explore a report"} <span lang="en">{nameOf(example)}</span></a>
+      {/if}
       {#if query.trim()}
         <div class="home-results" id="home-results" aria-live="polite">
           <div class="rg">
@@ -138,7 +132,7 @@
             {:else if preparedHits.length === 0}
               <p class="rg-empty">{tr("homeNoPrepared")}</p>
             {:else}
-              <ul>
+              <ul class="match-list">
                 {#each preparedHits.slice(0, 5) as hit (hit.drug_id)}
                   <li>
                     <a href={drugHash(hit.drug_id)}><b lang="en">{nameOf(hit)}</b>
@@ -157,7 +151,7 @@
             {:else if live.length === 0}
               <p class="rg-empty">{tr("homeLiveNone")}</p>
             {:else}
-              <ul>
+              <ul class="match-list">
                 {#each live as choice (choice.rxcui)}
                   <li>
                     <a href={liveHash(choice.name, query.trim())}><b lang="en">{choice.name}</b><span>RxCUI {choice.rxcui}</span></a>
@@ -260,24 +254,24 @@
 
 <style>
   .home-band { padding: var(--s6) var(--s6) var(--s5); min-height: 260px; }
-  .band-motif { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: 42%; pointer-events: none; }
+  .band-motif { position: absolute; inset: 0 0 auto auto; width: 48%; height: auto; max-height: 365px; pointer-events: none; }
   .band-inner { position: relative; z-index: 1; max-width: 620px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .band-inner > :global(*) { min-width: 0; }
-  .nb { white-space: nowrap; }
-  .hs-row { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 14px; background: #fff; }
+  .lede-note { white-space: nowrap; }
+  .hs-row { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: var(--r-panel); background: #fbfcfa; }
   .hs-icon { width: 22px; height: 22px; margin-left: 10px; color: #5c626c; flex: none; }
   .hs-row input { flex: 1 1 0; width: 0; min-width: 0; min-height: 48px; border: 0; background: transparent; padding: 0 6px; font-size: 1.125rem; color: #1f2328; }
   .hs-row input:focus-visible { outline: none; }
-  .hs-row:focus-within { box-shadow: 0 0 0 3px #ff7a59; }
-  .hs-go { flex: none; min-height: 48px; padding: 0 22px; background: #b23e30; color: #fff; }
+  .hs-row:focus-within { outline: 2px solid #9fe6d6; outline-offset: 3px; }
+  .hs-go { flex: none; min-height: 48px; padding: 0 22px; background: #ff9d85; color: #152035; }
+  .hs-go:hover, :global(:root[data-theme="dark"]) .hs-go:hover { background: #ffb5a2; color: #152035; }
   :global(html[lang="th"]) .home-band h1 { line-height: 1.4; }
   .home-band h1 { margin: 0; font-size: clamp(1.9rem, 2.4vw + 0.8rem, 2.9rem); line-height: 1.15; }
   .band-lede { margin: 0; color: #dfe3f7; font-size: var(--t-lg); }
   .home-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .home-search label { font-weight: 700; color: #f6f3fb; }
     .band-hint { margin: 0; color: #c9cfea; font-size: var(--t-sm); }
-  .home-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding: var(--s3); border-radius: 12px; background: #fff; color: #1f2328; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6); }
-  :global(:root[data-theme="dark"]) .home-results { background: #1d1f26; color: #f3eef1; }
+  .home-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding: var(--s3); border-radius: var(--r-panel); background: var(--surface); color: var(--ink); }
   .rg { display: grid; gap: 6px; align-content: start; min-width: 0; }
   .rg h2 { margin: 0; font-size: var(--t-sm); font-weight: 700; color: var(--muted); }
   .rg ul { display: grid; gap: 2px; }
@@ -313,12 +307,39 @@
   .mc-big { margin: 0; font-size: var(--t-xl); font-weight: 700; color: var(--head); line-height: 1.2; }
   .tasks h2 { margin: 0 0 var(--s2); font-size: var(--t-md); color: var(--muted); font-weight: 700; }
   .tasks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .tasks a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; }
+  .tasks a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .icon-credit { margin-top: var(--s5); color: var(--muted); font-size: 14px; }
   @media (max-width: 1100px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 700px) {
     .home-band { padding: var(--s5) var(--s4); }
     .home-results { grid-template-columns: minmax(0, 1fr); }
-    .band-motif { display: none; }
+    .band-motif { position: relative; inset: auto; display: block; width: min(100%, 430px); margin: 0 0 0 auto; }
+    .home-band { display: flex; flex-direction: column-reverse; }
+    .hs-go { padding-inline: 12px; }
+    .hs-icon { margin-left: 4px; }
+  }
+  @media screen and (max-width: 480px) {
+    .sample-list li { grid-template-columns: minmax(0, 1fr); }
+    .sm-meta { justify-self: start; }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .band-inner > :is(h1, .band-lede, .home-search) { animation: mw-content-arrive 520ms var(--ease) both; }
+    .band-inner > .band-lede { animation-delay: 45ms; }
+    .band-inner > .home-search { animation-delay: 90ms; }
+    .band-inner > .home-search:focus-within { animation: none; }
+
+    .home-main > *, .home-side > * { animation: mw-content-arrive 540ms var(--ease) 55ms both; }
+    .home-side > :first-child { animation-delay: 100ms; }
+    .home-main > :nth-child(2), .home-side > :nth-child(2) { animation-delay: 145ms; }
+    .home-grid :focus-within { animation: none; }
+
+    @keyframes home-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes home-reveal { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes home-marker-settle { from { transform: translateY(9px); } to { transform: none; } }
+  }
+  @media print { .band-motif { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rk-name svg { transition: none; }
+    .rk-name:hover svg { transform: none; }
   }
 </style>

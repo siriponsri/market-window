@@ -1,8 +1,8 @@
 import { strings, type Lang, type StringKey } from "../strings";
-import { applyLanguage, LANG_STORAGE_KEY, pickLang, storeLang } from "./lang";
+import { applyLanguage, DEFAULT_LANG, LANG_STORAGE_KEY, pickLang, storeLang } from "./lang";
 
 // Reactive language state for the Svelte islands (language toggle, accessible labels).
-export const i18n = $state<{ lang: Lang }>({ lang: "th" });
+export const i18n = $state<{ lang: Lang }>({ lang: DEFAULT_LANG });
 
 export function t(key: StringKey): string {
   return strings[key][i18n.lang];
@@ -36,6 +36,11 @@ export function initLang(): Lang {
 }
 
 export function setLang(lang: Lang): void {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("lang") && url.searchParams.get("lang") !== lang) {
+    url.searchParams.set("lang", lang);
+    history.replaceState(history.state, "", url);
+  }
   i18n.lang = lang;
   storeLang(browserStorage(), lang);
   applyLanguage(lang, document);

@@ -1,6 +1,6 @@
 # Market Window app
 
-One Svelte 5 and TypeScript front end (Vite) that builds a static web app for Cloudflare Pages and the Tauri v2 desktop app. Goal G2: open one drug without a key. No LLM, no network call and no account. Decision support only. Qualified counsel determines freedom to operate.
+The Svelte 5 and TypeScript frontend reads prepared evidence packs and can connect to the optional [Worker](../worker/README.md) for live lookups and monitoring. Start with the fictional web fixture below. See the [project overview](../README.md) for the hosted app, manual and source limitations.
 
 - Web: `src/lib/packReader.ts` fetches the pack, checks the manifest SHA-256 against `pins.json` with WebCrypto, checks every member, closes every object and refuses any reveal-only field. It mirrors `crates/mw-pack`.
 - Desktop: `src-tauri` exposes three commands (`pack_summary`, `search_drugs`, `get_dossier`) over `crates/mw-app-core`, which uses `crates/mw-pack`. The WebView has no filesystem, shell or network permission.
@@ -13,7 +13,7 @@ Requires Node 22.18 or newer.
 
 ```powershell
 cd app
-npm install
+npm ci
 node scripts/stage-pack.mjs fixture web    # the 5 fictional drugs committed in data-pack/fixtures
 npm run dev                                # or: npm run build; npm run preview
 ```

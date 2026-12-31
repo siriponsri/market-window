@@ -136,7 +136,7 @@
   {#if pickOpen && choices.length > 0}
     <div class="live-pick" id={`${inputId}-pick`} role="group" aria-labelledby={listTitleId}>
       <p class="live-pick-title" id={listTitleId}>{tr("liveSearchPickTitle")}</p>
-      <ul class="live-pick-list">
+      <ul class="live-pick-list match-list">
         {#each choices as choice (choice.rxcui)}
           <li>
             <button type="button" onclick={() => choose(choice, lastQuery)}>
