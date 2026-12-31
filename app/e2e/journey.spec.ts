@@ -9,22 +9,25 @@ const LEGAL = "Decision support only. Qualified counsel determines freedom to op
 
 test("search, open a dossier, enter a target, switch language and theme", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open one drug");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find the drug to study");
   await expect(page.getByText(LEGAL)).toBeVisible();
 
   const box = page.getByRole("searchbox", { name: SEARCH_LABEL.en, exact: true });
   if (FULL) {
-    await expect(page.getByText(/Top of the review queue at 24 months/)).toBeVisible();
+    await expect(page.locator("#sample-h")).toBeVisible();
     await box.fill("semaglutide");
   } else {
     await box.fill("sample 3");
   }
-  const first = page.locator("table a.drug").filter({ hasText: FULL ? /^semaglutide$/i : /sample 3/i }).first();
+  const first = page.locator('#home-results a[href^="#/drug/"] b').filter({ hasText: FULL ? /^semaglutide$/i : /sample 3/i }).first();
   await expect(first).toBeVisible();
   const name = (await first.textContent())!.trim();
   await first.click();
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  // Real drugs lead on to live data; fictional ones have none.
+  if (FULL) await expect(page.getByTestId("ov-link-live")).toHaveAttribute("href", /^#\/live\/semaglutide$/i);
+  else await expect(page.getByTestId("ov-link-live")).toHaveCount(0);
   await page.getByTestId("forecast-details").locator("summary").click();
   for (const months of [12, 24]) {
     await expect(page.getByTestId(`estimate-${months}`)).toContainText(ESTIMATE_LABEL.en);
@@ -96,7 +99,7 @@ test("source drawer opens from a citation and Escape returns focus", async ({ pa
 });
 
 test("Market opens from the dossier and links back to the overview", async ({ page }) => {
-  await page.goto("/#/drug/" + encodeURIComponent(FULL ? "AIR POLYMER TYPE A" : "FICTIONAL SAMPLE 1"));
+  await page.goto("/#/drug/" + encodeURIComponent(FULL ? "U:JHC049LO86" : "FICTIONAL SAMPLE 1"));
   await page.getByRole("link", { name: "Market", exact: true }).click();
   await expect(page).toHaveURL(/\/market$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Market");
@@ -138,7 +141,7 @@ for (const lang of ["en", "th"] as const) {
     await expect(search).toBeVisible();
     await tabTo(page, search);
     await page.keyboard.type(FULL ? "Ozempic" : "sample 2");
-    const result = page.locator("table a.drug").filter({ hasText: FULL ? /^semaglutide$/i : /sample 2/i }).first();
+    const result = page.locator('#home-results a[href^="#/drug/"] b').filter({ hasText: FULL ? /^semaglutide$/i : /sample 2/i }).first();
     await expect(result).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("last-supported")).toBeVisible();

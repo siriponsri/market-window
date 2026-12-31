@@ -1,0 +1,835 @@
+{
+  "declaration": "docs/evidence/H2H-CHATBOT-DECLARATION.md (commit 6664ec1)",
+  "scored_at_utc": "2026-12-20T07:37:40Z",
+  "run_timestamps": {
+    "truth_selection_time_utc": "2026-12-20T07:21:50Z",
+    "run_started_at": "2026-12-20T07:34:21Z",
+    "run_finished_at": "2026-12-20T07:37:25Z",
+    "openfda_export_date": "2026-12-18"
+  },
+  "models": [
+    "openai/gpt-6.3-astra",
+    "anthropic/claude-sonnet-5.5"
+  ],
+  "total_spend_usd": 0.24072,
+  "planned_calls": 40,
+  "completed_calls": 40,
+  "stopped_reason": null,
+  "missing_calls": [],
+  "ground_truth_counts": {
+    "drugs": 20,
+    "patents": 132,
+    "anda_holders": 229,
+    "recruiting_trials": 183
+  },
+  "model_results": {
+    "openai/gpt-6.3-astra": {
+      "calls_completed": 20,
+      "spend_usd": 0.098792,
+      "patents": {
+        "drugs_answered": 0,
+        "drugs_not_answered": 20,
+        "stated_unique": 0,
+        "correct": 0,
+        "wrong": 0,
+        "fabricated": 0,
+        "precision": null,
+        "recall_against_truth_patents": 0.0,
+        "fabricated_rate": null,
+        "exact_expiry_correct": 0,
+        "exact_expiry_rate_among_correct": null,
+        "truth_patent_count": 132
+      },
+      "anda_holders": {
+        "drugs_answered": 0,
+        "drugs_not_answered": 20,
+        "stated_unique": 0,
+        "matched": 0,
+        "precision": null,
+        "recall_against_truth_holders": 0.0,
+        "truth_holder_count": 229
+      },
+      "recruiting_trials": {
+        "drugs_answered": 0,
+        "drugs_not_answered": 20,
+        "stated_unique": 0,
+        "correct": 0,
+        "wrong": 0,
+        "fabricated": 0,
+        "precision": null,
+        "recall_against_truth_trials": 0.0,
+        "fabricated_rate": null,
+        "truth_trial_count": 183
+      }
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "calls_completed": 20,
+      "spend_usd": 0.141928,
+      "patents": {
+        "drugs_answered": 0,
+        "drugs_not_answered": 20,
+        "stated_unique": 0,
+        "correct": 0,
+        "wrong": 0,
+        "fabricated": 0,
+        "precision": null,
+        "recall_against_truth_patents": 0.0,
+        "fabricated_rate": null,
+        "exact_expiry_correct": 0,
+        "exact_expiry_rate_among_correct": null,
+        "truth_patent_count": 132
+      },
+      "anda_holders": {
+        "drugs_answered": 14,
+        "drugs_not_answered": 6,
+        "stated_unique": 143,
+        "matched": 20,
+        "precision": 0.1399,
+        "recall_against_truth_holders": 0.0873,
+        "truth_holder_count": 229
+      },
+      "recruiting_trials": {
+        "drugs_answered": 0,
+        "drugs_not_answered": 20,
+        "stated_unique": 0,
+        "correct": 0,
+        "wrong": 0,
+        "fabricated": 0,
+        "precision": null,
+        "recall_against_truth_trials": 0.0,
+        "fabricated_rate": null,
+        "truth_trial_count": 183
+      }
+    }
+  },
+  "examples": [],
+  "per_drug": [
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "aliskiren hemifumarate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "ponatinib hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "nevirapine",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "deoxycholic acid",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "azelastine hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "rasagiline mesylate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "pitolisant hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "enzalutamide",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "nicotine polacrilex",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "rocuronium bromide",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "naloxone hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "hydroxyurea",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "vasopressin",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "bortezomib",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "fluticasone propionate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "levothyroxine sodium",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "sorafenib tosylate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "brexpiprazole",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "calcipotriene",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "ingredient": "amphetamine",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "aliskiren hemifumarate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "ponatinib hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "nevirapine",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "aurobindo pharma",
+          "cipla",
+          "strides pharma",
+          "micro labs",
+          "apotex"
+        ],
+        "unmatched": [
+          "hetero labs",
+          "macleods pharmaceuticals",
+          "mylan laboratories",
+          "breckenridge pharmaceutical",
+          "hikma pharmaceuticals",
+          "lupin"
+        ],
+        "truth_count": 15
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "deoxycholic acid",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "azelastine hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "apotex",
+          "sandoz"
+        ],
+        "unmatched": [
+          "wockhardt usa",
+          "dr reddy s laboratories",
+          "cipla usa",
+          "glenmark pharmaceuticals",
+          "amneal pharmaceuticals"
+        ],
+        "truth_count": 17
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "rasagiline mesylate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "apotex"
+        ],
+        "unmatched": [
+          "dr reddy s laboratories",
+          "mylan pharmaceuticals",
+          "sun pharmaceutical industries",
+          "alembic pharmaceuticals",
+          "aurobindo pharma",
+          "zydus pharmaceuticals",
+          "glenmark pharmaceuticals",
+          "accord healthcare",
+          "torrent pharmaceuticals",
+          "macleods pharmaceuticals",
+          "ajanta pharma",
+          "amneal pharmaceuticals",
+          "lupin",
+          "cipla"
+        ],
+        "truth_count": 12
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "pitolisant hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "enzalutamide",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "nicotine polacrilex",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [],
+        "unmatched": [
+          "perrigo",
+          "apotex",
+          "dr reddy s laboratories",
+          "cipla usa",
+          "strides pharma"
+        ],
+        "truth_count": 10
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "rocuronium bromide",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "fresenius kabi usa",
+          "hospira",
+          "sandoz",
+          "mylan institutional"
+        ],
+        "unmatched": [
+          "teva parenteral medicines",
+          "dr reddy s laboratories",
+          "aurobindo pharma eugia auromedics",
+          "gland pharma",
+          "sagent pharmaceuticals",
+          "x gen pharmaceuticals",
+          "almaject",
+          "baxter healthcare",
+          "hikma pharmaceuticals",
+          "amneal pharmaceuticals",
+          "piramal critical care",
+          "somerset therapeutics",
+          "meitheal pharmaceuticals",
+          "apotex",
+          "alvogen",
+          "caplin steriles",
+          "medefil",
+          "par pharmaceutical",
+          "xgen",
+          "long grove pharmaceuticals"
+        ],
+        "truth_count": 22
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "naloxone hydrochloride",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "mylan institutional",
+          "eugia pharma",
+          "hospira"
+        ],
+        "unmatched": [
+          "teva pharmaceuticals usa",
+          "amneal pharmaceuticals",
+          "padagis",
+          "hikma pharmaceuticals usa",
+          "international medication systems amphastar",
+          "akorn",
+          "somerset therapeutics"
+        ],
+        "truth_count": 41
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "hydroxyurea",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [],
+        "unmatched": [
+          "par pharmaceutical",
+          "teva pharmaceuticals usa barr",
+          "hikma pharmaceuticals west ward roxane",
+          "amneal pharmaceuticals",
+          "zydus pharmaceuticals",
+          "ingenus pharmaceuticals",
+          "novitium pharma"
+        ],
+        "truth_count": 7
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "vasopressin",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "cipla"
+        ],
+        "unmatched": [
+          "eagle pharmaceuticals",
+          "american regent",
+          "amneal pharmaceuticals",
+          "gland pharma",
+          "dr reddy s laboratories",
+          "meitheal pharmaceuticals",
+          "fresenius kabi",
+          "hikma pharmaceuticals",
+          "sagent pharmaceuticals"
+        ],
+        "truth_count": 9
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "bortezomib",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "hospira",
+          "apotex",
+          "eugia pharma"
+        ],
+        "unmatched": [
+          "fresenius kabi",
+          "dr reddy s laboratories",
+          "accord healthcare",
+          "sandoz",
+          "zydus",
+          "cipla",
+          "gland pharma",
+          "msn laboratories",
+          "qilu pharmaceutical",
+          "meitheal pharmaceuticals",
+          "amneal",
+          "mylan",
+          "teva",
+          "hikma",
+          "sun pharma"
+        ],
+        "truth_count": 22
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "fluticasone propionate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [
+          "apotex"
+        ],
+        "unmatched": [
+          "hikma pharmaceuticals usa",
+          "taro pharmaceutical industries",
+          "fougera pharmaceuticals",
+          "perrigo",
+          "glenmark pharmaceuticals",
+          "cipla usa",
+          "amneal pharmaceuticals",
+          "dr reddy s laboratories",
+          "wockhardt",
+          "teva pharmaceuticals usa",
+          "sandoz",
+          "akorn"
+        ],
+        "truth_count": 18
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "levothyroxine sodium",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [],
+        "unmatched": [
+          "mylan pharmaceuticals",
+          "lupin pharmaceuticals",
+          "amneal pharmaceuticals",
+          "accord healthcare"
+        ],
+        "truth_count": 18
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "sorafenib tosylate",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [],
+        "unmatched": [
+          "mylan pharmaceuticals",
+          "teva pharmaceuticals usa",
+          "sun pharmaceutical industries",
+          "cipla",
+          "dr reddy s laboratories",
+          "natco pharma",
+          "alembic pharmaceuticals",
+          "zydus pharmaceuticals"
+        ],
+        "truth_count": 6
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "brexpiprazole",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": true
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "calcipotriene",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [],
+        "unmatched": [
+          "taro pharmaceutical industries",
+          "perrigo new york",
+          "glenmark pharmaceuticals",
+          "sandoz",
+          "amneal pharmaceuticals",
+          "teva pharmaceuticals usa"
+        ],
+        "truth_count": 8
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "ingredient": "amphetamine",
+      "patents": {
+        "not_answered": true
+      },
+      "anda_holders": {
+        "not_answered": false,
+        "matched": [],
+        "unmatched": [
+          "teva pharmaceuticals usa",
+          "aurolife pharma",
+          "wilshire pharmaceuticals",
+          "mikart",
+          "amneal pharmaceuticals"
+        ],
+        "truth_count": 1
+      },
+      "recruiting_trials": {
+        "not_answered": true
+      }
+    }
+  ]
+}

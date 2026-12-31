@@ -3,6 +3,7 @@
 import { translate, type Key } from "./i18n.ts";
 import type { Lang } from "./dates.ts";
 import type { DrawerCite } from "./contract.ts";
+import { EVIDENCE_MODULES } from "./g3/index.ts";
 import type { Field, Trace } from "./research/index.ts";
 
 export type Theme = "light" | "dark";
@@ -39,7 +40,8 @@ export const ui = $state<{
 
 export function initUi(): void {
   const params = new URLSearchParams(location.search);
-  const lang = params.get("lang") ?? load("mw-lang") ?? (navigator.language?.startsWith("th") ? "th" : "en");
+  const requested = params.get("lang");
+  const lang = requested === "th" || requested === "en" ? requested : load("mw-lang");
   const preferDark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
   const theme = params.get("theme") ?? load("mw-theme") ?? (preferDark ? "dark" : "light");
   setLang(lang === "th" ? "th" : "en");
@@ -63,14 +65,24 @@ export function tr(key: Key, vars?: Record<string, string | number>): string {
   return translate(ui.lang, key, vars);
 }
 
-// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio ----
+// ---- hash routes: #/  #/drug/<id>[/<module>]?target=yyyy-mm-dd  #/live/<ingredient>?typed=<name>  #/drug/<id>/research  #/scout  #/fto  #/patent  #/portfolio  #/papers[/<kind>[/<drug id>]]  #/workspace ----
 export type Route =
   | { name: "start" }
   | { name: "drug"; id: string; module: string; target: string }
+  | { name: "live"; ingredient: string; typed: string }
+  | { name: "monitor" }
+  | { name: "compare" }
+  | { name: "passages" }
   | { name: "place"; place: "scout" | "fto" | "patent" }
   | { name: "portfolio" }
+  | { name: "papers"; kind: PaperKind | ""; id: string }
+  | { name: "workspace" }
   | { name: "replay" }
   | { name: "replayCase"; id: string };
+
+/** Working documents built on this device from the reader's own saved work. Portfolio has no drug id. */
+export const PAPER_KINDS = ["fto", "letter", "proposal", "portfolio"] as const;
+export type PaperKind = (typeof PAPER_KINDS)[number];
 
 export const MODULES = ["overview", "market", "scout", "competitor", "scientific", "regulatory", "patent", "fto", "studio", "research", "locator"] as const;
 
@@ -91,6 +103,18 @@ export function parseHash(hash: string): Route {
     const module = (MODULES as readonly string[]).includes(parts[2] ?? "") ? parts[2] : "overview";
     return { name: "drug", id, module, target: new URLSearchParams(query).get("target") ?? "" };
   }
+  if (parts[0] === "live" && parts[1]) {
+    let ingredient = parts[1];
+    try {
+      ingredient = decodeURIComponent(parts[1]);
+    } catch {
+      /* keep the raw segment */
+    }
+    return { name: "live", ingredient, typed: new URLSearchParams(query).get("typed") ?? "" };
+  }
+  if (parts[0] === "monitor") return { name: "monitor" };
+  if (parts[0] === "compare") return { name: "compare" };
+  if (parts[0] === "passages") return { name: "passages" };
   if (parts[0] === "replay") {
     if (!parts[1]) return { name: "replay" };
     let id = parts[1];
@@ -102,6 +126,17 @@ export function parseHash(hash: string): Route {
     return { name: "replayCase", id };
   }
   if (parts[0] === "portfolio") return { name: "portfolio" };
+  if (parts[0] === "papers") {
+    const kind = PAPER_KINDS.find((item) => item === parts[1]) ?? "";
+    let id = kind ? parts[2] ?? "" : "";
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      /* keep the raw segment */
+    }
+    return { name: "papers", kind, id };
+  }
+  if (parts[0] === "workspace") return { name: "workspace" };
   if (parts[0] === "scout" || parts[0] === "fto" || parts[0] === "patent") return { name: "place", place: parts[0] };
   return { name: "start" };
 }
@@ -111,8 +146,16 @@ export function drugHash(id: string, module = "overview", target = ""): string {
   return target ? `${base}?target=${target}` : base;
 }
 
+export function liveHash(ingredient: string, typed = ""): string {
+  const name = typed.trim();
+  return `#/live/${encodeURIComponent(ingredient)}${name ? `?typed=${encodeURIComponent(name)}` : ""}`;
+}
 export function portfolioHash(): string {
   return "#/portfolio";
+}
+
+export function papersHash(kind: PaperKind | "" = "", id = ""): string {
+  return "#/papers" + (kind ? `/${kind}` : "") + (kind && id ? `/${encodeURIComponent(id)}` : "");
 }
 
 export function replayHash(id = ""): string {
@@ -120,6 +163,17 @@ export function replayHash(id = ""): string {
 }
 
 export const route = $state<{ current: Route }>({ current: { name: "start" } });
+/** Display names by drug id, filled when a drug page opens. Until then a page shows the id. */
+export const drugNames = $state<Record<string, string>>({});
+export const drugName = (id: string) => drugNames[id] ?? id;
+
+/** Evidence modules with no data, by drug id, filled when a drug page opens. */
+export const emptyModules = $state<Record<string, readonly string[]>>({});
+/** Whether to link to a module. An evidence module stays out until the check shows it has data for this drug. */
+export function moduleShown(id: string, module: string): boolean {
+  if (!(EVIDENCE_MODULES as readonly string[]).includes(module)) return true;
+  return emptyModules[id] ? !emptyModules[id].includes(module) : false;
+}
 
 export function syncRoute(): void {
   route.current = parseHash(location.hash);

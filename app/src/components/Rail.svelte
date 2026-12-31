@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { drugHash, portfolioHash, tr } from "../lib/state.svelte.ts";
+  import { drugHash, emptyModules, moduleShown, portfolioHash, tr } from "../lib/state.svelte.ts";
   import type { Key } from "../lib/i18n.ts";
 
   let { id, module, target }: { id: string; module: string; target: string } = $props();
@@ -7,6 +7,7 @@
   let rail: HTMLElement;
   $effect(() => {
     void module;
+    void emptyModules[id];
     if (rail && window.matchMedia('(max-width: 899.98px)').matches) {
       const active = rail.querySelector<HTMLElement>('[aria-current="page"]');
       active?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -32,7 +33,7 @@
     {#each groups as group}
       <div class="rail-group">
         <p class="rail-heading">{tr(group.heading)}</p>
-        {#each group.items as item}
+        {#each group.items.filter(({ key }) => moduleShown(id, key) || (key === module && !emptyModules[id])) as item (item.key)}
           <a href={drugHash(id, item.key, target)} aria-current={module === item.key ? "page" : undefined}><svg class="icon" aria-hidden="true"><use href={`#i-${item.key}`}/></svg><span>{tr(item.label)}</span></a>
         {/each}
         {#if group.heading === "railWorkspace"}

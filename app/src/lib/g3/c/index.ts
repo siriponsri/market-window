@@ -42,6 +42,7 @@ interface Evidence {
   availableFrom?: string;
   rows: EvidenceRow[];
   sources: LaneCSourceRef[];
+  baseDigests?: string[];
   memberCoverage?: LaneCView["memberCoverage"];
 }
 
@@ -61,6 +62,25 @@ interface ReviewRow extends EvidenceRow {
   synthetic: boolean;
 }
 
+interface ReviewActor {
+  by: string;
+  byName: string;
+  on: string;
+}
+
+interface Flag extends ReviewActor {
+  reason: string;
+  resolved?: ReviewActor;
+  withdrawnReview: Partial<Review>;
+  withdrawnOnResolution?: Partial<Review>;
+}
+
+interface Signoff extends ReviewActor {
+  question: string;
+  recipient: string;
+  gaps: string;
+}
+
 interface Review {
   revision: string;
   owner: string;
@@ -68,10 +88,65 @@ interface Review {
   verifiedAt?: string;
   lockedBy?: string;
   lockedAt?: string;
+  verifiedByName?: string;
+  verifiedOn?: string;
+  lockedByName?: string;
+  lockedOn?: string;
+  signoff?: Signoff;
+  flags?: Flag[];
+  withdrawn?: boolean;
+}
+
+const REVIEW_FIELDS = ["verifiedBy", "verifiedAt", "verifiedByName", "verifiedOn",
+  "lockedBy", "lockedAt", "lockedByName", "lockedOn", "signoff"] as const;
+
+function openFlag(entry: Review) {
+  return entry.flags?.find((flag) => !flag.resolved);
+}
+
+function withdraw(review: Review) {
+  const withdrawn = Object.fromEntries(REVIEW_FIELDS
+    .filter((field) => review[field] !== undefined)
+    .map((field) => [field, review[field]]));
+  if (review.verifiedAt) review.withdrawn = true;
+  for (const field of REVIEW_FIELDS) delete review[field];
+  return withdrawn;
+}
+
+function validTime(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime())
+    && date.toISOString() === (value.length === 20 ? value.replace("Z", ".000Z") : value);
+}
+
+function trimmed(value: unknown, min: number, max: number): string | undefined {
+  const clean = typeof value === "string" ? value.trim() : "";
+  const length = [...clean].length;
+  return length >= min && length <= max ? clean : undefined;
 }
 
 const REVIEW_ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"];
-const SCIENCE_MEMBERS = ["scientific-fixture.json", "chembl.json", "trials.json"];
+const SCIENCE_MEMBERS = ["chembl.json", "trials.json"];
+
+interface PackMember<Drug> {
+  schema: string;
+  availableFrom: string;
+  processed?: string;
+  source: Omit<LaneCSourceRef, "sourceId" | "locator">;
+  drugs: Record<string, Drug>;
+}
+
+interface StudyGroup {
+  total: number;
+  studies: { id: string; results?: boolean }[];
+}
+
+interface Molecule {
+  molecule: string;
+  name: string;
+  mechanisms: { id: number; text: string; action: string | null; target: string | null }[];
+}
 
 function member(context: LaneContext, name: string): Evidence | undefined {
   return context.members[name] as Evidence | undefined;
@@ -83,6 +158,63 @@ function snapshots(context: LaneContext, name: string): Evidence[] {
 
 function asOf(context: LaneContext, name: string, cutoff: string): Evidence | undefined {
   return snapshots(context, name).filter((item) => item.availableFrom! <= cutoff).at(-1);
+}
+
+/** The packs named in `fto.json` hold real drugs, so they never show the fictional rows. */
+function realPack(context: LaneContext): boolean {
+  return member(context, "fto.json")?.baseDigests?.includes(context.edition.baseDigest) ?? false;
+}
+
+/** Expand the registered studies of one drug: the latest few of each group beside the full count. */
+function studyEvidence(drugId: string, context: LaneContext): Evidence | undefined {
+  const pack = context.members["trials-pack.json"] as PackMember<Record<string, StudyGroup>> | undefined;
+  if (pack?.schema !== "mw-g3c-trials/1" || !Object.hasOwn(pack.drugs, drugId)) return;
+  const studies = ["be", "phase3"].flatMap((group) => {
+    const listed = pack.drugs[drugId][group];
+    return (listed?.studies ?? []).map((study) => ({ group, total: listed.total, study }));
+  });
+  return {
+    edition: pack.source.edition, availableFrom: pack.availableFrom,
+    rows: studies.map(({ group, total, study }) => ({
+      id: study.id, kind: "trial", drugId, territory: "GLOBAL", availableFrom: pack.availableFrom,
+      trialId: study.id, group, groupTotal: total, processed: pack.processed, registry: study,
+      hasResults: study.results ?? null, synthetic: false, sourceIds: [study.id],
+    })),
+    sources: studies.map(({ study }) => ({
+      ...pack.source, sourceId: study.id, locator: "nctId=" + study.id,
+      url: "https://clinicaltrials.gov/study/" + study.id,
+    })),
+  };
+}
+
+/** Expand the parent molecule of one drug and its mechanisms of action. */
+function moleculeEvidence(drugId: string, context: LaneContext): Evidence | undefined {
+  const pack = context.members["mechanisms.json"] as PackMember<Molecule> | undefined;
+  if (pack?.schema !== "mw-g3c-mechanisms/1" || !Object.hasOwn(pack.drugs, drugId)) return;
+  const { molecule, name, mechanisms } = pack.drugs[drugId];
+  const sourceId = "chembl37/" + molecule;
+  const shared = {
+    drugId, territory: "GLOBAL", availableFrom: pack.availableFrom, moleculeId: molecule,
+    synthetic: false, sourceIds: [sourceId],
+  };
+  return {
+    edition: pack.source.edition, availableFrom: pack.availableFrom,
+    rows: [
+      { ...shared, id: sourceId, kind: "molecule", identity: name, parentMoleculeId: null },
+      ...mechanisms.map((item) => ({
+        ...shared, id: "chembl37/mechanism/" + item.id, kind: "mechanism",
+        mechanism: item.text, actionType: item.action, targetId: item.target,
+      })),
+    ],
+    sources: [{
+      ...pack.source, sourceId, locator: "molecule_chembl_id=" + molecule,
+      url: "https://www.ebi.ac.uk/chembl/explore/compound/" + molecule,
+    }],
+  };
+}
+
+function ftoEvidence(context: LaneContext, cutoff: string): Evidence | undefined {
+  return realPack(context) ? member(context, "fto.json") : asOf(context, "fto-fixture.json", cutoff);
 }
 
 function sourceProjection(rows: EvidenceRow[], sources: LaneCSourceRef[]): LaneCSourceRef[] {
@@ -118,10 +250,15 @@ function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, sto
   const token = revision(row, evidence.sources);
   const history = reviews(row, context, storage);
   const current = history.find((entry) => entry.revision === token);
-  const hasPriorReview = history.some((entry) => entry.verifiedAt != null);
+  const flag = history.find(openFlag);
+  const activeFlag = flag && openFlag(flag);
+  const hasPriorReview = history.some((entry) => entry.verifiedAt != null || entry.withdrawn);
   let reviewStatus = "unreviewed";
   let reviewAction = "verify";
-  if (row.kind === "thaiReview") {
+  if (activeFlag) {
+    reviewStatus = "flagged";
+    reviewAction = "resolve-flag";
+  } else if (row.kind === "thaiReview") {
     reviewStatus = "unresolved";
     reviewAction = "lookup";
   } else if (row.route !== row.evidenceRoute) {
@@ -130,6 +267,9 @@ function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, sto
   } else if (row.parentClaimNumber && !row.parentAvailable) {
     reviewStatus = "parent-missing";
     reviewAction = "lookup-parent";
+  } else if (row.kind === "claimReview" && !row.originalClaimSpan) {
+    reviewStatus = "claim-missing";
+    reviewAction = "lookup-claim";
   } else if (current?.lockedAt) {
     reviewStatus = "locked";
     reviewAction = "none";
@@ -142,8 +282,12 @@ function reviewRow(row: ReviewRow, evidence: Evidence, context: LaneContext, sto
   return {
     ...row, owner: current?.owner ?? row.owner, revision: token, evidenceEdition: evidence.edition,
     reviewStatus, reviewAction, disclaimer: FTO_DISCLAIMER,
-    verifiedBy: current?.verifiedBy ?? null, verifiedAt: current?.verifiedAt ?? null,
-    lockedBy: current?.lockedBy ?? null, lockedAt: current?.lockedAt ?? null,
+    ...Object.fromEntries(REVIEW_FIELDS.map((field) => [
+      field, reviewStatus === "locked" || (field !== "signoff" && reviewStatus === "verified")
+        ? current?.[field] ?? null : null,
+    ])),
+    flagReason: activeFlag?.reason ?? null, flaggedBy: activeFlag?.by ?? null,
+    flaggedByName: activeFlag?.byName ?? null, flaggedOn: activeFlag?.on ?? null,
   };
 }
 
@@ -151,11 +295,13 @@ function task(row: EvidenceRow): LaneCTask | undefined {
   const owner = typeof row.owner === "string" ? row.owner : "Patent analyst";
   const labels: Record<string, string> = {
     "parent-missing": "Locate the original parent claim",
+    "claim-missing": "Locate the original claim text",
     rejected: "Find evidence for the tablet presentation",
     unresolved: "Verify Thai patent status with the national authority",
     reopened: "Reverify the revised evidence",
     unreviewed: "Review the claim evidence for this scope",
     verified: "Lock the verified row for this scope",
+    flagged: "Resolve the flagged issue",
   };
   const status = String(row.reviewStatus);
   if (Object.hasOwn(labels, status)) {
@@ -176,8 +322,10 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
       && (query.drugId == null || row.drugId === query.drugId)
       && (row.territory === query.territory || row.territory === "GLOBAL"
         || (query.module === "scientific" && query.territory === "TH" && row.scientificReference === true)
+        || (query.module === "fto" && query.territory === "TH" && row.territory === "US")
         || (query.module === "patent" && ["TH", "US"].includes(query.territory)
-          && ["usGrant", "thaiLookup", "listedConstraintRevision"].includes(row.kind))))
+          && ["usGrant", "thaiLookup", "listedConstraintRevision", "orangeBookPatentListing",
+            "orangeBookExclusivity"].includes(row.kind))))
       .map((row) => query.module === "fto"
         ? reviewRow(row as ReviewRow, evidence, context, storage)
         : { ...row, evidenceEdition: evidence.edition }));
@@ -185,15 +333,21 @@ function read(query: ModuleQuery, context: LaneContext, storage?: LocalRecords):
   };
 
   if (query.module === "scientific") {
+    if (!realPack(context)) include(member(context, "scientific-fixture.json"));
     for (const name of SCIENCE_MEMBERS) include(member(context, name));
+    if (query.drugId != null) {
+      include(moleculeEvidence(query.drugId, context));
+      include(studyEvidence(query.drugId, context));
+    }
     include(member(context, "orange-book.json"), (row) => row.scientificReference === true);
   } else if (query.module === "patent") {
     include(member(context, "patent.json"));
     include(member(context, "orange-book.json"));
     include(member(context, "patent-bq.json"));
-    include(asOf(context, "patent-editions.json", cutoff));
+    include(member(context, "us-listings.json"));
+    if (!realPack(context)) include(asOf(context, "patent-editions.json", cutoff));
   } else if (query.module === "fto") {
-    include(asOf(context, "fto-fixture.json", cutoff));
+    include(ftoEvidence(context, cutoff));
   }
 
   const openTasks = rows.flatMap((row) => {
@@ -235,7 +389,7 @@ function act(action: LocalAction, context: LaneContext, storage: LocalRecords): 
   if (action.module !== "fto") {
     return failure("unsupported_action", "module", rowId, "This action requires the FTO workspace.");
   }
-  const evidence = asOf(context, "fto-fixture.json", context.edition.asOf);
+  const evidence = ftoEvidence(context, context.edition.asOf);
   const seed = evidence?.rows.find((item) => item.id === rowId) as ReviewRow | undefined;
   if (!seed || !evidence) return failure("row_unavailable", "rowId", rowId, "Select an available FTO row.");
   const row = reviewRow(seed, evidence, context, storage);
@@ -262,30 +416,75 @@ function act(action: LocalAction, context: LaneContext, storage: LocalRecords): 
   if (!REVIEW_ROLES.includes(role)) {
     return failure("invalid_role", "role", rowId, "Choose Patent analyst, Regulatory affairs or Counsel.");
   }
-  const history = reviews(seed, context, storage);
+  const name = action.action;
+  if (!["assign", "verify", "lock", "flag", "unflag", "signoff"].includes(name)) {
+    return failure("unsupported_action", "action", rowId, "Choose an FTO review action.");
+  }
+  const at = payload?.at;
+  const reviewer = trimmed(payload?.reviewer, 1, 80);
+  if (name !== "assign" && !validTime(at)) {
+    return failure("invalid_time", "at", rowId, "Enter a valid UTC timestamp.");
+  }
+  if (name !== "assign" && !reviewer) {
+    return failure("invalid_reviewer", "reviewer", rowId, "Enter a name of 1 to 80 characters.");
+  }
+  const actor = { by: role, byName: reviewer!, on: at as string };
+  const history = structuredClone(reviews(seed, context, storage));
   const previous = history.find((entry) => entry.revision === row.revision);
-  const change: Review = previous ? { ...previous } : { revision: row.revision, owner: seed.owner };
-  if (row.reviewStatus === "locked") {
+  const change: Review = previous ?? { revision: row.revision, owner: seed.owner };
+  if (row.reviewStatus === "locked" && name !== "flag" && name !== "signoff") {
     return failure("row_locked", "rowId", rowId, "The scoped revision is locked.");
   }
-  if (action.action === "assign") {
+  if (name === "assign") {
     change.owner = role;
-  } else if (action.action === "verify") {
+  } else if (name === "verify") {
     if (!["unreviewed", "reopened"].includes(row.reviewStatus)) {
       return failure("verification_blocked", "rowId", rowId, "Resolve the scope or dependency before verification.");
     }
     change.verifiedBy = role;
     change.verifiedAt = context.edition.asOf;
-  } else if (action.action === "lock") {
+    change.verifiedByName = actor.byName;
+    change.verifiedOn = actor.on;
+  } else if (name === "lock") {
     if (row.reviewStatus !== "verified") {
       return failure("verification_required", "rowId", rowId, "Verify this revision before locking it.");
     }
     change.lockedBy = role;
     change.lockedAt = context.edition.asOf;
-  } else {
-    return failure("unsupported_action", "action", rowId, "Choose an FTO review action.");
+    change.lockedByName = actor.byName;
+    change.lockedOn = actor.on;
+  } else if (name === "flag") {
+    if (row.reviewStatus === "flagged") {
+      return failure("already_flagged", "rowId", rowId, "Resolve the existing flag first.");
+    }
+    const reason = trimmed(payload?.reason, 3, 500);
+    if (!reason) return failure("invalid_reason", "reason", rowId, "Enter a reason of 3 to 500 characters.");
+    const withdrawnReview = withdraw(change);
+    (change.flags ??= []).push({ ...actor, reason, withdrawnReview });
+  } else if (name === "unflag") {
+    const entry = history.find(openFlag);
+    const flag = entry && openFlag(entry);
+    if (!flag) return failure("flag_required", "rowId", rowId, "This row has no open flag.");
+    flag.resolved = actor;
+    flag.withdrawnOnResolution = withdraw(change);
+  } else if (name === "signoff") {
+    if (row.reviewStatus !== "locked") {
+      return failure("lock_required", "rowId", rowId, "Lock this revision before signing off.");
+    }
+    // Another window may have signed off since this one read the row. The caller names the record it saw.
+    if ((change.signoff?.on ?? null) !== (payload?.replaces ?? null)) {
+      return failure("signoff_changed", "revision", rowId, "Refresh the row before replacing this sign-off.");
+    }
+    const signoff = { ...actor, question: "", recipient: "", gaps: "" };
+    for (const field of ["question", "recipient", "gaps"] as const) {
+      const value = trimmed(payload?.[field], 1, 500);
+      if (!value) return failure("invalid_signoff", field, rowId, "Enter 1 to 500 characters.");
+      signoff[field] = value;
+    }
+    change.signoff = signoff;
   }
-  storage.set(recordKey(seed, context), [...history.filter((entry) => entry !== previous), change]);
+  if (!previous) history.push(change);
+  storage.set(recordKey(seed, context), history);
   return { ok: true, data: reviewRow(seed, evidence, context, storage) };
 }
 

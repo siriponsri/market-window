@@ -1,0 +1,7 @@
+# Static site for the Market Window live demo (Cloudflare Workers static assets).
+# Build first with VITE_MW_API_BASE set to the API Worker URL, then run `wrangler deploy` from app/.
+name = "market-window"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"

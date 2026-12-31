@@ -150,7 +150,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<aside class="drawer g3c-drawer" class:open aria-hidden={!open} aria-labelledby="g3c-drawer-h" data-testid="g3c-drawer">
+<aside class="drawer g3c-drawer" class:open inert={!open} aria-hidden={!open} aria-labelledby="g3c-drawer-h" data-testid="g3c-drawer">
   <header>
     <h2 id="g3c-drawer-h">{t.title}</h2>
     <button type="button" class="btn btn-2 btn-sm" bind:this={closeButton} onclick={close} tabindex={open ? 0 : -1}>

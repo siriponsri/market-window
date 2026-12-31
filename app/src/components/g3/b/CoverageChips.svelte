@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import { sourceName } from "../../../lib/sourceNames.ts";
   import type { RichSource } from "./SourceDrawer.svelte";
 
   const LABELS = {
@@ -47,8 +48,8 @@
   let { sources, lang }: { sources: RichSource[]; lang: "en" | "th" } = $props();
 
   const T = {
-    en: { title: "Coverage by source", none: "No coverage state was reported for these sources.", sources: "sources" },
-    th: { title: "ความครอบคลุมตามแหล่งข้อมูล", none: "ตัวอ่านข้อมูลไม่ได้รายงานสถานะความครอบคลุมของแหล่งข้อมูลเหล่านี้", sources: "แหล่ง" },
+    en: { title: "Coverage by source", none: "No coverage state was reported for these sources.", source: "source", sources: "sources" },
+    th: { title: "ความครอบคลุมตามแหล่งข้อมูล", none: "ตัวอ่านข้อมูลไม่ได้รายงานสถานะความครอบคลุมของแหล่งข้อมูลเหล่านี้", source: "แหล่ง", sources: "แหล่ง" },
   };
   const t = $derived(T[lang]);
 
@@ -57,7 +58,10 @@
     for (const s of sources) {
       const key = coverageKey(s);
       if (!key) continue;
-      map.set(key, [...(map.get(key) ?? []), s.sourceId]);
+      const names = map.get(key) ?? [];
+      const name = sourceName(s);
+      // Several files can come from one publisher, so the publisher is named once.
+      map.set(key, names.includes(name) ? names : [...names, name]);
     }
     return [...map.entries()].sort((a, b) => (ORDER.indexOf(a[0]) + 1 || 99) - (ORDER.indexOf(b[0]) + 1 || 99));
   });
@@ -69,10 +73,10 @@
     <span class="small">{t.none}</span>
   {:else}
     <ul class="plainlist">
-      {#each groups as [key, ids] (key)}
+      {#each groups as [key, names] (key)}
         <li data-coverage={key}>
           <span class="chip" class:chip-gap={key !== "CAPTURED-SCOPED"}>{LABELS[lang][key] ?? key}</span>
-          <span class="small">{ids.length} {t.sources}: <span lang="en" class="ids">{ids.join(", ")}</span></span>
+          <span class="small">{names.length} {names.length === 1 ? t.source : t.sources}: <span lang="en" class="ids">{names.join(", ")}</span></span>
         </li>
       {/each}
     </ul>

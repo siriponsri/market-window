@@ -41,7 +41,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class="drawer" class:open role="dialog" aria-hidden={!open} aria-labelledby="rd-h" data-testid="rp-drawer">
+<div class="drawer" class:open role="dialog" inert={!open} aria-hidden={!open} aria-labelledby="rd-h" data-testid="rp-drawer">
   <header>
     <h2 id="rd-h">{tr("rpDrawerTitle")}</h2>
     <button type="button" class="btn btn-2 btn-sm" bind:this={closeButton} onclick={closeResearchTrace} tabindex={open ? 0 : -1}>

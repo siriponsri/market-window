@@ -1,25 +1,23 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const drug = 'FICTIONAL%20SAMPLE%201';
+// Links appear only for modules with data. Both drugs have market records; the real one also has patent and FTO records.
+const FULL = process.env.MW_E2E_FULL === '1';
+const drug = FULL ? 'U%3AJHC049LO86' : 'FICTIONAL%20SAMPLE%201';
+const modules = FULL ? ['market', 'patent', 'fto'] : ['market'];
 const target = '2016-01-02';
 const route = `#/drug/${drug}?target=${target}`;
-test('next action appears only when needed and focuses the date input', async ({ page }) => {
+test('the legal sentence sits in the flow, so the date input is never covered and no extra action is needed', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/?lang=th&theme=light${route}`);
   const input = page.getByTestId('target-input');
-  const cta = page.getByTestId('target-cta');
-  await expect(cta).toBeVisible();
-  const button = await cta.boundingBox();
-  const footer = await page.locator('footer.legal').boundingBox();
+  await expect(input).toBeVisible();
+  await expect(page.getByTestId('target-cta')).toHaveCount(0);
+  const position = await page.locator('footer.legal').evaluate((el) => getComputedStyle(el).position);
+  expect(position).toBe('static');
+  await input.scrollIntoViewIfNeeded();
   const inputBox = await input.boundingBox();
-  expect(inputBox!.y + inputBox!.height).toBeGreaterThan(footer!.y);
-  expect(button!.y + button!.height).toBeLessThanOrEqual(footer!.y);
-  await cta.click();
-  await expect(input).toBeFocused();
-  await expect(cta).toHaveCount(0);
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(cta).toHaveCount(0);
+  const footer = await page.locator('footer.legal').boundingBox();
+  expect(inputBox!.y + inputBox!.height).toBeLessThanOrEqual(footer!.y + 1);
 });
 async function open(page: Page) {
   await page.goto(`/?lang=en&theme=light${route}`);
@@ -29,8 +27,8 @@ async function open(page: Page) {
 test('links are ordered and preserve the dossier and target', async ({ page }) => {
   await open(page);
   const links = page.locator('.ov-evidence-links a');
-  await expect(links).toHaveCount(3);
-  for (const [i, module] of ['market', 'patent', 'fto'].entries()) {
+  await expect(links).toHaveCount(modules.length);
+  for (const [i, module] of modules.entries()) {
     await expect(links.nth(i)).toHaveAttribute('href', `#/drug/${drug}/${module}?target=${target}`);
   }
 });
@@ -106,7 +104,7 @@ test('language and theme switches preserve route and target', async ({ page }) =
   expect(await page.evaluate(() => location.hash)).toBe(route);
 });
 
-for (const module of ['market', 'patent', 'fto'] as const) {
+for (const module of modules) {
   for (const method of ['inline', 'back'] as const) {
     test(`${module}: ${method} restores Overview context`, async ({ page }) => {
       await open(page);
@@ -139,7 +137,8 @@ for (const module of ['market', 'patent', 'fto'] as const) {
 }
 
 test('market dataset selection survives source drawer and locale switch', async ({ page }) => {
-  await page.goto(`/?lang=en&theme=light#/drug/${drug}/market?target=${target}`);
+  const marketDrug = 'FICTIONAL%20SAMPLE%201';
+  await page.goto(`/?lang=en&theme=light#/drug/${marketDrug}/market?target=${target}`);
   const select = page.getByTestId('pk-select');
   await expect(select.locator('option')).toHaveCount(12);
   const value = await select.locator('option').nth(1).getAttribute('value');

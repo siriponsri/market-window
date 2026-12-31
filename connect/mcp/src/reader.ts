@@ -14,6 +14,7 @@ import {
   FTO_NOTICE, M3_LABEL, MAX_RESULT_BYTES, VERSION, tools, type Args, type Failure, type Release,
   type ToolName, type VisibleCitation,
 } from "./contract.ts";
+import { evidenceNotice, readEvidence, Sidecars } from "./evidence.ts";
 
 const baseMembers = new Set<string>(["manifest.json", "names.json", ...MEMBERS]);
 const replayMembers = new Set(["manifest.json", "pack.json", "rights.json", "LICENSE", "replay.json"]);
@@ -21,6 +22,31 @@ const samePath = (a: string, b: string) =>
   process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b;
 
 /** Tool input cannot affect any path or pin. */
+export async function readPinnedMember(directory: string, name: string, maxBytes: number) {
+  const path = join(directory, name);
+  const info = await lstat(path);
+  if (!info.isFile() || info.size > maxBytes || !samePath(await realpath(path), path)) {
+    throw new Error("Invalid pack member");
+  }
+  const flags = constants.O_RDONLY | (process.platform === "win32" ? 0 : constants.O_NOFOLLOW);
+  const file = await open(path, flags);
+  try {
+    const current = await file.stat();
+    if (!current.isFile() || current.size > maxBytes) throw new Error("Invalid pack member");
+    const buffer = Buffer.alloc(current.size + 1);
+    let offset = 0;
+    while (offset < buffer.length) {
+      const { bytesRead } = await file.read(buffer, offset, buffer.length - offset, offset);
+      if (!bytesRead) break;
+      offset += bytesRead;
+    }
+    if (offset !== current.size) throw new Error("Pack member changed while reading");
+    return buffer.subarray(0, offset);
+  } finally {
+    await file.close();
+  }
+}
+
 async function directoryReader(directory: string, members: ReadonlySet<string>) {
   if (!(await lstat(directory)).isDirectory() || !samePath(await realpath(directory), directory)) {
     throw new Error("Invalid pack directory");
@@ -32,29 +58,9 @@ async function directoryReader(directory: string, members: ReadonlySet<string>) 
   const unread = new Set(entries.map(({ name }) => name));
   const read: ReadFile = async (name, maxBytes) => {
     if (!members.has(name)) throw new Error("Unexpected pack member");
-    const path = join(directory, name);
-    const info = await lstat(path);
-    if (!info.isFile() || info.size > maxBytes || !samePath(await realpath(path), path)) {
-      throw new Error("Invalid pack member");
-    }
-    const flags = constants.O_RDONLY | (process.platform === "win32" ? 0 : constants.O_NOFOLLOW);
-    const file = await open(path, flags);
-    try {
-      const current = await file.stat();
-      if (!current.isFile() || current.size > maxBytes) throw new Error("Invalid pack member");
-      const buffer = Buffer.alloc(current.size + 1);
-      let offset = 0;
-      while (offset < buffer.length) {
-        const { bytesRead } = await file.read(buffer, offset, buffer.length - offset, offset);
-        if (!bytesRead) break;
-        offset += bytesRead;
-      }
-      if (offset !== current.size) throw new Error("Pack member changed while reading");
-      unread.delete(name);
-      return buffer.subarray(0, offset);
-    } finally {
-      await file.close();
-    }
+    const bytes = await readPinnedMember(directory, name, maxBytes);
+    unread.delete(name);
+    return bytes;
   };
   return { read, checkInventory() {
     if (unread.size) throw new Error("Unpinned pack member");
@@ -82,7 +88,11 @@ export async function openPublic(stage: string) {
   historicalFiles.checkInventory();
   const base: Base = { kind: "base", pack: primary, release: releaseOf(primary) };
   const historical: Historical = { kind: "replay", pack: replay, release: releaseOf(replay) };
-  return { base, releases: [base, historical] };
+  // Every pinned G3 byte is hashed before the connector serves anything.
+  const sidecars = new Sidecars(root);
+  const edition = { id: primary.metadata.release_id, baseDigest: primary.manifestSha256, asOf: primary.metadata.cutoff };
+  await sidecars.warmup(edition, primary.metadata.kind === "track_a" ? undefined : primary.metadata.cutoff);
+  return { base, releases: [base, historical], sidecars };
 }
 
 function paged<T>(rows: T[], args: { offset?: number; limit?: number }, total = rows.length) {
@@ -180,17 +190,26 @@ const reads = {
       freeze: pack.metadata.freeze,
     };
   },
-} satisfies { [N in ToolName]: (selection: Selection, args: Args<N>) => unknown };
+  get_evidence(selection, args, sidecars) {
+    if (!sidecars) throw new Refused("READ_FAILED");
+    return readEvidence(sidecars, {
+      release: selection.release, kind: selection.pack.metadata.kind,
+      release_version: selection.pack.metadata.release_version,
+    }, args);
+  },
+} satisfies { [N in ToolName]: (selection: Selection, args: Args<N>, sidecars?: Sidecars) => unknown };
 
-export function readTool<N extends ToolName>(catalog: Awaited<ReturnType<typeof openPublic>>, name: N, input: unknown) {
+export async function readTool<N extends ToolName>(catalog: Awaited<ReturnType<typeof openPublic>>, name: N, input: unknown) {
   const contract = tools[name];
   const parsed = contract.input.safeParse(input);
+  const notice = name === "get_evidence" && parsed.success
+    ? evidenceNotice((parsed.data as Args<"get_evidence">).module) : undefined;
   let selection: Selection = catalog.base;
   let horizon: 12 | 24 | null = null;
   function wire(data: unknown, error: Failure | null) {
     const structuredContent = contract.output.parse({
       connector_version: VERSION, release: selection.release, horizon_months: horizon, data, error,
-      ...(name === "get_fto_checklist" ? { disclaimer: FTO_NOTICE } : {}),
+      ...(name === "get_fto_checklist" || notice ? { disclaimer: notice ?? FTO_NOTICE } : {}),
     });
     return { structuredContent, content: [{ type: "text" as const, text: JSON.stringify(structuredContent) }],
       ...(error ? { isError: true as const } : {}) };
@@ -198,7 +217,8 @@ export function readTool<N extends ToolName>(catalog: Awaited<ReturnType<typeof 
   if (!parsed.success) return wire(null, "INVALID_ARGUMENTS");
   const args = parsed.data as Args<N>;
   const matched = catalog.releases.find(({ release }) =>
-    release.release_id === args.release_id && release.manifest_sha256 === args.manifest_sha256);
+    release.release_id === (args.release_id ?? catalog.base.release.release_id)
+    && (args.manifest_sha256 === undefined || release.manifest_sha256 === args.manifest_sha256));
   if (!matched) return wire(null, "RELEASE_MISMATCH");
   selection = matched;
   const months = args.horizon_months;
@@ -207,8 +227,8 @@ export function readTool<N extends ToolName>(catalog: Awaited<ReturnType<typeof 
   }
   horizon = months;
   try {
-    const read = reads[name] as (selection: Selection, args: Args<N>) => unknown;
-    const result = wire(read(selection, args), null);
+    const read = reads[name] as (selection: Selection, args: Args<N>, sidecars?: Sidecars) => unknown;
+    const result = wire(await read(selection, args, catalog.sidecars), null);
     if (Buffer.byteLength(JSON.stringify(result)) > MAX_RESULT_BYTES) return wire(null, "RESULT_TOO_LARGE");
     return result;
   } catch (error) {

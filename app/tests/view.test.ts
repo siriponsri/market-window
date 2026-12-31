@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { openPack } from "../src/lib/packReader.ts";
 import { buildDossier, searchDrugs, summarize } from "../src/lib/view.ts";
-import { dayNumber, durationText, formatDay, monthsAndDays, parseDay } from "../src/lib/dates.ts";
+import { dayNumber, durationText, formatDay, localDay, monthsAndDays, parseDay } from "../src/lib/dates.ts";
 import { FIXTURE_DIR, FULL_PACK_DIR, REVEAL_FILE, dirReader, fixturePin } from "./helpers.ts";
 
 const pack = await openPack(dirReader(FIXTURE_DIR), [fixturePin()]);
@@ -79,6 +79,10 @@ describe("reveal safety: no outcome or later-dated field reaches any default vie
 });
 
 describe("dates", () => {
+  it("takes today from the reader's own clock, not from UTC", () => {
+    expect(localDay(new Date(2026, 11, 26, 0, 30))).toBe("2026-12-26");
+    expect(localDay(new Date(2026, 11, 26, 23, 30))).toBe("2026-12-26");
+  });
   it("formats English and Thai (Buddhist year)", () => {
     expect(formatDay("2028-11-27", "en")).toBe("27 Nov 2028");
     expect(formatDay("2028-11-27", "th")).toBe("27 พ.ย. 2571");

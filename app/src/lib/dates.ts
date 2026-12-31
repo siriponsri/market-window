@@ -1,4 +1,4 @@
-// Calendar helpers. Dates are plain ISO days (yyyy-mm-dd); no time zone is involved.
+// Calendar helpers. Dates are plain ISO days (yyyy-mm-dd). Only localDay reads a clock and its time zone.
 
 export type Lang = "en" | "th";
 
@@ -34,6 +34,12 @@ export function formatDay(iso: string, lang: Lang): string {
   return lang === "th"
     ? `${d.day} ${MONTHS_TH[d.month - 1]} ${d.year + 543}`
     : `${d.day} ${MONTHS_EN[d.month - 1]} ${d.year}`;
+}
+
+/** The calendar day on the reader's own clock. The UTC day is still yesterday on a Thai morning. */
+export function localDay(at: Date = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${String(at.getFullYear()).padStart(4, "0")}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
 }
 
 /** Days since 0001-01-01 on the proleptic Gregorian calendar. */

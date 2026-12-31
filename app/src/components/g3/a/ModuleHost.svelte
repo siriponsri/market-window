@@ -25,12 +25,13 @@
 <script lang="ts">
   import type { Component } from "svelte";
   import type { Backend } from "../../../lib/backend.ts";
-  import type { G3Api, ModuleQuery, ModuleViewScope } from "../../../lib/g3/index.ts";
+  import { EVIDENCE_MODULES, type G3Api, type ModuleQuery, type ModuleViewScope } from "../../../lib/g3/index.ts";
   import { defaultModuleTerritory, moduleViewScope } from "../../../lib/g3/a/registry.ts";
   import type { PackSummary } from "../../../lib/view.ts";
-  import { G3_SLUGS, tr, ui, type G3Slug } from "../../../lib/state.svelte.ts";
+  import { drugNames, G3_SLUGS, tr, ui, type G3Slug } from "../../../lib/state.svelte.ts";
   import type { Key } from "../../../lib/i18n.ts";
   import MissingView from "./MissingView.svelte";
+  import EmptyView from "./EmptyView.svelte";
 
   // Views register by file name. A view for slug `market` is any components/g3/{a,b,c}/Market.svelte
   // (the lower-cased file name must equal the slug). Nothing imports a sibling view directly, so a
@@ -77,6 +78,7 @@
         horizon: 24,
       };
       const view = await api.readModule(asked);
+      if (slug === "fto" && !drugId) await nameDrugs(asked, view);
       if (mine === readSeq) {
         query = asked;
         model = { status: "ready", view };
@@ -84,6 +86,15 @@
     } catch (error) {
       if (mine === readSeq) model = { status: "unavailable", reason: "failed", message: error instanceof Error ? error.message : String(error) };
     }
+  }
+
+  /** The FTO list names many drugs at once. The ranked roster carries their names; without it the list shows codes. */
+  async function nameDrugs(asked: ModuleQuery, view: ModuleView) {
+    if (!api || !view.rows.some((row) => row.drugId && !drugNames[String(row.drugId)])) return;
+    try {
+      const roster = await api.readModule({ ...asked, module: "scout", territory: defaultModuleTerritory("scout"), evidenceCutoff: undefined });
+      for (const row of roster.rows) if (row.displayName) drugNames[row.id] = String(row.displayName);
+    } catch { /* The codes stay. */ }
   }
 
   // A new view or drug starts from the current evidence again.
@@ -110,7 +121,8 @@
   const onaction: ActionCallback = async (action) => {
     if (!api) return { ok: false, errors: [{ code: "no-reader", field: "", rowId: "", message: "No G3 reader is installed." }] };
     const result = await api.runLocalAction(action);
-    if (result.ok) await read();
+    // An FTO row that changed in another window is read again, so the next try works on the latest record.
+    if (result.ok || (slug === "fto" && result.errors.some((error) => ["revision", "rowId"].includes(error.field)))) await read();
     return result;
   };
 
@@ -142,6 +154,10 @@
       });
   });
 
+  // An old link can still reach a page the menu hides. An earlier evidence date chosen on the page keeps its own view.
+  const noData = $derived(Boolean(drugId) && (EVIDENCE_MODULES as readonly string[]).includes(slug) && !evidenceCutoff &&
+    model.status === "ready" && model.view.status === "unavailable");
+
   const name = $derived(tr(NAMES[slug]));
   const back = $derived(drugId ? `#/drug/${encodeURIComponent(drugId)}${target ? `?target=${target}` : ""}` : "#/");
   const backLabel = $derived(drugId ? tr("backToOverview") : tr("backToSearch"));
@@ -153,6 +169,8 @@
   <MissingView {name} {slug} {back} {backLabel} {drugId} />
 {:else if loaded.status === "error"}
   <div class="state" role="alert"><h2>{tr("packError")}</h2><p><code>{loaded.message}</code></p></div>
+{:else if noData}
+  <EmptyView {name} {slug} {back} {drugId} liveName={summary.kind === "track_a" ? drugNames[drugId] : undefined} />
 {:else}
   {@const View = loaded.view}
   <View {model} lang={ui.lang} {drugId} {target} {onaction} {onscope} territory={scope.territory} evidenceCutoff={scope.evidenceCutoff} release={scope.release} />

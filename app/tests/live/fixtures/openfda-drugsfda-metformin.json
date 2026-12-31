@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 3,
+      "total": 220
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "TA",
+          "submission_status_date": "20150929",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA204591",
+      "sponsor_name": "TEVA PHARMS USA INC",
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SITAGLIPTIN PHOSPHATE; METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "SITAGLIPTIN PHOSPHATE",
+              "strength": "50MG"
+            },
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "1000MG"
+            }
+          ],
+          "dosage_form": "TABLET, EXTENDED RELEASE",
+          "route": "ORAL",
+          "marketing_status": "None (Tentative Approval)"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SITAGLIPTIN PHOSPHATE; METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "SITAGLIPTIN PHOSPHATE",
+              "strength": "100MG"
+            },
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "1000MG"
+            }
+          ],
+          "dosage_form": "TABLET, EXTENDED RELEASE",
+          "route": "ORAL",
+          "marketing_status": "None (Tentative Approval)"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SITAGLIPTIN PHOSPHATE; METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "SITAGLIPTIN PHOSPHATE",
+              "strength": "50MG"
+            },
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "500MG"
+            }
+          ],
+          "dosage_form": "TABLET, EXTENDED RELEASE",
+          "route": "ORAL",
+          "marketing_status": "None (Tentative Approval)"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "TA",
+          "submission_status_date": "20200528",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "63458",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208454Orig1s000TAltr.pdf",
+              "date": "20200609",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "ANDA208454",
+      "sponsor_name": "SUN PHARM INDS LTD",
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+              "strength": "2.5MG/850MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "None (Tentative Approval)"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+              "strength": "2.5MG/1GM"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "None (Tentative Approval)"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+              "strength": "2.5MG/500MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "None (Tentative Approval)"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20260811",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20100623"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20170405",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20170404",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        }
+      ],
+      "application_number": "ANDA078728",
+      "sponsor_name": "HERITAGE",
+      "openfda": {
+        "application_number": [
+          "ANDA078728"
+        ],
+        "brand_name": [
+          "GLIPIZIDE AND METFORMIN HCL"
+        ],
+        "generic_name": [
+          "GLIPIZIDE AND METFORMIN HCL"
+        ],
+        "manufacturer_name": [
+          "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.",
+          "Chartwell RX, LLC"
+        ],
+        "product_ndc": [
+          "23155-115",
+          "23155-116",
+          "23155-117",
+          "62135-731",
+          "62135-732",
+          "62135-733"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "GLIPIZIDE",
+          "METFORMIN HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "861731",
+          "861736",
+          "861740"
+        ],
+        "spl_id": [
+          "76d38b93-d93e-48eb-9162-8ffd4733a111",
+          "5f8cf356-29ce-c181-e063-6394a90a95b2"
+        ],
+        "spl_set_id": [
+          "94a7f96e-2ed1-432d-bc6a-5840863816e1",
+          "ac018f64-fd9d-4b3c-b0ac-ca305b8df635"
+        ],
+        "package_ndc": [
+          "23155-115-01",
+          "23155-115-10",
+          "23155-116-01",
+          "23155-116-10",
+          "23155-117-01",
+          "23155-117-10",
+          "62135-732-60",
+          "62135-731-60",
+          "62135-733-60"
+        ],
+        "nui": [
+          "N0000175608",
+          "M0020795"
+        ],
+        "pharm_class_epc": [
+          "Sulfonylurea [EPC]"
+        ],
+        "pharm_class_cs": [
+          "Sulfonylurea Compounds [CS]"
+        ],
+        "unii": [
+          "X7WDT95N5C",
+          "786Z46389E"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "GLIPIZIDE AND METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "GLIPIZIDE",
+              "strength": "5MG"
+            },
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "500MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "GLIPIZIDE AND METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "GLIPIZIDE",
+              "strength": "2.5MG"
+            },
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "250MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "GLIPIZIDE AND METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [
+            {
+              "name": "GLIPIZIDE",
+              "strength": "2.5MG"
+            },
+            {
+              "name": "METFORMIN HYDROCHLORIDE",
+              "strength": "500MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    }
+  ]
+}

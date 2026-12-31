@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns="http://ops.epo.org">
+  <ops:error>
+    <ops:code>403</ops:code>
+    <ops:message>You have exceeded the individual quota per hour. Please try again later.</ops:message>
+  </ops:error>
+</ops:world-patent-data>

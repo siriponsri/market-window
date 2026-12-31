@@ -1,6 +1,8 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
+  import { sourceName } from "../../../lib/sourceNames.ts";
   import PageHeader from "../../PageHeader.svelte";
-  import { tr } from "../../../lib/state.svelte.ts";
+  import { drugName, tr } from "../../../lib/state.svelte.ts";
   import type { OpenTask, ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
@@ -12,7 +14,7 @@
   const S = {
     en: {
       title: "Regulatory",
-      lede: "What each authority has published for this drug, kept under that authority. A US draft, a Singapore registration, a Thai candidate and regional guidance are separate rows and never stand in for one another.",
+      lede: "What each authority has published for this drug, kept under that authority. A US approval, a US draft, a Singapore registration, a Thai candidate and regional guidance are separate rows and never stand in for one another.",
       howToRead: "How to read this view",
       summaryTitle: "Coverage and active source",
       dataStatus: "Data status",
@@ -31,7 +33,7 @@
       back: "Back to the dossier",
       mapTitle: "Map by authority",
       mapMeta: "Schematic, not geographic",
-      mapNote: "Tiles group rows by authority. Choose a tile to highlight its row in the table below, which is the full record.",
+      mapNote: "Rows with the same authority, document and status share one tile. Choose a tile to highlight its rows in the table below, which is the full record.",
       mapRegional: "Regional guidance",
       mapNational: "National authorities in the region",
       mapOther: "Other jurisdictions",
@@ -46,9 +48,28 @@
       form: "Form",
       route: "Route",
       edition: "Edition",
+      licence: "Registration number",
+      application: "Reference application",
+      kindApproval: "New drug application",
+      approvalNumber: "Application number",
+      approvedOn: "First approved {d}",
+      applicant: "Applicant in FDA's file",
+      approvalClass: "FDA class",
+      classes: { "TYPE 1": "new molecular entity", "TYPE 2": "new active ingredient", "TYPE 3": "new dosage form", "TYPE 4": "new combination", "TYPE 4/5": "new combination, new formulation or manufacturer", "TYPE 5": "new formulation or manufacturer", "TYPE 10": "new indication filed as its own application" },
+      priority: { priority: "priority review", standard: "standard review" },
+      supplementOne: "1 approved supplement",
+      supplements: "{n} approved supplements",
+      supplementLast: "latest {d}",
+      letter: "Approval letter (PDF, FDA)",
+      stPrescription: "On prescription",
+      stOtc: "Over the counter",
+      stDiscontinued: "Discontinued in the US",
+      stDiscontinuedNote: "FDA's file gives no reason. It says nothing about supply in Thailand.",
+      stNotStated: "Marketing status not stated",
       kindPsg: "Product-specific guidance",
       kindReg: "Registration",
       kindCand: "Candidate record",
+      kindList: "National List of Essential Medicines, hospital list",
       kindRegional: "Regional guidance",
       stDraft: "Draft",
       stDraftNote: "Draft status is shown as published. It is not a final recommendation.",
@@ -56,6 +77,12 @@
       stCandidate: "Candidate, unconfirmed",
       stRegional: "Regional guidance",
       stOther: "Status as recorded",
+      stBasic: "Basic list (b)",
+      stSupplemental: "Supplemental list (s)",
+      stExclusive: "Exclusive list (ex), for specific diseases",
+      stR1: "Restricted list 1 (R1), special government programmes",
+      stR2: "Restricted list 2 (R2), special use rules",
+      listNote: "Being on this list does not prove a Thai registration. Check the product with the Thai FDA.",
       thReg: "Thai registration: unresolved review task",
       thWaiver: "BE waiver: unresolved review task",
       adoption: "National adoption evidence needed",
@@ -106,7 +133,7 @@
     },
     th: {
       title: "กฎระเบียบ",
-      lede: "สิ่งที่แต่ละหน่วยงานเผยแพร่เกี่ยวกับยานี้ จัดเก็บภายใต้หน่วยงานนั้น ร่างของสหรัฐฯ การขึ้นทะเบียนของสิงคโปร์ รายการผู้สมัครของไทย และแนวทางระดับภูมิภาค เป็นแถวแยกกัน และไม่ใช้แทนกันได้",
+      lede: "สิ่งที่แต่ละหน่วยงานเผยแพร่เกี่ยวกับยานี้ จัดเก็บภายใต้หน่วยงานนั้น การอนุมัติของสหรัฐฯ ร่างของสหรัฐฯ การขึ้นทะเบียนของสิงคโปร์ รายการผู้สมัครของไทย และแนวทางระดับภูมิภาค เป็นแถวแยกกัน และไม่ใช้แทนกันได้",
       howToRead: "วิธีอ่านหน้านี้",
       summaryTitle: "ความครอบคลุมและแหล่งข้อมูลที่ใช้",
       dataStatus: "สถานะข้อมูล",
@@ -125,7 +152,7 @@
       back: "กลับไปแฟ้มข้อมูลยา",
       mapTitle: "แผนที่ตามหน่วยงาน",
       mapMeta: "แผนผังย่อ ไม่ใช่แผนที่ภูมิศาสตร์",
-      mapNote: "ช่องต่าง ๆ จัดกลุ่มแถวตามหน่วยงาน เลือกช่องเพื่อไฮไลต์แถวในตารางด้านล่าง ซึ่งเป็นบันทึกฉบับเต็ม",
+      mapNote: "แถวที่มีหน่วยงาน เอกสาร และสถานะเดียวกันจะรวมอยู่ในช่องเดียว เลือกช่องเพื่อไฮไลต์แถวเหล่านั้นในตารางด้านล่าง ซึ่งเป็นบันทึกฉบับเต็ม",
       mapRegional: "แนวทางระดับภูมิภาค",
       mapNational: "หน่วยงานระดับประเทศในภูมิภาค",
       mapOther: "เขตอำนาจอื่น",
@@ -140,9 +167,28 @@
       form: "รูปแบบยา",
       route: "ทางให้ยา",
       edition: "รุ่น",
+      licence: "เลขทะเบียน",
+      application: "คำขอยาอ้างอิง",
+      kindApproval: "คำขอขึ้นทะเบียนยาใหม่ (NDA)",
+      approvalNumber: "เลขที่คำขอ",
+      approvedOn: "อนุมัติครั้งแรก {d}",
+      applicant: "ผู้ยื่นคำขอตามไฟล์ของ FDA",
+      approvalClass: "ประเภทตาม FDA",
+      classes: { "TYPE 1": "ตัวยาสำคัญใหม่", "TYPE 2": "รูปเกลือหรือรูปทางเคมีใหม่ของตัวยา", "TYPE 3": "รูปแบบยาใหม่", "TYPE 4": "สูตรผสมใหม่", "TYPE 4/5": "สูตรผสมใหม่ สูตรตำรับหรือผู้ผลิตใหม่", "TYPE 5": "สูตรตำรับหรือผู้ผลิตใหม่", "TYPE 10": "ข้อบ่งใช้ใหม่ที่ยื่นเป็นคำขอแยก" },
+      priority: { priority: "พิจารณาแบบเร่งด่วน", standard: "พิจารณาแบบปกติ" },
+      supplementOne: "คำขอเพิ่มเติมที่อนุมัติแล้ว 1 ฉบับ",
+      supplements: "คำขอเพิ่มเติมที่อนุมัติแล้ว {n} ฉบับ",
+      supplementLast: "ล่าสุด {d}",
+      letter: "หนังสืออนุมัติ (PDF จาก FDA)",
+      stPrescription: "จำหน่ายตามใบสั่งแพทย์",
+      stOtc: "ซื้อได้โดยไม่ต้องมีใบสั่งแพทย์",
+      stDiscontinued: "เลิกจำหน่ายในสหรัฐฯ",
+      stDiscontinuedNote: "ไฟล์ของ FDA ไม่ได้ระบุเหตุผล และไม่ได้บอกเรื่องการมียาในไทย",
+      stNotStated: "ไม่ได้ระบุสถานะการจำหน่าย",
       kindPsg: "แนวทางเฉพาะผลิตภัณฑ์",
       kindReg: "การขึ้นทะเบียน",
       kindCand: "รายการผู้สมัคร",
+      kindList: "บัญชียาหลักแห่งชาติ บัญชียาสำหรับโรงพยาบาล",
       kindRegional: "แนวทางระดับภูมิภาค",
       stDraft: "ฉบับร่าง",
       stDraftNote: "แสดงสถานะฉบับร่างตามที่เผยแพร่ ไม่ใช่ข้อเสนอแนะฉบับสุดท้าย",
@@ -150,6 +196,12 @@
       stCandidate: "ผู้สมัคร ยังไม่ยืนยัน",
       stRegional: "แนวทางระดับภูมิภาค",
       stOther: "สถานะตามที่บันทึก",
+      stBasic: "บัญชียาพื้นฐาน (b)",
+      stSupplemental: "บัญชียาทางเลือก (s)",
+      stExclusive: "บัญชียาเฉพาะโรค (ex)",
+      stR1: "บัญชียาสำหรับโครงการพิเศษของหน่วยงานของรัฐ (R1)",
+      stR2: "บัญชียาพิเศษที่กำหนดแนวทางการใช้ยา (R2)",
+      listNote: "การอยู่ในบัญชีนี้ไม่ได้ยืนยันว่ายาขึ้นทะเบียนในไทย ให้ตรวจผลิตภัณฑ์กับ อย. ไทย",
       thReg: "การขึ้นทะเบียนในไทย: งานตรวจสอบที่ยังไม่ได้ข้อสรุป",
       thWaiver: "การยกเว้นการศึกษาชีวสมมูล: งานตรวจสอบที่ยังไม่ได้ข้อสรุป",
       adoption: "ต้องมีหลักฐานการรับไปใช้ในระดับประเทศ",
@@ -203,6 +255,8 @@
   const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
   const region = (what: string) => (lang === "th" ? `ตาราง: ${what} เลื่อนไปด้านข้างได้` : `Table: ${what}. Scrolls sideways.`);
   const day = (v: string) => formatDay(v, lang);
+  /** A date inside a sentence never breaks across two lines. */
+  const oneLine = (v: string) => day(v).replaceAll(" ", "\u00a0");
   const str = (v: unknown) => (typeof v === "string" ? v : "");
 
   const COUNTRY: Record<string, { en: string; th: string }> = {
@@ -230,7 +284,27 @@
     row: r, sources: Array.isArray(r.sourceRefs) ? (r.sourceRefs as RichSource[]) : [],
   })));
 
-  const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, candidate: t.kindCand, "regional-guidance": t.kindRegional } as Record<string, string>)[k] ?? k;
+  /** The number a reader needs to find this one record at the authority. */
+  function recordOf(r: Reg): string {
+    const licence = /^hsa:(SIN[0-9A-Z]+)$/.exec(r.id)?.[1];
+    if (licence) return `${t.licence}: ${licence}`;
+    return str(r.row.applicationNumber) ? `${r.kind === "approval" ? t.approvalNumber : t.application}: ${str(r.row.applicationNumber)}` : "";
+  }
+  /** FDA's class and review of the first approval, and the supplements approved since. */
+  function approvalFacts(row: ProjectedRow): string[] {
+    const count = Number(row.supplements);
+    const review = (t.priority as Record<string, string>)[str(row.reviewPriority)];
+    const code = str(row.submissionClass);
+    const word = (t.classes as Record<string, string>)[code];
+    const kind = code.replace("TYPE", "Type") + (word ? ` (${word})` : "");
+    return [
+      kind || review ? `${t.approvalClass}: ${[kind, review].filter(Boolean).join(", ")}` : "",
+      count ? [count === 1 ? t.supplementOne : fill(t.supplements, { n: count }),
+        str(row.lastSupplement) && fill(t.supplementLast, { d: oneLine(str(row.lastSupplement)) })].filter(Boolean).join(", ") : "",
+    ].filter(Boolean);
+  }
+  const letterOf = (row: ProjectedRow) => (str(row.letter).startsWith("https://www.accessdata.fda.gov/") ? str(row.letter) : "");
+  const kindName = (k: string) => ({ "product-specific-guidance": t.kindPsg, registration: t.kindReg, approval: t.kindApproval, candidate: t.kindCand, "regional-guidance": t.kindRegional, "essential-medicine": t.kindList } as Record<string, string>)[k] ?? k;
   type Tone = "draft" | "ok" | "gap" | "neutral";
   function statusOf(r: Reg): { text: string; tone: Tone } {
     switch (r.status) {
@@ -238,6 +312,15 @@
       case "registered": return { text: t.stRegistered, tone: "ok" };
       case "candidate": return { text: t.stCandidate, tone: "gap" };
       case "regional-guidance": return { text: t.stRegional, tone: "neutral" };
+      case "basic": return { text: t.stBasic, tone: "neutral" };
+      case "supplemental": return { text: t.stSupplemental, tone: "neutral" };
+      case "exclusive": return { text: t.stExclusive, tone: "neutral" };
+      case "restricted-1": return { text: t.stR1, tone: "neutral" };
+      case "restricted-2": return { text: t.stR2, tone: "neutral" };
+      case "prescription": return { text: t.stPrescription, tone: "ok" };
+      case "over-the-counter": return { text: t.stOtc, tone: "ok" };
+      case "discontinued": return { text: t.stDiscontinued, tone: "neutral" };
+      case "not-stated": return { text: t.stNotStated, tone: "gap" };
       default: return { text: r.status || t.stOther, tone: "neutral" };
     }
   }
@@ -247,7 +330,9 @@
   // What is still open on a row. Null fields on Thai and regional rows are unresolved, never a "no".
   function reviews(r: Reg): { text: string; sub?: string; unresolved: boolean }[] {
     const out: { text: string; sub?: string; unresolved: boolean }[] = [];
-    if (r.country === "TH") {
+    if (r.kind === "essential-medicine") {
+      out.push({ text: t.listNote, unresolved: false });
+    } else if (r.country === "TH") {
       out.push(r.registration === null ? { text: t.thReg, unresolved: true } : { text: fill(t.regValue, { v: r.registration }), unresolved: false });
       out.push(r.waiver === null ? { text: t.thWaiver, unresolved: true } : { text: fill(t.waiverValue, { v: r.waiver }), unresolved: false });
     } else if (isRegional(r)) {
@@ -273,11 +358,18 @@
     return [...jurisdictionOrder, ...extra].map((key) => ({ key, name: countryName(key), count: counts.get(key) ?? 0 }));
   });
 
+  const tileKey = (r: Reg) => JSON.stringify([r.country, r.authority, r.kind, statusOf(r).text, reviews(r).filter((x) => x.unresolved).map((x) => x.text)]);
+  function tilesOf(rows: Reg[]) {
+    const groups = new Map<string, Reg[]>();
+    for (const r of rows) groups.set(tileKey(r), [...(groups.get(tileKey(r)) ?? []), r]);
+    return [...groups].map(([key, members]) => ({ key, rows: members }));
+  }
+
   let selected = $state<string | null>(null);
   const rowEls = $state<Record<string, HTMLElement | undefined>>({});
-  function pick(id: string) {
-    selected = selected === id ? null : id;
-    if (selected) rowEls[id]?.scrollIntoView({ block: "nearest" });
+  function pick(key: string, first: string) {
+    selected = selected === key ? null : key;
+    if (selected) rowEls[first]?.scrollIntoView({ block: "nearest" });
   }
 
   let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
@@ -287,7 +379,7 @@
   }
   const synthetic = $derived((view?.sources ?? []).some((s) => s.synthetic) || regs.some((r) => r.sources.some((s) => s.synthetic)));
   const activeSources = $derived(view?.sources ?? []);
-  const sourceNames = $derived([...new Set(activeSources.map((s) => `${s.sourceId} (${s.edition})`))].join(", "));
+  const sourceNames = $derived([...new Set(activeSources.map((s) => `${sourceName(s)} (${s.edition})`))].join(", "));
   const coverageNotes = $derived([...new Set(activeSources.map((s) => coverageLabel(lang, s as RichSource)).filter((x): x is string => Boolean(x)))].join(", "));
 
   // Referral preview: the host passes the verified territory, evidence date and edition. Nothing here is sent anywhere.
@@ -366,7 +458,7 @@
   {/snippet}
 </PageHeader>
 {#if drugId}
-  <p class="scope-line"><span class="ident" lang="en">{drugId}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
+  <p class="scope-line"><span class="ident" lang="en">{drugName(drugId)}</span> <a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>
 {/if}
 
 {#if model.status === "loading"}
@@ -418,23 +510,23 @@
             <div class="map" data-testid="regulatory-map">
               {#if usRows.length}
                 <div class="grp us">
-                  {#each usRows as r (r.id)}{@render tile(r)}{/each}
+                  {#each tilesOf(usRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}
                 </div>
               {/if}
               {#if regionalRows.length || nationalRows.length}
                 <div class="grp region">
                   {#if regionalRows.length}
                     <p class="gh">{t.mapRegional}</p>
-                    <div class="tiles">{#each regionalRows as r (r.id)}{@render tile(r)}{/each}</div>
+                    <div class="tiles">{#each tilesOf(regionalRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}</div>
                   {/if}
                   {#if nationalRows.length}
                     <p class="gh">{t.mapNational}</p>
-                    <div class="tiles">{#each nationalRows as r (r.id)}{@render tile(r)}{/each}</div>
+                    <div class="tiles">{#each tilesOf(nationalRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}</div>
                   {/if}
                 </div>
               {/if}
               {#if otherRows.length}
-                <div class="grp other"><p class="gh">{t.mapOther}</p><div class="tiles">{#each otherRows as r (r.id)}{@render tile(r)}{/each}</div></div>
+                <div class="grp other"><p class="gh">{t.mapOther}</p><div class="tiles">{#each tilesOf(otherRows) as g (g.key)}{@render tile(g.key, g.rows)}{/each}</div></div>
               {/if}
             </div>
           </div>
@@ -452,9 +544,14 @@
                   {@const st = statusOf(r)}
                   {@const rv = reviews(r)}
                   {@const task = taskFor(r.id)}
-                  <tr data-row={r.id} data-country={r.country} class:sel={selected === r.id} aria-current={selected === r.id ? "true" : undefined} bind:this={rowEls[r.id]}>
+                  <tr data-row={r.id} data-country={r.country} class:sel={selected === tileKey(r)} aria-current={selected === tileKey(r) ? "true" : undefined} bind:this={rowEls[r.id]}>
                     <td data-label={t.colJur}><b>{countryName(r.country)}</b><span class="small block"><span class="ident" lang="en">{r.authority}</span></span></td>
-                    <td data-label={t.colDoc}>{kindName(r.kind)}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
+                    <td data-label={t.colDoc}>{kindName(r.kind)}{#if r.kind === "essential-medicine"}<span class="small block" lang="en">{str(r.row.originalName)}</span>{/if}{#if recordOf(r)}<span class="small block">{recordOf(r)}</span>{/if}{#if r.kind === "approval"}
+                      <span class="small block"><b>{fill(t.approvedOn, { d: oneLine(str(r.row.approvalDate)) })}</b></span>
+                      {#if str(r.row.applicant)}<span class="small block">{t.applicant}: <span lang="en">{str(r.row.applicant)}</span></span>{/if}
+                      {#each approvalFacts(r.row) as fact (fact)}<span class="small block">{fact}</span>{/each}
+                      {#if letterOf(r.row)}<span class="small block"><a href={letterOf(r.row)} target="_blank" rel="noopener noreferrer">{t.letter}</a></span>{/if}
+                    {/if}<span class="small block">{t.edition}: <span class="ident" lang="en">{r.edition}</span></span></td>
                     <td data-label={t.colStatus}>
                       {#if st.tone === "draft"}
                         <span class="status-text st-gap" data-testid="status-draft"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
@@ -465,9 +562,10 @@
                         <span class="status-text st-gap"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{st.text}</span>
                       {:else}
                         <span class="status-text st-neutral">{st.text}</span>
+                        {#if r.status === "discontinued"}<span class="small block">{t.stDiscontinuedNote}</span>{/if}
                       {/if}
                     </td>
-                    <td data-label={t.colForm}>{word(r.form)}, {word(r.route)}</td>
+                    <td data-label={t.colForm}>{[r.form, r.route].filter(Boolean).map(word).join(", ")}{#if str(r.row.strength)}<span class="small block" lang="en">{str(r.row.strength)}</span>{/if}</td>
                     <td data-label={t.colReview}>
                       {#if rv.length === 0}
                         <span class="small">{t.noneOpen}</span>
@@ -514,7 +612,7 @@
                   <dt>{t.refTasks}</dt>
                   <dd>{#if referral.tasks.length}<ul class="plainlist">{#each referral.tasks as x (x.id)}<li lang="en">{x.label}{#if x.owner} ({x.owner}){/if}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
                   <dt>{t.refSources}</dt>
-                  <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li class="ident" lang="en">{s.sourceId}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
+                  <dd>{#if referral.sources.length}<ul class="plainlist">{#each referral.sources as s, i (i)}<li class="ident" lang="en">{sourceName(s)}</li>{/each}</ul>{:else}{t.refNone}{/if}</dd>
                 </dl>
                 <p class="mt btns">
                   <button type="button" class="btn btn-2 btn-sm" onclick={copyReferral}>{t.refCopy}</button>
@@ -545,7 +643,7 @@
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td data-label={t.sourceHead} class="source-id" lang="en">{s.sourceId} ({s.edition})</td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
+                  <tr><td data-label={t.sourceHead} class="source-id"><SourceCell source={s} /></td><td data-label={t.locatorHead} class="locator" lang="en">{s.locator}</td><td data-label={t.coverageHead}>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td data-label="SHA-256" class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -556,15 +654,17 @@
   {/if}
 {/if}
 
-{#snippet tile(r: Reg)}
+{#snippet tile(key: string, rows: Reg[])}
+  {@const r = rows[0]}
   {@const st = statusOf(r)}
   {@const rv = reviews(r).filter((x) => x.unresolved)}
-  <button type="button" class="tile" class:on={selected === r.id} aria-pressed={selected === r.id} aria-label={fill(t.select, { what: `${countryName(r.country)}, ${r.authority}, ${kindName(r.kind)}` })} onclick={() => pick(r.id)} data-testid="map-tile" data-country={r.country}>
+  <button type="button" class="tile" class:on={selected === key} aria-pressed={selected === key} aria-label={fill(t.select, { what: `${countryName(r.country)}, ${r.authority}, ${kindName(r.kind)}, ${st.text}, ${fill(t.recordCount, { n: rows.length })}` })} onclick={() => pick(key, r.id)} data-testid="map-tile" data-country={r.country}>
     <span class="tc">{countryName(r.country)}</span>
     <span class="ta" lang="en">{r.authority}</span>
     <span class="tk">{kindName(r.kind)}</span>
     <span class="status-text {st.tone === 'ok' ? 'st-ok' : st.tone === 'neutral' ? 'st-neutral' : 'st-gap'}">{st.text}</span>
-    {#if selected === r.id}<span class="selected-note">{t.selected}</span>{/if}
+    {#if rows.length > 1}<span class="small">{fill(t.recordCount, { n: rows.length })}</span>{/if}
+    {#if selected === key}<span class="selected-note">{t.selected}</span>{/if}
     {#each rv as x, i (i)}<span class="tu"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{x.text}</span>{/each}
   </button>
 {/snippet}

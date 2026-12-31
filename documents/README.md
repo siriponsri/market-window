@@ -18,3 +18,45 @@ The production template follows the working cover, A4 grid and control footer of
 The later of the pinned release publication date and the snapshot cutoff controls UTC midnight creation and modification metadata. The manifest records the exact input member and output PDF digests. The renderer makes static 400 and 700 weight instances in memory from the pinned font assets and embeds the licence notices in the HTML. The local Fontconfig file keeps machine fonts out of the render. WeasyPrint prints a startup warning about an empty system font set before it loads the embedded faces.
 
 The PDF finisher adds PDF/UA-1 identification and its PDF/A extension declaration. It records language on text spans using their pinned fonts. It gives table headers stable IDs in structure order, updates their cell references and recomputes the PDF trailer IDs. The audit forces both profiles on the resulting bytes. The [G6 plan](../docs/plan/G6-PLAN.md) records app integration and manual verification gates.
+
+## Public static PDFs
+
+Run from the checkout root. Keep the export directory separate from the prepared
+fixture output. To use a new public evidence edition, supply its directory and
+use the checkout whose app pins trust that edition.
+
+```powershell
+$env:MW_DOCS_PACK = '<verified public pack directory>'
+$env:MW_DOCS_G3 = '<frozen app-pinned G3 directory>'
+$env:MW_DOCS_JSON = 'local-data/documents/json'
+$env:MW_DOCS_REPLAY = 'data-pack/fixtures/historical-replay-v1/default'
+node app/node_modules/vitest/vitest.mjs run --config documents/export/vitest.config.ts
+py -3.12 documents/batch.py --json $env:MW_DOCS_JSON --out local-data/documents/acceptance --weasy $weasy --acceptance --jobs 6
+py -3.12 documents/check_batch.py local-data/documents/acceptance local-data/documents/review $vera
+```
+
+Omit the replay input and use a fresh JSON directory for the 651-drug public
+roster. The optional pinned replay input provides the identity for the
+moxifloxacin acceptance case. Its current G3 evidence comes from the same app
+reader as the roster cases. Track A has no forecast or queue position for it.
+Omit `--acceptance` to render all exported identities, or repeat `--drug` to
+render selected identities. Every run also builds the two portfolio horizons
+in both languages. Output paths carry a readable ASCII name and an identity
+digest, and the renderer refuses colliding output paths. A resume checkpoint
+reuses a PDF only if both its inputs and its bytes match. Use a dedicated
+output directory for each selection.
+
+Dossiers show at most eight rows for each kind of record, twelve for reference
+prices, and the eight newest quarters for US Medicaid. Each table states the
+displayed and available counts, and keeps the order of the app reader. Every
+PDF opens with the decision-support notice in its own language. An empty cell
+in a shown column reads "not reported"; a column that is empty in every shown
+row is left out. An amount without its number is never printed as a unit alone.
+Citation numbers link to the source register, which groups entries by
+publisher, edition and licence. FTO packs retain all patent and FTO rows. The portfolio uses
+the frozen public queue membership and order for each horizon from the app
+reader. The public pipeline rejects synthetic projections.
+
+For legacy preparation tests in this checkout, point `MW_G6_SEED_G3` to a
+frozen copy of `data-pack/g3` from commit `0b3c47ee58a6`. The preparation reader
+verifies that manifest and its members independently of the live app pins.

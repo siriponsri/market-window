@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns="http://ops.epo.org">
+  <ops:document-inquiry>
+    <ops:inquiry-result>
+      <ops:document-instance desc="Claims" number="1" link="https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.A1/claims" system="ops.epo.org"/>
+    </ops:inquiry-result>
+  </ops:document-inquiry>
+</ops:world-patent-data>

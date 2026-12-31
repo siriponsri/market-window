@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "last_updated": "2026-12-18",
+    "results": { "skip": 0, "limit": 2, "total": 2 }
+  },
+  "results": [
+    {
+      "approval_date": "19950101",
+      "product_number": "001",
+      "patents": [
+        {
+          "patent_number": "8617595",
+          "expiration_date": "20290315",
+          "drug_substance_flag": true,
+          "drug_product_flag": true,
+          "patent_use_code": "U-123"
+        },
+        {
+          "patent_number": "8617598",
+          "expiration_date": "20301231",
+          "drug_substance_flag": false,
+          "drug_product_flag": true,
+          "patent_use_code": null
+        }
+      ],
+      "products": [
+        {
+          "active_ingredients": [{ "name": "METFORMIN HYDROCHLORIDE", "strength": "500MG" }],
+          "brand_name": "METFORMIN HYDROCHLORIDE",
+          "application_name": "EXAMPLE",
+          "application_type": "N",
+          "application_number": "200000",
+          "reference_listed_drug": true,
+          "reference_standard": true,
+          "marketing_status": "PRESCRIPTION",
+          "application_full_name": "EXAMPLE PHARMA INC",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    },
+    {
+      "approval_date": "20191223",
+      "product_number": "001",
+      "patents": [],
+      "products": [
+        {
+          "active_ingredients": [{ "name": "METFORMIN HYDROCHLORIDE", "strength": "500MG" }],
+          "brand_name": "METFORMIN HYDROCHLORIDE",
+          "application_name": "TEVA PHARMS USA",
+          "application_type": "A",
+          "application_number": "204591",
+          "reference_listed_drug": false,
+          "reference_standard": false,
+          "marketing_status": "PRESCRIPTION",
+          "application_full_name": "TEVA PHARMS USA INC",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    }
+  ]
+}

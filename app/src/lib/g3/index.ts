@@ -10,7 +10,12 @@ export const PATENT_REPLAY_ROUTE = "#/patent";
 export const PORTFOLIO_ROUTE = "#/portfolio";
 export const FTO_DISCLAIMER = "Decision support only. Qualified counsel determines freedom to operate.";
 export type DossierModule = typeof DOSSIER_MODULES[number];
+/** Modules that only show prepared evidence, so they are blank for a drug without any. */
+export const EVIDENCE_MODULES = ["market", "competitor", "scientific", "regulatory", "patent", "fto"] as const;
+export type EvidenceModule = typeof EVIDENCE_MODULES[number];
 export type ModuleId = DossierModule | "portfolio";
+/** Prepared list of pages with data for each drug, next to the app. Written by scripts/index-pages.mjs. */
+export const PAGE_INDEX = "g3-pages.json";
 
 export interface ModuleQuery {
   drugId?: string;
@@ -80,7 +85,7 @@ export interface FieldError {
 }
 
 export type LocalActionName = "import" | "confirm" | "calculate" | "copy" | "assign" | "verify" |
-  "lock" | "exportReferral" | "remove" | WorkflowAction["action"];
+  "lock" | "flag" | "unflag" | "signoff" | "exportReferral" | "remove" | WorkflowAction["action"];
 export interface LocalAction<Payload = unknown> {
   action: LocalActionName;
   module: ModuleId;
@@ -92,6 +97,8 @@ export type ActionResult<Data = unknown> =
 
 export interface G3Api {
   readModule(query: ModuleQuery): Promise<ModuleView>;
+  /** Prepared evidence modules that hold no row for this drug. A module that fails to open is not listed. */
+  emptyModules(drugId: string): Promise<EvidenceModule[]>;
   runLocalAction(action: LocalAction): Promise<ActionResult>;
 }
 

@@ -7,7 +7,7 @@ import { openPack } from "../../../src/lib/packReader.ts";
 import { calculateStudio, DEFAULT_WEIGHTS, preference } from "../../../src/lib/g3/a/calculate.ts";
 import { parsePortfolio } from "../../../src/lib/g3/a/portfolio.ts";
 import { baseEdition, defaultModuleTerritory, frozenBase, MissingSidecar, moduleViewScope, openSidecar } from "../../../src/lib/g3/a/registry.ts";
-import type { LocalAction, LocalRecords, ModuleQuery } from "../../../src/lib/g3/index.ts";
+import { EVIDENCE_MODULES, type LocalAction, type LocalRecords, type ModuleQuery } from "../../../src/lib/g3/index.ts";
 import pins from "../../../pins.json";
 
 const packDir = resolve("../data-pack/fixtures/replay-v1/default");
@@ -117,6 +117,8 @@ describe("staged and private", () => {
       expect.objectContaining({ id: "review", unitPrice: "105", copiedFrom: { id: "base", version: 1 } }),
     ]));
     const before = await first.g3.readModule(query);
+    // The page labels this number as calibrated, as the overview does.
+    for (const row of before.rows) expect(row.m3).toBe(row.calibrated);
     expect(await first.g3.runLocalAction({ module: "scout", action: "calculate", payload: {
       drugId: "FICTIONAL SAMPLE 1", target: "2027-01-01", weights: { W: "0.7", T: "0.2", F: "0.1" },
     } })).toMatchObject({ ok: true, data: { tieRule: "ascending_m3_midrank_then_dossier_id" } });
@@ -145,9 +147,38 @@ describe("shared G3 registration", () => {
   };
   const named = process.env.MW_FULL_PACK_DIR;
   const namedQuery: ModuleQuery = {
-    ...query, module: "fto", drugId: "U:U188XYD42P", release: "track-a-20261127", cutoff: "2026-11-27",
+    ...query, module: "fto", drugId: "U:53AXN4NNHX", release: "track-a-20261127", cutoff: "2026-11-27",
   };
   const core = process.env.MW_APP_JSON;
+
+  it("lists the evidence modules without rows and leaves the open page's scope alone", async () => {
+    const backend = backendAt(packDir);
+    const summary = await backend.summary();
+    const view = await backend.g3.readModule(fixtureModule);
+    const found = await backend.g3.emptyModules("FICTIONAL SAMPLE 1");
+    for (const module of EVIDENCE_MODULES) {
+      const { status } = await backendAt(packDir).g3.readModule({ ...fixtureModule, module,
+        territory: defaultModuleTerritory(module), release: summary.release_id, cutoff: summary.cutoff });
+      expect(found.includes(module), module).toBe(status === "unavailable");
+    }
+    expect(found).not.toContain("market");
+    expect(await backend.g3.emptyModules("U:NO-SUCH-DRUG")).toEqual([...EVIDENCE_MODULES]);
+    // The published page index answers without opening evidence, and only for the data it was made from.
+    const opened: string[] = [];
+    const indexed = (index: object) => webBackend(reader(packDir), reader(resolve("../data-pack/fixtures/historical-replay-v1/default")), undefined,
+      async (name) => { opened.push(name); return reader(sidecarDir)(name); }, storage, undefined,
+      async () => new TextEncoder().encode(JSON.stringify(index)));
+    const index = { pack: summary.manifest_sha256, g3: pins.g3, modules: EVIDENCE_MODULES,
+      shown: { "FICTIONAL SAMPLE 1": EVIDENCE_MODULES.map((module) => (module === "fto" ? "1" : "0")).join("") } };
+    expect(await indexed(index).g3.emptyModules("FICTIONAL SAMPLE 1")).toEqual(EVIDENCE_MODULES.filter((module) => module !== "fto"));
+    expect(opened).toEqual([]);
+    for (const other of [{ ...index, pack: "0".repeat(64) }, { ...index, g3: "0".repeat(64) }, { ...index, modules: ["fto"] }, { ...index, shown: {} }])
+      expect(await indexed(other).g3.emptyModules("FICTIONAL SAMPLE 1")).toEqual(found);
+    const scope = moduleViewScope("historical_fixture", fixtureModule, view);
+    expect(await backend.g3.runLocalAction({ module: "regulatory", action: "exportReferral", payload: {
+      drugId: fixtureModule.drugId, territory: scope.territory, cutoff: scope.evidenceCutoff, release: scope.release, note: "",
+    } })).toMatchObject({ ok: true });
+  });
 
   it("opens the B acceptance dossier across territories and exports only pinned scoped fields", async () => {
     const backend = backendAt(packDir);

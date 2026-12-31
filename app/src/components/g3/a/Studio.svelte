@@ -1,6 +1,7 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
-  import { tr } from "../../../lib/state.svelte.ts";
+  import { papersHash, tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "./ModuleHost.svelte";
 
@@ -8,8 +9,8 @@
 
   const S = {
     en: {
-      title: "Business Studio",
-      lede: "Compare base, downside and delayed launch scenarios from your own assumptions. Each result sits beside the inputs that produced it. Nothing here forecasts demand.",
+      title: "Decision Studio",
+      lede: "Estimate revenue, costs and break-even using your own assumptions. The results are illustrative and do not constitute financial advice.",
       privateNote: "Your assumptions stay on this computer. They are not sent over the network or shared.",
       private: "Private assumptions",
       back: "Back to the dossier",
@@ -42,6 +43,7 @@
       editInputs: "Edit scenario inputs",
       editScenario: "Scenario to edit",
       calculate: "Calculate",
+      calculateAndSave: "Calculate and save on this device",
       calculating: "Calculating",
       copy: "Copy scenario",
       copied: "Copied as {id}. The copy keeps its own version and assumptions.",
@@ -54,14 +56,23 @@
       compareTitle: "Scenario comparison",
       compareMeta: "Same figures as above, as a table",
       colMeasure: "Measure",
-      empty: "No scenarios are available for this drug. Open a dossier first.",
+      empty: "No scenarios have been saved for this drug.",
+      start: "Start your first scenario",
+      entry: "Enter every field. Use the same currency for all amounts. Enter 0 if an amount is zero.",
+      pendingResults: "Results will appear after you calculate.",
+      saved: "Scenario calculated and saved on this device.",
+      proposal: "Prepare investment proposal",
+      search: "Find a drug",
+      ineligible: "This drug is not in the installed dossier pack. Select a drug from the dossier search.",
+      saveError: "Could not save the scenario on this device. Check that local storage is available and try again.",
+      unitHint: "For example, pack or dose",
       fieldError: "Check this value",
       statusUnavailable: "This view is unavailable for this edition. Nothing is shown.",
       statusIncompatible: "The installed edition is not compatible with the base pack, so the view stays closed.",
       statusPartial: "Only part of this view is available for this edition.",
       noReader: "The Studio reader is not installed in this build. Nothing is shown, so nothing here can be mistaken for a result.",
-      failed: "Business Studio could not be read.",
-      loading: "Loading Business Studio",
+      failed: "Decision Studio could not be read.",
+      loading: "Loading Decision Studio",
       synthetic: "Synthetic example inputs",
       edition: "Edition",
       asOf: "As of",
@@ -69,11 +80,11 @@
       locatorHead: "Locator",
       sourcesTitle: "Edition and sources",
       noSources: "No source is listed for this view.",
-      noDrug: "Business Studio compares scenarios for one drug. Open a dossier and choose Decision Studio.",
+      noDrug: "Decision Studio compares scenarios for one drug. Open a dossier and choose Decision Studio.",
     },
     th: {
-      title: "สตูดิโอธุรกิจ",
-      lede: "เปรียบเทียบสถานการณ์พื้นฐาน กรณีแย่ และกรณีเปิดตัวล่าช้า จากสมมติฐานของคุณเอง ผลลัพธ์แสดงข้างค่าที่ใช้คำนวณ ไม่มีส่วนใดพยากรณ์ความต้องการ",
+      title: "สตูดิโอตัดสินใจ",
+      lede: "ประมาณรายได้ ต้นทุน และจุดคุ้มทุนจากสมมติฐานของคุณ ผลคำนวณใช้ประกอบการพิจารณาเท่านั้น และไม่ใช่คำแนะนำทางการเงิน",
       privateNote: "สมมติฐานของคุณอยู่ในเครื่องนี้ ไม่ส่งออกผ่านเครือข่ายและไม่แบ่งปัน",
       private: "สมมติฐานส่วนตัว",
       back: "กลับไปแฟ้มข้อมูลยา",
@@ -106,6 +117,7 @@
       editInputs: "แก้ไขข้อมูลสมมติฐาน",
       editScenario: "สถานการณ์ที่จะแก้ไข",
       calculate: "คำนวณ",
+      calculateAndSave: "คำนวณและบันทึกในเครื่องนี้",
       calculating: "กำลังคำนวณ",
       copy: "คัดลอกสถานการณ์",
       copied: "คัดลอกเป็น {id} แล้ว สำเนามีเวอร์ชันและสมมติฐานของตัวเอง",
@@ -118,14 +130,23 @@
       compareTitle: "เปรียบเทียบสถานการณ์",
       compareMeta: "ตัวเลขชุดเดียวกับด้านบน ในรูปตาราง",
       colMeasure: "ตัวชี้วัด",
-      empty: "ไม่มีสถานการณ์สำหรับยานี้ เปิดแฟ้มข้อมูลยาก่อน",
+      empty: "ยังไม่มีสถานการณ์ที่บันทึกสำหรับยานี้",
+      start: "เริ่มสถานการณ์แรก",
+      entry: "กรอกข้อมูลทุกช่อง ใช้สกุลเงินเดียวกันทุกยอด และกรอก 0 หากยอดเป็นศูนย์",
+      pendingResults: "ผลลัพธ์จะแสดงหลังคำนวณ",
+      saved: "คำนวณและบันทึกสถานการณ์ในเครื่องนี้แล้ว",
+      proposal: "จัดทำข้อเสนอการลงทุน",
+      search: "ค้นหายา",
+      ineligible: "ไม่พบยานี้ในชุดแฟ้มข้อมูลที่ติดตั้ง กรุณาเลือกยาจากหน้าค้นหาแฟ้มข้อมูล",
+      saveError: "บันทึกสถานการณ์ในเครื่องนี้ไม่ได้ กรุณาตรวจว่าพื้นที่จัดเก็บในเบราว์เซอร์พร้อมใช้งาน แล้วลองอีกครั้ง",
+      unitHint: "เช่น กล่อง หรือโดส",
       fieldError: "ตรวจค่านี้",
       statusUnavailable: "มุมมองนี้ไม่พร้อมใช้งานสำหรับรุ่นข้อมูลนี้ จึงไม่แสดงข้อมูล",
       statusIncompatible: "รุ่นข้อมูลที่ติดตั้งไม่เข้ากับชุดข้อมูลหลัก มุมมองนี้จึงปิดไว้",
       statusPartial: "มุมมองนี้พร้อมใช้งานเพียงบางส่วนสำหรับรุ่นข้อมูลนี้",
-      noReader: "รุ่นนี้ยังไม่ได้ติดตั้งตัวอ่านสตูดิโอธุรกิจ จึงไม่แสดงข้อมูล และไม่มีสิ่งใดที่จะถูกเข้าใจผิดว่าเป็นผลลัพธ์",
-      failed: "ไม่สามารถอ่านสตูดิโอธุรกิจได้",
-      loading: "กำลังโหลดสตูดิโอธุรกิจ",
+      noReader: "รุ่นนี้ยังไม่ได้ติดตั้งตัวอ่านสตูดิโอตัดสินใจ จึงไม่แสดงข้อมูล และไม่มีสิ่งใดที่จะถูกเข้าใจผิดว่าเป็นผลลัพธ์",
+      failed: "ไม่สามารถอ่านสตูดิโอตัดสินใจได้",
+      loading: "กำลังโหลดสตูดิโอตัดสินใจ",
       synthetic: "ข้อมูลนำเข้าตัวอย่างสมมติ",
       edition: "รุ่น",
       asOf: "ข้อมูล ณ วันที่",
@@ -133,7 +154,7 @@
       locatorHead: "ตำแหน่งอ้างอิง",
       sourcesTitle: "รุ่นข้อมูลและแหล่งที่มา",
       noSources: "ไม่มีแหล่งที่มาที่ระบุสำหรับมุมมองนี้",
-      noDrug: "สตูดิโอธุรกิจเปรียบเทียบสถานการณ์ของยาหนึ่งรายการ เปิดแฟ้มข้อมูลยาแล้วเลือกสตูดิโอตัดสินใจ",
+      noDrug: "สตูดิโอตัดสินใจเปรียบเทียบสถานการณ์ของยาหนึ่งรายการ เปิดแฟ้มข้อมูลยาแล้วเลือกสตูดิโอตัดสินใจ",
     },
   };
   const t = $derived(S[lang]);
@@ -163,6 +184,7 @@
     unit: string;
     values: Record<InputKey, string>;
     result: Result;
+    draft: boolean;
   }
 
   // Projection only: the reader computes every figure. Values are shown as received.
@@ -179,6 +201,7 @@
       periodEnd: str(r.periodEnd),
       unit: str(r.unit),
       values: Object.fromEntries(INPUTS.map((k) => [k, str(r[k])])) as Record<InputKey, string>,
+      draft: r.draft === true,
       result: {
         units: pick(res, "units"),
         revenue: pick(res, "revenue"),
@@ -195,52 +218,73 @@
   }
 
   const view = $derived(model.status === "ready" ? model.view : null);
-  let fresh = $state<Record<string, Result>>({});
-  const scenarios = $derived(
-    (view ? view.rows.map(toScenario) : []).map((s) => (fresh[s.id] ? { ...s, result: fresh[s.id] } : s)),
-  );
-  const active = $derived(scenarios.find((s) => s.id === selectedId) ?? scenarios[0]);
+  const scenarios = $derived(view?.rows.map(toScenario) ?? []);
+  const canStart = $derived(Boolean(drugId && view && view.status !== "incompatible" && scenarios.length === 0));
+  const hasSaved = $derived(scenarios.some((s) => !s.draft && !s.result.blocked));
+  const blank = toScenario({ id: "new-scenario", kind: "base", result: { blocked: true } });
+  const active = $derived(scenarios.find((s) => s.id === selectedId) ?? scenarios[0] ?? (canStart ? blank : undefined));
 
-  let drafts = $state<Record<string, Partial<Record<InputKey | "currency" | "periodStart" | "periodEnd", string>>>>({});
+  type Field = InputKey | "currency" | "periodStart" | "periodEnd" | "unit";
+  const fields: Field[] = ["currency", "unit", "periodStart", "periodEnd", ...INPUTS];
+  let drafts = $state<Record<string, Partial<Record<Field, string>>>>({});
   let selectedId = $state("");
   let editorOpen = $state(false);
   let busyId = $state("");
   let errors = $state<{ field: string; rowId: string; message: string }[]>([]);
   let notice = $state("");
-  const draft = (s: Scenario, k: InputKey | "currency" | "periodStart" | "periodEnd") => drafts[s.id]?.[k] ?? (k in s.values ? s.values[k as InputKey] : (s as unknown as Record<string, string>)[k]);
+  let savedId = $state("");
+  const draft = (s: Scenario, k: Field) => drafts[s.id]?.[k] ?? (k in s.values ? s.values[k as InputKey] : (s as unknown as Record<string, string>)[k]);
   const dirty = (s: Scenario) => Object.keys(drafts[s.id] ?? {}).length > 0;
-  function setDraft(s: Scenario, k: InputKey | "currency" | "periodStart" | "periodEnd", v: string) {
+  function setDraft(s: Scenario, k: Field, v: string) {
+    errors = errors.filter((e) => e.rowId !== s.id || e.field !== k);
     drafts[s.id] = { ...(drafts[s.id] ?? {}), [k]: v };
   }
   const errorsFor = (s: Scenario, k: string) => errors.filter((e) => e.rowId === s.id && e.field === k);
-  const generalErrors = (s: Scenario) => errors.filter((e) => e.rowId === s.id && !(["currency", "periodStart", "periodEnd", ...INPUTS] as string[]).includes(e.field));
+  const generalErrors = (s: Scenario) => errors.filter((e) => e.rowId === s.id && !fields.includes(e.field as Field));
 
   async function calculate(s: Scenario) {
+    if (busyId) return;
+    const creating = s === blank;
+    const id = creating ? `scenario-${crypto.randomUUID()}` : s.id;
+    const inputs = Object.fromEntries(fields.map((key) => [key, draft(s, key).trim()]));
     busyId = s.id;
     errors = errors.filter((e) => e.rowId !== s.id);
     notice = "";
     try {
-      const result = await onaction({
-        action: "calculate",
-        module: "studio",
-        payload: { drugId: drugId || undefined, scenarioId: s.id, version: s.version, inputs: { ...s.values, currency: s.currency, periodStart: s.periodStart, periodEnd: s.periodEnd, unit: s.unit, ...(drafts[s.id] ?? {}) } },
-      });
-      if (result.ok) {
-        const data = result.data as { rows?: ProjectedRow[] } | null;
-        const back = data?.rows?.find((r) => r.id === s.id);
-        if (back) fresh[s.id] = toScenario(back).result;
-        delete drafts[s.id];
-      } else {
-        errors = [...errors, ...result.errors];
+      if (creating) {
+        for (const field of fields) {
+          if (!inputs[field]) errors.push({ field, rowId: s.id, message: t.fieldError });
+        }
+        if (errors.length) return;
       }
-    } catch (error) {
-      errors = [...errors, { field: "", rowId: s.id, message: error instanceof Error ? error.message : String(error) }];
+      const payload = creating
+        ? { inputs: { ...inputs, id, kind: "base", version: 1,
+          sellingMonths: /^\d+$/.test(inputs.sellingMonths) ? Number(inputs.sellingMonths) : inputs.sellingMonths,
+          unitsPerMonth: /^\d+$/.test(inputs.unitsPerMonth) ? Number(inputs.unitsPerMonth) : inputs.unitsPerMonth } }
+        : { scenarioId: s.id, version: s.version, inputs };
+      const result = await onaction({ action: "calculate", module: "studio", payload: { drugId, save: true, ...payload } });
+      if (result.ok) {
+        delete drafts[s.id];
+        selectedId = id;
+        if (creating) savedId = id;
+      } else {
+        errors = [...errors, ...result.errors.map((error) => ({
+          rowId: s.id,
+          field: error.field,
+          message: error.code === "ineligible_identity" ? t.ineligible
+            : creating && error.code === "invalid_scenario" && lang === "th" ? t.fieldError
+            : error.message,
+        }))];
+      }
+    } catch {
+      errors = [...errors, { field: "", rowId: s.id, message: t.saveError }];
     } finally {
       busyId = "";
     }
   }
 
   async function copy(s: Scenario) {
+    if (busyId) return;
     busyId = s.id;
     errors = errors.filter((e) => e.rowId !== s.id);
     notice = "";
@@ -320,9 +364,10 @@
 {:else if model.status === "unavailable"}
   <div class="state" role="alert" data-testid="studio-unavailable">
     <p>{model.reason === "no-reader" ? t.noReader : `${t.failed} ${model.message}`}</p>
+    <p><a href="#/">{t.search}</a></p>
   </div>
 {:else}
-  {#if view && view.status !== "available"}
+  {#if view && view.status !== "available" && !canStart}
     <p class="notice" role="status">
       <svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>
       {view.status === "unavailable" ? t.statusUnavailable : view.status === "incompatible" ? t.statusIncompatible : t.statusPartial}
@@ -332,10 +377,16 @@
   {#if notice}<p class="ok mt" role="status" data-testid="studio-copied"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{notice}</p>{/if}
 
   {#if !drugId}
-    <p class="empty" data-testid="studio-nodrug">{t.noDrug}</p>
-  {:else if scenarios.length === 0}
-    <p class="empty" data-testid="studio-empty">{t.empty}</p>
-  {:else if !view || view.status === "available" || view.status === "partial"}
+    <p class="empty" data-testid="studio-nodrug">{t.noDrug} <a href="#/">{t.search}</a></p>
+  {:else if canStart || view?.status === "available" || view?.status === "partial"}
+    {#if hasSaved}
+      <p class="mt" data-testid="paper-links">
+        {#if savedId && scenarios.some((s) => s.id === savedId)}<span role="status">{t.saved} </span>{/if}
+        <a href={papersHash("proposal", drugId)}>{t.proposal}</a>
+      </p>
+    {/if}
+    {#if canStart}<p class="mt">{t.empty}</p>{/if}
+    {#if scenarios.length > 1}
     <section class="panel mt cmp" aria-labelledby="cmp-h">
       <div class="panel-head"><h2 id="cmp-h">{t.compareTitle}</h2><span class="panel-meta">{t.compareMeta}</span></div>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -359,12 +410,15 @@
         </table>
       </div>
     </section>
+    {/if}
 
     {#if active}
       {@const s = active}
+      {@const creating = s === blank}
       <details class="editor mt" data-testid="studio-editor" bind:open={editorOpen}>
-        <summary data-testid="studio-edit-action">{t.editInputs}</summary>
+        <summary data-testid="studio-edit-action">{creating ? t.start : t.editInputs}</summary>
         <div class="editor-body">
+          {#if scenarios.length > 1}
           <div class="field sel-field">
             <label for="edit-scenario">{t.editScenario}</label>
             <select id="edit-scenario" data-testid="studio-scenario-select" value={s.id} onchange={(e) => (selectedId = e.currentTarget.value)}>
@@ -373,53 +427,66 @@
               {/each}
             </select>
           </div>
+          {/if}
           <section class="panel" aria-labelledby="sc-{s.id}" data-testid="scenario-{s.id}">
             <div class="panel-head">
               <h2 id="sc-{s.id}">{kindName(s)}</h2>
-              <span class="panel-meta">{fill(t.version, { v: s.version })}, {s.currency}</span>
+              {#if !creating}<span class="panel-meta">{fill(t.version, { v: s.version })}, {s.currency}</span>{/if}
             </div>
             <div class="panel-body body">
               <form class="assump" onsubmit={(e) => { e.preventDefault(); void calculate(s); }} novalidate>
                 <h3>{t.assumptions}</h3>
+                {#if creating}<p class="small">{t.entry}</p>{/if}
                 <div class="pair">
                   <div class="field">
                     <label for="{s.id}-cur">{t.currency}</label>
-                    <input id="{s.id}-cur" type="text" maxlength="3" value={draft(s, "currency")} oninput={(e) => setDraft(s, "currency", e.currentTarget.value.toUpperCase())} aria-invalid={errorsFor(s, "currency").length > 0} />
+                    <input id="{s.id}-cur" type="text" maxlength="3" disabled={busyId !== ""} value={draft(s, "currency")} oninput={(e) => setDraft(s, "currency", e.currentTarget.value.toUpperCase())} aria-invalid={errorsFor(s, "currency").length > 0} />
                   </div>
                   <div class="field">
-                    <span class="lab">{t.unit}</span>
-                    <span class="ro" lang="en">{s.unit || "-"}</span>
+                    {#if creating}
+                      <label for="{s.id}-unit">{t.unit}</label>
+                      <input id="{s.id}-unit" type="text" placeholder={t.unitHint} value={draft(s, "unit")} oninput={(e) => setDraft(s, "unit", e.currentTarget.value)} aria-invalid={errorsFor(s, "unit").length > 0} disabled={busyId !== ""} />
+                    {:else}
+                      <span class="lab">{t.unit}</span>
+                      <span class="ro" lang="en">{s.unit || "-"}</span>
+                    {/if}
                   </div>
                 </div>
                 <div class="pair">
                   <div class="field">
                     <label for="{s.id}-ps">{t.periodStart}</label>
-                    <input id="{s.id}-ps" type="date" value={draft(s, "periodStart")} oninput={(e) => setDraft(s, "periodStart", e.currentTarget.value)} />
+                    <input id="{s.id}-ps" type="date" disabled={busyId !== ""} aria-invalid={errorsFor(s, "periodStart").length > 0} value={draft(s, "periodStart")} oninput={(e) => setDraft(s, "periodStart", e.currentTarget.value)} />
                   </div>
                   <div class="field">
                     <label for="{s.id}-pe">{t.periodEnd}</label>
-                    <input id="{s.id}-pe" type="date" value={draft(s, "periodEnd")} oninput={(e) => setDraft(s, "periodEnd", e.currentTarget.value)} />
+                    <input id="{s.id}-pe" type="date" disabled={busyId !== ""} aria-invalid={errorsFor(s, "periodEnd").length > 0} value={draft(s, "periodEnd")} oninput={(e) => setDraft(s, "periodEnd", e.currentTarget.value)} />
                   </div>
                 </div>
-                {#each INPUTS as k (k)}
-                  <div class="field">
-                    <label for="{s.id}-{k}">{labels[k]()}</label>
-                    <input id="{s.id}-{k}" type="text" inputmode="decimal" autocomplete="off" value={draft(s, k)} oninput={(e) => setDraft(s, k, e.currentTarget.value)} aria-invalid={errorsFor(s, k).length > 0} aria-describedby={errorsFor(s, k).length ? `${s.id}-${k}-e` : undefined} data-testid="{s.id}-{k}" />
-                    {#each errorsFor(s, k) as e}<p class="field-msg" id="{s.id}-{k}-e" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
-                  </div>
+                <div class="pair">
+                  {#each INPUTS as k (k)}
+                    <div class="field">
+                      <label for="{s.id}-{k}">{labels[k]()}</label>
+                      <input id="{s.id}-{k}" type="text" inputmode="decimal" disabled={busyId !== ""} autocomplete="off" value={draft(s, k)} oninput={(e) => setDraft(s, k, e.currentTarget.value)} aria-invalid={errorsFor(s, k).length > 0} aria-describedby={errorsFor(s, k).length ? `${s.id}-${k}-e` : undefined} data-testid="{s.id}-{k}" />
+                      {#each errorsFor(s, k) as e}<p class="field-msg" id="{s.id}-{k}-e" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
+                    </div>
+                  {/each}
+                </div>
+                {#each [["currency", t.currency], ["unit", t.unit], ["periodStart", t.periodStart], ["periodEnd", t.periodEnd]] as [key, label] (key)}
+                  {#each errorsFor(s, key) as e}<p class="field-msg" role="alert">{label} ({e.message})</p>{/each}
                 {/each}
-                {#each errorsFor(s, "currency") as e}<p class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.message}</p>{/each}
                 {#each generalErrors(s) as e}<p class="field-msg" role="alert" data-testid="studio-error"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{e.field ? `${e.field}: ` : ""}{e.message}</p>{/each}
                 <div class="acts">
-                  <button type="submit" class="btn" disabled={busyId !== ""}>{busyId === s.id ? t.calculating : t.calculate}</button>
-                  <button type="button" class="btn btn-2" disabled={busyId !== ""} onclick={() => copy(s)}>{t.copy}</button>
+                  <button type="submit" class="btn" disabled={busyId !== ""}>{busyId === s.id ? t.calculating : creating ? t.calculateAndSave : t.calculate}</button>
+                  {#if !creating}<button type="button" class="btn btn-2" disabled={busyId !== ""} onclick={() => copy(s)}>{t.copy}</button>{/if}
                 </div>
-                {#if dirty(s)}<p class="small" role="status">{t.edited}</p>{/if}
+                {#if !creating && dirty(s)}<p class="small" role="status">{t.edited}</p>{/if}
               </form>
 
               <div class="out">
                 <h3>{t.results}</h3>
-                {#if s.result.blocked || errors.some((e) => e.rowId === s.id)}
+                {#if creating}
+                  <p class="small">{t.pendingResults}</p>
+                {:else if s.result.blocked || errors.some((e) => e.rowId === s.id)}
                   <p class="tag st-gap block"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.blocked}</p>
                   <p class="small">{s.result.blockReason || t.blockedBody}</p>
                 {:else}
@@ -451,7 +518,7 @@
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as src (src.sourceId + src.locator)}
-                  <tr><td lang="en">{src.sourceId} ({src.edition})</td><td lang="en">{src.locator}</td><td class="hash">{src.sha256}</td></tr>
+                  <tr><td><SourceCell source={src} /></td><td lang="en">{src.locator}</td><td class="hash">{src.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -459,6 +526,8 @@
         {/if}
       </details>
     {/if}
+  {:else}
+    <p class="mt"><a href="#/">{t.search}</a></p>
   {/if}
 {/if}
 

@@ -1,18 +1,49 @@
 <script lang="ts">
+  import { tick } from "svelte";
+  import SourceCell from "../SourceCell.svelte";
+  import { sourceName } from "../../../lib/sourceNames.ts";
   import PageHeader from "../../PageHeader.svelte";
+  import PaperLinks from "../../papers/PaperLinks.svelte";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import Documents from "../../Documents.svelte";
   import ExtLink from "../../ExtLink.svelte";
   import SourceDrawer, { sourcesFor, type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
 
   let { model, lang, drugId, target = "", onaction, onscope, evidenceCutoff }: ViewProps = $props();
 
-  const DISCLAIMER = { en: "Decision support only. Qualified counsel determines freedom to operate.", th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)" };
+  const DISCLAIMER = { en: "Decision support only. Qualified counsel determines freedom to operate.", th: "ใช้สนับสนุนการตัดสินใจเท่านั้น ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO)" };
 
   const S = {
     en: {
+      yourName: "Your name",
+      nameHelp: "This name is declared on this device. Your identity is unverified.",
+      nameRequired: "Enter your name to continue.",
+      nameInvalid: "Enter a name of 1 to 80 characters.",
+      flag: "Flag an issue",
+      unflag: "Resolve flag",
+      reasonFlagged: "Resolve the flag before verifying or locking this row.",
+      signoff: "Sign off",
+      editSignoff: "Update sign-off",
+      statusFlagged: "Issue flagged",
+      flaggedBy: "Flagged by {who}, {d}",
+      signedBy: "Signed off by {who}, {d}",
+      notRecorded: "Name and time were not recorded.",
+      reason: "Reason for flagging",
+      question: "Question reviewed",
+      recipient: "Who will receive this review?",
+      gaps: "What is still open?",
+      reasonLength: "Enter 3 to 500 characters.",
+      signoffLength: "Enter 1 to 500 characters.",
+      saveReview: "Save record",
+      cancelReview: "Cancel",
+      saveFailed: "Could not save this action. Try again.",
+    rowChanged: "This row changed after you opened it. It now shows the latest record. Check it, then save again.",
+      done_flag: "Issue flagged",
+      done_unflag: "Flag resolved",
+      done_signoff: "Sign-off saved",
       title: "FTO Workspace",
       lede: "A review table for scarce freedom-to-operate evaluators. Each row is one product feature for one intended act and territory, with the original claim text, its parent and a dated status. A person assigns, verifies and locks each row. The page never states a conclusion.",
       answerTitle: "Review state",
@@ -25,11 +56,11 @@
       factDone: "Verified or locked",
       factDoneSub: "for the scope and revision shown",
       factOpen: "Waiting on a lookup or evidence",
-      factOpenSub: "parent, matching evidence or national record",
-      factReopen: "Reopened by a changed source",
+      factOpenSub: "claim text, matching evidence or national record",
+      factReopen: "Reopened for review",
       factReopenSub: "needs a new verification",
-      reopenTitle: "Rows reopened by a changed source",
-      reopenBody: "These rows depend on a source that changed after they were reviewed. Each needs a new verification. The other {n} rows are not affected by this change.",
+      reopenTitle: "Rows reopened for review",
+      reopenBody: "Each of these rows needs a new verification. The other {n} rows keep their current state.",
       referralShortcut: "Export the unresolved Thai referral",
       scopeTitle: "Evidence date",
       scopeHelp: "Show the review as the evidence stood on an earlier date. When you return to the current evidence, rows whose source changed since then reopen.",
@@ -38,7 +69,7 @@
       scopeApply: "Show this date",
       scopeReset: "Back to current evidence",
       scopeCurrent: "Showing the current evidence, as of {d}.",
-      scopeEarlier: "Showing an earlier snapshot, as of {d}. Assign, verify and lock are off while an earlier date is shown.",
+      scopeEarlier: "Showing an earlier snapshot, as of {d}. Review actions are off while an earlier date is shown.",
       scopeInvalid: "Enter a date as yyyy-mm-dd.",
       tableTitle: "Review table",
       tableMeta: "Columns: act and territory, feature, original claim, parent, dated status, reviewer, review action",
@@ -57,6 +88,7 @@
       route: "Route",
       claim: "Claim",
       claimNone: "Not a claim row. This is a comparison of scope.",
+      claimMissing: "The claim text for this patent is not in our source yet. Read it in the official USPTO record.",
       claimNoneThai: "Not a claim row. This is a national record lookup.",
       origLang: "Original text, English",
       fictionalSpan: "Fictional span",
@@ -68,15 +100,37 @@
       statusUnreviewed: "Unreviewed",
       statusVerified: "Verified for this scope",
       statusLocked: "Locked",
-      statusReopened: "Reopened, source changed",
+      statusReopened: "Reopened for review",
       statusRejected: "Rejected as support",
       statusParent: "Parent lookup needed",
+      statusClaim: "Claim text needed",
       statusUnresolved: "Unresolved, for counsel",
       statusOther: "Status as recorded",
       dsOriginal: "original comparison entry",
       dsSuperseding: "superseding comparison entry",
       dsScope: "application scope comparison",
       dsUnresolved: "unresolved",
+      dsListed: "Expiry listed by the US FDA",
+      dsNotSearched: "Thai record not searched yet",
+      listedAs: "Listed as",
+      type_substance: "drug substance",
+      type_product: "drug product",
+      type_use: "method of use",
+      type_none: "no type given by the FDA",
+      shortened: "Shortened. Read the full claim at the source.",
+      drawingNote: "[drawing] marks a structure or figure shown in the original. Some drawings may have no mark.",
+      usNote: "The United States rows come from the FDA Orange Book. They are not Thai patents. The Orange Book leaves out manufacturing process patents and most biological products, so a short list does not mean there are no other patents.",
+      showMore: "Show {n} more",
+      shownOf: "Showing {a} of {n}",
+      indexTitle: "Choose a drug to review",
+      indexMeta: "{n} drugs with an unexpired US listing",
+      indexFilter: "Find a drug by name",
+      indexNone: "No drug matches this name.",
+      colDrug: "Drug",
+      colPatents: "US patents listed",
+      colFirst: "First expiry",
+      colLast: "Last expiry",
+      colReviewed: "Verified or locked",
       edition: "Evidence edition",
       dated: "Dated",
       assigned: "Assigned to",
@@ -91,6 +145,7 @@
       nextVerify: "Verify against the original span",
       nextLock: "Lock the verified row",
       nextParent: "Look up the parent claim",
+      nextClaim: "Look up the claim text",
       nextEvidence: "Find evidence for the intended presentation",
       nextThai: "Look up the Thai record with the national authority",
       nextNone: "None",
@@ -99,10 +154,11 @@
       lock: "Lock",
       exportReferral: "Export referral",
       working: "Working",
-      reasonVerifyLocked: "Locked to this revision. No further action.",
+      reasonVerifyLocked: "Verify is complete for this locked revision.",
       reasonVerified: "Already verified for this scope.",
       reasonRejected: "Cannot verify: the evidence is for another presentation.",
       reasonParent: "Cannot verify: the parent claim text is missing.",
+      reasonClaim: "Cannot verify: there is no claim text to check.",
       reasonUnresolved: "Cannot verify: the national record is unresolved.",
       reasonLock: "Lock is disabled until this revision is verified.",
       reasonNoReferral: "No outstanding referral on this row.",
@@ -156,8 +212,8 @@
       counselPreviewOpen: "Referral preview is open. Referral owner: {who}. Nothing has been sent yet.",
       counselNoReferral: "Counsel review needed. The Thai record row is unresolved, and no referral task is open for this row. Assigned owner: {who}.",
       counselUnresolved: "{n} rows are unresolved and need counsel review.",
-      counselReopened: "No row is marked unresolved. {n} rows reopened after a source changed and need a new verification.",
-      counselOpen: "No row is marked unresolved. {n} rows still wait on a lookup or matching evidence.",
+      counselReopened: "No row is marked unresolved. {n} reopened rows need a new verification.",
+      counselOpen: "No row is marked unresolved. {n} rows have an open issue or need more evidence.",
       counselDone: "No row is marked unresolved. All {n} rows are verified or locked for the scope shown. Counsel still decides freedom to operate.",
       counselNote: "Qualified counsel determines freedom to operate. This page records review state and never states a legal conclusion.",
       incompatibleState: "Evidence state: incompatible",
@@ -168,6 +224,32 @@
       statusCode: "Recorded code",
     },
     th: {
+      yourName: "ชื่อของคุณ",
+      nameHelp: "ชื่อที่กรอกเป็นชื่อที่คุณระบุบนอุปกรณ์นี้ ระบบไม่ได้ยืนยันตัวตน",
+      nameRequired: "กรอกชื่อของคุณก่อนดำเนินการต่อ",
+      nameInvalid: "กรอกชื่อความยาว 1 ถึง 80 ตัวอักษร",
+      flag: "แจ้งปัญหา",
+      unflag: "ปิดประเด็น",
+      reasonFlagged: "ปิดประเด็นก่อนยืนยันหรือล็อกแถวนี้",
+      signoff: "ลงชื่อรับรองการตรวจ",
+      editSignoff: "แก้ไขการลงชื่อ",
+      statusFlagged: "มีประเด็นค้าง",
+      flaggedBy: "{who} แจ้งปัญหาเมื่อ {d}",
+      signedBy: "{who} ลงชื่อรับรองการตรวจเมื่อ {d}",
+      notRecorded: "ไม่มีการบันทึกชื่อและเวลา",
+      reason: "เหตุผลที่แจ้งปัญหา",
+      question: "คำถามที่ตรวจสอบ",
+      recipient: "ใครเป็นผู้รับผลการตรวจ",
+      gaps: "ยังมีประเด็นใดค้างอยู่",
+      reasonLength: "กรอกข้อความความยาว 3 ถึง 500 ตัวอักษร",
+      signoffLength: "กรอกข้อความความยาว 1 ถึง 500 ตัวอักษร",
+      saveReview: "บันทึกผลการตรวจ",
+      cancelReview: "ยกเลิก",
+      saveFailed: "บันทึกไม่สำเร็จ โปรดลองอีกครั้ง",
+    rowChanged: "มีการแก้ไขแถวนี้หลังจากที่คุณเปิดหน้า ตอนนี้แสดงข้อมูลล่าสุดแล้ว โปรดตรวจสอบก่อนบันทึกอีกครั้ง",
+      done_flag: "บันทึกประเด็นแล้ว",
+      done_unflag: "ปิดประเด็นแล้ว",
+      done_signoff: "บันทึกการลงชื่อแล้ว",
       title: "พื้นที่ทำงาน FTO",
       lede: "ตารางตรวจสอบสำหรับผู้ประเมินเสรีภาพในการดำเนินการ (FTO) ที่มีจำกัด แต่ละแถวคือคุณลักษณะผลิตภัณฑ์หนึ่งอย่างสำหรับการกระทำและดินแดนที่ตั้งใจไว้ พร้อมข้อความข้อถือสิทธิเดิม ข้อถือสิทธิแม่ และสถานะที่ระบุวันที่ ผู้ตรวจมอบหมาย ยืนยัน และล็อกทีละแถว หน้านี้ไม่ระบุข้อสรุปใด",
       answerTitle: "สถานะการตรวจ",
@@ -180,11 +262,11 @@
       factDone: "ยืนยันแล้วหรือล็อกแล้ว",
       factDoneSub: "ตามขอบเขตและฉบับที่แสดง",
       factOpen: "รอการค้นหาหรือหลักฐาน",
-      factOpenSub: "ข้อถือสิทธิแม่ หลักฐานที่ตรงกัน หรือระเบียนของชาติ",
-      factReopen: "เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
+      factOpenSub: "ข้อความข้อถือสิทธิ หลักฐานที่ตรงกัน หรือระเบียนของชาติ",
+      factReopen: "เปิดให้ตรวจใหม่",
       factReopenSub: "ต้องยืนยันใหม่",
-      reopenTitle: "แถวที่เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยน",
-      reopenBody: "แถวเหล่านี้พึ่งพาแหล่งข้อมูลที่เปลี่ยนหลังจากตรวจแล้ว แต่ละแถวต้องยืนยันใหม่ อีก {n} แถวไม่ได้รับผลกระทบจากการเปลี่ยนนี้",
+      reopenTitle: "แถวที่ต้องตรวจใหม่",
+      reopenBody: "แถวเหล่านี้ต้องยืนยันใหม่ อีก {n} แถวยังอยู่ในสถานะเดิม",
       referralShortcut: "ส่งออกใบส่งต่อเรื่องไทยที่ยังไม่ได้ข้อสรุป",
       scopeTitle: "วันที่ของหลักฐาน",
       scopeHelp: "ดูการตรวจตามหลักฐานที่มีอยู่ ณ วันที่ก่อนหน้า เมื่อกลับมาที่หลักฐานปัจจุบัน แถวที่แหล่งข้อมูลเปลี่ยนไปนับจากวันนั้นจะเปิดซ้ำ",
@@ -193,7 +275,7 @@
       scopeApply: "แสดงวันที่นี้",
       scopeReset: "กลับไปหลักฐานปัจจุบัน",
       scopeCurrent: "กำลังแสดงหลักฐานปัจจุบัน ณ วันที่ {d}",
-      scopeEarlier: "กำลังแสดงภาพรวมก่อนหน้า ณ วันที่ {d} การมอบหมาย ยืนยัน และล็อกถูกปิดไว้ขณะดูวันที่ก่อนหน้า",
+      scopeEarlier: "กำลังแสดงภาพรวมก่อนหน้า ณ วันที่ {d} ขณะดูข้อมูลย้อนหลังจะแก้ไขผลการตรวจไม่ได้",
       scopeInvalid: "กรอกวันที่ในรูปแบบ yyyy-mm-dd",
       tableTitle: "ตารางตรวจสอบ",
       tableMeta: "คอลัมน์: การกระทำและดินแดน คุณลักษณะ ข้อถือสิทธิเดิม ข้อถือสิทธิแม่ สถานะตามวันที่ ผู้ตรวจ การดำเนินการตรวจ",
@@ -212,6 +294,7 @@
       route: "ทางให้ยา",
       claim: "ข้อถือสิทธิ",
       claimNone: "ไม่ใช่แถวข้อถือสิทธิ เป็นการเทียบขอบเขต",
+      claimMissing: "แหล่งข้อมูลของเรายังไม่มีข้อความข้อถือสิทธิของสิทธิบัตรนี้ โปรดอ่านจากบันทึกทางการของ USPTO",
       claimNoneThai: "ไม่ใช่แถวข้อถือสิทธิ เป็นการค้นระเบียนของชาติ",
       origLang: "ข้อความเดิม ภาษาอังกฤษ",
       fictionalSpan: "ข้อความสมมติ",
@@ -223,15 +306,37 @@
       statusUnreviewed: "ยังไม่ได้ตรวจ",
       statusVerified: "ยืนยันแล้วตามขอบเขตนี้",
       statusLocked: "ล็อกแล้ว",
-      statusReopened: "เปิดซ้ำ แหล่งข้อมูลเปลี่ยน",
+      statusReopened: "เปิดให้ตรวจใหม่",
       statusRejected: "ไม่รับเป็นหลักฐานสนับสนุน",
       statusParent: "ต้องค้นข้อถือสิทธิแม่",
-      statusUnresolved: "ยังไม่ได้ข้อสรุป ส่งที่ปรึกษากฎหมาย",
+      statusClaim: "ต้องหาข้อความข้อถือสิทธิ",
+      statusUnresolved: "ยังไม่ได้ข้อสรุป ส่งที่\u2060ปรึกษา\u2060กฎหมาย",
       statusOther: "สถานะตามที่บันทึก",
       dsOriginal: "รายการเปรียบเทียบเดิม",
       dsSuperseding: "รายการเปรียบเทียบที่แทนที่",
       dsScope: "การเปรียบเทียบขอบเขตใบสมัคร",
       dsUnresolved: "ยังไม่ได้ข้อสรุป",
+      dsListed: "วันหมดอายุตามรายการของ FDA สหรัฐฯ",
+      dsNotSearched: "ยังไม่ได้ค้นระเบียนไทย",
+      listedAs: "ประเภทในรายการ",
+      type_substance: "ตัวยาสำคัญ",
+      type_product: "ผลิตภัณฑ์ยา",
+      type_use: "วิธีใช้",
+      type_none: "FDA ไม่ได้ระบุประเภท",
+      shortened: "ข้อความถูกย่อ อ่านฉบับเต็มได้ที่แหล่งข้อมูล",
+      drawingNote: "[drawing] คือตำแหน่งของภาพโครงสร้างหรือรูปในต้นฉบับ บางภาพอาจไม่มีเครื่องหมายนี้",
+      usNote: "แถวของสหรัฐอเมริกามาจาก Orange Book ของ FDA ไม่ใช่สิทธิบัตรไทย และ Orange Book ไม่รวมสิทธิบัตรกรรมวิธีการผลิตกับยาชีววัตถุส่วนใหญ่ รายการที่สั้นจึงไม่ได้แปลว่าไม่มีสิทธิบัตรอื่น",
+      showMore: "แสดงเพิ่มอีก {n} รายการ",
+      shownOf: "แสดง {a} จาก {n} รายการ",
+      indexTitle: "เลือกยาที่ต้องการตรวจ",
+      indexMeta: "{n} ตัวยาที่มีรายการสิทธิบัตรสหรัฐฯ ซึ่งยังไม่หมดอายุ",
+      indexFilter: "ค้นหายาจากชื่อ",
+      indexNone: "ไม่พบยาที่ตรงกับชื่อนี้",
+      colDrug: "ยา",
+      colPatents: "สิทธิบัตรสหรัฐฯ ในรายการ",
+      colFirst: "หมดอายุแรกสุด",
+      colLast: "หมดอายุหลังสุด",
+      colReviewed: "ยืนยันหรือล็อกแล้ว",
       edition: "รุ่นหลักฐาน",
       dated: "ลงวันที่",
       assigned: "มอบหมายให้",
@@ -241,11 +346,12 @@
       role: "บทบาทสำหรับแถวนี้",
       roleAnalyst: "นักวิเคราะห์สิทธิบัตร",
       roleRegulatory: "งานกำกับดูแลด้านทะเบียน",
-      roleCounsel: "ที่ปรึกษากฎหมาย",
+      roleCounsel: "ที่\u2060ปรึกษา\u2060กฎหมาย",
       next: "ขั้นตอนถัดไป",
       nextVerify: "ยืนยันเทียบกับข้อความเดิม",
       nextLock: "ล็อกแถวที่ยืนยันแล้ว",
       nextParent: "ค้นข้อถือสิทธิแม่",
+      nextClaim: "ค้นข้อความข้อถือสิทธิ",
       nextEvidence: "หาหลักฐานสำหรับรูปแบบผลิตภัณฑ์ที่ตั้งใจไว้",
       nextThai: "ค้นระเบียนของไทยกับหน่วยงานของชาติ",
       nextNone: "ไม่มี",
@@ -254,10 +360,11 @@
       lock: "ล็อก",
       exportReferral: "ส่งออกใบส่งต่อ",
       working: "กำลังดำเนินการ",
-      reasonVerifyLocked: "ล็อกไว้กับฉบับนี้แล้ว ไม่มีการดำเนินการเพิ่ม",
+      reasonVerifyLocked: "ยืนยันและล็อกข้อมูลฉบับนี้แล้ว",
       reasonVerified: "ยืนยันตามขอบเขตนี้แล้ว",
       reasonRejected: "ยืนยันไม่ได้: หลักฐานเป็นของรูปแบบผลิตภัณฑ์อื่น",
       reasonParent: "ยืนยันไม่ได้: ไม่มีข้อความของข้อถือสิทธิแม่",
+      reasonClaim: "ยืนยันไม่ได้: ไม่มีข้อความข้อถือสิทธิให้ตรวจ",
       reasonUnresolved: "ยืนยันไม่ได้: ระเบียนของชาติยังไม่ได้ข้อสรุป",
       reasonLock: "ปุ่มล็อกใช้ไม่ได้จนกว่าจะยืนยันฉบับนี้",
       reasonNoReferral: "แถวนี้ไม่มีงานส่งต่อที่ค้างอยู่",
@@ -301,20 +408,20 @@
       failed: "ไม่สามารถอ่านพื้นที่ทำงาน FTO ได้",
       loading: "กำลังโหลดพื้นที่ทำงาน FTO",
       errorFor: "ดำเนินการไม่สำเร็จ",
-      leadTitle: "ขอบเขตและการตรวจโดยที่ปรึกษากฎหมาย",
+      leadTitle: "ขอบเขตและการตรวจโดยที่\u2060ปรึกษา\u2060กฎหมาย",
       leadScope: "ขอบเขต: {drug} จำนวน {n} แถว การกระทำที่ตั้งใจ: {act} ดินแดน: {territory}",
       leadDrugUnknown: "ผลิตภัณฑ์นี้",
       leadEvidence: "รุ่นหลักฐาน {id} ณ วันที่ {d}",
       leadEarlier: "กำลังแสดงภาพรวมก่อนหน้า ณ วันที่ {d} รุ่นหลักฐาน {id}",
-      counselLabel: "ที่ปรึกษากฎหมายและการส่งต่อ",
-      counselReferral: "ต้องให้ที่ปรึกษากฎหมายตรวจ: แถวระเบียนของไทยยังไม่ได้ข้อสรุป และใบส่งต่อพร้อมส่งออกแล้ว ผู้รับผิดชอบใบส่งต่อ: {who} ยังไม่ได้ส่งออกไปที่ใด",
+      counselLabel: "ที่\u2060ปรึกษา\u2060กฎหมายและการส่งต่อ",
+      counselReferral: "ต้องให้ที่\u2060ปรึกษา\u2060กฎหมายตรวจ: แถวระเบียนของไทยยังไม่ได้ข้อสรุป และใบส่งต่อพร้อมส่งออกแล้ว ผู้รับผิดชอบใบส่งต่อ: {who} ยังไม่ได้ส่งออกไปที่ใด",
       counselPreviewOpen: "เปิดตัวอย่างใบส่งต่อแล้ว ผู้รับผิดชอบใบส่งต่อ: {who} ยังไม่ได้ส่งออกไปที่ใด",
-      counselNoReferral: "ต้องให้ที่ปรึกษากฎหมายตรวจ: แถวระเบียนของไทยยังไม่ได้ข้อสรุป และไม่มีงานส่งต่อที่เปิดอยู่สำหรับแถวนี้ ผู้รับผิดชอบ: {who}",
-      counselUnresolved: "มี {n} แถวที่ยังไม่ได้ข้อสรุปและต้องให้ที่ปรึกษากฎหมายตรวจ",
-      counselReopened: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป มี {n} แถวที่เปิดซ้ำเพราะแหล่งข้อมูลเปลี่ยนและต้องยืนยันใหม่",
-      counselOpen: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป ยังมี {n} แถวที่รอการค้นหาหรือหลักฐานที่ตรงกัน",
-      counselDone: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป ทั้ง {n} แถวได้รับการยืนยันหรือล็อกแล้วตามขอบเขตที่แสดง ที่ปรึกษากฎหมายยังเป็นผู้ตัดสินเรื่อง FTO",
-      counselNote: "ที่ปรึกษากฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO) หน้านี้บันทึกสถานะการตรวจและไม่ระบุข้อสรุปทางกฎหมายใด",
+      counselNoReferral: "ต้องให้ที่\u2060ปรึกษา\u2060กฎหมายตรวจ: แถวระเบียนของไทยยังไม่ได้ข้อสรุป และไม่มีงานส่งต่อที่เปิดอยู่สำหรับแถวนี้ ผู้รับผิดชอบ: {who}",
+      counselUnresolved: "มี {n} แถวที่ยังไม่ได้ข้อสรุปและต้องให้ที่\u2060ปรึกษา\u2060กฎหมายตรวจ",
+      counselReopened: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป มี {n} แถวที่ต้องตรวจและยืนยันอีกครั้ง",
+      counselOpen: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป มี {n} แถวที่มีประเด็นค้างหรือต้องหาหลักฐานเพิ่ม",
+      counselDone: "ไม่มีแถวที่ระบุว่ายังไม่ได้ข้อสรุป ทั้ง {n} แถวได้รับการยืนยันหรือล็อกแล้วตามขอบเขตที่แสดง ที่\u2060ปรึกษา\u2060กฎหมายยังเป็นผู้ตัดสินเรื่อง FTO",
+      counselNote: "ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติเป็นผู้ตัดสินเรื่องเสรีภาพในการดำเนินการ (FTO) หน้านี้บันทึกสถานะการตรวจและไม่ระบุข้อสรุปทางกฎหมายใด",
       incompatibleState: "สถานะหลักฐาน: เข้ากันไม่ได้",
       incompatTitle: "หลักฐานที่เข้ากันไม่ได้",
       incompatBody: "มี {n} แถวที่ไม่รับเป็นหลักฐานสนับสนุนขอบเขตนี้ เหตุผลของแต่ละแถวอยู่ในตาราง",
@@ -335,10 +442,49 @@
     solution: { en: "solution", th: "สารละลาย" },
     oral: { en: "oral", th: "ทางปาก" },
     ophthalmic: { en: "ophthalmic", th: "ทางตา" },
+    intravenous: { en: "intravenous", th: "ทางหลอดเลือดดำ" },
+    subcutaneous: { en: "subcutaneous", th: "ใต้ผิวหนัง" },
+    intramuscular: { en: "intramuscular", th: "เข้ากล้ามเนื้อ" },
+    topical: { en: "topical", th: "ทาภายนอก" },
+    inhalation: { en: "inhalation", th: "สูดพ่น" },
+    intravitreal: { en: "intravitreal", th: "เข้าวุ้นตา" },
+    injection: { en: "injection", th: "ฉีด" },
+    intrathecal: { en: "intrathecal", th: "เข้าช่องไขสันหลัง" },
+    nasal: { en: "nasal", th: "ทางจมูก" },
+    transdermal: { en: "transdermal", th: "ผ่านผิวหนัง" },
+    otic: { en: "otic", th: "ทางหู" },
+    intrauterine: { en: "intrauterine", th: "ในโพรงมดลูก" },
+    capsule: { en: "capsule", th: "แคปซูล" },
+    powder: { en: "powder", th: "ผง" },
+    granule: { en: "granule", th: "แกรนูล" },
+    cream: { en: "cream", th: "ครีม" },
+    pellets: { en: "pellets", th: "เพลเลต" },
+    suspension: { en: "suspension", th: "ยาแขวนตะกอน" },
+    injectable: { en: "injectable", th: "ยาฉีด" },
+    gel: { en: "gel", th: "เจล" },
+    emulsion: { en: "emulsion", th: "อิมัลชัน" },
+    ointment: { en: "ointment", th: "ขี้ผึ้ง" },
+    spray: { en: "spray", th: "สเปรย์" },
+    film: { en: "film", th: "ฟิล์ม" },
+    liquid: { en: "liquid", th: "ของเหลว" },
+    foam: { en: "foam", th: "โฟม" },
+    patch: { en: "patch", th: "แผ่นแปะ" },
+    gas: { en: "gas", th: "แก๊ส" },
+    aerosol: { en: "aerosol", th: "ละอองลอย" },
+    implant: { en: "implant", th: "ยาฝัง" },
+    lotion: { en: "lotion", th: "โลชัน" },
+    metered: { en: "metered", th: "ปรับขนาดต่อครั้ง" },
+    "solution/drops": { en: "solution/drops", th: "สารละลายชนิดหยด" },
+    "suspension/drops": { en: "suspension/drops", th: "ยาแขวนตะกอนชนิดหยด" },
+    "for solution": { en: "for solution", th: "สำหรับละลาย" },
+    "for suspension": { en: "for suspension", th: "สำหรับเตรียมยาแขวนตะกอน" },
+    "extended release": { en: "extended release", th: "ออกฤทธิ์นาน" },
+    "delayed release": { en: "delayed release", th: "ปลดปล่อยช้า" },
+    "orally disintegrating": { en: "orally disintegrating", th: "แตกตัวในปาก" },
     TH: { en: "Thailand", th: "ไทย" },
     US: { en: "United States", th: "สหรัฐอเมริกา" },
   };
-  const word = (v: string) => WORD[v]?.[lang] ?? v;
+  const word = (v: string) => WORD[v]?.[lang] ?? v.split(/([;,] )/).map((part) => WORD[part]?.[lang] ?? part).join("");
   const ROLES = ["Patent analyst", "Regulatory affairs", "Counsel"] as const;
   const roleName = (r: string) => (r === "Patent analyst" ? t.roleAnalyst : r === "Regulatory affairs" ? t.roleRegulatory : r === "Counsel" ? t.roleCounsel : r);
   const TASK_TH: Record<string, string> = {
@@ -350,10 +496,12 @@
     "Lock the verified row for this scope": "ล็อกแถวที่ยืนยันแล้วสำหรับขอบเขตนี้",
   };
   const KEY_TEXT: Record<string, { en: string; th: string }> = {
+    "fto.flagged": { en: "Resolve the flagged issue", th: "ตรวจสอบและปิดประเด็นที่แจ้ง" },
     "fto.unreviewed": { en: "Review the claim evidence for this scope", th: "ตรวจหลักฐานข้อถือสิทธิสำหรับขอบเขตนี้" },
     "fto.verified": { en: "Lock the verified row for this scope", th: "ล็อกแถวที่ยืนยันแล้วสำหรับขอบเขตนี้" },
     "fto.reopened": { en: "Reverify the revised evidence", th: "ยืนยันหลักฐานที่แก้ไขใหม่อีกครั้ง" },
     "fto.parent-missing": { en: "Locate the original parent claim", th: "ค้นหาข้อถือสิทธิแม่ฉบับเดิม" },
+    "fto.claim-missing": { en: "Locate the original claim text", th: "ค้นหาข้อความข้อถือสิทธิฉบับเดิม" },
     "fto.rejected": { en: "Find evidence for the tablet presentation", th: "หาหลักฐานสำหรับผลิตภัณฑ์รูปแบบยาเม็ด" },
     "fto.unresolved": { en: "Verify Thai patent status with the national authority", th: "ตรวจสถานะสิทธิบัตรในไทยกับหน่วยงานของชาติ" },
   };
@@ -361,7 +509,7 @@
   const taskText = (label: string, key?: string | null) =>
     (key && KEY_TEXT[key]?.[lang]) || (lang === "th" ? TASK_TH[label] ?? label : label);
   const taskKey = (tk: unknown) => (tk && typeof tk === "object" && "labelKey" in tk && typeof (tk as { labelKey?: unknown }).labelKey === "string" ? (tk as { labelKey: string }).labelKey : null);
-  const dsText = (v: string) => ({ "original comparison entry": t.dsOriginal, "superseding comparison entry": t.dsSuperseding, "application scope comparison": t.dsScope, unresolved: t.dsUnresolved } as Record<string, string>)[v] ?? v;
+  const dsText = (v: string) => ({ "original comparison entry": t.dsOriginal, "superseding comparison entry": t.dsSuperseding, "application scope comparison": t.dsScope, unresolved: t.dsUnresolved, "listed expiry": t.dsListed, "not searched": t.dsNotSearched } as Record<string, string>)[v] ?? v;
 
   const view = $derived(model.status === "ready" ? model.view : null);
 
@@ -399,10 +547,39 @@
   const allSources = $derived((view?.sources ?? []) as RichSource[]);
   const rows = $derived<ProjectedRow[]>(view?.rows ?? []);
   const statusOf = (r: ProjectedRow) => str(r.reviewStatus);
+  const listedType = (r: ProjectedRow) => {
+    const kinds = arr(r.listedTypes).map((kind) => (kind === "substance" ? t.type_substance : kind === "product" ? t.type_product : t.type_use));
+    const codes = arr(r.useCodes);
+    return (kinds.join(", ") || t.type_none) + (codes.length ? ` (${codes.join(", ")})` : "");
+  };
+
+  // Without a drug, many drugs share this page. It lists the drugs first, and the review happens one drug at a time.
+  let limit = $state(10);
+  let find = $state("");
+  const drugs = $derived.by(() => {
+    if (drugId) return [];
+    const groups = new Map<string, ProjectedRow[]>();
+    for (const r of rows) if (r.kind === "claimReview") groups.set(str(r.drugId), [...(groups.get(str(r.drugId)) ?? []), r]);
+    if (groups.size < 2) return [];
+    return [...groups].map(([id, own]) => {
+      const dates = own.map((r) => str(r.statusDate)).sort();
+      return { id, name: drugName(id), count: own.length, first: dates[0], last: dates.at(-1)!,
+        done: own.filter((r) => ["verified", "locked"].includes(statusOf(r))).length };
+    }).sort((a, b) => a.name.localeCompare(b.name));
+  });
+  // A review row is tall, so fewer of them open at once.
+  const PAGE = $derived(drugs.length ? 25 : 10);
+  const found = $derived(drugs.filter((d) => d.name.toLowerCase().includes(find.trim().toLowerCase())));
+  const visible = $derived(rows.slice(0, limit));
+  $effect(() => {
+    void drugId;
+    void find;
+    limit = PAGE;
+  });
   const taskOf = (r: ProjectedRow) => view?.openTasks.find((x) => x.rowId === r.id);
 
   const doneCount = $derived(rows.filter((r) => ["verified", "locked"].includes(statusOf(r))).length);
-  const openCount = $derived(rows.filter((r) => ["rejected", "parent-missing", "unresolved"].includes(statusOf(r))).length);
+  const openCount = $derived(rows.filter((r) => ["flagged", "rejected", "parent-missing", "claim-missing", "unresolved"].includes(statusOf(r))).length);
   const reopened = $derived(rows.filter((r) => statusOf(r) === "reopened"));
   const thaiRow = $derived(rows.find((r) => r.kind === "thaiReview" && statusOf(r) === "unresolved"));
   const syntheticSeen = $derived(rows.some((r) => r.synthetic === true));
@@ -412,9 +589,11 @@
     switch (statusOf(r)) {
       case "verified": return { text: t.statusVerified, tone: "ok" };
       case "locked": return { text: t.statusLocked, tone: "navy" };
+      case "flagged": return { text: t.statusFlagged, tone: "gap" };
       case "reopened": return { text: t.statusReopened, tone: "gap" };
       case "rejected": return { text: t.statusRejected, tone: "gap" };
       case "parent-missing": return { text: t.statusParent, tone: "gap" };
+      case "claim-missing": return { text: t.statusClaim, tone: "gap" };
       case "unresolved": return { text: t.statusUnresolved, tone: "outline" };
       case "unreviewed": return { text: t.statusUnreviewed, tone: "plain" };
       default: return { text: t.statusOther, tone: "plain" };
@@ -425,9 +604,11 @@
     switch (code) {
       case "verified": return t.statusVerified;
       case "locked": return t.statusLocked;
+      case "flagged": return t.statusFlagged;
       case "reopened": return t.statusReopened;
       case "rejected": return t.statusRejected;
       case "parent-missing": return t.statusParent;
+      case "claim-missing": return t.statusClaim;
       case "unresolved": return t.statusUnresolved;
       case "unreviewed": return t.statusUnreviewed;
       default: return t.statusOther;
@@ -435,9 +616,11 @@
   }
   const nextText = (r: ProjectedRow) => {
     switch (str(r.reviewAction)) {
+      case "resolve-flag": return t.unflag;
       case "verify": return t.nextVerify;
       case "lock": return t.nextLock;
       case "lookup-parent": return t.nextParent;
+      case "lookup-claim": return t.nextClaim;
       case "seek-matching-evidence": return t.nextEvidence;
       case "lookup": return t.nextThai;
       case "none": return t.nextNone;
@@ -451,17 +634,19 @@
   const canExport = (r: ProjectedRow) => taskOf(r) !== undefined;
   function verifyReason(r: ProjectedRow): string | null {
     switch (statusOf(r)) {
+      case "flagged": return t.reasonFlagged;
       case "locked": return t.reasonVerifyLocked;
       case "verified": return t.reasonVerified;
       case "rejected": return t.reasonRejected;
       case "parent-missing": return t.reasonParent;
+      case "claim-missing": return t.reasonClaim;
       case "unresolved": return t.reasonUnresolved;
       default: return null;
     }
   }
   // A locked row already shows its reason once under Verify, so Lock has no second copy of it.
-  const lockReason = (r: ProjectedRow) => (canLock(r) || statusOf(r) === "locked" ? null : canVerify(r) ? t.reasonLock : verifyReason(r));
-  const lockDescribedBy = (r: ProjectedRow, lr: string | null, vr: string | null) => (lr ? `lr-${r.id}` : statusOf(r) === "locked" && vr ? `vr-${r.id}` : undefined);
+  const lockReason = (r: ProjectedRow) => (canLock(r) || ["locked", "flagged"].includes(statusOf(r)) ? null : canVerify(r) ? t.reasonLock : verifyReason(r));
+  const lockDescribedBy = (r: ProjectedRow, lr: string | null, vr: string | null) => (lr ? `lr-${r.id}` : ["locked", "flagged"].includes(statusOf(r)) && vr ? `vr-${r.id}` : undefined);
 
   let roles = $state<Record<string, string>>({});
   const roleOf = (r: ProjectedRow) => roles[r.id] ?? (ROLES as readonly string[]).find((x) => x === str(r.owner)) ?? ROLES[0];
@@ -469,23 +654,90 @@
   let errors = $state<Record<string, string>>({});
   let live = $state("");
 
-  type Act = "assign" | "verify" | "lock";
-  async function run(r: ProjectedRow, name: Act) {
+  type Act = "assign" | "verify" | "lock" | "flag" | "unflag" | "signoff";
+  type ReviewField = "reason" | "question" | "recipient" | "gaps";
+  const signoffFields = ["question", "recipient", "gaps"] as const;
+  const nameKey = "market-window:fto-reviewer";
+  let reviewer = $state("");
+  try { reviewer = sessionStorage.getItem(nameKey) ?? ""; } catch { /* Optional storage. */ }
+  let nameInput = $state<HTMLInputElement>();
+  let nameError = $state<"nameRequired" | "nameInvalid" | null>(null);
+  let editor = $state<{ rowId: string; action: "flag" | "signoff"; trigger: HTMLButtonElement } | null>(null);
+  let formElement = $state<HTMLFormElement>();
+  let draft = $state<Record<ReviewField, string>>({ reason: "", question: "", recipient: "", gaps: "" });
+  let fieldErrors = $state<Partial<Record<ReviewField, string>>>({});
+
+  function updateName(value: string) {
+    reviewer = value;
+    nameError = null;
+    try { sessionStorage.setItem(nameKey, value); } catch { /* Input stays in memory. */ }
+  }
+  function requireName() {
+    const length = [...reviewer.trim()].length;
+    nameError = length === 0 ? "nameRequired" : length > 80 ? "nameInvalid" : null;
+    if (nameError) nameInput?.focus();
+    return !nameError;
+  }
+  const signed = (r: ProjectedRow) => (r.signoff ?? {}) as Record<string, unknown>;
+  const timestamp = (date: string) => new Intl.DateTimeFormat(lang === "th" ? "th-TH" : "en", {
+    dateStyle: "medium", timeStyle: "short", timeZone: "UTC",
+  }).format(new Date(date)) + " UTC";
+  const actorText = (label: string, name: unknown, on: unknown) =>
+    nonEmpty(name) && nonEmpty(on) && Number.isFinite(Date.parse(str(on)))
+      ? fill(label, { who: str(name), d: timestamp(str(on)) }) : t.notRecorded;
+
+  async function openEditor(r: ProjectedRow, action: "flag" | "signoff", trigger: HTMLButtonElement) {
+    if (!requireName()) return;
+    editor = { rowId: r.id, action, trigger };
+    const previous = signed(r);
+    draft = { reason: "", question: str(previous.question), recipient: str(previous.recipient), gaps: str(previous.gaps) };
+    fieldErrors = {};
+    errors = { ...errors, [r.id]: "" };
+    await tick();
+    formElement?.querySelector("textarea")?.focus();
+  }
+
+  async function closeEditor() {
+    const current = editor;
+    editor = null;
+    await tick();
+    if (!current) return;
+    const trigger = document.getElementById(current.trigger.id) ?? document.getElementById(`resolve-${current.rowId}`);
+    trigger?.focus();
+  }
+
+  async function run(r: ProjectedRow, name: Act, fields: ReviewField[] = []) {
+    if (busy || (name !== "assign" && !requireName())) return;
     busy = `${r.id}:${name}`;
-    const copy = { ...errors };
-    delete copy[r.id];
-    errors = copy;
+    errors = { ...errors, [r.id]: "" };
+    fieldErrors = {};
     try {
-      const res = await onaction({ action: name, module: "fto", payload: { rowId: r.id, revision: str(r.revision), role: roleOf(r) } });
+      const payload = { rowId: r.id, revision: str(r.revision), role: roleOf(r),
+        at: new Date().toISOString(), reviewer, replaces: signed(r).on ?? null, ...Object.fromEntries(fields.map(field => [field, draft[field]])) };
+      const res = await onaction({ action: name, module: "fto", payload });
       if (res.ok) {
-        live = fill(t[`done_${name}` as const], { what: str(r.feature) });
+        live = fill(t[`done_${name}`], { what: str(r.feature) });
       } else {
-        errors = { ...errors, [r.id]: res.errors.map((e) => e.message).join(" ") };
+        for (const error of res.errors) {
+          const field = error.field as ReviewField;
+          if (fields.includes(field)) fieldErrors[field] = field === "reason" ? t.reasonLength : t.signoffLength;
+          else errors = { ...errors, [r.id]: ["revision", "rowId"].includes(error.field) ? t.rowChanged : t.saveFailed };
+        }
       }
-    } catch (error) {
-      errors = { ...errors, [r.id]: error instanceof Error ? error.message : String(error) };
+    } catch {
+      errors = { ...errors, [r.id]: t.saveFailed };
     } finally {
       busy = null;
+    }
+    return !errors[r.id] && Object.keys(fieldErrors).length === 0;
+  }
+
+  async function submitReview(r: ProjectedRow, action: "flag" | "signoff") {
+    if (await run(r, action, action === "flag" ? ["reason"] : [...signoffFields])) {
+      await closeEditor();
+    } else if (Object.keys(fieldErrors).length) {
+      await tick();
+      formElement?.querySelector<HTMLTextAreaElement>('[aria-invalid="true"]')?.focus();
     }
   }
 
@@ -541,8 +793,9 @@
   }
 
   let drawer = $state<{ heading: string; entries: DrawerEntry[]; trigger: HTMLElement | null } | null>(null);
+  const labelOf = (id: string) => { const s = sourcesFor([id], allSources)[0]; return s ? sourceName(s) : id; };
   function openSource(event: Event, r: ProjectedRow) {
-    const entries = arr(r.sourceIds).map((id) => ({ label: id, sources: sourcesFor([id], allSources) }));
+    const entries = arr(r.sourceIds).map((id) => ({ label: labelOf(id), sources: sourcesFor([id], allSources) }));
     drawer = { heading: `${str(r.feature)}, ${str(r.evidenceEdition)}`, entries, trigger: event.currentTarget as HTMLElement };
   }
   const rowSources = (r: ProjectedRow) => sourcesFor(r.sourceIds, allSources);
@@ -603,11 +856,11 @@
 <p class="legal-note mt" data-testid="fto-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>{DISCLAIMER[lang]}</span></p>
 {#if drugId || (view && syntheticSeen)}
   <p class="chips">
-    {#if drugId}<span class="chip" lang="en">{drugId}</span>{/if}
+    {#if drugId}<span class="chip" lang="en">{drugName(drugId)}</span>{/if}
     {#if view && syntheticSeen}<span class="chip chip-gap">{t.fixtureChip}</span>{/if}
   </p>
 {/if}
-{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
+{#if drugId}<p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p><Documents items={[{ kind: "fto", subject: drugId }]} /><PaperLinks kinds={["fto", "letter"]} id={drugId} />{/if}
 
 {#if view && view.status !== "available"}
   <div class="notice" role="status" data-testid="fto-evidence-status">
@@ -619,15 +872,16 @@
   </div>
 {/if}
 
-{#if model.status === "ready" && view && (view.status === "available" || view.status === "partial") && rows.length > 0}
+{#if model.status === "ready" && view && (view.status === "available" || view.status === "partial") && rows.length > 0 && !drugs.length}
   <section class="lead" aria-labelledby="fto-lead-h" data-testid="fto-lead">
     <h2 id="fto-lead-h">{t.leadTitle}</h2>
     <p class="lead-scope" data-testid="fto-lead-scope">
-      {fill(t.leadScope, { drug: scopeDrug || t.leadDrugUnknown, n: rows.length, act: scopeActText || t.notApplicable, territory: scopeTerritoryText || t.notApplicable })}
+      {fill(t.leadScope, { drug: scopeDrug ? drugName(scopeDrug) : t.leadDrugUnknown, n: rows.length, act: scopeActText || t.notApplicable, territory: scopeTerritoryText || t.notApplicable })}
       {#if earlier}{fill(t.leadEarlier, { d: day(applied), id: str(view.edition.id) })}{:else}{fill(t.leadEvidence, { id: str(view.edition.id), d: day(str(view.edition.asOf)) })}{/if}
     </p>
     <p class="lead-counsel" data-testid="fto-lead-counsel"><strong>{t.counselLabel}:</strong> {#each counselState.split('ข้อสรุป') as part, i}{#if i}<span class="keep-th">ข้อสรุป</span>{/if}{part}{/each}</p>
     <p class="lead-note">{t.counselNote}</p>
+    {#if rows.some((r) => r.datedStatus === "listed expiry")}<p class="lead-note" data-testid="fto-us-note">{t.usNote}</p>{/if}
     {#if incompatibleRows.length}
       <div class="lead-warn" role="status" data-testid="fto-incompatible-evidence">
         <p class="lead-warn-title"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg><strong>{t.incompatTitle}</strong></p>
@@ -648,7 +902,7 @@
   </section>
 {/if}
 
-{#if onscope}
+{#if onscope && !drugs.length}
   <section class="panel scope mt" aria-labelledby="fto-scope-h" data-testid="fto-scope">
     <div class="panel-head"><h2 id="fto-scope-h">{t.scopeTitle}</h2></div>
     <div class="panel-body">
@@ -703,8 +957,50 @@
 
       <p class="sr-only" role="status" aria-live="polite" data-testid="fto-live">{live}</p>
 
+      {#if drugs.length}
+        <section class="panel mt5" aria-labelledby="fto-index-h" data-testid="fto-index">
+          <div class="panel-head"><h2 id="fto-index-h">{t.indexTitle}</h2><span class="panel-meta">{fill(t.indexMeta, { n: drugs.length })}</span></div>
+          <div class="panel-body">
+            <p class="small">{t.usNote}</p>
+            <p class="scoperow mt"><label for="fto-find">{t.indexFilter}</label><input id="fto-find" type="search" autocomplete="off" bind:value={find} /></p>
+          </div>
+          {#if found.length}
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.indexTitle })}>
+              <table class="rows">
+                <caption class="sr-only">{t.indexTitle}</caption>
+                <thead><tr><th scope="col">{t.colDrug}</th><th scope="col">{t.colPatents}</th><th scope="col">{t.colFirst}</th><th scope="col">{t.colLast}</th><th scope="col">{t.colReviewed}</th></tr></thead>
+                <tbody>
+                  {#each found.slice(0, limit) as d (d.id)}
+                    <tr>
+                      <td data-label={t.colDrug}><a href={drugHash(d.id, "fto")} lang="en">{d.name}</a></td>
+                      <td data-label={t.colPatents}>{d.count}</td>
+                      <td data-label={t.colFirst}>{day(d.first)}</td>
+                      <td data-label={t.colLast}>{day(d.last)}</td>
+                      <td data-label={t.colReviewed}>{d.done}/{d.count}</td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          {:else}
+            <p class="empty">{t.indexNone}</p>
+          {/if}
+          {#if found.length > limit}
+            <p class="more-rows"><button type="button" class="btn btn-2 btn-sm" onclick={() => (limit += PAGE)} data-testid="fto-more">{fill(t.showMore, { n: Math.min(PAGE, found.length - limit) })}</button>
+              <span class="small" role="status">{fill(t.shownOf, { a: limit, n: found.length })}</span></p>
+          {/if}
+        </section>
+      {:else}
       <section class="panel mt5" aria-labelledby="fto-tab-h">
         <div class="panel-head"><h2 id="fto-tab-h">{t.tableTitle}</h2><span class="panel-meta">{t.tableMeta}</span></div>
+        <div class="review-name">
+          <label for="fto-reviewer">{t.yourName}</label>
+          <input id="fto-reviewer" bind:this={nameInput} value={reviewer} oninput={(e) => updateName(e.currentTarget.value)}
+            aria-invalid={nameError !== null} aria-describedby={nameError ? "fto-name-help fto-name-error" : "fto-name-help"} />
+          <p id="fto-name-help" class="small">{t.nameHelp}</p>
+          {#if nameError}<p id="fto-name-error" role="alert" class="why">{t[nameError]}</p>{/if}
+        </div>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div class="twrap" tabindex="0" role="region" aria-label={fill(t.tableRegion, { what: t.tableTitle })}>
           <table class="rows ftotab" data-testid="fto-table">
@@ -714,7 +1010,7 @@
               <th scope="col">{t.colStatus}</th><th scope="col">{t.colReviewer}</th><th scope="col">{t.colAction}</th>
             </tr></thead>
             <tbody>
-              {#each rows as r (r.id)}
+              {#each visible as r (r.id)}
                 {@const st = statusTag(r)}
                 {@const need = str(r.parentClaimNumber)}
                 {@const vr = verifyReason(r)}
@@ -728,7 +1024,8 @@
                   </td>
                   <td data-label={t.colFeature}>
                     <span lang="en">{str(r.feature)}</span>
-                    <span class="small block">{t.form}: {word(str(r.form))}, {t.route}: {word(str(r.route))}</span>
+                    {#if Array.isArray(r.listedTypes)}<span class="small block">{t.listedAs}: {listedType(r)}</span>{/if}
+                    {#if str(r.form)}<span class="small block">{t.form}: {word(str(r.form))}, {t.route}: {word(str(r.route))}</span>{/if}
                   </td>
                   <td data-label={t.colClaim} class="claimcell">
                     {#if nonEmpty(r.originalClaimNumber)}
@@ -736,9 +1033,11 @@
                       {#if nonEmpty(r.originalClaimSpan)}
                         <blockquote class="quote" lang="en">{str(r.originalClaimSpan)}</blockquote>
                         <span class="small block">{t.origLang}{#if r.synthetic === true}. <span class="tag st-neutral">{t.fictionalSpan}</span>{/if}</span>
+                        {#if r.claimShortened === true}<span class="small block">{t.shortened}</span>{/if}
+                        {#if str(r.originalClaimSpan).includes("[drawing]")}<span class="small block">{t.drawingNote}</span>{/if}
                       {/if}
                     {:else}
-                      <span class="small">{r.kind === "thaiReview" ? t.claimNoneThai : t.claimNone}</span>
+                      <span class="small">{r.kind === "thaiReview" ? t.claimNoneThai : statusOf(r) === "claim-missing" ? t.claimMissing : t.claimNone}</span>
                     {/if}
                   </td>
                   <td data-label={t.colParent}>
@@ -755,18 +1054,18 @@
                   </td>
                   <td data-label={t.colStatus}>
                     <span class="tag st-{st.tone}" data-testid="row-status">{#if st.tone === "ok"}<svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>{:else if st.tone === "gap"}<svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{:else if st.tone === "navy"}<svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>{/if}{st.text}</span>
-                    <span class="small block">{dsText(str(r.datedStatus))}, {t.dated} {str(r.statusDate) ? day(str(r.statusDate)) : "-"}</span>
-                    {#if statusOf(r)}<span class="small block code-line">{t.statusCode}: <code lang="en">{statusOf(r)}</code></span>{/if}
+                    <span class="small block">{dsText(str(r.datedStatus))}{#if r.datedStatus === "listed expiry"}:{:else}, {t.dated}{/if} {str(r.statusDate) ? day(str(r.statusDate)) : "-"}</span>
+                    {#if statusOf(r) && statusOf(r) !== "flagged"}<span class="small block code-line">{t.statusCode}: <code lang="en">{statusOf(r)}</code></span>{/if}
                     <span class="small block">{t.edition}: <span lang="en">{str(r.evidenceEdition)}</span></span>
                   </td>
                   <td data-label={t.colReviewer}>
                     <span class="small block">{t.assigned}</span>
                     <b>{roleName(str(r.owner))}</b>
-                    <span class="small block">{nonEmpty(r.verifiedBy) ? fill(t.verifiedBy, { who: roleName(str(r.verifiedBy)), d: day(str(r.verifiedAt)) }) : t.notVerified}</span>
-                    {#if nonEmpty(r.lockedBy)}<span class="small block">{fill(t.lockedBy, { who: roleName(str(r.lockedBy)), d: day(str(r.lockedAt)) })}</span>{/if}
+                    <span class="small block review-actor">{nonEmpty(r.verifiedBy) ? actorText(t.verifiedBy, r.verifiedByName, r.verifiedOn) : t.notVerified}</span>
+                    {#if nonEmpty(r.lockedBy)}<span class="small block review-actor">{actorText(t.lockedBy, r.lockedByName, r.lockedOn)}</span>{/if}
                   </td>
                   <td data-label={t.colAction} class="actcell">
-                    <span class="small block"><b>{t.next}:</b> {nextText(r)}</span>
+                    {#if statusOf(r) !== "flagged"}<span class="small block"><b>{t.next}:</b> {nextText(r)}</span>{/if}
                     <label class="rolepick"><span class="sr-only">{t.role}: {str(r.feature)}</span>
                       <select value={roleOf(r)} onchange={(e) => (roles[r.id] = e.currentTarget.value)} disabled={busy !== null || earlier} aria-label={`${t.role}: ${str(r.feature)}`}>
                         {#each ROLES as role (role)}<option value={role}>{roleName(role)}</option>{/each}
@@ -776,20 +1075,62 @@
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || statusOf(r) === "locked"} onclick={() => run(r, "assign")} data-act="assign">{t.assign}</button>
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || !canVerify(r)} aria-describedby={vr ? `vr-${r.id}` : undefined} onclick={() => run(r, "verify")} data-act="verify">{t.verify}</button>
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || earlier || !canLock(r)} aria-describedby={lockDescribedBy(r, lr, vr)} onclick={() => run(r, "lock")} data-act="lock">{t.lock}</button>
+                      {#if statusOf(r) === "flagged"}
+                        <button type="button" id="resolve-{r.id}" class="btn btn-2 btn-sm" disabled={busy !== null || earlier} onclick={() => run(r, "unflag")} data-act="unflag">{t.unflag}</button>
+                      {:else}
+                        <button type="button" id="flag-{r.id}" class="btn btn-2 btn-sm" disabled={busy !== null || earlier} aria-expanded={editor?.rowId === r.id && editor.action === "flag"} onclick={(e) => openEditor(r, "flag", e.currentTarget)} data-act="flag">{t.flag}</button>
+                      {/if}
+                      {#if statusOf(r) === "locked"}
+                        <button type="button" id="signoff-{r.id}" class="btn btn-2 btn-sm" disabled={busy !== null || earlier} aria-expanded={editor?.rowId === r.id && editor.action === "signoff"} onclick={(e) => openEditor(r, "signoff", e.currentTarget)} data-act="signoff">{r.signoff ? t.editSignoff : t.signoff}</button>
+                      {/if}
                       <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null || !canExport(r)} aria-describedby={!canExport(r) ? `er-${r.id}` : undefined} onclick={(e) => exportRow(r, e.currentTarget as HTMLElement)} data-act="export">{t.exportReferral}</button>
                     </span>
                     {#if vr && !canVerify(r)}<span class="small block why" id="vr-{r.id}" data-testid="verify-reason">{vr}</span>{/if}
                     {#if lr}<span class="small block why" id="lr-{r.id}" data-testid="lock-reason">{lr}</span>{/if}
                     {#if !canExport(r)}<span class="small block why" id="er-{r.id}">{t.reasonNoReferral}</span>{/if}
-                    {#if errors[r.id]}<span class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.errorFor}: {errors[r.id]}</span>{/if}
+                    {#if errors[r.id] && editor?.rowId !== r.id}<span class="field-msg" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.errorFor}: {errors[r.id]}</span>{/if}
                     {#if srcs.length}
                       <button type="button" class="cite" aria-label={fill(t.sourceFor, { what: str(r.feature) })} onclick={(e) => openSource(e, r)}>{t.source}</button>
                     {:else}<span class="small">{t.noRowSource}</span>{/if}
                   </td>
                 </tr>
-                {#if isRejected(r)}
+                {#if isRejected(r) || editor?.rowId === r.id || statusOf(r) === "flagged" || r.signoff}
                   <tr class="detail" data-detail={r.id}>
                     <td colspan="7">
+                      {#if statusOf(r) === "flagged"}
+                        <div class="review-detail" data-testid="flagged-review">
+                          <p><strong>{actorText(t.flaggedBy, r.flaggedByName, r.flaggedOn)}</strong></p>
+                          <p>{str(r.flagReason)}</p>
+                        </div>
+                      {/if}
+                      {#if r.signoff}
+                        <div class="review-detail" data-testid="signed-review">
+                          <p><strong>{actorText(t.signedBy, signed(r).byName, signed(r).on)}</strong></p>
+                          <dl class="kv">
+                            {#each signoffFields as field}<dt>{t[field]}</dt><dd>{str(signed(r)[field])}</dd>{/each}
+                          </dl>
+                        </div>
+                      {/if}
+                      {#if editor?.rowId === r.id}
+                        {@const action = editor.action}
+                        <!-- svelte-ignore a11y_no_noninteractive_element_interactions (Escape closes this inline form from any control) -->
+                        <form class="review-detail" bind:this={formElement} data-testid="review-form" aria-label={t[action]}
+                          onsubmit={(e) => { e.preventDefault(); void submitReview(r, action); }}
+                          onkeydown={(e) => { if (e.key === "Escape" && !busy) { e.preventDefault(); void closeEditor(); } }}>
+                          {#each (action === "flag" ? ["reason"] as const : signoffFields) as field}
+                            <label for="fto-field-{field}">{t[field]}</label>
+                            <textarea id="fto-field-{field}" rows="2" bind:value={draft[field]} disabled={busy !== null}
+                              aria-invalid={!!fieldErrors[field]} aria-describedby={fieldErrors[field] ? `fto-error-${field}` : undefined}></textarea>
+                            {#if fieldErrors[field]}<p id="fto-error-{field}" class="why" role="alert">{fieldErrors[field]}</p>{/if}
+                          {/each}
+                          {#if errors[r.id]}<p class="why" role="alert">{errors[r.id]}</p>{/if}
+                          <div class="btns">
+                            <button type="submit" class="btn btn-2 btn-sm" disabled={busy !== null}>{t.saveReview}</button>
+                            <button type="button" class="btn btn-2 btn-sm" disabled={busy !== null} onclick={closeEditor}>{t.cancelReview}</button>
+                          </div>
+                        </form>
+                      {/if}
+                      {#if isRejected(r)}
                       <div class="rej" data-testid="rejection">
                         <h3><svg class="icon" aria-hidden="true"><use href="#i-warn" /></svg>{t.rejTitle}</h3>
                         <p>{fill(t.rejBody, { form: word(str(r.form)), route: word(str(r.route)), ev: word(str(r.evidenceRoute)) })}</p>
@@ -797,7 +1138,7 @@
                         <div class="srcs">
                           {#each srcs as s (s.sourceId)}
                             <article class="srccard">
-                              <b lang="en">{s.issuer ?? s.sourceId}</b>
+                              <b lang="en">{s.issuer ?? sourceName(s)}</b>
                               {#if s.publicDate}<span class="small">{t.pub} {day(s.publicDate)}</span>{/if}
                               <span class="small" lang="en">{s.locator}</span>
                               {#if s.url}<ExtLink href={s.url}>{s.url.replace(/^https:\/\//, "")}</ExtLink>{/if}
@@ -805,6 +1146,7 @@
                           {/each}
                         </div>
                       </div>
+                      {/if}
                     </td>
                   </tr>
                 {/if}
@@ -812,7 +1154,12 @@
             </tbody>
           </table>
         </div>
+        {#if rows.length > limit}
+          <p class="more-rows"><button type="button" class="btn btn-2 btn-sm" onclick={() => (limit += PAGE)} data-testid="fto-more">{fill(t.showMore, { n: Math.min(PAGE, rows.length - limit) })}</button>
+            <span class="small" role="status">{fill(t.shownOf, { a: limit, n: rows.length })}</span></p>
+        {/if}
       </section>
+      {/if}
 
       {#if referral}
         <section class="panel mt5 referral" aria-labelledby="fto-ref-h" data-testid="referral-preview">
@@ -823,11 +1170,11 @@
               <span><b>{t.refUnresolved}:</b> {taskText(str(refTask.label), refTask.labelKey)}<br /><b>{t.refOwner}:</b> {roleName(str(refTask.owner))}</span></p>
             <dl class="kv mt">
               <dt>{t.refScope}</dt><dd><span lang="en" class="hash">{str(referral.data.drugId)}</span>, {word(str(referral.data.territory))}, {str(referral.data.intendedAct) === "manufacture" ? t.act_manufacture : str(referral.data.intendedAct)}, {word(str(referral.data.form))}, {word(str(referral.data.route))}, <span lang="en">{str(referral.data.feature)}</span></dd>
-              <dt>{t.refStatus}</dt><dd>{plainStatus(str(referral.data.status))}, {str(referral.data.statusDate) ? day(str(referral.data.statusDate)) : "-"}{#if str(referral.data.status)}<span class="small block code-line">{t.statusCode}: <code lang="en">{str(referral.data.status)}</code></span>{/if}</dd>
+              <dt>{t.refStatus}</dt><dd>{plainStatus(str(referral.data.status))}, {str(referral.data.statusDate) ? day(str(referral.data.statusDate)) : "-"}{#if str(referral.data.status) && referral.data.status !== "flagged"}<span class="small block code-line">{t.statusCode}: <code lang="en">{str(referral.data.status)}</code></span>{/if}</dd>
               <dt>{t.refEvidence}</dt><dd lang="en">{str(referral.data.evidenceEdition)}</dd>
               {#if referral.data.synthetic === true}<dt></dt><dd><span class="tag st-neutral">{t.refSynthetic}</span></dd>{/if}
               <dt>{t.refSources}</dt>
-              <dd>{#if refSources.length}<ul class="plainlist">{#each refSources as s (s.sourceId)}<li lang="en">{s.sourceId}, {s.locator.length > 90 ? s.locator.slice(0, 90) + "..." : s.locator}</li>{/each}</ul>{:else}-{/if}</dd>
+              <dd>{#if refSources.length}<ul class="plainlist">{#each refSources as s (s.sourceId)}<li lang="en">{sourceName(s)}, {s.locator.length > 90 ? s.locator.slice(0, 90) + "..." : s.locator}</li>{/each}</ul>{:else}-{/if}</dd>
             </dl>
             <p class="mt btns">
               <button type="button" class="btn btn-sm" onclick={copyReferral}>{t.refCopy}</button>
@@ -842,6 +1189,7 @@
     <details class="more basis mt">
       <summary>{t.basisTitle}</summary>
       <p class="small">{t.edition}: <code>{view.edition.id}</code>, {t.asOf} <code>{view.edition.asOf}</code></p>
+      {#if !drugs.length}
       <h3 class="cov">{t.tasksTitle}</h3>
       {#if view.openTasks.length === 0}
         <p class="small">{t.noTasks}</p>
@@ -858,11 +1206,12 @@
             <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
             <tbody>
               {#each allSources as s (s.sourceId + s.locator + s.sha256)}
-                <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                <tr><td><SourceCell source={s} /></td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
               {/each}
             </tbody>
           </table>
         </div>
+      {/if}
       {/if}
     </details>
   {/if}
@@ -919,6 +1268,8 @@
   .fb .sub { display: block; font-size: var(--t-md); font-weight: 400; color: var(--muted); }
   .fb .fig { font-size: var(--t-lg); font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
 
+  .more-rows { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s2); }
+  .scoperow #fto-find { width: min(32ch, 100%); }
   .scoperow { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
   .scoperow label { font-weight: 700; font-size: var(--t-md); }
   .scoperow input { min-width: 0; width: 12ch; min-height: 40px; font-size: var(--t-md); }
@@ -930,20 +1281,36 @@
   table th { font-weight: 700; text-align: center; }
   table .hash { text-align: center; }
   .ftotab td { min-width: 0; }
+  @media (min-width: 641px) {
+    .ftotab th:nth-child(1) { width: 10%; }
+    .ftotab th:nth-child(2) { width: 12%; }
+    .ftotab th:nth-child(3) { width: 28%; }
+    .ftotab th:nth-child(4) { width: 8%; }
+    .ftotab th:nth-child(5) { width: 13%; }
+    .ftotab th:nth-child(6) { width: 9%; }
+    .ftotab th:nth-child(7) { width: 20%; }
+  }
   .claimcell { min-width: 200px; }
   .actcell { min-width: 230px; display: table-cell; }
-  .quote { margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-md); color: var(--ink); }
+  .quote { overflow-wrap: anywhere; margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); font-size: var(--t-md); color: var(--ink); }
   .rolepick { display: block; margin: 6px 0; }
   .rolepick select { width: 100%; min-height: 40px; font-size: var(--t-md); }
   .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .why { color: var(--amber); font-weight: 600; font-size: var(--t-md); margin-top: 4px; }
   tr.reopened td { background: var(--amber-bg); }
+  .review-actor { overflow-wrap: anywhere; }
+  .review-name, .review-detail { display: grid; gap: var(--s2); min-width: 0; }
+  .review-name { padding: var(--s3) var(--s4); }
+  .review-name label, .review-detail label { font-weight: 600; }
+  .review-name input { width: min(100%, 32ch); min-height: 40px; }
+  .review-detail { margin: var(--s2) 0; padding: var(--s3); border: 1px solid var(--line); width: min(100%, 32rem); overflow-wrap: anywhere; }
+  .review-detail textarea { width: 100%; min-width: 0; resize: vertical; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ctl); border-radius: var(--r-control); padding: var(--s2); }
   .detail td { padding: 0 var(--s4) var(--s3); border-bottom: 1px solid var(--line); }
   .rej { display: grid; gap: var(--s2); padding: var(--s3); border: 1.5px dashed var(--amber-line); border-radius: var(--r-control); background: var(--surface); }
   .rej h3 { display: flex; gap: var(--s2); align-items: center; font-size: var(--t-md); color: var(--amber); }
   .srcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
   .srccard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; min-width: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface-2); overflow-wrap: normal; word-break: normal; }
-  .srccard a, .srccard code { overflow-wrap: anywhere; }
+  .srccard :global(a), .srccard code { overflow-wrap: anywhere; }
   .kv { display: grid; grid-template-columns: minmax(96px, 24%) minmax(0, 1fr); gap: 4px var(--s3); font-size: var(--t-md); }
   .kv dt { color: var(--muted); font-size: var(--t-md); font-weight: 600; padding-top: 2px; }
   .kv dd { overflow-wrap: break-word; min-width: 0; }

@@ -1,6 +1,7 @@
 // Stage a verified pack for the web build (public/pack) and the desktop bundle (src-tauri/resources/pack).
 // Usage: node scripts/stage-pack.mjs <pack-dir | fixture> [web|desktop|both]
 // The manifest must hash to a value in pins.json. Nothing is staged otherwise.
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -79,6 +80,7 @@ for (const [lane, pin] of Object.entries(g3.lanes)) {
 
 if (!["web", "desktop", "both"].includes(where)) throw new Error(`Unknown staging target ${where}`);
 const staged = process.env.MW_STAGE_DIR && resolve(process.env.MW_STAGE_DIR);
+const scratch = staged || join(root, "node_modules");
 const targets = [];
 if (where === "web" || where === "both") targets.push(staged ? join(staged, "web") : join(root, "public"));
 if (where === "desktop" || where === "both") targets.push(staged ? join(staged, "desktop") : join(root, "src-tauri/resources"));
@@ -102,7 +104,8 @@ function stageSidecars(target) {
     }
     return;
   }
-  const next = mkdtempSync(join(editions, ".staging-"));
+  // A running dev server watches public/, and Windows refuses to rename a watched folder.
+  const next = mkdtempSync(join(scratch, ".g3-staging-"));
   try {
     for (const name of g3Files) {
       mkdirSync(dirname(join(next, name)), { recursive: true });
@@ -110,7 +113,7 @@ function stageSidecars(target) {
     }
     renameSync(next, active);
   } finally {
-    if (existsSync(next) && dirname(next) === resolve(editions)) rmSync(next, { recursive: true });
+    if (existsSync(next) && dirname(next) === resolve(scratch)) rmSync(next, { recursive: true });
   }
 }
 
@@ -120,6 +123,9 @@ for (const target of targets) {
   const packSize = stage(join(target, "pack"), dir, ["manifest.json", ...names]);
   const replaySize = stage(join(target, "replay/default"), replayDir, ["manifest.json", ...defaultFiles.map(([name]) => name)]);
   const revealSize = stage(join(target, "replay/reveals"), join(replay, "reveals"), revealFiles);
+  if (target !== join(staged || root, staged ? "desktop" : "src-tauri/resources")) {
+    execFileSync(process.execPath, [join(root, "scripts/index-pages.mjs"), target], { stdio: "inherit" });
+  }
   if (staged && target === join(staged, "web")) cpSync(join(root, "public/_headers"), join(target, "_headers"));
   console.log(`Staged ${packSize} pack bytes, ${replaySize} replay default bytes and ${revealSize} explicit reveal bytes`);
 }

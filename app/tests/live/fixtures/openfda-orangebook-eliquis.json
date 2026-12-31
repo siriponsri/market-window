@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 3,
+      "total": 4
+    }
+  },
+  "results": [
+    {
+      "approval_date": "20121228",
+      "exclusivity": [
+        {
+          "exclusivity_code": "NPP",
+          "exclusivity_expiration_date": "20280417"
+        },
+        {
+          "exclusivity_code": "PED",
+          "exclusivity_expiration_date": "20281017"
+        }
+      ],
+      "patents": [
+        {
+          "patent_number": "6967208",
+          "expiration_date": "20261121",
+          "drug_substance_flag": true,
+          "drug_product_flag": true,
+          "patent_use_code": "U-1729",
+          "patent_submission_date": "20130125"
+        },
+        {
+          "patent_number": "6967208*PED",
+          "expiration_date": "20270521"
+        },
+        {
+          "patent_number": "9326945",
+          "expiration_date": "20310224",
+          "drug_product_flag": true,
+          "patent_submission_date": "20160526"
+        },
+        {
+          "patent_number": "9326945*PED",
+          "expiration_date": "20310824"
+        }
+      ],
+      "product_number": "001",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "APIXABAN",
+              "strength": "2.5MG"
+            }
+          ],
+          "brand_name": "ELIQUIS",
+          "application_name": "BRISTOL MYERS SQUIBB",
+          "application_type": "N",
+          "application_number": "202155",
+          "therapeutic_equivalence_codes": [
+            "AB"
+          ],
+          "reference_listed_drug": true,
+          "reference_standard": false,
+          "marketing_status": "HUMAN PRESCRIPTION DRUG",
+          "application_full_name": "BRISTOL MYERS SQUIBB CO PHARMACEUTICAL RESEARCH INSTITUTE",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    },
+    {
+      "approval_date": "20121228",
+      "exclusivity": [
+        {
+          "exclusivity_code": "NPP",
+          "exclusivity_expiration_date": "20280417"
+        },
+        {
+          "exclusivity_code": "PED",
+          "exclusivity_expiration_date": "20281017"
+        }
+      ],
+      "patents": [
+        {
+          "patent_number": "6967208",
+          "expiration_date": "20261121",
+          "drug_substance_flag": true,
+          "drug_product_flag": true,
+          "patent_use_code": "U-1200",
+          "patent_submission_date": "20130125"
+        },
+        {
+          "patent_number": "6967208*PED",
+          "expiration_date": "20270521"
+        },
+        {
+          "patent_number": "9326945",
+          "expiration_date": "20310224",
+          "drug_product_flag": true,
+          "patent_submission_date": "20160526"
+        },
+        {
+          "patent_number": "9326945*PED",
+          "expiration_date": "20310824"
+        }
+      ],
+      "product_number": "002",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "APIXABAN",
+              "strength": "5MG"
+            }
+          ],
+          "brand_name": "ELIQUIS",
+          "application_name": "BRISTOL MYERS SQUIBB",
+          "application_type": "N",
+          "application_number": "202155",
+          "therapeutic_equivalence_codes": [
+            "AB"
+          ],
+          "reference_listed_drug": true,
+          "reference_standard": true,
+          "marketing_status": "HUMAN PRESCRIPTION DRUG",
+          "application_full_name": "BRISTOL MYERS SQUIBB CO PHARMACEUTICAL RESEARCH INSTITUTE",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    },
+    {
+      "approval_date": "20250417",
+      "exclusivity": [
+        {
+          "exclusivity_code": "NS",
+          "exclusivity_expiration_date": "20280417"
+        },
+        {
+          "exclusivity_code": "PED",
+          "exclusivity_expiration_date": "20281017"
+        }
+      ],
+      "patents": [
+        {
+          "patent_number": "6967208",
+          "expiration_date": "20261121",
+          "drug_substance_flag": true,
+          "drug_product_flag": true,
+          "patent_use_code": "U-4179",
+          "patent_submission_date": "20250516"
+        },
+        {
+          "patent_number": "6967208*PED",
+          "expiration_date": "20270521"
+        },
+        {
+          "patent_number": "9326945",
+          "expiration_date": "20310224",
+          "drug_product_flag": true,
+          "patent_submission_date": "20250516"
+        },
+        {
+          "patent_number": "9326945*PED",
+          "expiration_date": "20310824"
+        }
+      ],
+      "product_number": "003",
+      "products": [
+        {
+          "active_ingredients": [
+            {
+              "name": "APIXABAN",
+              "strength": "0.5MG"
+            }
+          ],
+          "brand_name": "ELIQUIS",
+          "application_name": "BRISTOL MYERS SQUIBB",
+          "application_type": "N",
+          "application_number": "202155",
+          "reference_listed_drug": true,
+          "reference_standard": true,
+          "marketing_status": "HUMAN PRESCRIPTION DRUG",
+          "application_full_name": "BRISTOL MYERS SQUIBB CO PHARMACEUTICAL RESEARCH INSTITUTE",
+          "dosage_form": "TABLET, FOR SUSPENSION",
+          "route": "ORAL"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Cloudflare Workers static assets for the public landing page.
+# Deploy is a separate owner-approved step: wrangler deploy from this folder.
+name = "market-window"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"

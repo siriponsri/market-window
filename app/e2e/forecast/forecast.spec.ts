@@ -170,7 +170,7 @@ test("renders in Thai with the explanation first", async ({ page }) => {
   await expect(cell(page, "unit_price", 1).getByTestId("fc-kind")).toHaveText("วัดได้จริง");
   await expect(cell(page, "unit_price", 5).getByTestId("fc-reason")).toContainText("ไม่มีค่า");
   await expect(cell(page, "market_units", 1).getByTestId("fc-range")).toHaveText("ช่วง 80%: 9,500,000 ถึง 14,500,000");
-  await expect(page.getByTestId("fc-notice")).toContainText("ที่ปรึกษากฎหมายที่มีคุณสมบัติ");
+  await expect(page.getByTestId("fc-notice")).toContainText("ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติ");
   await expect(page.getByTestId("fc-binding")).toContainText("ตรงกับกรณีปัจจุบัน");
   await expect(page.getByTestId("fc-clearance")).toHaveText("ไม่ได้ออก");
 });

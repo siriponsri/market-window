@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
   import { tr } from "../../../lib/state.svelte.ts";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
@@ -36,6 +37,8 @@
       colM3: "Model estimate (M3)",
       colScore: "Preference score",
       colParts: "W, T, F",
+      showAll: "Show all {n} drugs",
+      showFewer: "Show fewer",
       rankValue: "{r} of {n}",
       tie: "Tied with {k} other",
       tieMany: "Tied with {k} others",
@@ -74,6 +77,7 @@
       failed: "Product Scout could not be read.",
       loading: "Loading Product Scout",
       synthetic: "Synthetic example inputs",
+      exampleRow: "T and F are invented example values.",
       back: "Back to the dossier",
       lastRun: "Last applied: {w} / {t} / {f}",
     },
@@ -106,6 +110,8 @@
       colM3: "ค่าประมาณของแบบจำลอง (M3)",
       colScore: "คะแนนความเหมาะสม",
       colParts: "W, T, F",
+      showAll: "แสดงยาทั้งหมด {n} รายการ",
+      showFewer: "แสดงน้อยลง",
       rankValue: "{r} จาก {n}",
       tie: "เท่ากับอีก {k} รายการ",
       tieMany: "เท่ากับอีก {k} รายการ",
@@ -144,6 +150,7 @@
       failed: "ไม่สามารถอ่านคัดเลือกผลิตภัณฑ์ได้",
       loading: "กำลังโหลดคัดเลือกผลิตภัณฑ์",
       synthetic: "ข้อมูลนำเข้าตัวอย่างสมมติ",
+      exampleRow: "ค่า T และ F เป็นตัวอย่างสมมติ",
       back: "กลับไปแฟ้มข้อมูลยา",
       lastRun: "ใช้ล่าสุด: {w} / {t} / {f}",
     },
@@ -170,6 +177,7 @@
     upper: number | null;
     reason: string;
     locator: string;
+    synthetic: boolean;
   }
 
   // Projection only. Rank, ties, W, T, F, points and bounds all arrive computed from the reader.
@@ -196,6 +204,7 @@
       upper: num(r.upper) ?? (bounds ? num(bounds[1]) : null),
       reason: str(r.reason),
       locator: str(r.locator),
+      synthetic: r.synthetic === true,
     };
   }
 
@@ -212,6 +221,10 @@
   );
 
   const DEFAULTS = { W: "0.50", T: "0.25", F: "0.25" };
+  const INITIAL_ROWS = 20;
+  let showAll = $state(false);
+  const visibleRows = $derived(showAll ? rows : rows.slice(0, INITIAL_ROWS));
+
   let weights = $state({ ...DEFAULTS });
   let targetDate = $state("");
   let applied = $state<{ W: string; T: string; F: string } | null>(null);
@@ -265,14 +278,15 @@
   }
 
   const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
-  const partText = (v: number | null) => (v === null ? t.unknown : String(v));
+  const partText = (v: number | null) => (v === null ? t.unknown : String(Math.round(v * 1000) / 1000));
+  const tenth = (v: number) => Math.round(v * 10) / 10;
   const scoreText = (r: Row) =>
     r.state === "no_composite"
       ? t.noComposite
       : r.state === "needs_evidence" && r.lower !== null && r.upper !== null
-        ? fill(t.range, { a: r.lower, b: r.upper })
+        ? fill(t.range, { a: tenth(r.lower), b: tenth(r.upper) })
         : r.points !== null
-          ? fill(t.points, { p: r.points })
+          ? fill(t.points, { p: tenth(r.points) })
           : t.unknown;
   const tieText = (r: Row) => (r.tieSize > 1 ? fill(r.tieSize > 2 ? t.tieMany : t.tie, { k: r.tieSize - 1 }) : t.noTie);
 
@@ -301,7 +315,7 @@
   {/snippet}
 </PageHeader>
 <p class="lede mt">{@render protectWords(t.lede)}</p>
-{#if view?.rows.some((r) => r.synthetic)}<p class="chips"><span class="chip">{t.synthetic}</span></p>{/if}
+{#if view?.rows.length && view.rows.every((r) => r.synthetic)}<p class="chips"><span class="chip">{t.synthetic}</span></p>{/if}
 {#if drugId}<p class="small mt"><a href={`#/drug/${encodeURIComponent(drugId)}`}>{t.back}</a></p>{/if}
 
 <p class="invariant mt" data-testid="scout-invariant">
@@ -343,11 +357,12 @@
                 </tr>
               </thead>
               <tbody>
-                {#each rows as r (r.id)}
+                {#each visibleRows as r (r.id)}
                   <tr data-testid="scout-row" data-state={r.state}>
                     <td data-label={t.colDrug}>
                       {#if r.drugId}<a class="drug" lang="en" href={href(r.drugId)}>{#each r.name.split(/(\S+\s+\d+)$/) as part, i}{#if i === 1}<span class="name-end">{part}</span>{:else}{part}{/if}{/each}</a>{:else}<span lang="en">{r.name}</span>{/if}
-                      {#if r.locator}<span class="small block" lang="en">{r.locator}</span>{/if}
+                      {#if r.locator && !r.locator.startsWith("line:")}<span class="small block" lang="en">{r.locator}</span>{/if}
+                      {#if r.synthetic && rows.some((other) => !other.synthetic)}<span class="small block" data-testid="scout-example">{t.exampleRow}</span>{/if}
                     </td>
                     <td class="num" data-label={t.colRank}>
                       {#if r.rank !== null && r.rosterSize !== null}<b data-testid="scout-rank">{fill(t.rankValue, { r: r.rank, n: r.rosterSize })}</b>{:else}<span>-</span>{/if}
@@ -388,6 +403,11 @@
               </tbody>
             </table>
           </div>
+          {#if rows.length > INITIAL_ROWS}
+            <button type="button" class="btn btn-2 btn-sm mt" aria-expanded={showAll} data-testid="scout-more" onclick={() => (showAll = !showAll)}>
+              {showAll ? t.showFewer : fill(t.showAll, { n: rows.length })}
+            </button>
+          {/if}
         {/if}
       </section>
 
@@ -444,7 +464,7 @@
               <thead><tr><th scope="col"><span class="keep">{t.sourceHead}</span></th><th scope="col">{t.locatorHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td><SourceCell source={s} /></td><td lang="en">{s.locator}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>

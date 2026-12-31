@@ -8,7 +8,7 @@ export async function problems(page: Page): Promise<string[]> {
     const tableScrollers = new Set([...document.querySelectorAll(".twrap")]
       .filter((el) => ["auto", "scroll"].includes(getComputedStyle(el).overflowX)));
     const inScroller = (el: Element) => {
-      if (el.closest(".rail, .tablewrap, .sr-only, .skip, .drawer:not(.open), svg")) return true;
+      if (el.closest(".rail, .tablewrap, .sr-only, .skip, .drawer:not(.open), .sidenav:not(.open), svg")) return true;
       const table = el.closest(".twrap");
       return table !== null && table !== el && tableScrollers.has(table);
     };

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { EVIDENCE_MODULES } from "../../../app/src/lib/g3/index.ts";
 
 export const VERSION = "0.1.0";
 export const FTO_NOTICE = "Decision support only. Qualified counsel determines freedom to operate.";
@@ -81,11 +82,38 @@ const method = z.strictObject({
   evaluation_status: z.enum(["prospective_pending", "synthetic_fixture"]),
   freeze: z.strictObject({ tag: text, archive_sha256: digest, freeze_sha256: digest, release_sha256: digest }).nullable(),
 });
+const evidenceModule = z.enum(EVIDENCE_MODULES);
+const evidenceSource = z.strictObject({
+  source_id: id, edition: text, sha256: digest, locator: text,
+  url: text.optional(), license: text.nullable().optional(), terms_url: text.nullable().optional(),
+  synthetic: z.literal(true).optional(),
+});
+const evidenceRow = z.strictObject({
+  id, kind: text, drug_id: id, synthetic: z.boolean(),
+  fields: z.record(z.string(), z.unknown()), sources: z.array(evidenceSource).max(10),
+});
+const evidenceTask = z.strictObject({
+  id, label: text, row_id: id.optional(), owner: text.optional(),
+});
+const evidenceAvailable = z.strictObject({
+  module: evidenceModule, drug_id: id, status: z.enum(["partial", "available"]),
+  edition: z.strictObject({ id: text, as_of: date, base_digest: digest, sidecar_digest: digest.optional() }),
+  page: page(evidenceRow), open_tasks: z.array(evidenceTask).max(64),
+});
+const evidenceUnavailable = z.strictObject({
+  module: evidenceModule, drug_id: id, state: z.literal("not_available"), reason: text, message: text,
+});
+const evidence = z.union([evidenceAvailable, evidenceUnavailable]);
+export type EvidenceModule = z.infer<typeof evidenceModule>;
 const failure = z.enum(["INVALID_ARGUMENTS", "RELEASE_MISMATCH", "UNSUPPORTED_HORIZON",
   "UNKNOWN_DRUG", "UNKNOWN_CITATION", "RESULT_TOO_LARGE", "READ_FAILED"]);
 export type Failure = z.infer<typeof failure>;
 
-const selection = { release_id: id, manifest_sha256: digest, horizon_months: z.int() };
+const selection = {
+  release_id: id.optional().describe("Leave out to read the current public release. Every reply names the release it read."),
+  manifest_sha256: digest.optional().describe("Leave out unless you must pin exact bytes. A different digest is refused."),
+  horizon_months: z.int().describe("Forecast horizon in months: 12 or 24."),
+};
 const pages = { offset: count.max(1000).optional(), limit: z.int().min(1).max(25).optional() };
 const dossierSelection = { ...selection, drug_id: id };
 const annotations = { readOnlyHint: true, openWorldHint: false, destructiveHint: false, idempotentHint: true };
@@ -97,6 +125,23 @@ function tool<I extends z.ZodType, O extends z.ZodType>(description: string, inp
     ...(notice ? { disclaimer: z.literal(notice) } : {}),
   });
   return { description, input, output, annotations, inputSchema: z.toJSONSchema(input), outputSchema: z.toJSONSchema(output) };
+}
+
+function evidenceTool() {
+  const input = z.strictObject({
+    ...selection, drug_id: id, module: evidenceModule, ...pages,
+  });
+  const output = z.strictObject({
+    connector_version: z.literal(VERSION), release, horizon_months: months.nullable(),
+    data: evidence.nullable(), error: failure.nullable(),
+    disclaimer: z.literal(FTO_NOTICE).optional(),
+  });
+  return {
+    description: "Read the prepared evidence rows, sources and open tasks the app shows for one drug and module "
+      + "(market, competitor, scientific, regulatory, patent, fto). Patent and fto responses carry the FTO notice.",
+    input, output, annotations,
+    inputSchema: z.toJSONSchema(input), outputSchema: z.toJSONSchema(output),
+  };
 }
 
 export const tools = {
@@ -112,6 +157,7 @@ export const tools = {
     z.strictObject({ ...dossierSelection, ...pages }), checklist, FTO_NOTICE),
   get_method_card: tool("Read the frozen method, scope and evaluation status for this selection.",
     z.strictObject(selection), z.union([method, unavailable])),
+  get_evidence: evidenceTool(),
 };
 
 export type ToolName = keyof typeof tools;

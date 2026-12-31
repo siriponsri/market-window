@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns:ftxt="http://www.epo.org/fulltext">
+  <ftxt:fulltext-documents>
+    <ftxt:fulltext-document>
+      <ftxt:claims lang="EN">
+        <ftxt:claim id="claims01">
+          <ftxt:claim-text>1. A compound of formula (I) or a pharmaceutically acceptable salt thereof.</ftxt:claim-text>
+          <ftxt:claim-text>wherein R1 is hydrogen or methyl and R2 is a substituted phenyl group.</ftxt:claim-text>
+        </ftxt:claim>
+        <ftxt:claim id="claims02" num="2">
+          <ftxt:claim-text>A pharmaceutical composition comprising the compound of claim 1 and a carrier.</ftxt:claim-text>
+        </ftxt:claim>
+        <ftxt:claim id="claims03" num="3">
+          <ftxt:claim-text>A method of treating a kinase-mediated disorder comprising administering the compound of claim 1.</ftxt:claim-text>
+        </ftxt:claim>
+      </ftxt:claims>
+    </ftxt:fulltext-document>
+  </ftxt:fulltext-documents>
+</ops:world-patent-data>

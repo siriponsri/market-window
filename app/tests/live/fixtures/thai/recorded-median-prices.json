@@ -1,0 +1,86 @@
+{
+  "source": {
+    "titleTh": "บัญชีราคากลางยาต่อหน่วย (รวมภาษีมูลค่าเพิ่ม) ฉบับลงวันที่ 16 พฤศจิกายน 2569",
+    "titleEn": "Thai MOPH median drug prices per unit, including VAT, dated 16 November 2026",
+    "issuer": "Ministry of Public Health, Thailand",
+    "announcementDate": "2026-11-16",
+    "sourceFile": "thai-median-drug-prices-20261116.xlsx",
+    "sourceSha256": "6493556d5ded6df451ab0a455acbbbafc9ad2275702dfd8342348d7ef5f1cb55",
+    "convertedAt": "2026-12-20T23:29:37Z",
+    "note": "Recorded subset of the 16 Nov 2026 Thai MOPH median price list for LIVE-3b tests: 8 Metformin rows copied unchanged from app/public/thai/median-prices-20261116.json."
+  },
+  "rows": [
+    {
+      "id": "mp-0360",
+      "nameEn": "Metformin hydrochloride",
+      "strength": "500 mg",
+      "dosageForm": "tab",
+      "unit": "1 เม็ด",
+      "priceThb": 0.4
+    },
+    {
+      "id": "mp-0361",
+      "nameEn": "Metformin hydrochloride",
+      "strength": "850 mg",
+      "dosageForm": "tab",
+      "unit": "1 เม็ด",
+      "priceThb": 0.6
+    },
+    {
+      "id": "mp-0362",
+      "nameEn": "Metformin hydrochloride",
+      "strength": "1000 mg",
+      "dosageForm": "tab",
+      "unit": "1 เม็ด",
+      "priceThb": 0.8
+    },
+    {
+      "id": "mp-0363",
+      "nameEn": "Metformin hydrochloride",
+      "strength": "750 mg",
+      "dosageForm": "PR tab",
+      "unit": "1 เม็ด",
+      "priceThb": 6.13
+    },
+    {
+      "id": "mp-0364",
+      "nameEn": "Metformin hydrochloride",
+      "strength": "1000 mg",
+      "dosageForm": "PR tab",
+      "unit": "1 เม็ด",
+      "priceThb": 7.13
+    },
+    {
+      "id": "mp-0388",
+      "nameEn": "Metformin+Dapagliflozin",
+      "strength": "500 mg+5 mg",
+      "dosageForm": "ER tab",
+      "unit": "1 เม็ด",
+      "priceThb": 26.56
+    },
+    {
+      "id": "mp-0389",
+      "nameEn": "Metformin+Dapagliflozin",
+      "strength": "500 mg+10 mg",
+      "dosageForm": "ER tab",
+      "unit": "1 เม็ด",
+      "priceThb": 49.03
+    },
+    {
+      "id": "mp-0386",
+      "nameEn": "Metformin+Alogliptin",
+      "strength": "500 mg+12.5 mg",
+      "dosageForm": "tab",
+      "unit": "1 เม็ด",
+      "priceThb": 17.52
+    },
+    {
+      "id": "mp-0404",
+      "nameEn": "Metformin+Sitagliptin",
+      "strength": "500 mg+50 mg",
+      "dosageForm": "tab",
+      "unit": "1 เม็ด",
+      "priceThb": 20.08
+    }
+  ]
+}

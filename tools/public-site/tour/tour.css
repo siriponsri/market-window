@@ -1,0 +1,173 @@
+html[data-mw-tour-active] {overflow:hidden}
+dialog.mw-premiere {
+ --mist:#92f7e7;
+ position:fixed; inset:0; margin:auto; padding:0;
+ width:min(1184px,94vw,calc((100dvh - 32px) * 16 / 9));
+ max-width:none; max-height:none;
+ border:0; background:transparent; color:#fff; color-scheme:dark;
+ overflow:visible; font:500 16px/1.4 Anuphan,system-ui,sans-serif;
+}
+dialog.mw-premiere::backdrop {background:#0b2227a6;backdrop-filter:blur(18px) saturate(.67)}
+dialog.mw-premiere[data-mode="dark"]::backdrop {background:#071317c9}
+.mw-premiere *, .mw-premiere *::after {box-sizing:border-box}
+.mw-premiere [hidden] {display:none}
+.mw-premiere-panel, .mw-glass, .mw-premiere-screen {position:relative; margin:0; padding:0; border:0; background:none}
+.mw-premiere-panel {isolation:isolate}
+.mw-premiere #mw-premiere-title { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
+.mw-premiere video {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  cursor:pointer;
+  object-fit:contain;
+}
+.mw-premiere video::cue { color:white; background-color:#03091be0; }
+.mw-premiere :is(button,a) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  padding:0;
+  margin:0;
+  background:transparent;
+  color:inherit;
+  text-decoration:none;
+  font:inherit;
+  min-height:44px;
+  min-width:44px;
+  cursor:pointer;
+}
+.mw-premiere svg { display:block; width:22px; height:22px; }
+
+.mw-premiere :is(button,a):hover {color:var(--mist)}
+.mw-premiere :is(button,a,input):focus-visible {outline:2px solid white; outline-offset:-3px; box-shadow:inset 0 0 0 4px #0c5450}
+.mw-premiere .mw-transport {
+ position:absolute; inset:auto 0 0; display:flex; align-items:center;
+ padding:21px 14px 5px; gap:10px;
+ background:linear-gradient(transparent,#061a21bb 37%,#061a21ed);
+}
+.mw-premiere :is(.mw-premiere-close,.mw-premiere-skip,.mw-steps) {
+ position:absolute; top:14px; z-index:2; color:white;
+ background:#0c252bef; backdrop-filter:blur(14px); border-radius:24px;
+}
+.mw-premiere .mw-premiere-close {right:14px}
+.mw-premiere .mw-premiere-skip {right:66px; gap:7px; padding:0 15px}
+.mw-premiere .mw-steps {left:14px; display:flex; align-items:center}
+.mw-premiere .mw-steps button {border-radius:50%}
+.mw-steps button[aria-disabled=true] {opacity:.5; cursor:default}
+.mw-steps svg {width:18px; height:18px}
+.mw-premiere .mw-position {color:var(--mist); font:500 14px/1.3 Anuphan,system-ui,sans-serif; font-variant-numeric:tabular-nums}
+.mw-premiere .mw-chapter {padding:0 18px 0 10px}
+.mw-premiere .mw-cc[aria-pressed=true] {color:var(--mist)}
+.mw-premiere .mw-cc[aria-pressed=false] {color:#d6e6ed}
+.mw-premiere :is(.mw-premiere-caption,.mw-premiere-status) {
+ pointer-events:none; position:absolute; left:50%; transform:translateX(-50%);
+ width:max-content; max-width:90%; margin:0; padding:4px 12px;
+ background:#071d23e8; color:white; border-radius:4px;
+ font-size:clamp(15px,1.5vw,21px); text-align:center; text-wrap:balance;
+}
+.mw-premiere .mw-premiere-caption {bottom:69px}
+.mw-premiere .mw-premiere-status {top:50%; transform:translate(-50%,-50%)}
+.mw-premiere :is(.mw-premiere-caption,.mw-premiere-status):empty {display:none}
+.mw-premiere[data-idle] :is(.mw-steps,.mw-transport,.mw-premiere-skip) {opacity:0;pointer-events:none}
+.mw-premiere[data-idle] .mw-premiere-caption {bottom:4%}
+.mw-premiere[data-idle] .mw-premiere-close:not(:hover,:focus-visible) {opacity:.77}
+.mw-time { font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; color:#d6e6ed; }
+.mw-scrub { display:grid; flex:1; align-items:center; min-width:0; margin:0 8px; }
+.mw-scrub :is(input,progress) { grid-area:1/1; width:100%; min-width:0; margin:0; }
+.mw-scrub progress { appearance:none; height:3px; border:0; background:#f4faff37; overflow:hidden; border-radius:2px; }
+.mw-scrub progress::-webkit-progress-bar { background:transparent; }
+.mw-scrub progress::-webkit-progress-value { background:var(--mist); }
+.mw-scrub progress::-moz-progress-bar { background:var(--mist); }
+.mw-scrub input { appearance:none; background:transparent; cursor:pointer; height:44px; }
+.mw-scrub input::-webkit-slider-runnable-track { background:transparent; }
+.mw-scrub input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; background:#cdfff8; border-radius:50%; box-shadow:0 0 12px #64e6dc9c; }
+.mw-scrub input::-moz-range-thumb { width:10px; height:10px; background:#cdfff8; border:none; border-radius:50%; }
+.mw-premiere .mw-premiere-sound { gap:10px; color:var(--mist); white-space:nowrap; font-weight:600; }
+.mw-eq { display:flex; gap:3px; align-items:center; height:22px; }
+.mw-eq i { display:block; width:2px; height:6px; background:currentColor; border-radius:1px; }
+.mw-eq i:nth-child(2) { height:14px; }
+.mw-eq i:nth-child(3) { height:21px; }
+.mw-eq i:nth-child(4) { height:11px; }
+.mw-scrub { position:relative; }
+.mw-preview {
+  pointer-events:none;
+  position:absolute;
+  bottom:calc(100% + 10px);
+  z-index:1;
+  width:174px;
+  padding:4px;
+  transform:translateX(-50%);
+  border-radius:11px;
+  background:#0e1b2af5;
+  border:1px solid #b4ffef77;
+  box-shadow:0 6px 22px #04152766;
+  text-align:center;
+  font-size:14px;
+}
+.mw-preview::before {
+  content:"";
+  display:block;
+  aspect-ratio:16/9;
+  background:url("/tour/chapters.jpg") 0 0 / 300% 300%;
+  border-radius:7px;
+  margin-bottom:4px;
+}
+.mw-preview[data-shot="1"]::before { background-position:50% 0; }
+.mw-preview[data-shot="2"]::before { background-position:100% 0; }
+.mw-preview[data-shot="3"]::before { background-position:0 50%; }
+.mw-preview[data-shot="4"]::before { background-position:50% 50%; }
+.mw-preview[data-shot="5"]::before { background-position:100% 50%; }
+.mw-preview[data-shot="6"]::before { background-position:0 100%; }
+.mw-preview[data-shot="7"]::before { background-position:50% 100%; }
+.mw-preview[data-shot="8"]::before { background-position:100% 100%; }
+@media (prefers-reduced-motion:no-preference) {
+  .mw-preview:not([hidden]) { animation:mw-haze .14s ease-out; }
+  .mw-premiere .mw-scrub progress { transition: height .15s; }
+  .mw-premiere .mw-scrub:is(:hover,:focus-within) progress { height:6px; }
+}
+@media (max-width:540px), (max-height:499px) {
+  .mw-preview { width:144px; }
+  .mw-premiere .mw-audio-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+
+
+@media (max-width:760px), (max-height:499px) {
+ .mw-premiere .mw-transport {padding:12px 4px 0;gap:0}
+ .mw-premiere .mw-time {font-size:12px}
+ .mw-premiere .mw-steps {left:6px;top:6px}
+ .mw-premiere .mw-chapter, .mw-premiere .mw-position {display:none}
+ .mw-premiere .mw-premiere-close {right:6px;top:6px}
+ .mw-premiere .mw-premiere-skip {right:56px;top:6px;font-size:14px;padding-inline:9px;gap:4px}
+ .mw-premiere .mw-premiere-caption {bottom:48px; font-size:14px}
+ .mw-scrub {margin-inline:5px}
+}
+/* The logo and lesson heading occupy the upper left of landscape frames. */
+@media (min-width:500px) and (max-height:499px) and (min-height:285px) {
+ .mw-premiere .mw-steps {left:auto;right:196px}
+}
+@media (max-width:400px) { .mw-premiere .mw-time {display:none} }
+@media (max-width:540px) and (min-height:500px) {
+ dialog.mw-premiere {width:100vw}
+ .mw-premiere :is(.mw-steps,.mw-premiere-close,.mw-premiere-skip) {top:-56px}
+ .mw-premiere .mw-steps {left:10px}
+ .mw-premiere .mw-premiere-close {right:10px}
+ .mw-premiere .mw-premiere-skip {right:62px}
+ .mw-premiere .mw-premiere-caption, .mw-premiere[data-idle] .mw-premiere-caption {
+  top:calc(100% + 16px);bottom:auto; font-size:16px; padding:6px 10px;
+ }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .mw-premiere[open]::backdrop {animation:mw-haze .32s ease-out both}
+ .mw-premiere[open] .mw-premiere-panel {animation:mw-arrive .48s cubic-bezier(.2,.8,.2,1) both}
+ .mw-premiere :is(.mw-steps,.mw-transport,a,button) {transition:opacity .21s,color .17s,background .17s}
+ .mw-premiere-sound.audible i {animation:mw-voice .44s ease-in-out alternate infinite}
+ .mw-premiere-sound.audible i:nth-child(2n) {animation-delay:-.35s;animation-duration:.32s}
+ @keyframes mw-voice {to {transform:scaleY(.38)}}
+ @keyframes mw-haze {from {opacity:0}}
+ @keyframes mw-arrive {from {opacity:0;transform:translateY(10px) scale(.97)}}
+}
+@media (forced-colors:active) {
+ .mw-premiere .mw-transport {background:Canvas}
+ .mw-scrub input {appearance:auto}
+}

@@ -41,7 +41,8 @@ interface EvidenceEntry {
 const modules = new Set(["market", "competitor", "regulatory"]);
 const exportFields = [
   "id", "country", "authority", "edition", "status", "kind", "form", "route", "strength",
-  "registrationStatus", "beWaiverStatus", "nationalAdoptionStatus", "registrationDate", "availableOn",
+  "registrationStatus", "beWaiverStatus", "nationalAdoptionStatus", "registrationDate", "applicationNumber",
+  "approvalDate", "availableOn",
 ] as const;
 const exportSourceFields = ["sourceId", "edition", "sha256", "locator", "url", "synthetic", "issuer", "license", "termsUrl", "capturedAt", "coverageState"] as const;
 const exportTaskFields = ["id", "label", "rowId", "owner"] as const;
@@ -57,9 +58,64 @@ function unique<T>(records: T[], key: (record: T) => string): T[] {
 }
 
 function entries(context: LaneContext): EvidenceEntry[] {
-  return ["modules.json", "captured-observations.json"].flatMap(name => {
+  return ["modules.json", "captured-observations.json", "us-products.json", "thai.json"].flatMap(name => {
     const member = context.members[name] as { schema?: string; entries?: EvidenceEntry[] } | undefined;
     return member?.schema === "mw-g3b/1" && Array.isArray(member.entries) ? member.entries : [];
+  });
+}
+
+interface SeriesMember {
+  schema?: string;
+  availableOn: string;
+  country: string;
+  channel: string;
+  units: Record<string, string>;
+  periods: string[];
+  sources: Record<string, LaneBSourceRef>;
+  drugs: Record<string, Record<string, unknown>>;
+}
+
+/** The national files keep one list per measure. Each quarter becomes an ordinary market point here. */
+function seriesEntries(name: "medicaid" | "england", drugId: string, context: LaneContext): EvidenceEntry[] {
+  const member = context.members[`${name}.json`] as SeriesMember | undefined;
+  if (member?.schema !== `mw-g3b-${name}/1` || !Object.hasOwn(member.drugs, drugId)) return [];
+  const drug = member.drugs[drugId];
+  const periods = member.periods.slice(member.periods.indexOf(drug.from as string));
+  return Object.entries(member.units).flatMap(([measure, unit]) => periods.map((period, index) => {
+    const value = (drug[measure] as (number | "suppressed" | null)[])[index];
+    return {
+      module: "market", drugId, availableOn: member.availableOn, tasks: [],
+      row: {
+        id: `${name}:${measure}:${period}`, country: member.country, measure, kind: "market-point", unit,
+        channel: member.channel, period, value: typeof value === "number" ? value : null,
+        coverage: typeof value === "number" ? "reported" : value ?? "missing-quarter",
+        lastObservation: member.periods[member.periods.length - 1],
+        ...(name === "medicaid" ? { packages: drug.packages } : { substances: drug.substances }),
+      },
+      sources: [member.sources[period.slice(0, 4)], ...(name === "medicaid" ? [member.sources.packages] : [])],
+    };
+  }));
+}
+
+interface ApprovalsMember {
+  schema?: string;
+  availableOn: string;
+  source: LaneBSourceRef & { url: string };
+  drugs: Record<string, (Record<string, unknown> & { applicationNumber: string })[]>;
+}
+
+/** First FDA approvals. The source of each row points at FDA's own page of that application. */
+function approvalEntries(drugId: string, context: LaneContext): EvidenceEntry[] {
+  const member = context.members["approvals.json"] as ApprovalsMember | undefined;
+  if (member?.schema !== "mw-g3b-approvals/1" || !Object.hasOwn(member.drugs, drugId)) return [];
+  const { source } = member;
+  return member.drugs[drugId].map(row => {
+    const number = row.applicationNumber.slice(3);
+    return {
+      module: "regulatory", drugId, availableOn: member.availableOn, tasks: [],
+      row: { ...row, id: `drugs-at-fda:${row.applicationNumber}`, country: "US", authority: "FDA", kind: "approval", edition: source.edition },
+      sources: [{ ...source, url: source.url + number, locator: source.locator + number }],
+    };
   });
 }
 
@@ -84,7 +140,8 @@ function competitorCounts(rows: BRow[]): CompetitorCounts {
 function readModule(query: ModuleQuery, context: LaneContext): LaneBView {
   const territory = query.territory.trim().toUpperCase();
   const matched = modules.has(query.module) && query.drugId && /^\d{4}-\d{2}-\d{2}$/.test(query.cutoff)
-    ? entries(context).filter(entry => entry.module === query.module && entry.drugId === query.drugId &&
+    ? [...entries(context), ...approvalEntries(query.drugId, context), ...seriesEntries("medicaid", query.drugId, context),
+      ...seriesEntries("england", query.drugId, context)].filter(entry => entry.module === query.module && entry.drugId === query.drugId &&
       entry.availableOn <= query.cutoff && (territory === "ALL" || entry.row.country === territory))
     : [];
   const rows = matched.map(entry => ({ ...entry.row, availableOn: entry.availableOn, sourceRefs: entry.sources }));

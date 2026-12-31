@@ -15,6 +15,7 @@ import unicodedata
 
 from pypdf import PdfWriter
 from pypdf.generic import ArrayObject, ContentStream, DictionaryObject, NameObject, TextStringObject
+from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -30,9 +31,20 @@ FONTS = {
     "thai": ("noto-sans-thai-thai-wght-normal.woff2",
              "1f5a173641bbcb3ca4fb0a986858b6b07f8cd5dd2ed61236b40548c7a3c7292f"),
 }
+# The two web fonts hold Latin and Thai only. Drug names, trial titles and claims also use Greek letters,
+# comparison signs and a drawn double bond. These unmodified open fonts supply those characters.
+EXTRA_FONTS = {
+    "symbols": ("SourceSans3VF-Upright.ttf",
+                "1147db9a3f0edd4956068de77930148acce2742dd76d57f7239b2b1c687ac63f",
+                (range(0x100, 0x250), range(0x370, 0x400), range(0x2000, 0x2300))),
+    "drawing": ("DejaVuSans.ttf", "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+                (range(0x2266, 0x2268), range(0x2500, 0x2580))),
+}
 REPLACEMENTS = {"—", "·"}
 FORBIDDEN = re.compile(r"\b(?:chance|probabilit(?:y|ies))\b|ความน่าจะเป็น", re.I)
-LATIN_LABEL = re.compile(r"([A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*)")
+CITATION = re.compile(r"\[(\d+)\]")
+# A long chemical name or sequence stays in one piece: cut at each letter group it could not wrap.
+LATIN_LABEL = re.compile(r"([!-~\u0370-\u03ff]{25,}|[A-Za-z][A-Za-z0-9]*(?: (?![!-~\u0370-\u03ff]{25,})[A-Za-z0-9]+)*)")
 
 
 def text_value(value):
@@ -40,7 +52,24 @@ def text_value(value):
     return "".join(unicodedata.normalize("NFKD", char) if char == "ำ" else char for char in value)
 
 
+@lru_cache
+def printable():
+    covered = set()
+    for name, _ in FONTS.values():
+        with TTFont(ROOT / "app/src/assets/fonts" / name) as face:
+            covered.update(face.getBestCmap())
+    for name, _, blocks in EXTRA_FONTS.values():
+        with TTFont(HERE / "fonts" / name) as face:
+            covered.update(set(face.getBestCmap()).intersection(set().union(*blocks)))
+    return covered
+
+
 def clean(value):
+    # Shaping uses the canonical form, for example the letter for the angstrom sign.
+    missing = {char for char in unicodedata.normalize("NFC", text_value(value))
+               if ord(char) not in printable() and unicodedata.category(char) not in ("Cc", "Cf", "Zs")}
+    if missing:
+        raise ValueError(f"No font can print: {' '.join(sorted(missing))}")
     if REPLACEMENTS.intersection(value) or FORBIDDEN.search(value):
         raise ValueError(f"Disallowed wording: {value[:100]}")
     return escape(text_value(value))
@@ -99,13 +128,33 @@ def stylesheet():
                 binary = BytesIO()
                 face.save(binary)
             fonts[f"{script}_{style}"] = "data:font/ttf;base64," + b64encode(binary.getvalue()).decode()
+    notices.append((HERE / "fonts/LICENSE-DejaVu.txt").read_text(encoding="utf-8"))
+    for script, (name, digest, blocks) in EXTRA_FONTS.items():
+        raw = regular(HERE / "fonts" / name, 1024 * 1024)
+        if sha(raw) != digest:
+            raise ValueError(f"Font does not match its pin: {name}")
+        for style, weight in (("regular", 400), ("bold", 700)):
+            with TTFont(BytesIO(raw), recalcTimestamp=False) as face:
+                if "fvar" in face:
+                    face = instantiateVariableFont(face, {"wght": weight}, updateFontNames=True)
+                subset = Subsetter(Options(notdef_outline=True))
+                # A space next to a symbol is set in the same font as the symbol.
+                subset.populate(unicodes={0x20, 0xA0}.union(*blocks))
+                subset.subset(face)
+                binary = BytesIO()
+                face.save(binary)
+            fonts[f"{script}_{style}"] = "data:font/ttf;base64," + b64encode(binary.getvalue()).decode()
     css = Template((HERE / "print.css").read_text(encoding="utf-8")).substitute(fonts)
     return "/*\n" + "\n\n".join(notices) + "\n*/\n" + css
 
 
 def html(doc):
+    live = getattr(doc, "live", False)
+
     def local(parts):
-        return parts_html(parts, doc.lang)
+        body = parts_html(parts, doc.lang)
+        # Citation numbers lead to the source register.
+        return CITATION.sub(lambda m: f'<a class="cite" href="#source-{m[1]}">{m[0]}</a>', body) if live and doc.kind != "portfolio" else body
 
     blocks = []
     for index, (tag, value) in enumerate(doc.blocks, 1):
@@ -118,6 +167,12 @@ def html(doc):
                 "<tr>" + "".join(f'<td headers="{key}">{local([cell])}</td>'
                                  for key, cell in zip(ids, row, strict=True)) + "</tr>" for row in rows)
             blocks.append(f"<table><thead><tr>{headers}</tr></thead><tbody>{data}</tbody></table>")
+        elif tag == "pagebreak":
+            blocks.append('<div class="pagebreak"></div>')
+        elif tag == "patent":
+            blocks.append(f'<p class="patent"><strong>{localized(value[0], doc.lang)}</strong> {local(value[1])}</p>')
+        elif tag == "notes":
+            blocks.append('<div class="notes"></div>')
         elif tag == "figure":
             blocks.append(figure_html(doc, value))
         else:
@@ -126,7 +181,31 @@ def html(doc):
 
     if doc.sources:
         blocks.append(f'<h2>{clean(doc.tr("Source register", "ทะเบียนแหล่งข้อมูล"))}</h2>')
-    for index, (source_id, issuer, version, locator, digest, url) in enumerate(doc.sources, 1):
+    if live and doc.kind != 'portfolio':
+        groups = {}
+        for index, (issuer, version, locator, url, rights, _) in enumerate(doc.sources, 1):
+            groups.setdefault((issuer, version, rights), []).append((index, locator, url if url and url.startswith("https://") else None))
+        for (issuer, version, rights), entries in groups.items():
+            label = clean(f"{issuer} / {version}")
+            urls = {url for _, _, url in entries}
+            if len(urls) == 1 and None not in urls:
+                label = f'<a href="{escape(entries[0][2])}" lang="en">{label}</a>'
+            items = []
+            for index, locator, url in entries:
+                text = localized(f"[{index}] {locator}", doc.lang)
+                if len(urls) > 1 and url:
+                    text = f'<a href="{escape(url)}" lang="en">{clean(f"[{index}] {locator}")}</a>'
+                items.append(f'<span id="source-{index}">{text}</span>')
+            blocks.append(f'<p class="source">{label} / {localized(rights, doc.lang)}<br>{"; ".join(items)}</p>')
+    for index, source in enumerate(doc.sources if not live or doc.kind == 'portfolio' else [], 1):
+        if live:
+            issuer, version, locator, url, rights, digest = source
+            label = clean(f"[{index}] {issuer} / {version}")
+            if url and url.startswith("https://"):
+                label = f'<a href="{escape(url)}" lang="en">{label}</a>'
+            blocks.append(f'<p class="source">{label}<br>{localized(f"{locator} / {rights}", doc.lang)}</p>')
+            continue
+        source_id, issuer, version, locator, digest, url = source
         label = clean(f'[{index}] {source_id} / {issuer} / {version}')
         if url and url.startswith("https://"):
             label = f'<a href="{escape(url)}">{label}</a>'
@@ -137,9 +216,12 @@ def html(doc):
                      doc.tr("Evidence cutoff", "วันตัดข้อมูล"), Span(doc.cutoff, "en"),
                      doc.tr("Release", "รุ่นข้อมูล"), Span(doc.release, "en"),
                      doc.tr("Preparation draft", "ร่างสำหรับเตรียมงาน")])
+    if live:
+        control = local([doc.tr("Evidence cutoff", "วันตัดข้อมูล"), Span(doc.cutoff, "en"),
+                         doc.tr("Release", "รุ่นข้อมูล"), Span(doc.release, "en")])
     template = Template((HERE / "document.html").read_text(encoding="utf-8"))
     return template.substitute(
-        lang=doc.lang, kind=doc.kind, title=clean(doc.title), heading=localized(doc.title, doc.lang),
+        lang=doc.lang, kind=doc.kind + (" live" if live else ""), title=clean(doc.title), heading=localized(doc.title, doc.lang),
         id=doc.document_id, revision=REVISION,
         timestamp=f"{doc.issue}T00:00:00Z", stylesheet=stylesheet(),
         page=clean(doc.tr("Page ", "หน้า ")), of=clean(doc.tr(" of ", " จาก ")),
@@ -273,7 +355,7 @@ def render(pack, weasy, out, horizon=24, drug="U:NDU3J18APO", route="counsel", k
     control = {"revision": REVISION, "pack_manifest_sha256": inputs.digest, "release_cutoff": inputs.cutoff,
                "created_utc": f"{inputs.issue}T00:00:00Z", "horizon": horizon, "drug_id": drug,
                "letter_route": route, "renderer": version, "sources": inputs.ledger,
-               "fonts": dict(FONTS.values()), "outputs": output}
+               "fonts": dict(FONTS.values()) | {name: digest for name, digest, _ in EXTRA_FONTS.values()}, "outputs": output}
     (out / "manifest.json").write_text(json.dumps(control, indent=2, sort_keys=True) + "\n",
                                        encoding="utf-8", newline="\n")
     return control

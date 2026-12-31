@@ -60,7 +60,7 @@ test("keeps the counsel notice visible in both languages and never claims cleara
   await expect(notice).toBeVisible();
   await open(page, "th");
   await expect(page.getByTestId("loc-notice")).toContainText("ไม่ใช่ความเห็นทางกฎหมาย");
-  await expect(page.getByTestId("loc-notice")).toContainText("ที่ปรึกษากฎหมายที่มีคุณสมบัติ");
+  await expect(page.getByTestId("loc-notice")).toContainText("ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติ");
   await expect(page.getByTestId("loc-summary")).toContainText("2 จาก 3 องค์ประกอบ");
   await expect(page.locator("main")).not.toContainText(/FTO cleared|cleared for launch/i);
 });
@@ -168,7 +168,7 @@ test("the real sample explains itself in Thai and never claims clearance", async
   await open(page, "th", "light", "real");
   await expect(page.getByTestId("loc-real")).toContainText("ตัวอย่างจริง");
   await expect(page.getByTestId("loc-attribution")).toContainText("ข้อมูล:");
-  await expect(page.getByTestId("loc-notice")).toContainText("ที่ปรึกษากฎหมายที่มีคุณสมบัติ");
+  await expect(page.getByTestId("loc-notice")).toContainText("ที่\u2060ปรึกษา\u2060กฎหมายที่มีคุณสมบัติ");
   await expect(page.getByTestId("loc-clearance")).toHaveText("ไม่ได้ออก");
   await expect(page.locator("main")).not.toContainText(/FTO cleared|cleared for launch/i);
 });

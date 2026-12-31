@@ -1,0 +1,13 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT00000002",
+      "briefTitle": "Metformin hydrochloride completed study"
+    },
+    "statusModule": { "overallStatus": "COMPLETED" },
+    "armsInterventionsModule": {
+      "interventions": [{ "type": "DRUG", "name": "Metformin Hydrochloride" }]
+    },
+    "sponsorCollaboratorsModule": { "leadSponsor": { "name": "Example Sponsor" } }
+  }
+}

@@ -1,5 +1,9 @@
 # Market Window handoff
 
+## 31 December 2026, public product source
+
+Start with the [README](README.md) and the [release checks](docs/receipts/MW-PRODUCT-RELEASE.md). The public app, guide and tour use the existing workers.dev site. Local development starts with the five-medicine fictional pack. Review [source and asset terms](THIRD_PARTY_NOTICES.md) before redistributing data.
+
 ## Product card P-WIRE2: real evidence pack and Engine 2 results card (10 Dec 2026, branch product/two-engine, from 649483b)
 
 Decision: replace the synthetic evidence-locator default with a small real pack from Engine 2, and show the measured results honestly. No push, no merge.

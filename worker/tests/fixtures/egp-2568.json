@@ -1,0 +1,77 @@
+{
+  "success": true,
+  "code": 200,
+  "message": "success",
+  "request": {
+    "api-key": "SYNTHETIC",
+    "year": "2568",
+    "keyword": "metformin",
+    "offset": 0,
+    "limit": 100
+  },
+  "required": ["year", "keyword"],
+  "total": 2,
+  "data": [
+    {
+      "project_id": "68019000001",
+      "project_name": "จัดซื้อเมทฟอร์มิน 500 มก. ยาเม็ด",
+      "project_type_name": "จัดซื้อยา",
+      "dept_name": "โรงพยาบาลตัวอย่าง",
+      "dept_sub_name": "กลุ่มงานเภสัชกรรม",
+      "purchase_method_group_name": "วิธีจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ (e-GP)",
+      "purchase_method_name": "คัดเลือก",
+      "announce_date": "20 ส.ค. 67",
+      "project_money": 1500000,
+      "price_build": "1650000.50",
+      "sum_price_agree": 1498000,
+      "year": "2567",
+      "transaction_date": "28 พ.ค. 68",
+      "province": "กรุงเทพมหานคร",
+      "district": "เขตตัวอย่าง",
+      "subdistrict": "แขวงตัวอย่าง",
+      "project_status": "ลงนามสัญญาแล้ว",
+      "project_location": { "lat": 13.7563, "lon": 100.5018 },
+      "geom": "POINT(100.5018 13.7563)",
+      "contract": [
+        {
+          "winner_tin": "0105500000001",
+          "winner_name": "บริษัท ตัวอย่างยา จำกัด",
+          "contract_no": "สข.123/2568",
+          "contract_date": "28 พ.ค. 68",
+          "contract_finish_date": "27 พ.ค. 69",
+          "price_agree": 1498000,
+          "status": "ลงนามสัญญา"
+        }
+      ]
+    },
+    {
+      "project_id": "68019000002",
+      "project_name": "Procurement of METFORMIN HYDROCHLORIDE 850 mg tablets",
+      "project_type_name": "จัดซื้อยา",
+      "dept_name": "โรงพยาบาลตัวอย่างสอง",
+      "dept_sub_name": "",
+      "purchase_method_group_name": "วิธีจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ (e-GP)",
+      "purchase_method_name": "ประกวดราคาอิเล็กทรอนิกส์ (e-bidding)",
+      "announce_date": "-",
+      "project_money": "-",
+      "price_build": 420000,
+      "sum_price_agree": "415000.25",
+      "year": "2568",
+      "transaction_date": "1 ม.ค. 68",
+      "province": "เชียงใหม่",
+      "project_status": "อยู่ระหว่างดำเนินการ",
+      "geom": null,
+      "contract": [
+        {
+          "winner_tin": "0105500000002",
+          "winner_name": "บริษัท ตัวอย่างเวชภัณฑ์ จำกัด",
+          "contract_no": "สข.456/2568",
+          "contract_date": "1 ม.ค. 68",
+          "contract_finish_date": "-",
+          "price_agree": "415000.25",
+          "status": "ลงนามสัญญา"
+        }
+      ]
+    }
+  ]
+}

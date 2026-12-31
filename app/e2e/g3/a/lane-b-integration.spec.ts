@@ -47,6 +47,8 @@ for (const lang of ["en", "th"] as const) {
     await expect(page.locator("main .jur-list li").filter({ hasText: lang === "en" ? "Singapore" : "สิงคโปร์" }))
       .toContainText(lang === "en" ? "Unavailable: no record in this scope" : "ไม่พร้อมใช้งาน: ไม่มีบันทึกในขอบเขตนี้");
     await expect(page.locator("main")).toContainText(lang === "en" ? "not legal advice" : "ไม่ใช่คำแนะนำทางกฎหมาย");
+    // Large lane members may still be loading through the route when the checks finish.
+    await page.unrouteAll({ behavior: "ignoreErrors" });
   });
 }
 
@@ -77,6 +79,8 @@ const routes = {
 } as const;
 
 async function navigate(page: Page, route: keyof typeof routes) {
+  const viewport = page.viewportSize();
+  if (viewport && viewport.width < 900) await page.getByRole("button", { name: /Open menu|เปิดเมนู/ }).click();
   // Navigate the production dossier rail in either locale.
   const link = page.locator('a[href="' + fixtureDossier.slice(1) + "/" + route + '"]').first();
   await link.focus();

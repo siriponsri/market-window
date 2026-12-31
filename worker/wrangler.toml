@@ -1,0 +1,50 @@
+name = "market-window-live-api"
+main = "src/entry.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No account_id is committed. Wrangler resolves the account from the local
+# login/session at deploy time.
+#
+# Secrets (set with `wrangler secret put`, never committed):
+#   EPO_OPS_KEY      EPO OPS consumer key
+#   EPO_OPS_SECRET   EPO OPS consumer secret
+[vars]
+ALLOWED_ORIGINS = "https://market-window.srihangpiboon-siri.workers.dev,http://localhost:5173,http://localhost:4173"
+# Monitor limits (defaults match worker/src/monitor/kv.ts):
+MONITOR_PAID_RUNS_ENABLED = "true"  # Enabled 23 Dec 2026 by the Main under owner delegation (D130). Remove to stop AI spending.
+# MONITOR_MAX_ACTIVE = "10"
+# MONITOR_ADD_PER_IP_PER_DAY = "2"
+# MONITOR_MAX_LLM_CALLS_PER_DAY = "60"
+MONITOR_MAX_USD_TOTAL = "3"  # Lifetime cap approved by the owner, 22 Dec 2026 (D128).
+# MONITOR_TTL_DAYS = "30"
+
+# Models approved by the owner (D128); see docs/evidence/MONITOR-MODEL-EVAL-20261222.md.
+REPORT_RESEARCH_PROVIDER = "openrouter"
+REPORT_RESEARCH_MODEL = "deepseek/deepseek-v4.1-flash-1214"
+REPORT_WRITER_PROVIDER = "openrouter"
+REPORT_WRITER_MODEL = "openai/gpt-6-luna"
+
+# Monitor LLM configuration (secrets are set with `wrangler secret put`):
+#   REPORT_RESEARCH_PROVIDER + REPORT_RESEARCH_MODEL  (must support web research)
+#   REPORT_WRITER_PROVIDER   + REPORT_WRITER_MODEL
+#   OPENAI_API_KEY ANTHROPIC_API_KEY GEMINI_API_KEY XAI_API_KEY
+#   OPENROUTER_API_KEY TYPHOON_API_KEY THAILLM_API_KEY OPENCODE_API_KEY
+#   ADMIN_TOKEN (guards POST /api/monitor/run/:id)
+
+# Scheduled monitor run: daily 23:00 UTC = 06:00 Bangkok on the following date.
+[triggers]
+crons = ["0 23 * * *"]
+
+[[durable_objects.bindings]]
+name = "MONITOR_LEDGER"
+class_name = "MonitorLedger"
+
+[[migrations]]
+tag = "monitor-ledger-v1"
+new_sqlite_classes = ["MonitorLedger"]
+
+# Monitor KV namespace, created 23 Dec 2026.
+[[kv_namespaces]]
+binding = "MONITOR_KV"
+id = "e173adee55724dfdb34b67cf4933c1c2"

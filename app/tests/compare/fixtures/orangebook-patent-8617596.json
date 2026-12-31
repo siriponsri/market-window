@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "last_updated": "2026-12-18",
+    "results": { "skip": 0, "limit": 1, "total": 1 }
+  },
+  "results": [
+    {
+      "approval_date": "20191223",
+      "product_number": "001",
+      "patents": [
+        {
+          "patent_number": "8617596",
+          "expiration_date": "20300315",
+          "drug_substance_flag": true,
+          "drug_product_flag": false,
+          "patent_use_code": null
+        }
+      ],
+      "products": [
+        {
+          "active_ingredients": [{ "name": "APIXABAN", "strength": "5MG" }],
+          "brand_name": "ELIQUIS",
+          "application_name": "BRISTOL MYERS SQUIBB",
+          "application_type": "N",
+          "application_number": "202155",
+          "reference_listed_drug": true,
+          "reference_standard": true,
+          "marketing_status": "PRESCRIPTION",
+          "application_full_name": "BRISTOL MYERS SQUIBB",
+          "dosage_form": "TABLET",
+          "route": "ORAL"
+        }
+      ]
+    }
+  ]
+}

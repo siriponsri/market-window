@@ -6,10 +6,10 @@ import { RESEARCH_EDITION_AS_OF, type Pane, type ResearchApi } from "./research/
 import { emptyResearchPane, MissingResearchPack, readResearch } from "./research/reader.ts";
 import { emptyWorkflowRecords, projectWorkflow, runWorkflow, type WorkflowAction, type WorkflowQuery,
   type WorkflowRecords, type WorkflowView } from "./workflow/integration.ts";
-import { G3_VERSION, FTO_DISCLAIMER, type ActionResult, type Edition, type G3Api,
+import { EVIDENCE_MODULES, G3_VERSION, PAGE_INDEX, FTO_DISCLAIMER, type ActionResult, type Edition, type G3Api,
   type LaneAdapter, type LaneContext, type LocalRecords, type ModuleQuery, type ModuleView } from "./g3/index.ts";
 import { makeLaneA, storageRecords, type LaneABase } from "./g3/a/index.ts";
-import { checkScope, currentEvidence, effectiveCutoff, laneOf, MissingSidecar, openSidecar } from "./g3/a/registry.ts";
+import { checkScope, currentEvidence, defaultModuleTerritory, effectiveCutoff, laneOf, MissingSidecar, openSidecar } from "./g3/a/registry.ts";
 import { failure } from "./g3/a/portfolio.ts";
 import { object } from "./g3/a/calculate.ts";
 import { openPack, openReplayPack, revealReplay, PackError, type Pack, type ReadFile, type ReplayPack, type ReplayReveal } from "./packReader.ts";
@@ -214,31 +214,42 @@ function g3Backend(options: {
       ...Object.fromEntries(keys.map((key) => [key, workflow[key]])),
     } };
   };
+  /** Read lane B or C without changing which query the page's local actions apply to. */
+  const laneView = async (query: ModuleQuery): Promise<{ view: ModuleView; active: boolean }> => {
+    const { edition, current } = await scope(query);
+    const lane = laneOf(query.module)!;
+    if (options.nativeRead) {
+      const view = await options.nativeRead(query, object(storage(lane).get("native-records")));
+      return { view, active: view.status === "available" || view.status === "partial" };
+    }
+    const load = shared["./g3/" + lane + "/index.ts"];
+    try {
+      const context = await options.sidecar(query, edition);
+      if (!context || !load) return { view: empty(query, edition, "unavailable"), active: false };
+      const { adapter } = await load();
+      const cutoff = effectiveCutoff(current, query, context.edition);
+      return { view: await adapter.readModule({ ...query, cutoff }, context, storage(lane)), active: true };
+    } catch {
+      return { view: empty(query, edition, "incompatible"), active: false };
+    }
+  };
   return {
     async readModule(query) {
       requestedWorkflows.set(query.module, query);
       activeWorkflows.delete(query.module);
-      const { edition, current } = await scope(query);
-      const lane = laneOf(query.module)!;
       activeQueries.delete(query.module);
-      if (lane === "a") return decorate(query, await a.readModule(query));
-      if (options.nativeRead) {
-        const result = await options.nativeRead(query, object(storage(lane).get("native-records")));
-        if (result.status === "available" || result.status === "partial") activeQueries.set(query.module, query);
-        return decorate(query, result);
+      if (laneOf(query.module) === "a") {
+        await scope(query);
+        return decorate(query, await a.readModule(query));
       }
-      const load = shared["./g3/" + lane + "/index.ts"];
-      try {
-        const context = await options.sidecar(query, edition);
-        if (!context || !load) return decorate(query, empty(query, edition, "unavailable"));
-        const { adapter } = await load();
-        const cutoff = effectiveCutoff(current, query, context.edition);
-        const result = await adapter.readModule({ ...query, cutoff }, context, storage(lane));
-        activeQueries.set(query.module, query);
-        return decorate(query, result);
-      } catch {
-        return decorate(query, empty(query, edition, "incompatible"));
-      }
+      const { view, active } = await laneView(query);
+      if (active) activeQueries.set(query.module, query);
+      return decorate(query, view);
+    },
+    async emptyModules(drugId) {
+      const views = await Promise.all(EVIDENCE_MODULES.map(async (module) =>
+        laneView({ ...await currentQuery(module), drugId, territory: defaultModuleTerritory(module) })));
+      return EVIDENCE_MODULES.filter((_, i) => views[i].view.status === "unavailable");
     },
     runLocalAction(action) {
       const run = async (): Promise<ActionResult> => {
@@ -317,6 +328,7 @@ function webBackend(
       throw error;
     }
   },
+  readPages: ReadFile = fetchReader("."),
 ): Backend {
   const open = retryable<Pack>(() => openPack(read, Object.values(pins.packs)));
   const replay = retryable<ReplayPack>(() => openReplayPack(readReplay, [pins.packs["historical-replay-v1"]]));
@@ -337,11 +349,25 @@ function webBackend(
       return action ? runWorkflow(pane, pins.research, query, records, action, now)
         : (await projectWorkflow(pane, pins.research, query, records))?.view ?? null;
     });
+  // The sidecar is pinned by digest, so one verified read per lane and evidence date serves every module.
+  const lanes = new Map<string, () => Promise<LaneContext | null>>();
   const sidecar: Parameters<typeof g3Backend>[0]["sidecar"] = async (query, edition) => {
     const pack = await open();
-    return openSidecar(readG3, pins.g3, laneOf(query.module)!, edition,
-      currentEvidence(pack.metadata.kind, query) ? query.evidenceCutoff : query.cutoff);
+    const lane = laneOf(query.module)!;
+    const cutoff = currentEvidence(pack.metadata.kind, query) ? query.evidenceCutoff : query.cutoff;
+    const key = [lane, edition.baseDigest, cutoff].join("|");
+    if (!lanes.has(key)) lanes.set(key, retryable(() => openSidecar(readG3, pins.g3, lane, edition, cutoff)));
+    return lanes.get(key)!();
   };
+  const g3 = g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage, workflow });
+  // The index saves reading every evidence file for the page links. Without a match, the files decide.
+  const pages = retryable(async () => {
+    const index = JSON.parse(new TextDecoder().decode(await readPages(PAGE_INDEX, 262144))) as
+      { pack: string; g3: string; modules: string[]; shown: Record<string, string> };
+    if (index.pack !== (await summary()).manifest_sha256 || index.g3 !== pins.g3 ||
+        index.modules.join() !== EVIDENCE_MODULES.join()) throw new PackError("Page index belongs to other data");
+    return index.shown;
+  });
   return {
     kind: "web",
     summary,
@@ -355,7 +381,11 @@ function webBackend(
         }
       },
     },
-    g3: g3Backend({ summary, base: async (query) => buildG3Base(await open(), query), sidecar, storage, workflow }),
+    g3: { ...g3, async emptyModules(drugId) {
+      const shown = await pages().catch(() => null);
+      if (!shown || !Object.hasOwn(shown, drugId)) return g3.emptyModules(drugId);
+      return EVIDENCE_MODULES.filter((_, i) => shown[drugId][i] !== "1");
+    } },
     search: async (query) => searchNamedDrugs(await open(), query),
     dossier: dossierBackend(workflow, async (drugId) => buildNamedDossier(await open(), drugId)),
     replayCases: async () => listReplayCases(await replay()),

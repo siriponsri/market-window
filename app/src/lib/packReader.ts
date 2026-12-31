@@ -600,18 +600,22 @@ async function openProjection(read: ReadFile, pins: readonly string[]) {
   require(manifest.schema_version === 1, "Unsupported manifest version");
 
   const bytes = new Map<string, Uint8Array>();
+  const files = Object.entries(manifest.files);
   let total = manifestBytes.length;
-  for (const [name, pin] of Object.entries(manifest.files)) {
+  for (const [name, pin] of files) {
     require(pin.size_bytes <= MAX_MEMBER && isDigest(pin.sha256), `Invalid file pin: ${name}`);
     total += pin.size_bytes;
     require(total <= MAX_TOTAL, "Pack exceeds size limit");
+  }
+  const contents = await Promise.all(files.map(async ([name, pin]) => {
     const content = await readMember(read, name, pin.size_bytes);
     require(
       content.length === pin.size_bytes && (await sha256(content)) === pin.sha256,
       `Member size or SHA-256 mismatch: ${name}`,
     );
-    bytes.set(name, content);
-  }
+    return content;
+  }));
+  files.forEach(([name], i) => bytes.set(name, contents[i]));
 
   const json = (name: string): unknown => {
     const value = parseJson(bytes.get(name)!, name);

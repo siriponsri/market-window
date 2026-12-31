@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "last_updated": "2026-12-18",
+    "results": { "skip": 0, "limit": 3, "total": 3 }
+  },
+  "results": [
+    {
+      "application_number": "ANDA204591",
+      "sponsor_name": "TEVA PHARMS USA INC",
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20150929"
+        }
+      ],
+      "products": [
+        {
+          "product_number": "001",
+          "brand_name": "METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [{ "name": "METFORMIN HYDROCHLORIDE", "strength": "500MG" }],
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "PRESCRIPTION",
+          "reference_drug": false,
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "application_number": "ANDA208454",
+      "sponsor_name": "SUN PHARM INDS LTD",
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "TA",
+          "submission_status_date": "20180401"
+        }
+      ],
+      "products": [
+        {
+          "product_number": "001",
+          "brand_name": "METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [{ "name": "METFORMIN HYDROCHLORIDE", "strength": "500MG" }],
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "PRESCRIPTION",
+          "reference_drug": false,
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "application_number": "NDA200000",
+      "sponsor_name": "EXAMPLE PHARMA INC",
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19950101"
+        }
+      ],
+      "products": [
+        {
+          "product_number": "001",
+          "brand_name": "METFORMIN HYDROCHLORIDE",
+          "active_ingredients": [{ "name": "METFORMIN HYDROCHLORIDE", "strength": "500MG" }],
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "PRESCRIPTION",
+          "reference_drug": true,
+          "te_code": "AB"
+        }
+      ]
+    }
+  ]
+}

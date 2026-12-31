@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
+const route = process.env.MW_E2E_FULL === "1" ? "U%3ANDU3J18APO?target=2029-04-01" : "FICTIONAL%20SAMPLE%201?target=2016-04-01";
 for (const lang of ["en", "th"] as const) for (const theme of ["light", "dark"] as const) {
  test("Overview print record: " + lang + ", " + theme, async ({page}, info) => {
-  await page.goto("/?lang=" + lang + "#/drug/FICTIONAL%20SAMPLE%201?target=2016-04-01");
+  await page.goto("/?lang=" + lang + "#/drug/" + route);
   await expect(page.getByTestId("target-shown")).toBeVisible();
   if (theme === "dark") await page.getByRole("button", {name: lang === "th" ? "ธีมมืด" : "Dark theme"}).click();
   const ids = ["forecast-details", "case-details", "timeline"];

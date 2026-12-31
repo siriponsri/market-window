@@ -1,0 +1,24 @@
+{
+  "data": {
+    "requested": "US8617595",
+    "used": "EP2821418B1",
+    "usedReason": "US8617595 (tried US8617595B2, US8617595B1) has no claims full text in EPO OPS; using EP B (granted) family member EP2821418B1.",
+    "kind": "claims",
+    "paragraphs": [
+      "1. A compound of formula (I) or a pharmaceutically acceptable salt thereof.",
+      "2. A pharmaceutical composition comprising the compound of claim 1 and a carrier."
+    ],
+    "text": "1. A compound of formula (I) or a pharmaceutically acceptable salt thereof.\n\n2. A pharmaceutical composition comprising the compound of claim 1 and a carrier.",
+    "claimCount": 2
+  },
+  "source": "EPO Open Patent Services (OPS v3.2)",
+  "url": "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/US.8617595.B2/claims",
+  "fetchedAt": "2026-12-20T10:00:00.000Z",
+  "urls": [
+    "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/US.8617595.B2/fulltext",
+    "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/US.8617595.B1/fulltext",
+    "https://ops.epo.org/3.2/rest-services/family/publication/docdb/US.8617595.B2",
+    "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.B1/fulltext",
+    "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/EP.2821418.B1/claims"
+  ]
+}

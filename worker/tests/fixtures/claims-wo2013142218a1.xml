@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns:ftxt="http://www.epo.org/fulltext">
+  <ftxt:fulltext-documents>
+    <ftxt:fulltext-document>
+      <ftxt:claims lang="EN">
+        <ftxt:claim id="claims01">
+          <ftxt:claim-text>1. A PCT claim for a substituted pyrazolo compound.</ftxt:claim-text>
+        </ftxt:claim>
+      </ftxt:claims>
+    </ftxt:fulltext-document>
+  </ftxt:fulltext-documents>
+</ops:world-patent-data>

@@ -1,11 +1,13 @@
 <script lang="ts">
+  import SourceCell from "../SourceCell.svelte";
   import PageHeader from "../../PageHeader.svelte";
   import type { ProjectedRow } from "../../../lib/g3/index.ts";
   import type { ViewProps } from "../a/ModuleHost.svelte";
   import { formatDay } from "../../../lib/dates.ts";
-  import { drugHash, returnToOverview, tr } from "../../../lib/state.svelte.ts";
+  import { drugHash, drugName, returnToOverview, tr } from "../../../lib/state.svelte.ts";
   import SourceDrawer, { type DrawerEntry, type RichSource } from "./SourceDrawer.svelte";
   import ForecastPanel from "../../forecast/ForecastPanel.svelte";
+  import ThaiPrices from "./ThaiPrices.svelte";
   import CoverageChips, { allSources, coverageLabel } from "./CoverageChips.svelte";
 
   let { model, lang, drugId, target = "" }: ViewProps = $props();
@@ -15,6 +17,8 @@
       title: "Market",
       lede: "Observed market evidence, one measure at a time. Each measure keeps its own unit, payer or channel and denominator. In the observed panels below, nothing is a revenue figure and nothing after the last observation is estimated. The launch forecast panel below them is separate and labels every value as measured, calibrated, scenario or unavailable.",
       forecastTitle: "NHS England forecast",
+      forecastOther: "NHS England forecasts for 12 other medicines, not this drug",
+      forecastNotThai: "NHS England data do not measure demand in Thailand.",
       thaiAbsent: "Thai evidence is unavailable in this view. NHS England data do not measure Thai demand.",
       observedSummary: "Observed source records",
       answerTitle: "What the evidence covers",
@@ -54,6 +58,7 @@
       lanes: "Data state by period",
       lastObsLine: "Last observation {p}",
       axisUnit: "Unit: {u}",
+      axisMillions: "Unit: million {u}, labels rounded. Exact values are in the table below the chart.",
       covReported: "Reported",
       covZero: "Reported zero",
       covSuppressed: "Suppressed by the source",
@@ -128,11 +133,17 @@
       pickPack: "Show this pack",
       obsRows: "Observed values, {n} rows",
       packSummaryLine: "{t} ({c}), {m}, {u}, {r}, last observation {l}",
+      nationalNote: "US Medicaid only, added up over {n} package codes that carry this ingredient, including generics. Small counts that CMS withheld are left out, so the true total can be higher. This is not the whole US market, not Thai demand and not a forecast.",
+      nationalMoney: "The amounts include dispensing fees and come before manufacturer rebates.",
+      englandNote: "Items dispensed in the community in England. Substance codes added up for this drug: {n}. Medicines given in hospitals are left out. NHSBSA publishes these tables as management information, not as an official statistic. This is not Thai demand and not a forecast.",
+      englandMoney: "Net ingredient cost is the list price before discounts, without dispensing fees.",
     },
     th: {
       title: "ตลาด",
       lede: "หลักฐานตลาดที่สังเกตได้ ทีละตัวชี้วัด แต่ละตัวมีหน่วย ผู้จ่ายหรือช่องทาง และตัวหารของตัวเอง ในแผงข้อมูลที่สังเกตได้ด้านล่าง ไม่มีตัวเลขใดเป็นรายได้ และไม่มีการประมาณค่าหลังการสังเกตล่าสุด ส่วนแผงการพยากรณ์ตอนเปิดตลาดที่อยู่ด้านล่างแยกต่างหาก และระบุทุกค่าว่าวัดได้ ปรับเทียบ สถานการณ์สมมติ หรือไม่มีข้อมูล",
       forecastTitle: "การพยากรณ์ของ NHS England",
+      forecastOther: "การพยากรณ์ของ NHS England สำหรับยาอื่น 12 รายการ ไม่ใช่ยานี้",
+      forecastNotThai: "ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย",
       thaiAbsent: "ไม่มีหลักฐานของไทยในมุมมองนี้ ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย",
       observedSummary: "ข้อมูลที่แหล่งข้อมูลรายงาน",
       answerTitle: "หลักฐานนี้ครอบคลุมอะไร",
@@ -172,6 +183,7 @@
       lanes: "สถานะข้อมูลตามช่วงเวลา",
       lastObsLine: "สังเกตล่าสุด {p}",
       axisUnit: "หน่วย: {u}",
+      axisMillions: "หน่วย: ล้าน {u} ตัวเลขบนกราฟปัดเศษ ค่าที่แน่นอนอยู่ในตารางใต้กราฟ",
       covReported: "มีรายงาน",
       covZero: "รายงานเป็นศูนย์",
       covSuppressed: "แหล่งข้อมูลปิดบังค่า",
@@ -246,6 +258,10 @@
       pickPack: "แสดงแพ็กนี้",
       obsRows: "ค่าที่สังเกตได้ {n} แถว",
       packSummaryLine: "{t} ({c}), {m}, {u}, {r}, สังเกตล่าสุด {l}",
+      nationalNote: "เฉพาะโครงการ Medicaid ของสหรัฐฯ รวมจากรหัสบรรจุภัณฑ์ {n} รหัสที่มีตัวยานี้ รวมยาชื่อสามัญด้วย จำนวนน้อยที่ CMS ปิดบังไว้ไม่ได้นับรวม ยอดจริงจึงอาจสูงกว่านี้ ตัวเลขนี้ไม่ใช่ตลาดสหรัฐฯ ทั้งหมด ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์",
+      nationalMoney: "จำนวนเงินรวมค่าจ่ายยา และยังไม่หักส่วนลดที่ผู้ผลิตคืนให้รัฐ",
+      englandNote: "รายการยาที่จ่ายนอกโรงพยาบาลในอังกฤษ รวมจากรหัสตัวยา {n} รหัสของยานี้ ไม่รวมยาที่ให้ในโรงพยาบาล NHSBSA เผยแพร่ตารางนี้เป็นข้อมูลเพื่อการบริหาร ไม่ใช่สถิติทางการ ตัวเลขนี้ไม่ใช่ความต้องการในไทย และไม่ใช่การพยากรณ์",
+      englandMoney: "ต้นทุนตัวยาสุทธิคือราคาตามบัญชีก่อนหักส่วนลด และไม่รวมค่าบริการจ่ายยา",
     },
   };
   const t = $derived(S[lang]);
@@ -256,6 +272,10 @@
   const MEASURE: Record<string, { en: string; th: string }> = {
     prescriptions: { en: "Prescriptions", th: "จำนวนใบสั่งยา" },
     reimbursement: { en: "Reimbursement", th: "ยอดเบิกจ่ายคืน" },
+    "national-prescriptions": { en: "Medicaid prescriptions, all states", th: "จำนวนใบสั่งยา Medicaid ทุกรัฐ" },
+    "national-reimbursement": { en: "Medicaid reimbursement, all states", th: "ยอดเบิกจ่าย Medicaid ทุกรัฐ" },
+    "england-items": { en: "Community prescription items", th: "จำนวนรายการยาที่จ่ายนอกโรงพยาบาล" },
+    "england-cost": { en: "Community net ingredient cost", th: "ต้นทุนตัวยาสุทธินอกโรงพยาบาล" },
     shortage: { en: "Shortage notices", th: "ประกาศภาวะขาดแคลนยา" },
     awards: { en: "Procurement awards", th: "ผลการจัดซื้อจัดจ้าง" },
     prevalence: { en: "Prevalence", th: "ความชุก" },
@@ -264,17 +284,21 @@
     US: { en: "United States", th: "สหรัฐอเมริกา" },
     TH: { en: "Thailand", th: "ไทย" },
     SG: { en: "Singapore", th: "สิงคโปร์" },
+    GB: { en: "England", th: "อังกฤษ" },
     ALL: { en: "All territories", th: "ทุกพื้นที่" },
   };
   const CHANNEL: Record<string, { en: string; th: string }> = {
     FFSU: { en: "Medicaid fee-for-service", th: "Medicaid แบบจ่ายตามบริการ" },
     MCOU: { en: "Medicaid managed care", th: "Medicaid แบบบริหารจัดการโดยองค์กร" },
+    "FFSU+MCOU": { en: "Medicaid, both payment types", th: "Medicaid รวมการจ่ายทั้งสองแบบ" },
+    NHS: { en: "NHS community dispensing", th: "การจ่ายยานอกโรงพยาบาลของ NHS" },
     FDA: { en: "FDA shortage listing", th: "รายการขาดแคลนของ FDA" },
     "public-procurement": { en: "Public procurement", th: "การจัดซื้อจัดจ้างภาครัฐ" },
     population: { en: "Population estimate", th: "ค่าประมาณประชากร" },
   };
   const UNIT: Record<string, { en: string; th: string }> = {
     prescriptions: { en: "prescriptions", th: "ใบสั่งยา" },
+    items: { en: "items", th: "รายการ" },
     "package notices": { en: "package notices", th: "ประกาศระดับบรรจุภัณฑ์" },
     "% of ages 20 to 79": { en: "% of ages 20 to 79", th: "% ของประชากรอายุ 20 ถึง 79 ปี" },
   };
@@ -341,6 +365,9 @@
   const plotted = (s: StateId) => s === "reported" || s === "zero";
 
   const view = $derived(model.status === "ready" ? model.view : null);
+  let forecastOpen = $state(false);
+  // Thai reference prices are single published values, not a series, so they have their own table.
+  const thaiPrices = $derived((view?.rows ?? []).filter((r) => r.kind === "reference-price"));
   const pts = $derived((view?.rows ?? []).filter((r) => r.kind === undefined || r.kind === "market-point").map(toPt));
   const isAward = (p: Pt) => p.measure === "awards";
   // A series needs at least two periods before a trend is drawn. A lone quarter is shown as a single observation.
@@ -513,6 +540,8 @@
     const values = p.series.flatMap((s) => s.pts.filter((x) => plotted(stateOf(x)) && x.value !== null).map((x) => x.value as number));
     const top = niceMax(values.length ? Math.max(...values) : 0);
     const ticks = [0, 1, 2, 3, 4].map((i) => (top * i) / 4);
+    // Labels of 10 million or more do not fit one column, so the whole panel is labelled in millions.
+    const millions = values.length > 0 && Math.max(...values) >= 1e7;
     const xOf = (period: string) => LEFT + colW * (p.periods.indexOf(period) + 0.5);
     const yOf = (v: number) => TOP + PLOT_H * (1 - v / top);
     const series = p.series.map((s) => {
@@ -540,10 +569,13 @@
     const afterIdx = lastObs ? p.periods.findIndex((x) => x > lastObs) : -1;
     const height = TOP + PLOT_H + AXIS_H + p.series.length * LANE_H + 8;
     const used = [...new Set(series.flatMap((x) => x.cells.map((c) => c.st).filter((v): v is StateId => v !== null)))];
-    return { colW, width, height, top, ticks, yOf, series, lastObs, afterX: afterIdx >= 0 ? LEFT + colW * afterIdx : null, used };
+    return { colW, width, height, top, ticks, millions, yOf, series, lastObs, afterX: afterIdx >= 0 ? LEFT + colW * afterIdx : null, used };
   }
   const ORDER: StateId[] = ["reported", "zero", "suppressed", "missing", "after", "unavailable", "unknown"];
 
+  /** Significant digits keep a small value in millions from being shown as zero. */
+  const plotLabel = (v: number, millions: boolean) =>
+    millions ? (v / 1e6).toLocaleString("en-US", { maximumSignificantDigits: 4 }) : nf.format(v);
   const valueText = (p: Pt) => {
     const st = stateOf(p);
     return plotted(st) && p.value !== null ? `${nf.format(p.value)} ${unitName(p.unit)}` : t.noValue;
@@ -657,7 +689,7 @@
   {/snippet}
 </PageHeader>
 <p class="lede mt">{t.lede}</p>
-{#if drugId}<p class="chips"><span class="chip" lang="en">{drugId}</span>
+{#if drugId}<p class="chips"><span class="chip" lang="en">{drugName(drugId)}</span>
     <span class="chip" class:chip-gap={synthetic}>{synthetic ? t.fixtureChip : t.scopedChip}</span></p>
   <p class="small mt"><a href={drugHash(drugId, "overview", target)} onclick={(e) => returnToOverview(e, drugId)}>{t.back}</a></p>{/if}
 
@@ -688,8 +720,11 @@
       </defs>
     </svg>
 
+    {#if thaiPrices.length}
+      <ThaiPrices rows={thaiPrices} {lang} onsource={(event, label, sources) => openSource(event, label, [{ label, sources }])} />
+    {/if}
     {#if pts.length === 0}
-      <p class="empty panel mt" data-testid="market-empty">{t.empty}</p>
+      {#if thaiPrices.length === 0}<p class="empty panel mt" data-testid="market-empty">{t.empty}</p>{/if}
     {:else}
       <!-- M3: a compact ruled table (measure, jurisdiction, period, unit, source status) stays visible;
            every explanatory paragraph moved into the "How to read this evidence" disclosure. -->
@@ -735,7 +770,7 @@
                 <li>{countryName(group.country)}, {measureName(group.measure)}, {unitName(group.unit)}, {CHANNEL[group.channel]?.[lang] ?? group.channel}, {group.periods.length ? group.periods.join(", ") : t.notStated}</li>
               {/each}</ul>
             {/if}
-            {#if !territories.includes("TH")}<p>{t.thaiAbsent}</p>{/if}
+            {#if !territories.includes("TH") && thaiPrices.length === 0}<p>{t.thaiAbsent}</p>{/if}
             <dl class="facts mt">
               <div class="row"><dt>{t.factTerritory}</dt><dd class="plain">{territories.map(countryName).join(", ")}</dd><dd class="who"></dd></div>
               <div class="row"><dt>{t.factMeasures}</dt><dd class="plain">{measuresPresent.map(measureName).join(", ")}</dd><dd class="who"></dd></div>
@@ -804,6 +839,11 @@
             <!-- M3: one line summary instead of the metadata list. The full metadata moved into the
                  observed values disclosure below the chart. -->
             <p class="small packline">{fill(t.packSummaryLine, { t: countryName(p.country), c: p.country, m: measureName(p.measure), u: unitName(p.unit), r: periodRange(p), l: g.lastObs || "-" })}</p>
+            {#if p.measure.startsWith("national-")}
+              <p class="small mt" data-testid="market-national-note">{fill(t.nationalNote, { n: nf.format(num(p.series[0]?.pts[0]?.row.packages) ?? 0) })}{#if p.measure === "national-reimbursement"}{" "}{t.nationalMoney}{/if}</p>
+            {:else if p.measure.startsWith("england-")}
+              <p class="small mt" data-testid="market-england-note">{fill(t.englandNote, { n: nf.format(num(p.series[0]?.pts[0]?.row.substances) ?? 0) })}{#if p.measure === "england-cost"}{" "}{t.englandMoney}{/if}</p>
+            {/if}
 
             <ul class="keyrow" aria-label={t.keyTitle}>
               {#each ORDER.filter((s) => g.used.includes(s)) as st (st)}
@@ -814,10 +854,10 @@
             <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
             <div class="chartwrap" bind:clientWidth={widths[uidp]} role="region" aria-label={t.scroll} tabindex="0">
               <svg width={g.width} height={g.height} viewBox="0 0 {g.width} {g.height}" role="img" aria-label={chartLabel(p)} class="chart">
-                <text x="0" y="12" class="axt">{fill(t.axisUnit, { u: unitName(p.unit) })}</text>
+                <text x="0" y="12" class="axt">{fill(g.millions ? t.axisMillions : t.axisUnit, { u: unitName(p.unit) })}</text>
                 {#each g.ticks as tv (tv)}
                   <line x1={LEFT} x2={g.width - RIGHT} y1={g.yOf(tv)} y2={g.yOf(tv)} class={tv === 0 ? "base" : "grid"} />
-                  <text x={LEFT - 8} y={g.yOf(tv) + 4} text-anchor="end" class="axt">{nf.format(tv)}</text>
+                  <text x={LEFT - 8} y={g.yOf(tv) + 4} text-anchor="end" class="axt">{plotLabel(tv, g.millions)}</text>
                 {/each}
                 {#if g.afterX !== null}
                   <rect x={g.afterX} y={TOP} width={g.width - RIGHT - g.afterX} height={PLOT_H} fill="url(#{uid}-grey)" opacity=".55" />
@@ -838,7 +878,7 @@
                       {:else}
                         <rect x={c.cx - 5} y={c.cy - 5} width="10" height="10" transform="rotate(45 {c.cx} {c.cy})" class="mk m1" />
                       {/if}
-                      <text x={c.cx} y={c.cy - 11} text-anchor="middle" class="vl">{nf.format(c.pt.value ?? 0)}</text>
+                      <text x={c.cx} y={c.cy - 11} text-anchor="middle" class="vl">{plotLabel(c.pt.value ?? 0, g.millions)}</text>
                     {/if}
                   {/each}
                 {/each}
@@ -1038,7 +1078,7 @@
               <thead><tr><th scope="col">{t.sourceHead}</th><th scope="col">{t.locatorHead}</th><th scope="col">{t.coverageHead}</th><th scope="col">SHA-256</th></tr></thead>
               <tbody>
                 {#each view.sources as s (s.sourceId + s.locator + s.sha256)}
-                  <tr><td lang="en">{s.sourceId} ({s.edition})</td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
+                  <tr><td><SourceCell source={s} /></td><td lang="en">{s.locator}</td><td>{coverageLabel(lang, s as RichSource) || t.coverageNone}</td><td class="hash">{s.sha256}</td></tr>
                 {/each}
               </tbody>
             </table>
@@ -1049,7 +1089,14 @@
   {/if}
 {/if}
 
-{#if drugId}<section class="mt5" aria-labelledby="market-forecast-heading"><h2 id="market-forecast-heading">{t.forecastTitle}</h2><p>{lang === "th" ? "ข้อมูล NHS England ไม่ได้วัดความต้องการในประเทศไทย" : "NHS England data do not measure demand in Thailand."}</p><ForecastPanel {drugId} /></section>{/if}
+{#if /^FICTIONAL SAMPLE/.test(drugId)}<section class="mt5" aria-labelledby="market-forecast-heading"><h2 id="market-forecast-heading">{t.forecastTitle}</h2><p>{t.forecastNotThai}</p><ForecastPanel {drugId} /></section>
+{:else if drugId}
+  <!-- No drug in the real pack has an NHS forecast of its own, so the panel stays folded under a title that says so. -->
+  <details class="more mt5" data-testid="market-forecast-other" bind:open={forecastOpen}>
+    <summary>{t.forecastOther}</summary>
+    {#if forecastOpen}<p>{t.forecastNotThai}</p><ForecastPanel {drugId} />{/if}
+  </details>
+{/if}
 
 {#snippet swatch(st: StateId)}
   <svg class="sw" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">
